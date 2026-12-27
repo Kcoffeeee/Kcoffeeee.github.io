@@ -443,6 +443,7 @@
   //    2 Staggered Botanical Whorls (3 Inner + 3 Outer Recurved Pointed Lily Petals)
   // ------------------------------------------------------------------------
   const JP_DATA = window.JAPAN_CURATED_DATA || null;
+  const JEJU_DATA = window.JEJU_CURATED_DATA || null;
 
   const FLOWER_PETALS = [
     {
@@ -544,7 +545,7 @@
     {
       id: "lily-jeju",
       albumId: "jeju",
-      subId: "ccd-sea",
+      subId: "hyeopjae",
       num: "05",
       title: "JEJU · CCD SEA, SAKURA & RAIN",
       meta: "2026.04 · SONY CCD · HYEOPJAE · GWAKJI",
@@ -663,6 +664,7 @@
         spark: [224, 52, 72],
         glyphs: "01/\\[]::+·ΔƒN°",
       },
+      autoPlayTrackId: "jp-utada-one-last-kiss",
       soundtrack: {
         id: "jp-youya-broken-heart",
         title: "Mr. \"Broken Heart\"",
@@ -732,11 +734,14 @@
     {
       id: "jeju",
       titleEn: "JEJU ISLAND",
-      titleCn: "济州岛 · 晴天 CCD / 樱花 / 雨夜霓虹 / 日落风车",
+      titleCn: "济州岛 · 涯月 / 挟才果冻海 / 新昌风车日落 / 樱花 / 郭支 CCD",
       shortLabel: "Jeju '26",
-      location: "HYEOPJAE · GWAKJI · JEJU",
+      location: "AEWOL · HYEOPJAE · SINCHANG · GWAKJI",
       time: "2026.04",
-      cover: "assets/albums/jeju/m-ccd-island.jpg",
+      cover: (JEJU_DATA && JEJU_DATA.covers && JEJU_DATA.covers.hyeopjae) || "assets/albums/jeju-fav/hyeopjae-01.jpg",
+      heroVideo: "assets/videos/jeju/jeju-hero-vertical.mp4",
+      heroVideoOrientation: "vertical",
+      autoPlayTrackId: "jeju-west-coast-love",
       headerArt: "assets/art/jeju-header.jpg",
       artMeta: {
         fig: "FIG. 02 · 33.4996° N 126.5312° E",
@@ -751,65 +756,101 @@
         src: "assets/music/jeju-west-coast-love.m4a",
         coverType: "img",
         coverSrc: "assets/covers/west-coast-love.jpg",
+        accent: "#E87A35",
+        lyricKey: "jeju-west-coast-love",
         startSec: 0,
         endSec: 0,
       },
-      defaultNote: "「晴天的济州岛是 26 年给我的第一份礼物」——雨天霓虹与戴黄帽的石头爷爷，转晴后的索尼 CCD 薄荷绿果冻海、樱花隧道、海女雕像与晚霞风车。",
+      soundtracks: [
+        {
+          id: "jeju-west-coast-love",
+          title: "West Coast Love",
+          artist: "Emotional Oranges · The Juice: Vol. II",
+          shortLabel: "01 West Coast",
+          src: "assets/music/jeju-west-coast-love.m4a",
+          coverType: "img",
+          coverSrc: "assets/covers/west-coast-love.jpg",
+          accent: "#E87A35",
+          lyricKey: "jeju-west-coast-love",
+          startSec: 0,
+          endSec: 0,
+        },
+        {
+          id: "jeju-mercury",
+          title: "Mercury",
+          artist: "Steve Lacy · Gemini Rights",
+          shortLabel: "02 Mercury",
+          src: "assets/music/jeju-mercury.m4a",
+          coverType: "img",
+          coverSrc: "assets/covers/gemini-rights.jpg",
+          accent: "#E03B2D",
+          lyricKey: "jeju-mercury",
+          startSec: 0,
+          endSec: 0,
+        },
+        {
+          id: "jeju-goodbye-henry",
+          title: "Goodbye Henry.",
+          artist: "RAYE (feat. Al Green) · THIS MUSIC MAY CONTAIN HOPE.",
+          shortLabel: "03 Goodbye Henry",
+          src: "assets/music/jeju-goodbye-henry.m4a",
+          coverType: "img",
+          coverSrc: "assets/covers/goodbye-henry.jpg",
+          accent: "#6B8CFF",
+          lyricKey: "jeju-goodbye-henry",
+          startSec: 0,
+          endSec: 0,
+        },
+      ],
+      defaultNote: "2026.04 · 济州岛手机收藏全集（含智能胶片拼贴与新昌日落动态视频）。",
       subAlbums: [
         {
-          id: "ccd-sea",
-          titleEn: "CCD JELLY SEA",
-          titleCn: "CCD · 果冻海 / 海女雕像 / 郭支",
-          cover: "assets/albums/jeju/m-ccd-island.jpg",
-      headerArt: "assets/art/jeju-header.jpg",
-      artMeta: {
-        fig: "FIG. 02 · 33.4996° N 126.5312° E",
-        sub: "JEJU COAST · CCD · WIND ARCHIVE",
-        accent: [14, 134, 150],
-        spark: [30, 91, 255],
-        glyphs: "02~≈/\\::+·◦°",
-      },
-          defaultNote: "挟才与郭支海水浴场，索尼 CCD 直出的薄荷青蓝海水、火山礁石潮池与浅滩秋千。",
-          photos: [
-            "assets/albums/jeju/m-ccd-island.jpg","assets/albums/jeju/m-ccd-mermaid.jpg","assets/albums/jeju/m-ccd-swing.jpg","assets/albums/jeju/m-ccd-tidepool.jpg",
-            "assets/albums/jeju/m-ccd-vertsea.jpg","assets/albums/jeju/m-ccd-palms.jpg","assets/albums/jeju/m-ccd-stones.jpg","assets/albums/jeju/m-ccd-windsea.jpg",
-            "assets/albums/jeju/m-ccd-gwakji.jpg","assets/albums/jeju/m-ccd-shallows.jpg","assets/albums/jeju/ccd-sea-01.jpg","assets/albums/jeju/ccd-sea-02.jpg",
-            "assets/albums/jeju/ccd-sea-03.jpg","assets/albums/jeju/ccd-sea-06.jpg","assets/albums/jeju/ccd-sea-08.jpg","assets/albums/jeju/ccd-sea-11.jpg",
-          ],
-        },
-        {
-          id: "ccd-sakura",
-          titleEn: "CCD SAKURA",
-          titleCn: "CCD · 樱花大道与公交",
-          cover: "assets/albums/jeju/m-ccd-sakura-road.jpg",
-          defaultNote: "四月的济州樱花隧道，蓝白色公交车缓缓穿过满树粉白花海。",
-          photos: [
-            "assets/albums/jeju/m-ccd-sakura-road.jpg","assets/albums/jeju/m-ccd-sakura-sky.jpg","assets/albums/jeju/m-ccd-bus.jpg","assets/albums/jeju/m-ccd-tunnel.jpg",
-            "assets/albums/jeju/ccd-sakura-01.jpg","assets/albums/jeju/ccd-sakura-02.jpg","assets/albums/jeju/ccd-sakura-03.jpg","assets/albums/jeju/ccd-sakura-05.jpg",
-          ],
-        },
-        {
-          id: "jeju-rain",
+          id: "rainy-arrival",
           titleEn: "RAINY JEJU",
-          titleCn: "雨天济州 · 霓虹 / 石头爷爷 / 炸酱面",
-          cover: "assets/albums/jeju/m-rain-neon-1.jpg",
-          defaultNote: "2026.04.06 🌧️→🍊→☂️→💊→🚶：落地济州的雨夜倒影、黄色毛线帽石头爷爷、太阳蛋炸酱面、橘子雨伞与电视里的 Daria。",
-          photos: [
-            "assets/albums/jeju/m-rain-cross.jpg","assets/albums/jeju/m-rain-grandpa.jpg","assets/albums/jeju/m-rain-noodle.jpg","assets/albums/jeju/m-rain-alley.jpg",
-            "assets/albums/jeju/m-rain-neon-1.jpg","assets/albums/jeju/m-rain-neon-2.jpg","assets/albums/jeju/m-rain-neon-3.jpg","assets/albums/jeju/m-rain-plush.jpg",
-            "assets/albums/jeju/m-rain-umbrella.jpg","assets/albums/jeju/m-rain-dessert.jpg","assets/albums/jeju/m-rain-daria.jpg",
-          ],
+          titleCn: "雨夜济州 · 霓虹 / 石头爷爷 / 街巷美食",
+          cover: (JEJU_DATA && JEJU_DATA.covers && JEJU_DATA.covers["rainy-arrival"]) || "assets/albums/jeju-fav/rainy-arrival-01-diptych.jpg",
+          defaultNote: "落地济州的雨夜倒影、黄色毛线帽石头爷爷、太阳蛋炸酱面、橘子雨伞与街头碎片。",
+          photos: (JEJU_DATA && JEJU_DATA.chapters && JEJU_DATA.chapters["rainy-arrival"]) || [],
         },
         {
-          id: "jeju-sunset",
-          titleEn: "SUNSET & WIND",
-          titleCn: "日落 · 风车与海浪",
-          cover: "assets/albums/jeju/sun-01.jpg",
-          defaultNote: "海边风车落日、晚霞海岸与火山礁石海湾。",
-          photos: [
-            "assets/albums/jeju/sun-01.jpg","assets/albums/jeju/sun-04.jpg","assets/albums/jeju/sun-06.jpg","assets/albums/jeju/sun-11.jpg",
-            "assets/albums/jeju/sun-12.jpg","assets/phone/jeju-windmills.jpg","assets/phone/jeju-coast.jpg","assets/phone/jeju-shallows.jpg","assets/phone/jeju-cove.jpg",
-          ],
+          id: "aewol",
+          titleEn: "AEWOL COAST",
+          titleCn: "涯月邑 · 火山礁石与碧蓝海湾",
+          cover: (JEJU_DATA && JEJU_DATA.covers && JEJU_DATA.covers.aewol) || "assets/albums/jeju-fav/aewol-01.jpg",
+          defaultNote: "涯月海岸黑色玄武岩礁石、翡翠与靛蓝海浪以及海景咖啡白房子。",
+          photos: (JEJU_DATA && JEJU_DATA.chapters && JEJU_DATA.chapters.aewol) || [],
+        },
+        {
+          id: "hyeopjae",
+          titleEn: "HYEOPJAE & BIYANGDO",
+          titleCn: "挟才海滩 · 飞扬岛 / 果冻海 / 浅滩秋千",
+          cover: (JEJU_DATA && JEJU_DATA.covers && JEJU_DATA.covers.hyeopjae) || "assets/albums/jeju-fav/hyeopjae-01.jpg",
+          defaultNote: "挟才海水浴场薄荷绿果冻海、飞扬岛晴空、浅滩秋千与汉拿峰柑橘摊。",
+          photos: (JEJU_DATA && JEJU_DATA.chapters && JEJU_DATA.chapters.hyeopjae) || [],
+        },
+        {
+          id: "sinchang",
+          titleEn: "SINCHANG WINDMILLS",
+          titleCn: "新昌风车 · 落日木栈道 / 海边咖啡 / 视频",
+          cover: (JEJU_DATA && JEJU_DATA.covers && JEJU_DATA.covers.sinchang) || "assets/albums/jeju-fav/sinchang-01.jpg",
+          defaultNote: "新昌风车海岸金色落日木栈道、海景咖啡厅、粉紫暮色公路与两段高清竖屏动态视频。",
+          photos: (JEJU_DATA && JEJU_DATA.chapters && JEJU_DATA.chapters.sinchang) || [],
+        },
+        {
+          id: "sakura",
+          titleEn: "SAKURA AVENUE",
+          titleCn: "樱花大道 · 四月花海与蓝白公交",
+          cover: (JEJU_DATA && JEJU_DATA.covers && JEJU_DATA.covers.sakura) || "assets/albums/jeju-fav/sakura-01.jpg",
+          defaultNote: "四月济州樱花隧道、阳光穿透粉白花瓣与索尼 CCD 蓝白公交车。",
+          photos: (JEJU_DATA && JEJU_DATA.chapters && JEJU_DATA.chapters.sakura) || [],
+        },
+        {
+          id: "ccd-gwakji",
+          titleEn: "CCD · GWAKJI & SEA",
+          titleCn: "索尼 CCD · 郭支海滩 / 海女雕像 / 潮池",
+          cover: (JEJU_DATA && JEJU_DATA.covers && JEJU_DATA.covers["ccd-gwakji"]) || "assets/albums/jeju-fav/ccd-gwakji-01.jpg",
+          defaultNote: "索尼 CCD 直出的郭支海滩招牌、海女玄武岩雕像、火山潮池与果冻海。",
+          photos: (JEJU_DATA && JEJU_DATA.chapters && JEJU_DATA.chapters["ccd-gwakji"]) || [],
         },
       ],
     },
@@ -4549,53 +4590,93 @@
     }
   }
 
+  function sampleRegionRgb(ctx, x, y, w, h) {
+    const d = ctx.getImageData(x, y, w, h).data;
+    let sr = 0, sg = 0, sb = 0, cnt = 0;
+    for (let i = 0; i < d.length; i += 4) {
+      sr += d[i]; sg += d[i + 1]; sb += d[i + 2]; cnt++;
+    }
+    if (!cnt) return { r: 120, g: 120, b: 120, lum: 120, warmth: 0 };
+    const r = sr / cnt, g = sg / cnt, b = sb / cnt;
+    return { r, g, b, lum: 0.299 * r + 0.587 * g + 0.114 * b, warmth: (r - b) / 255 };
+  }
+
   function applyAdaptiveHeroColorsFromVideo() {
     if (!heroBgVideo || heroBgVideo.hidden || !albumHeroBanner || detailView.hidden) return;
     if (heroBgVideo.readyState < 2) return;
     if (!heroSampleCanvas) {
       heroSampleCanvas = document.createElement("canvas");
       heroSampleCanvas.width = 24;
-      heroSampleCanvas.height = 14;
+      heroSampleCanvas.height = 24;
       heroSampleCtx = heroSampleCanvas.getContext("2d", { willReadFrequently: true });
     }
     try {
-      heroSampleCtx.drawImage(heroBgVideo, 0, 0, 24, 14);
-      const d = heroSampleCtx.getImageData(0, 0, 14, 14).data; // Sample left 58% behind the hero typography!
-      let sr = 0, sg = 0, sb = 0, cnt = 0;
-      for (let i = 0; i < d.length; i += 4) {
-        sr += d[i]; sg += d[i + 1]; sb += d[i + 2]; cnt++;
-      }
-      if (!cnt) return;
-      const r = sr / cnt, g = sg / cnt, b = sb / cnt;
-      const lum = 0.299 * r + 0.587 * g + 0.114 * b;
-      const warmth = (r - b) / 255; // >0 warm golden sunset, <0 cool cobalt sky
+      heroSampleCtx.drawImage(heroBgVideo, 0, 0, 24, 24);
+      const isVertical = detailView.classList.contains("is-split-vertical");
+      // Sample title region & glass player region independently for optimal legibility
+      const titleStats = isVertical
+        ? sampleRegionRgb(heroSampleCtx, 0, 0, 24, 10)   // Top 42% behind title in vertical split
+        : sampleRegionRgb(heroSampleCtx, 0, 0, 14, 24);  // Left 58% behind title in horizontal banner
+      const playerStats = isVertical
+        ? sampleRegionRgb(heroSampleCtx, 0, 14, 24, 10)  // Bottom 42% behind glass player in vertical split
+        : sampleRegionRgb(heroSampleCtx, 14, 0, 10, 24); // Right 42% behind glass player in horizontal banner
 
-      if (lum > 142) {
-        // Bright sky / sunlit daylight frame -> Deep luminous ink harmonized with the live sky hue!
-        const inkR = Math.round(clamp(12 + (warmth > 0.08 ? 36 : 0), 8, 56));
-        const inkG = Math.round(clamp(18 + (warmth < -0.05 ? 10 : 6), 12, 46));
-        const inkB = Math.round(clamp(32 + (warmth < -0.05 ? 46 : 8), 20, 88));
-        const accColor = warmth > 0.06 ? "#b8471c" : "#1246d6";
+      // 1) Adaptive Hero Typography
+      if (titleStats.lum > 148) {
+        const inkR = Math.round(clamp(14 + (titleStats.warmth > 0.08 ? 38 : 0), 8, 56));
+        const inkG = Math.round(clamp(20 + (titleStats.warmth < -0.05 ? 10 : 6), 12, 46));
+        const inkB = Math.round(clamp(34 + (titleStats.warmth < -0.05 ? 46 : 8), 20, 88));
+        const accColor = titleStats.warmth > 0.06 ? "#c24b1d" : "#1246d6";
         albumHeroBanner.style.setProperty("--hero-ink", `rgb(${inkR}, ${inkG}, ${inkB})`);
         albumHeroBanner.style.setProperty("--hero-sub", `rgba(${inkR}, ${inkG}, ${inkB}, 0.80)`);
         albumHeroBanner.style.setProperty("--hero-meta", `rgba(${inkR}, ${inkG}, ${inkB}, 0.58)`);
         albumHeroBanner.style.setProperty("--hero-accent", accColor);
-        albumHeroBanner.style.setProperty("--hero-shadow", "0 1px 18px rgba(255, 255, 255, 0.52)");
-        albumHeroBanner.style.setProperty("--hero-veil-a", "rgba(255, 255, 255, 0.36)");
-        albumHeroBanner.style.setProperty("--hero-veil-b", "rgba(255, 255, 255, 0.04)");
+        albumHeroBanner.style.setProperty("--hero-shadow", "0 1px 18px rgba(255, 255, 255, 0.54)");
+        albumHeroBanner.style.setProperty("--hero-veil-a", "rgba(255, 255, 255, 0.34)");
       } else {
-        // Deeper sunset / twilight expressway frame -> Luminous warm cream / sky-tinted white!
-        const creamR = Math.round(clamp(248 + warmth * 20, 236, 255));
-        const creamG = Math.round(clamp(244 + warmth * 8, 232, 252));
-        const creamB = Math.round(clamp(240 - warmth * 24, 214, 255));
-        const accColor = warmth > 0.05 ? "#ffd28a" : "#b8d6ff";
+        const creamR = Math.round(clamp(248 + titleStats.warmth * 20, 238, 255));
+        const creamG = Math.round(clamp(244 + titleStats.warmth * 8, 234, 252));
+        const creamB = Math.round(clamp(240 - titleStats.warmth * 24, 214, 255));
+        const accColor = titleStats.warmth > 0.05 ? "#ffd490" : "#b8d6ff";
         albumHeroBanner.style.setProperty("--hero-ink", `rgb(${creamR}, ${creamG}, ${creamB})`);
         albumHeroBanner.style.setProperty("--hero-sub", `rgba(${creamR}, ${creamG}, ${creamB}, 0.86)`);
         albumHeroBanner.style.setProperty("--hero-meta", `rgba(${creamR}, ${creamG}, ${creamB}, 0.66)`);
         albumHeroBanner.style.setProperty("--hero-accent", accColor);
         albumHeroBanner.style.setProperty("--hero-shadow", "0 2px 24px rgba(8, 12, 24, 0.48)");
-        albumHeroBanner.style.setProperty("--hero-veil-a", "rgba(10, 14, 24, 0.42)");
-        albumHeroBanner.style.setProperty("--hero-veil-b", "rgba(10, 14, 24, 0.10)");
+        albumHeroBanner.style.setProperty("--hero-veil-a", "rgba(10, 14, 24, 0.40)");
+      }
+
+      // 2) Ultra-Sheer High-Transparency Glass Console Tokens (Adapts seamlessly to sky OR dusk!)
+      if (playerStats.lum > 152) {
+        const acc = playerStats.warmth > 0.06 ? "#b84316" : "#1246d6";
+        albumHeroBanner.style.setProperty("--hero-veil-b", "rgba(255, 255, 255, 0.08)");
+        albumHeroBanner.style.setProperty("--player-glass-bg", "rgba(255, 255, 255, 0.28)");
+        albumHeroBanner.style.setProperty("--player-glass-border", "rgba(255, 255, 255, 0.56)");
+        albumHeroBanner.style.setProperty("--player-ink", "#0e1526");
+        albumHeroBanner.style.setProperty("--player-sub", "rgba(14, 21, 38, 0.66)");
+        albumHeroBanner.style.setProperty("--player-divider", "rgba(14, 21, 38, 0.12)");
+        albumHeroBanner.style.setProperty("--player-chip-bg", "rgba(255, 255, 255, 0.28)");
+        albumHeroBanner.style.setProperty("--player-chip-active-bg", "rgba(14, 21, 38, 0.86)");
+        albumHeroBanner.style.setProperty("--player-chip-active-ink", "#ffffff");
+        albumHeroBanner.style.setProperty("--player-btn-bg", "rgba(14, 21, 38, 0.84)");
+        albumHeroBanner.style.setProperty("--player-btn-ink", "#ffffff");
+        albumHeroBanner.style.setProperty("--player-track-bg", "rgba(14, 21, 38, 0.18)");
+        albumHeroBanner.style.setProperty("--player-lyric-curr", acc);
+      } else {
+        const acc = playerStats.warmth > 0.05 ? "#ffdf9e" : "#c7e0ff";
+        albumHeroBanner.style.setProperty("--hero-veil-b", "rgba(10, 14, 24, 0.28)");
+        albumHeroBanner.style.setProperty("--player-glass-bg", "rgba(14, 18, 28, 0.22)");
+        albumHeroBanner.style.setProperty("--player-glass-border", "rgba(255, 255, 255, 0.24)");
+        albumHeroBanner.style.setProperty("--player-ink", "rgba(255, 255, 255, 0.96)");
+        albumHeroBanner.style.setProperty("--player-sub", "rgba(255, 255, 255, 0.68)");
+        albumHeroBanner.style.setProperty("--player-divider", "rgba(255, 255, 255, 0.15)");
+        albumHeroBanner.style.setProperty("--player-chip-bg", "rgba(255, 255, 255, 0.10)");
+        albumHeroBanner.style.setProperty("--player-chip-active-bg", "rgba(255, 255, 255, 0.90)");
+        albumHeroBanner.style.setProperty("--player-chip-active-ink", "#0e1320");
+        albumHeroBanner.style.setProperty("--player-btn-bg", "rgba(255, 255, 255, 0.18)");
+        albumHeroBanner.style.setProperty("--player-btn-ink", "#ffffff");
+        albumHeroBanner.style.setProperty("--player-track-bg", "rgba(255, 255, 255, 0.24)");
+        albumHeroBanner.style.setProperty("--player-lyric-curr", acc);
       }
     } catch {}
   }
@@ -4611,7 +4692,12 @@
   function loadAlbumFloatingLyrics(st) {
     activeAlbumLyrics = { mode: "none", synced: [], plain: [] };
     if (!albumLyricsFloat || !albumLyricCurr || !albumLyricNext) return;
-    const raw = (st && st.lyricKey && JP_DATA && JP_DATA.lyrics) ? JP_DATA.lyrics[st.lyricKey] : null;
+    const key = st && st.lyricKey;
+    const raw = key
+      ? ((JP_DATA && JP_DATA.lyrics && JP_DATA.lyrics[key]) ||
+         (JEJU_DATA && JEJU_DATA.lyrics && JEJU_DATA.lyrics[key]) ||
+         null)
+      : null;
     if (!raw || (!raw.synced && !raw.plain)) {
       albumLyricsFloat.hidden = true;
       return;
@@ -4850,7 +4936,7 @@
   albumAudio.addEventListener("ended", () => {
     // Auto-advance to next track if current album has a multi-track playlist (e.g. Japan 3-album playlist!)
     const curAlbum = ALBUMS[activeAlbumIdx];
-    if (curAlbum && Array.isArray(curAlbum.soundtracks) && curAlbum.soundtracks.length > 1 && isDisplayedTrackActiveOnPlayer()) {
+    if (!detailView.hidden && curAlbum && Array.isArray(curAlbum.soundtracks) && curAlbum.soundtracks.length > 1 && isDisplayedTrackActiveOnPlayer()) {
       const curIdx = albumTrackIndexByAlbum[curAlbum.id] || 0;
       if (curIdx < curAlbum.soundtracks.length - 1) {
         switchAlbumSoundtrack(curAlbum, curIdx + 1, true);
@@ -4895,11 +4981,30 @@
     selectedPinnedId = null;
     closePopDrawers();
 
-    renderAlbumDetail();
+    const targetAlbum = ALBUMS[activeAlbumIdx];
+    let shouldAutoPlayEntry = false;
+    if (targetAlbum && targetAlbum.autoPlayTrackId && Array.isArray(targetAlbum.soundtracks)) {
+      const autoIdx = targetAlbum.soundtracks.findIndex((t) => t.id === targetAlbum.autoPlayTrackId);
+      if (autoIdx >= 0) {
+        albumTrackIndexByAlbum[targetAlbum.id] = autoIdx;
+        shouldAutoPlayEntry = true;
+      }
+    }
+
+    renderAlbumDetail(shouldAutoPlayEntry);
     homeView.hidden = true;
     setFlowerOpen(false, true);
     detailView.hidden = false;
+    const splitWs = detailView.querySelector(".album-split-workspace");
+    if (splitWs) splitWs.scrollTop = 0;
     window.scrollTo({ top: 0, behavior: "instant" });
+
+    if (shouldAutoPlayEntry) {
+      const alreadyPlayingSame = isDisplayedTrackActiveOnPlayer() && !albumAudio.paused;
+      if (!alreadyPlayingSame) {
+        playAlbumTrack();
+      }
+    }
   }
 
   function closeAlbumDetail() {
@@ -4947,7 +5052,7 @@
     if (subalbumHintBadge) {
       if (nextInfo && nextInfo.type === "chapter") {
         subalbumHintBadge.textContent = `本章已看完 · 点亮下一章「${nextInfo.sub.titleEn}」↗`;
-        subalbumHintBadge.style.color = "#9dc1ff";
+        subalbumHintBadge.style.color = "";
       } else if (activeSubAlbumId) {
         subalbumHintBadge.textContent = `← → 左右切图 · ${String(activeCarouselIdx + 1).padStart(2, "0")} / ${String(currentPhotosFlat.length).padStart(2, "0")}`;
         subalbumHintBadge.style.color = "";
@@ -4958,13 +5063,13 @@
     }
   }
 
-  function renderAlbumDetail() {
+  function renderAlbumDetail(forceTrackSwitch = false) {
     const album = ALBUMS[activeAlbumIdx];
     const sub = album.subAlbums && activeSubAlbumId && activeSubAlbumId !== "all"
       ? album.subAlbums.find((s) => s.id === activeSubAlbumId)
       : null;
 
-    setupAlbumPlayer(album, sub);
+    setupAlbumPlayer(album, sub, forceTrackSwitch);
 
     const total = getAlbumTotalPhotos(album);
     detailTopCounter.textContent = `ALBUM ${String(activeAlbumIdx + 1).padStart(2, "0")} / ${String(ALBUMS.length).padStart(2, "0")}`;
@@ -4974,6 +5079,9 @@
     detailLocation.textContent = sub ? `${album.titleEn} · ${sub.titleEn}` : album.location;
     detailTime.textContent = album.time;
     detailArchiveMeta.textContent = album.subAlbums ? `${total} PHOTOS · ${album.subAlbums.length} CHAPTERS` : `${total} PHOTOS`;
+
+    detailView.dataset.albumId = album.id;
+    detailView.classList.toggle("is-split-vertical", Boolean(album.heroVideo && album.heroVideoOrientation === "vertical"));
 
     if (album.heroVideo && heroBgVideo) {
       albumHeroBanner.classList.add("has-hero-video");

@@ -408,27 +408,29 @@
           </div>
         </div>
 
-        <!-- Album Soundtrack Vinyl Player (Multi-Track Switcher + Floating Synced Lyrics) -->
+        <!-- Album Soundtrack Vinyl Player (Ultra-Sheer Glass Console + Multi-Track Switcher + Synced Lyrics) -->
         <aside class="album-player-card" id="albumPlayerCard" aria-label="相册专属音乐播放器">
           <div class="player-top-label">
             <span class="meta-key">ALBUM SOUNDTRACK</span>
             <span class="player-status-dot" id="playerStatusDot">STANDBY</span>
           </div>
 
-          <div class="player-sleeve-stage">
-            <div class="vinyl-disc" id="vinylDisc" aria-hidden="true">
-              <div class="vinyl-grooves"></div>
-              <div class="vinyl-label"></div>
+          <div class="player-header-main">
+            <div class="player-sleeve-stage">
+              <div class="vinyl-disc" id="vinylDisc" aria-hidden="true">
+                <div class="vinyl-grooves"></div>
+                <div class="vinyl-label"></div>
+              </div>
+              <div class="album-sleeve">
+                <video id="albumCoverVideo" class="album-cover-video" muted playsinline preload="metadata" hidden></video>
+                <img id="albumCoverImg" class="album-cover-img" src="" alt="专辑封面" hidden />
+              </div>
             </div>
-            <div class="album-sleeve">
-              <video id="albumCoverVideo" class="album-cover-video" muted playsinline preload="metadata" hidden></video>
-              <img id="albumCoverImg" class="album-cover-img" src="" alt="专辑封面" hidden />
-            </div>
-          </div>
 
-          <div class="player-track-info">
-            <strong id="albumTrackTitle">Mr. "Broken Heart"</strong>
-            <span id="albumTrackArtist">YOUYA · foolish foolish</span>
+            <div class="player-track-info">
+              <strong id="albumTrackTitle">Mr. "Broken Heart"</strong>
+              <span id="albumTrackArtist">YOUYA · foolish foolish</span>
+            </div>
           </div>
 
           <div class="album-track-switcher" id="albumTrackSwitcher" hidden aria-label="相册歌单切换"></div>
@@ -792,6 +794,7 @@
   <script src="assets/flower-thumbs/lily-atlas.js"></script>
   <script src="assets/books/books-data.js"></script>
   <script src="assets/japan-curated-data.js"></script>
+  <script src="assets/jeju-curated-data.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

@@ -2188,10 +2188,33 @@ button, input, textarea, select {
   --ink-3: #8c919e;
   --line: rgba(10, 10, 14, 0.10);
   --line-strong: rgba(10, 10, 14, 0.24);
+  --album-theme-soft: rgba(30, 91, 255, 0.06);
+  --album-theme-border: rgba(30, 91, 255, 0.42);
+  --album-theme-glow: rgba(30, 91, 255, 0.22);
+  --album-theme-glow-strong: rgba(30, 91, 255, 0.36);
+  --album-theme-cue-bg: #f5f8ff;
   min-height: 100vh;
   background: #ffffff;
   color: #0a0a0d;
   overflow-x: hidden;
+}
+
+.detail-view[data-album-id="japan"] {
+  --blue-pen: #2D9CDB;
+  --album-theme-soft: rgba(45, 156, 219, 0.08);
+  --album-theme-border: rgba(45, 156, 219, 0.46);
+  --album-theme-glow: rgba(45, 156, 219, 0.24);
+  --album-theme-glow-strong: rgba(45, 156, 219, 0.38);
+  --album-theme-cue-bg: #f2f9fd;
+}
+
+.detail-view[data-album-id="jeju"] {
+  --blue-pen: #EB6B1E;
+  --album-theme-soft: rgba(235, 107, 30, 0.08);
+  --album-theme-border: rgba(235, 107, 30, 0.46);
+  --album-theme-glow: rgba(235, 107, 30, 0.24);
+  --album-theme-glow-strong: rgba(235, 107, 30, 0.38);
+  --album-theme-cue-bg: #fff6f0;
 }
 
 .detail-topbar {
@@ -2238,8 +2261,8 @@ button, input, textarea, select {
   background: rgba(10, 10, 14, 0.05);
 }
 .detail-view .minimal-pill-btn.is-playing {
-  border-color: rgba(30, 91, 255, 0.42);
-  background: rgba(30, 91, 255, 0.06);
+  border-color: var(--album-theme-border);
+  background: var(--album-theme-soft);
   color: var(--blue-pen);
 }
 .detail-view .sound-bars i { background: currentColor; }
@@ -2286,10 +2309,10 @@ button, input, textarea, select {
 .album-hero-banner.no-art { grid-template-columns: 1fr 330px; }
 
 .album-hero-banner.has-hero-video {
-  grid-template-columns: minmax(260px, 1.25fr) 334px;
+  grid-template-columns: minmax(260px, 1.28fr) 348px;
   padding: 46px 42px;
   min-height: 368px;
-  border-radius: 6px;
+  border-radius: 10px;
   overflow: hidden;
   border-bottom: 0;
   box-shadow: 0 24px 66px rgba(12, 18, 36, 0.14);
@@ -2300,6 +2323,18 @@ button, input, textarea, select {
   --hero-shadow: 0 2px 24px rgba(8, 12, 24, 0.34);
   --hero-veil-a: rgba(10, 14, 24, 0.36);
   --hero-veil-b: rgba(10, 14, 24, 0.08);
+  --player-glass-bg: rgba(14, 18, 28, 0.22);
+  --player-glass-border: rgba(255, 255, 255, 0.26);
+  --player-ink: rgba(255, 255, 255, 0.96);
+  --player-sub: rgba(255, 255, 255, 0.70);
+  --player-divider: rgba(255, 255, 255, 0.16);
+  --player-chip-bg: rgba(255, 255, 255, 0.10);
+  --player-chip-active-bg: rgba(255, 255, 255, 0.88);
+  --player-chip-active-ink: #0e1320;
+  --player-btn-bg: rgba(255, 255, 255, 0.20);
+  --player-btn-ink: #ffffff;
+  --player-track-bg: rgba(255, 255, 255, 0.24);
+  --player-lyric-curr: #ffffff;
 }
 
 .hero-bg-video {
@@ -2465,7 +2500,7 @@ button, input, textarea, select {
   opacity: 0;
 }
 
-/* Minimalist Pure-White (or Frosted-Glass over Hero Video) Vinyl Soundtrack Console */
+/* Minimalist Pure-White (or Ultra-Sheer Luxury Glass over Hero Video) Vinyl Soundtrack Console */
 .album-player-card {
   padding: 18px 20px;
   background: #f9fafc;
@@ -2474,14 +2509,335 @@ button, input, textarea, select {
   flex-direction: column;
   gap: 12px;
   --album-lyric-accent: #1E5BFF;
+  transition: background 0.65s ease, border-color 0.65s ease, color 0.65s ease;
 }
 
+.player-header-main {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Ultra-Sheer High-Transparency Floating Glass Soundtrack Console (Japan & Jeju Hero Videos!) */
 .album-hero-banner.has-hero-video .album-player-card {
-  background: rgba(255, 255, 255, 0.78);
-  backdrop-filter: blur(20px) saturate(145%);
-  border: 1px solid rgba(255, 255, 255, 0.52);
-  border-radius: 4px;
-  box-shadow: 0 18px 44px rgba(8, 12, 24, 0.18);
+  padding: 16px 18px 15px;
+  gap: 11px;
+  background: var(--player-glass-bg, rgba(14, 18, 28, 0.22));
+  backdrop-filter: blur(22px) saturate(165%);
+  -webkit-backdrop-filter: blur(22px) saturate(165%);
+  border: 1px solid var(--player-glass-border, rgba(255, 255, 255, 0.26));
+  border-radius: 16px;
+  box-shadow:
+    0 20px 48px rgba(6, 10, 20, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.24);
+}
+
+.album-hero-banner.has-hero-video .player-top-label {
+  padding-bottom: 2px;
+}
+
+.album-hero-banner.has-hero-video .player-top-label .meta-key {
+  font-size: 8.5px;
+  letter-spacing: 0.22em;
+  color: var(--player-sub);
+}
+
+.album-hero-banner.has-hero-video .player-status-dot {
+  font-size: 8.5px;
+  letter-spacing: 0.18em;
+  color: var(--player-sub);
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.album-hero-banner.has-hero-video .album-player-card.is-playing .player-status-dot {
+  color: var(--hero-accent);
+}
+
+.album-hero-banner.has-hero-video .album-player-card.is-playing .player-status-dot::before {
+  content: "";
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--hero-accent);
+  box-shadow: 0 0 8px var(--hero-accent);
+}
+
+.album-hero-banner.has-hero-video .player-header-main {
+  flex-direction: row;
+  align-items: center;
+  gap: 14px;
+}
+
+.album-hero-banner.has-hero-video .player-sleeve-stage {
+  position: relative;
+  width: 82px;
+  height: 62px;
+  flex-shrink: 0;
+  justify-content: flex-start;
+}
+
+.album-hero-banner.has-hero-video .album-sleeve {
+  width: 60px;
+  height: 60px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.30);
+  transform: none;
+  box-shadow: 0 10px 24px rgba(6, 10, 20, 0.28);
+}
+
+.album-hero-banner.has-hero-video .vinyl-disc {
+  width: 54px;
+  height: 54px;
+  left: 20px;
+  transform: translateX(0);
+  border-color: rgba(255, 255, 255, 0.18);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.32);
+}
+
+.album-hero-banner.has-hero-video .vinyl-label {
+  width: 17px;
+  height: 17px;
+  border-width: 2.5px;
+}
+
+.album-hero-banner.has-hero-video .album-player-card.is-playing .vinyl-disc {
+  transform: translateX(7px);
+  animation: spinVinylGlass 6.5s linear infinite;
+}
+
+@keyframes spinVinylGlass {
+  from { transform: translateX(7px) rotate(0deg); }
+  to { transform: translateX(7px) rotate(360deg); }
+}
+
+.album-hero-banner.has-hero-video .player-track-info {
+  flex: 1;
+  min-width: 0;
+  gap: 3px;
+}
+
+.album-hero-banner.has-hero-video .player-track-info strong {
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: var(--player-ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.album-hero-banner.has-hero-video .player-track-info span {
+  font-size: 10.5px;
+  color: var(--player-sub);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.album-hero-banner.has-hero-video .ats-arrow {
+  color: var(--player-sub);
+}
+
+.album-hero-banner.has-hero-video .ats-arrow:hover {
+  color: var(--player-ink);
+}
+
+.album-hero-banner.has-hero-video .ats-chip {
+  padding: 4px 8px;
+  border: 1px solid var(--player-glass-border);
+  background: var(--player-chip-bg);
+  color: var(--player-sub);
+  backdrop-filter: blur(8px);
+}
+
+.album-hero-banner.has-hero-video .ats-chip:hover {
+  border-color: var(--player-ink);
+  color: var(--player-ink);
+}
+
+.album-hero-banner.has-hero-video .ats-chip.is-active {
+  background: var(--player-chip-active-bg);
+  border-color: transparent;
+  color: var(--player-chip-active-ink);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.14);
+}
+
+.album-hero-banner.has-hero-video .album-lyrics-float {
+  padding: 8px 2px 2px;
+  min-height: 36px;
+  border-top: 1px solid var(--player-divider);
+}
+
+.album-hero-banner.has-hero-video .album-lyric-curr {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--player-lyric-curr);
+  text-shadow: 0 1px 12px rgba(0, 0, 0, 0.16);
+}
+
+.album-hero-banner.has-hero-video .album-lyric-next {
+  font-size: 10.5px;
+  color: var(--player-sub);
+}
+
+.album-hero-banner.has-hero-video .player-play-btn {
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--player-glass-border);
+  background: var(--player-btn-bg);
+  color: var(--player-btn-ink);
+  backdrop-filter: blur(10px);
+  font-size: 10px;
+}
+
+.album-hero-banner.has-hero-video .player-play-btn:hover {
+  background: var(--player-chip-active-bg);
+  color: var(--player-chip-active-ink);
+  border-color: transparent;
+}
+
+.album-hero-banner.has-hero-video .player-seek {
+  height: 2px;
+  background: var(--player-track-bg);
+  border-radius: 999px;
+}
+
+.album-hero-banner.has-hero-video .player-seek::-webkit-slider-thumb {
+  width: 8px;
+  height: 8px;
+  background: var(--player-ink);
+  box-shadow: 0 0 8px rgba(0, 0, 0, 0.25);
+}
+
+.album-hero-banner.has-hero-video .player-times {
+  color: var(--player-sub);
+}
+
+/* ==========================================================================
+   SPLIT-VERTICAL HERO LAYOUT (Jeju Island 9:16 Vertical Dynamic Video Left + Scrollable Gallery Right)
+   ========================================================================== */
+@media (min-width: 981px) {
+  .detail-view.is-split-vertical {
+    height: 100vh;
+    min-height: 0;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .detail-view.is-split-vertical .detail-topbar {
+    flex-shrink: 0;
+  }
+
+  .detail-view.is-split-vertical .detail-topbar-inner {
+    max-width: none;
+  }
+
+  .detail-view.is-split-vertical .detail-shell {
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: minmax(360px, 37.5vw) minmax(0, 1fr);
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    gap: 0;
+    align-items: stretch;
+  }
+
+  .detail-view.is-split-vertical .album-hero-banner.has-hero-video {
+    position: relative;
+    top: 0;
+    height: 100%;
+    min-height: 0;
+    border-radius: 0;
+    box-shadow: none;
+    border-right: 1px solid rgba(10, 10, 14, 0.08);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: stretch;
+    gap: 20px;
+    padding: 36px 30px 28px;
+  }
+
+  .detail-view.is-split-vertical .album-split-workspace {
+    height: 100%;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    margin: 0;
+    max-width: none;
+    min-width: 0;
+    padding: 30px clamp(24px, 3.2vw, 46px) 76px;
+  }
+}
+
+.detail-view.is-split-vertical .album-hero-banner.has-hero-video .hero-video-veil {
+  background: linear-gradient(
+    180deg,
+    var(--hero-veil-a) 0%,
+    rgba(10, 14, 24, 0.04) 38%,
+    rgba(10, 14, 24, 0.02) 56%,
+    var(--hero-veil-b) 100%
+  );
+}
+
+.detail-view.is-split-vertical .detail-title {
+  font-size: clamp(32px, 3.1vw, 48px);
+}
+
+.detail-view.is-split-vertical .detail-subtitle-cn {
+  margin: 10px 0 18px;
+  font-size: 13px;
+}
+
+.detail-view.is-split-vertical .detail-meta-inline {
+  gap: 14px 20px;
+}
+
+.detail-view.is-split-vertical .subalbums-rail {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.detail-view.is-split-vertical .pb-stage {
+  height: clamp(410px, 58vh, 590px);
+}
+
+.detail-view.is-split-vertical .pb-float-card {
+  max-width: min(74%, 680px);
+  max-height: 84%;
+}
+
+@media (max-width: 980px) {
+  .detail-view.is-split-vertical .detail-shell {
+    display: block;
+    padding: 0;
+  }
+  .detail-view.is-split-vertical .album-hero-banner.has-hero-video {
+    position: relative;
+    top: 0;
+    height: auto;
+    min-height: 76vh;
+    border-right: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 28px 20px 24px;
+    border-radius: 0;
+  }
+  .detail-view.is-split-vertical .album-split-workspace {
+    margin: 0;
+    max-width: none;
+    padding: 24px 16px 56px;
+  }
+  .detail-view.is-split-vertical .subalbums-rail {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 .album-track-switcher {
@@ -2722,24 +3078,24 @@ button, input, textarea, select {
 .subalbum-card.is-active {
   border-color: #0a0a0d;
   background: #ffffff;
-  box-shadow: 0 12px 28px rgba(12, 18, 36, 0.12), inset 0 -2px 0 #1E5BFF;
+  box-shadow: 0 12px 28px rgba(12, 18, 36, 0.12), inset 0 -2px 0 var(--blue-pen);
 }
 
-/* Luminous Cobalt Cue on NEXT Chapter When Reaching the Last Photo of Current Chapter! */
+/* Luminous Theme-Accent Cue on NEXT Chapter When Reaching the Last Photo of Current Chapter! */
 .subalbum-card.is-next-cue {
-  border-color: #1E5BFF;
-  background: #f5f8ff;
+  border-color: var(--blue-pen);
+  background: var(--album-theme-cue-bg);
   animation: nextChapterPulse 1.65s ease-in-out infinite;
   z-index: 3;
 }
 
 @keyframes nextChapterPulse {
   0%, 100% {
-    box-shadow: 0 0 0 1px rgba(30, 91, 255, 0.45), 0 8px 22px rgba(30, 91, 255, 0.18);
+    box-shadow: 0 0 0 1px var(--album-theme-border), 0 8px 22px var(--album-theme-glow);
     transform: translateY(-2px);
   }
   50% {
-    box-shadow: 0 0 0 2px rgba(30, 91, 255, 0.85), 0 14px 32px rgba(30, 91, 255, 0.30);
+    box-shadow: 0 0 0 2px var(--blue-pen), 0 14px 32px var(--album-theme-glow-strong);
     transform: translateY(-5px);
   }
 }
@@ -2751,13 +3107,13 @@ button, input, textarea, select {
   z-index: 4;
   padding: 3px 8px;
   border-radius: 999px;
-  background: #1E5BFF;
+  background: var(--blue-pen);
   color: #ffffff;
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   font-size: 8.5px;
   font-weight: 700;
   letter-spacing: 0.14em;
-  box-shadow: 0 4px 12px rgba(30, 91, 255, 0.35);
+  box-shadow: 0 4px 12px var(--album-theme-glow-strong);
   animation: nextTagFloat 1.65s ease-in-out infinite;
 }
 
