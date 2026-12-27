@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JIN RONG — Personal Archive</title>
+  <meta name="description" content="纯白极简个人空间：3D 旋转音乐专辑墙、实时同步歌词、极简书架与胶片相机 / 3D 百合花摄影档案。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Inter:wght@300;400;500;600&family=Long+Cang&family=Noto+Sans+SC:wght@300;400;500&family=Noto+Serif+SC:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Global BGM, Shelf Album Player & Opened-Album Soundtrack Elements -->
+  <audio id="bgmAudio" src="assets/bgm-timeless-weeknd-inst.mp4" autoplay loop preload="auto"></audio>
+  <audio id="shelfAudio" preload="metadata"></audio>
+  <audio id="albumAudio" preload="metadata"></audio>
+
+  <!-- ======================================================================
+       VIEW 1: PURE-BLACK 3-PART HOMEPAGE
+       Far Left: Crisp White Minimal Info
+       Middle: 3D Spinning Album Wheel (Click Cover -> Play Song) + Dark Bookshelf
+       Far Right: Faithful KiQ Tightly-Overlapping Vintage Color Torn-Paper Collage
+       ====================================================================== -->
+  <div class="home-view" id="homeView">
+    <main class="home-stage" id="top">
+      <!-- PART 1 (FAR LEFT): Original Crisp White Minimalist Personal Info -->
+      <aside class="col-identity" aria-label="个人信息">
+        <div class="identity-sticky">
+          <div class="identity-top">
+            <h1 class="wordmark" data-editable="name">JIN RONG</h1>
+            <p class="identity-sub" data-editable="bio">
+              VISUAL ARCHIVE · MUSIC &amp; FILM-TONED JOURNEYS
+            </p>
+          </div>
+
+          <dl class="identity-contacts">
+            <div class="contact-row">
+              <dt>WECHAT</dt>
+              <dd data-editable="wechat">jinrong_archive</dd>
+            </div>
+            <div class="contact-row">
+              <dt>TEL</dt>
+              <dd data-editable="tel">+86 138 0000 0000</dd>
+            </div>
+            <div class="contact-row">
+              <dt>MAIL</dt>
+              <dd>
+                <button type="button" class="identity-mail-btn" id="copyEmailBtn" data-editable="email">
+                  hello@jinrong.archive
+                </button>
+              </dd>
+            </div>
+            <div class="contact-row">
+              <dt>BASE</dt>
+              <dd data-editable="location">SHANGHAI · ON THE ROAD</dd>
+            </div>
+          </dl>
+
+          <div class="identity-actions">
+            <button type="button" class="minimal-pill-btn" id="audioToggleBtn" aria-pressed="false" title="播放 / 暂停背景音乐 Timeless">
+              <span class="sound-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span id="audioLabel">SOUND OFF</span>
+            </button>
+            <button type="button" class="minimal-text-btn owner-only" id="openProfileBtn">EDIT INFO</button>
+          </div>
+
+          <div class="identity-foot-note">
+            <span id="ownerGateTrigger" title="站长管理入口（双击或 Ctrl+Shift+E）">ARCHIVE 2025 — 2026</span>
+            <span>04 ROLLS · 17 ALBUMS · 29 BOOKS</span>
+            <button type="button" class="owner-exit-pill owner-only" id="ownerExitBtn">● OWNER EDITING · 点击退出</button>
+          </div>
+        </div>
+      </aside>
+
+      <!-- PART 2 (MIDDLE): 3D Spinning Album Wall (Top) + Minimalist Bookshelf (Bottom) -->
+      <section class="col-shelves" aria-label="专辑墙与书架">
+        <!-- 2A. 3D SPINNING ALBUM CAROUSEL -->
+        <section class="shelf-module shelf-module--album" id="albumWallSection">
+          <div class="shelf-head">
+            <div class="shelf-title-group">
+              <h2 class="shelf-title">ALBUM.</h2>
+              <span class="shelf-kicker" id="albumCountBadge">17 ALBUMS · DRAG OR SCROLL · CLICK COVER TO PLAY</span>
+            </div>
+            <div class="shelf-head-actions">
+              <div class="wheel-nav-group">
+                <button type="button" class="wheel-ctrl-btn" id="wheelPrevBtn" aria-label="上一张专辑">‹</button>
+                <button type="button" class="wheel-ctrl-btn" id="wheelResetBtn" aria-label="重置视角">◎</button>
+                <button type="button" class="wheel-ctrl-btn" id="wheelNextBtn" aria-label="下一张专辑">›</button>
+              </div>
+              <button type="button" class="dark-outline-btn owner-only" id="openAddAlbumBtn">+ ADD</button>
+            </div>
+          </div>
+
+          <!-- 3D Radial Pinwheel Stage + Floating Cover-Tinted Lyrics Dock -->
+          <div class="wheel-viewport" id="wheelViewport" aria-label="3D 旋转专辑墙">
+            <div class="wheel-scene">
+              <div class="wheel-pivot" id="wheelPivot"></div>
+            </div>
+
+            <!-- Floating Synced Lyrics Window (Sits cleanly below 3D covers & above player bar) -->
+            <div class="lyric-float-dock" id="lyricFloatDock" aria-live="polite">
+              <div class="lyric-dock-inner">
+                <span class="lyric-accent-dot" aria-hidden="true"></span>
+                <div class="lyric-lines-stack">
+                  <div class="lyric-line-current" id="lyricCurrentLine">CLICK ANY COVER · SYNCED LYRICS</div>
+                  <div class="lyric-line-next" id="lyricNextLine">实时同步歌词 · 配色随专辑封面自动切换</div>
+                </div>
+                <button type="button" class="lyric-edit-btn owner-only" id="openLrcModalBtn" title="自定义或粘贴该曲目的 LRC 歌词">LRC</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Compact Inline Album Song Player Bar -->
+          <div class="shelf-player-bar" id="shelfPlayerBar">
+            <div class="sp-thumb" id="spThumb"></div>
+            <div class="sp-meta">
+              <div class="sp-title-row">
+                <strong id="spTrackTitle">I'll Take Care of You</strong>
+                <span class="sp-state-pill" id="spStatePill">CLICK COVER</span>
+              </div>
+              <span class="sp-artist" id="spArtist">Tyler, The Creator · DON'T TAP THE GLASS</span>
+              <div class="sp-progress-row">
+                <input type="range" id="spSeekBar" class="sp-seek" min="0" max="100" value="0" step="0.1" aria-label="专辑歌曲进度" />
+                <span class="sp-time" id="spTime">00:00</span>
+              </div>
+            </div>
+            <div class="sp-actions">
+              <button type="button" class="sp-play-btn" id="spPlayBtn" aria-label="播放或暂停当前专辑歌曲">
+                <span id="spPlayIcon">▶</span>
+              </button>
+              <button type="button" class="sp-note-btn" id="spNoteBtn" title="查看专辑乐评或移除">NOTE</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2B. GALLERY ARCHIVE BOOKSHELF (29 CURATED BOOKS -> 360° 3D BOOK & PAGE-FLIP READER) -->
+        <section class="shelf-module shelf-module--books" id="bookshelfSection">
+          <div class="shelf-head">
+            <div class="shelf-title-group">
+              <h2 class="shelf-title">书架.</h2>
+              <span class="shelf-kicker" id="bookCountBadge">29 BOOKS · CLICK COVER TO READ</span>
+            </div>
+            <div class="shelf-head-actions">
+              <div class="wheel-nav-group">
+                <button type="button" class="wheel-ctrl-btn" id="bookScrollPrevBtn" aria-label="向左浏览书架">‹</button>
+                <button type="button" class="wheel-ctrl-btn" id="bookScrollNextBtn" aria-label="向右浏览书架">›</button>
+              </div>
+              <button type="button" class="dark-outline-btn owner-only" id="openAddBookBtn">+ ADD</button>
+            </div>
+          </div>
+
+          <div class="book-rack" id="bookRack" aria-label="个人书架"></div>
+          <div class="shelf-ledge" aria-hidden="true"></div>
+        </section>
+      </section>
+
+      <!-- PART 3 (FAR RIGHT): 360° 3D CANON PRIMA MINI + MOUSE-REACTIVE CODE WAVE -> 3D BLOOMING LILY -->
+      <section class="col-collage col-camera" id="collageSection" aria-label="Canon Prima Mini 3D 胶片相机入口">
+        <div class="ascii-camera-card" id="asciiCameraTrigger" role="button" tabindex="0" aria-label="拖拽360度旋转胶片相机，点击进入3D绽放百合花相册">
+          <div class="cam-hud-top">
+            <span class="cam-hud-tag">[01] CANON_PRIMA_MINI · 3D</span>
+            <div class="cam-hud-right">
+              <button type="button" class="cam-fx-toggle" id="camFxToggleBtn" title="切换代码波动强度">CODE WAVE · ON</button>
+              <span class="cam-hud-tag cam-hud-tag--live">● 360° ORBIT</span>
+            </div>
+          </div>
+
+          <div class="ascii-canvas-wrap" id="asciiCanvasWrap">
+            <!-- Real-Time GPU WebGL 360° 3D Modeled Canon Prima Mini -->
+            <canvas id="camera3dCanvas" width="760" height="600" aria-hidden="true"></canvas>
+            <!-- Dynamic Mouse-Reactive Kinetic Code Wave Layer Synchronized to 3D Camera -->
+            <canvas id="asciiCameraCanvas" width="760" height="600" aria-hidden="true"></canvas>
+            <!-- Crisp Architectural Callout Annotations -->
+            <span class="cam-callout cam-callout--tl"><span>[01] DRAG 360° TO ORBIT</span></span>
+            <span class="cam-callout cam-callout--tr"><span>[02] AIAF FLASH</span></span>
+            <span class="cam-callout cam-callout--bl"><span>[03] 35MM FILM ROLL</span></span>
+            <span class="cam-callout cam-callout--br"><span>[04] LENS 32mm f/3.5</span></span>
+            <!-- Iconic Pulsing Cobalt-Blue Shutter Dot Dynamically Tracked to the 3D Lens -->
+            <span class="cam-blue-lens-dot" id="camBlueLensDot" aria-hidden="true"></span>
+          </div>
+
+          <div class="cam-hud-bottom">
+            <div class="cam-rolls-preview">
+              <span>01 JAPAN</span>
+              <span>02 KOREA</span>
+              <span>03 JEJU</span>
+              <span>04 FILM 35MM</span>
+            </div>
+            <button type="button" class="cam-enter-pill" id="camEnterLilyBtn">CLICK TO BLOOM ↗</button>
+          </div>
+        </div>
+
+        <div class="collage-hover-bar">
+          <span class="hover-bar-index">ARCHIVE 04</span>
+          <span class="hover-bar-title">DRAG CAMERA 360° · CLICK TO BLOOM 3D LILY</span>
+          <span class="hover-bar-hint">JAPAN · KOREA · JEJU · FILM →</span>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ======================================================================
+       TRANSITION PORTAL: LOCKED-60FPS SHUTTER FLASH + COBALT-BLUE IRIS RING
+       ====================================================================== -->
+  <div class="iris-portal" id="irisPortal" aria-hidden="true">
+    <div class="iris-flash" id="irisFlash"></div>
+    <div class="iris-ring-wrap" id="irisRingWrap">
+      <div class="iris-ring-halo"></div>
+      <div class="iris-ring-core"></div>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       VIEW 1.5: WEBGL 3D SCULPTURAL PORCELAIN LILY GALLERY (Pre-Warmed for Zero Lag)
+       ====================================================================== -->
+  <section class="flower-view" id="flowerView" aria-label="3D 绽放百合花相册" aria-hidden="true">
+    <header class="flower-topbar">
+      <div class="flower-topbar-left">
+        <span class="flower-index-tag">( 02 ) PHOTO ARCHIVE</span>
+        <button type="button" class="flower-back-btn" id="flowerBackHomeBtn">← BACK TO CAMERA</button>
+      </div>
+      <div class="flower-topbar-center">SELECTED WORK · 04 ROLLS</div>
+      <div class="flower-topbar-right">
+        <button type="button" class="minimal-pill-btn minimal-pill-btn--sm" id="flowerAudioBtn" aria-pressed="false">
+          <span class="sound-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span id="flowerAudioLabel">BGM OFF</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Monumental Translucent Background Typography (Echoing Reference Video) -->
+    <div class="flower-bg-word" aria-hidden="true">BLOOM ARCHIVE</div>
+
+    <!-- 60FPS Hardware-Accelerated 3D Sculptural Lily Canvas Stage -->
+    <div class="flower-stage" id="flowerStage">
+      <canvas id="lilyCanvas" aria-label="3D 绽放百合花相册画布"></canvas>
+    </div>
+
+    <!-- Bottom-Left Live Petal Readout -->
+    <div class="flower-meta-bl" id="flowerMetaBl">
+      <span class="flower-meta-num" id="flowerActiveNum">( 01 )</span>
+      <strong class="flower-meta-title" id="flowerActiveTitle">JAPAN · MT. FUJI &amp; KYOTO</strong>
+      <span class="flower-meta-sub" id="flowerActiveSub">DRAG TO ORBIT · CLICK ANY PHOTO OR STEP INSIDE</span>
+    </div>
+
+    <!-- Bottom-Center STEP INSIDE / STEP OUT Pill (Exact Reference Video Detail!) -->
+    <div class="flower-step-wrap">
+      <button type="button" class="flower-step-btn" id="flowerStepBtn">STEP INSIDE ↗</button>
+    </div>
+
+    <!-- Bottom-Right Minimal Chapter Index Table (Exact Reference Video Detail!) -->
+    <aside class="flower-index-panel" aria-label="相册章节目录">
+      <div class="flower-index-list" id="flowerIndexList"></div>
+    </aside>
+
+    <!-- Editorial Single-Photo Spotlight Overlay (When Clicking a Photo on a Petal) -->
+    <div class="flower-spotlight" id="flowerSpotlight" hidden>
+      <header class="spotlight-topbar">
+        <span class="flower-index-tag" id="spotlightCounter">( 01 / 40 )</span>
+        <div class="spotlight-top-actions">
+          <button type="button" class="spotlight-open-album-btn" id="spotlightOpenAlbumBtn">OPEN FULL ALBUM &amp; DIARY →</button>
+          <button type="button" class="flower-back-btn" id="spotlightBackBtn">BACK TO THE FLOWER ×</button>
+        </div>
+      </header>
+
+      <div class="spotlight-body">
+        <button type="button" class="spotlight-side-btn spotlight-side-btn--prev" id="spotlightPrevBtn" aria-label="上一张">
+          <img id="spotlightPrevThumb" src="" alt="" />
+          <span>‹</span>
+        </button>
+
+        <figure class="spotlight-center-frame">
+          <img id="spotlightMainImg" src="" alt="" />
+        </figure>
+
+        <button type="button" class="spotlight-side-btn spotlight-side-btn--next" id="spotlightNextBtn" aria-label="下一张">
+          <img id="spotlightNextThumb" src="" alt="" />
+          <span>›</span>
+        </button>
+      </div>
+
+      <footer class="spotlight-footer">
+        <div class="spotlight-foot-left">
+          <span class="spotlight-kicker" id="spotlightKicker">01 · JAPAN</span>
+          <h3 class="spotlight-title" id="spotlightTitle">MT. FUJI &amp; KYOTO</h3>
+        </div>
+        <div class="spotlight-foot-right">
+          <span class="spotlight-meta-line" id="spotlightMetaLine">2025.07 · OSAKA · KYOTO · FUJI · TOKYO</span>
+          <span class="spotlight-meta-sub" id="spotlightMetaSub">CLICK "OPEN FULL ALBUM" FOR DIARY, STICKERS &amp; SOUNDTRACK</span>
+        </div>
+      </footer>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       VIEW 2: OPENED ALBUM DETAIL VIEW (Pure Pitch-Black Editorial Edition)
+       - Top Banner + Editorial Illustration + Vinyl Soundtrack Player
+       - Left 2/3 Zero-Crop Orientation-Aware Photobook Wall (incl. Live Videos)
+       - Right 1/3 Unified Long Diary + 16 Irregular Stickers + Google Blobs (incl. Pig!) + Guestbook
+       ====================================================================== -->
+  <section class="detail-view" id="detailView" aria-label="相册详情" hidden>
+    <header class="detail-topbar">
+      <div class="detail-topbar-inner">
+        <button type="button" class="back-btn" id="backGalleryBtn">← BACK TO FLOWER</button>
+        <div class="detail-topbar-center" id="detailTopCounter">ALBUM 01 / 04</div>
+        <div class="detail-topbar-right">
+          <button type="button" class="minimal-pill-btn minimal-pill-btn--sm" id="detailAudioBtn" aria-pressed="false" title="背景音乐 Timeless">
+            <span class="sound-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span id="detailAudioLabel">BGM OFF</span>
+          </button>
+          <div class="detail-nav-switch">
+            <button type="button" class="switch-btn" id="detailPrevBtn">PREV</button>
+            <span class="switch-sep">/</span>
+            <button type="button" class="switch-btn" id="detailNextBtn">NEXT</button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div class="detail-shell">
+      <!-- TOP HERO BANNER -->
+      <header class="album-hero-banner">
+        <div class="hero-left-col">
+          <div class="detail-kicker" id="detailKicker">ARCHIVE 01 / 08 · 2025.07</div>
+          <h2 class="detail-title" id="detailTitleEn">JAPAN</h2>
+          <p class="detail-subtitle-cn" id="detailTitleCn">日本 · 大阪 / 奈良京都 / 富士山 / 镰仓 / 东京</p>
+
+          <div class="detail-meta-inline">
+            <div>
+              <span class="meta-key">LOCATION</span>
+              <span class="meta-val" id="detailLocation">OSAKA · KYOTO · FUJI · TOKYO</span>
+            </div>
+            <div>
+              <span class="meta-key">TIME</span>
+              <span class="meta-val" id="detailTime">2025.07</span>
+            </div>
+            <div>
+              <span class="meta-key">CURATION</span>
+              <span class="meta-val" id="detailArchiveMeta">60 PHOTOS · 6 CHAPTERS</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-art-col" id="heroArtCol">
+          <img id="heroArtImg" src="" alt="" />
+        </div>
+
+        <!-- Album Soundtrack Vinyl Player -->
+        <aside class="album-player-card" id="albumPlayerCard" aria-label="相册专属音乐播放器">
+          <div class="player-top-label">
+            <span class="meta-key">ALBUM SOUNDTRACK</span>
+            <span class="player-status-dot" id="playerStatusDot">STANDBY</span>
+          </div>
+
+          <div class="player-sleeve-stage">
+            <div class="vinyl-disc" id="vinylDisc" aria-hidden="true">
+              <div class="vinyl-grooves"></div>
+              <div class="vinyl-label"></div>
+            </div>
+            <div class="album-sleeve">
+              <video id="albumCoverVideo" class="album-cover-video" muted playsinline preload="metadata" hidden></video>
+              <img id="albumCoverImg" class="album-cover-img" src="" alt="专辑封面" hidden />
+            </div>
+          </div>
+
+          <div class="player-track-info">
+            <strong id="albumTrackTitle">I'll Take Care of You</strong>
+            <span id="albumTrackArtist">Tyler, The Creator, YEBBA</span>
+          </div>
+
+          <div class="player-controls-row">
+            <button type="button" class="player-play-btn" id="albumPlayBtn" aria-label="播放或暂停相册音乐">
+              <span id="albumPlayIcon">▶</span>
+            </button>
+            <div class="player-progress-wrap">
+              <input type="range" id="albumSeekBar" class="player-seek" min="0" max="100" value="0" step="0.1" aria-label="播放进度" />
+              <div class="player-times">
+                <span id="albumCurrentTime">00:00</span>
+                <span id="albumDurationTime">03:13</span>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </header>
+
+      <!-- MAIN SPLIT: LEFT 2/3 ZERO-CROP PHOTOBOOK + RIGHT 1/3 LONG DIARY & GUESTBOOK -->
+      <div class="album-split-workspace">
+        <div class="workspace-gallery">
+          <section class="subalbums-strip" id="subalbumsSection" hidden>
+            <div class="subalbums-strip-head">
+              <span class="meta-key">CHAPTERS / 分类小相册</span>
+              <button type="button" class="subalbum-all-btn is-active" id="subalbumAllBtn">ALL 全部</button>
+            </div>
+            <div class="subalbums-rail" id="subalbumsGrid"></div>
+          </section>
+
+          <section class="photobook-wall" id="photobookWall" aria-label="完整无裁切成片墙"></section>
+
+          <div class="detail-close-wrap">
+            <button type="button" class="close-project-btn" id="closeProjectBtn">CLOSE ALBUM</button>
+          </div>
+        </div>
+
+        <!-- RIGHT 1/3: UNIFIED LONG DIARY + POP-OUT STICKERS / GOOGLE EMOJIS (INCL. PIG!) + GUESTBOOK -->
+        <aside class="workspace-sidebar" aria-label="旅行随笔与留言区">
+          <section class="diary-column-card">
+            <div class="diary-top-bar">
+              <div>
+                <span class="meta-key">TRAVEL DIARY / 我的随笔</span>
+                <span class="scope-pill" id="diaryScopePill">JAPAN</span>
+              </div>
+              <span class="save-indicator owner-only" id="diarySaveIndicator">已自动保存</span>
+            </div>
+
+            <div class="diary-tool-strip owner-only">
+              <button type="button" class="tool-pill-btn" id="toggleEmojiDrawerBtn" aria-expanded="false">
+                <span>☺</span><span>Emoji / 谷歌表情</span>
+              </button>
+              <button type="button" class="tool-pill-btn" id="toggleStickerDrawerBtn" aria-expanded="false">
+                <span>✦</span><span>异形贴纸</span>
+              </button>
+              <label class="tool-pill-btn" for="diaryPolaroidInput" title="上传生活照片以拍立得贴到随笔里">
+                <span>＋</span><span>贴生活照</span>
+                <input type="file" id="diaryPolaroidInput" accept="image/*" multiple hidden />
+              </label>
+            </div>
+
+            <div class="pop-drawer" id="emojiDrawer" hidden>
+              <div class="drawer-tabs" id="emojiCategoryTabs" role="tablist"></div>
+              <div class="drawer-scroll-body" id="emojiDrawerBody"></div>
+              <p class="drawer-tip">点击文字 Emoji 插入光标；点击谷歌经典表情（含谷歌猪）贴到随笔页上</p>
+            </div>
+
+            <div class="pop-drawer" id="stickerDrawer" hidden>
+              <div class="drawer-head-row">
+                <span class="meta-key" id="stickerDrawerLabel">REAL DIE-CUT STICKERS · 异形实拍贴纸</span>
+                <button type="button" class="text-link-btn" id="resetStickersBtn">恢复默认</button>
+              </div>
+              <div class="sticker-scroll-grid" id="stickerDrawerGrid"></div>
+              <p class="drawer-tip">点击异形贴纸贴到随笔里，可拖拽到文字旁、旋转或缩放</p>
+            </div>
+
+            <div class="sticker-edit-bar" id="stickerEditBar" hidden>
+              <span class="meta-key">调整选中贴纸</span>
+              <div class="sticker-edit-btns">
+                <button type="button" id="stRotL" title="左旋">↺</button>
+                <button type="button" id="stRotR" title="右旋">↻</button>
+                <button type="button" id="stSmall" title="缩小">−</button>
+                <button type="button" id="stBig" title="放大">+</button>
+                <button type="button" id="stTop" title="置顶">↑</button>
+                <button type="button" id="stDel" class="danger" title="移除">×</button>
+              </div>
+            </div>
+
+            <div class="diary-sheet" id="diarySheet">
+              <textarea
+                id="diaryTextarea"
+                class="diary-long-input"
+                rows="16"
+                placeholder="在这里写下当时的心境、天气与细节……上方可随时贴入谷歌经典表情（含谷歌猪）、实拍异形贴纸与生活拍立得。"
+              ></textarea>
+              <div class="diary-sticker-layer" id="diaryStickerLayer"></div>
+            </div>
+          </section>
+
+          <section class="guestbook-column-card" id="guestbookSection">
+            <div class="diary-top-bar">
+              <div>
+                <span class="meta-key">GUESTBOOK / 留言板</span>
+                <span class="scope-pill" id="guestbookScopePill">JAPAN</span>
+              </div>
+              <span class="meta-key" id="guestbookCountBadge">0 条</span>
+            </div>
+
+            <form class="guestbook-form" id="guestbookForm">
+              <div class="gb-inputs-row">
+                <input type="text" id="gbAuthor" maxlength="24" placeholder="你的称呼 / Nickname" required />
+                <select id="gbRole" aria-label="留言身份">
+                  <option value="visitor">参观者</option>
+                  <option value="owner">站主</option>
+                </select>
+              </div>
+              <textarea id="gbMessage" rows="3" maxlength="500" placeholder="给这个相册留句话吧..." required></textarea>
+
+              <div class="gb-bottom-row">
+                <button type="button" class="tool-pill-btn tool-pill-btn--sm" id="toggleGbEmojiBtn">☺ 选 Emoji</button>
+                <button type="submit" class="solid-btn">发布留言</button>
+              </div>
+              <div class="gb-emoji-popover" id="gbEmojiPopover" hidden></div>
+            </form>
+
+            <div class="guestbook-list" id="guestbookList"></div>
+          </section>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       MODALS: ADD/VIEW ALBUM, ADD/VIEW BOOK, EDIT PROFILE, PHOTO LIGHTBOX
+       ====================================================================== -->
+  <!-- Add Album Modal -->
+  <div class="modal-backdrop" id="addAlbumModal" hidden role="dialog" aria-modal="true" aria-labelledby="addAlbumTitle">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 id="addAlbumTitle">添加专辑到 3D 专辑墙</h3>
+        <button type="button" class="modal-close" data-close-modal="addAlbumModal" aria-label="关闭">×</button>
+      </div>
+      <form id="addAlbumForm" class="modal-form">
+        <label><span>专辑名称 / Album Title</span><input type="text" name="title" placeholder="例如：Blonde / DON'T TAP THE GLASS" required /></label>
+        <label><span>歌手 / Artist</span><input type="text" name="artist" placeholder="例如：Frank Ocean / Tyler, The Creator" required /></label>
+        <div class="form-row-2">
+          <label><span>发行年份 / Year</span><input type="text" name="year" placeholder="2025" /></label>
+          <label><span>代表曲目 / Song Title</span><input type="text" name="trackTitle" placeholder="例如：Pink + White" /></label>
+        </div>
+        <label><span>上传专辑封面（推荐正方形）</span><input type="file" name="coverFile" accept="image/*" /></label>
+        <label><span>上传该专辑对应歌曲（.mp3 / .m4a / .wav / .mp4）</span><input type="file" name="audioFile" accept="audio/*,video/mp4" /></label>
+        <label><span>短评 / Liner Note</span><textarea name="note" rows="3" placeholder="写一句关于这张专辑的听感或最爱单曲..."></textarea></label>
+        <div class="editor-actions">
+          <button type="button" class="outline-btn" data-close-modal="addAlbumModal">取消</button>
+          <button type="submit" class="solid-btn">加入 3D 专辑墙</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- View Single Vinyl Album Detail Modal -->
+  <div class="modal-backdrop" id="viewAlbumModal" hidden role="dialog" aria-modal="true" aria-labelledby="viewAlbumTitle">
+    <div class="modal-box modal-box--vinyl">
+      <div class="modal-head">
+        <span class="meta-key">ALBUM LINER NOTES</span>
+        <button type="button" class="modal-close" data-close-modal="viewAlbumModal" aria-label="关闭">×</button>
+      </div>
+      <div class="vinyl-modal-body">
+        <div class="vinyl-modal-art" id="viewAlbumArt"></div>
+        <div class="vinyl-modal-info">
+          <h3 id="viewAlbumTitle"></h3>
+          <p class="vinyl-modal-artist" id="viewAlbumArtist"></p>
+          <p class="vinyl-modal-track" id="viewAlbumTrack"></p>
+          <p class="vinyl-modal-note" id="viewAlbumNote"></p>
+          <div class="editor-actions">
+            <button type="button" class="outline-btn danger-btn owner-only" id="deleteShelfAlbumBtn">从墙上移除</button>
+            <button type="button" class="solid-btn" id="modalPlayAlbumBtn">▶ 播放歌曲</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add Book Modal -->
+  <div class="modal-backdrop" id="addBookModal" hidden role="dialog" aria-modal="true" aria-labelledby="addBookTitle">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 id="addBookTitle">添加一本书到书架</h3>
+        <button type="button" class="modal-close" data-close-modal="addBookModal" aria-label="关闭">×</button>
+      </div>
+      <form id="addBookForm" class="modal-form">
+        <label><span>书名 / Book Title</span><input type="text" name="title" placeholder="例如：厨房 / 挪威的森林" required /></label>
+        <label><span>作者 / Author</span><input type="text" name="author" placeholder="例如：吉本芭娜娜" required /></label>
+        <div class="form-row-2">
+          <label><span>状态 / Status</span>
+            <select name="status">
+              <option value="已读">已读 READ</option>
+              <option value="在读">在读 READING</option>
+              <option value="想读">想读 WISHLIST</option>
+            </select>
+          </label>
+          <label><span>书脊色调 / Spine Color</span><input type="color" name="color" value="#24334A" /></label>
+        </div>
+        <label><span>上传书籍封面（可选）</span><input type="file" name="coverFile" accept="image/*" /></label>
+        <label><span>书摘或读书笔记 / Quote &amp; Note</span><textarea name="note" rows="3" placeholder="摘录一句喜欢的句子或读后感..."></textarea></label>
+        <div class="editor-actions">
+          <button type="button" class="outline-btn" data-close-modal="addBookModal">取消</button>
+          <button type="submit" class="solid-btn">放上书架</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- View Single Book Detail Modal -->
+  <div class="modal-backdrop" id="viewBookModal" hidden role="dialog" aria-modal="true" aria-labelledby="viewBookTitle">
+    <div class="modal-box modal-box--vinyl">
+      <div class="modal-head">
+        <span class="meta-key" id="viewBookStatus">BOOK NOTE</span>
+        <button type="button" class="modal-close" data-close-modal="viewBookModal" aria-label="关闭">×</button>
+      </div>
+      <div class="vinyl-modal-body">
+        <div class="book-modal-art" id="viewBookArt"></div>
+        <div class="vinyl-modal-info">
+          <h3 id="viewBookTitle"></h3>
+          <p class="vinyl-modal-artist" id="viewBookAuthor"></p>
+          <p class="vinyl-modal-note" id="viewBookNote"></p>
+          <div class="editor-actions">
+            <button type="button" class="outline-btn danger-btn owner-only" id="deleteShelfBookBtn">从书架移除</button>
+            <button type="button" class="solid-btn" data-close-modal="viewBookModal">关闭</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Edit Personal Profile Modal -->
+  <div class="modal-backdrop" id="profileModal" hidden role="dialog" aria-modal="true" aria-labelledby="profileModalTitle">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 id="profileModalTitle">编辑个人信息</h3>
+        <button type="button" class="modal-close" data-close-modal="profileModal" aria-label="关闭">×</button>
+      </div>
+      <form id="profileForm" class="modal-form">
+        <label><span>署名 / Name</span><input type="text" name="name" /></label>
+        <label><span>简介 / Bio</span><textarea name="bio" rows="2"></textarea></label>
+        <label><span>WECHAT</span><input type="text" name="wechat" /></label>
+        <label><span>TEL</span><input type="text" name="tel" /></label>
+        <label><span>MAIL</span><input type="email" name="email" /></label>
+        <label><span>BASE / 坐标</span><input type="text" name="location" /></label>
+        <div class="editor-actions">
+          <button type="button" class="outline-btn" id="resetProfileBtn">恢复默认</button>
+          <button type="submit" class="solid-btn">保存</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Custom LRC Lyrics Editor Modal -->
+  <div class="modal-backdrop" id="lrcModal" hidden role="dialog" aria-modal="true" aria-labelledby="lrcModalTitle">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 id="lrcModalTitle">编辑 / 导入 LRC 同步歌词</h3>
+        <button type="button" class="modal-close" data-close-modal="lrcModal" aria-label="关闭">×</button>
+      </div>
+      <form id="lrcForm" class="modal-form">
+        <div class="meta-key" id="lrcModalTrackLabel">CURRENT TRACK</div>
+        <label><span>导入本地 .lrc 歌词文件（可选）</span><input type="file" id="lrcFileInput" accept=".lrc,.txt" /></label>
+        <label><span>粘贴 LRC 时间轴歌词（例如 [00:12.50] 歌词内容）</span><textarea id="lrcTextarea" rows="8" placeholder="[00:10.00] First line...&#10;[00:15.20] Second line..."></textarea></label>
+        <div class="editor-actions">
+          <button type="button" class="outline-btn" id="resetLrcBtn">恢复在线自动匹配</button>
+          <button type="submit" class="solid-btn">保存歌词</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Full-Screen Photo Lightbox -->
+  <div class="lightbox" id="photoLightbox" hidden role="dialog" aria-modal="true" aria-label="查看大图">
+    <button type="button" class="lightbox-close" id="lightboxClose" aria-label="关闭">×</button>
+    <button type="button" class="lightbox-nav lightbox-nav--prev" id="lightboxPrev" aria-label="上一张">‹</button>
+    <img id="lightboxImg" src="" alt="" />
+    <button type="button" class="lightbox-nav lightbox-nav--next" id="lightboxNext" aria-label="下一张">›</button>
+    <p class="lightbox-cap" id="lightboxCap"></p>
+  </div>
+
+  <!-- ======================================================================
+       BOOK TRANSITION PORTAL: HIGH-FASHION CRIMSON & STARK WHITE EDITORIAL WIPE
+       ====================================================================== -->
+  <div class="book-portal" id="bookPortal" aria-hidden="true">
+    <div class="book-portal-wash"></div>
+    <div class="book-portal-ribbon"></div>
+  </div>
+
+  <!-- ======================================================================
+       VIEW 1.8: SPACIOUS WEREAD-STYLE PURE-WHITE EDITORIAL READER + DOCKED COVER
+       ====================================================================== -->
+  <section class="book-reader-overlay" id="bookReaderOverlay" aria-label="书籍封面展示与沉浸阅读器" aria-hidden="true">
+    <header class="br-topbar">
+      <div class="br-topbar-left">
+        <span class="br-badge" id="brBadge">01 / 29</span>
+        <button type="button" class="br-pill-btn" id="brTocTopBtn">目录 TOC</button>
+        <button type="button" class="br-pill-btn" id="brToggle3dBtn">COVER</button>
+      </div>
+      <div class="br-topbar-center">
+        <strong id="brTopTitle">书名</strong>
+        <span class="br-top-sep">·</span>
+        <span id="brTopChapter">序言</span>
+      </div>
+      <div class="br-topbar-right">
+        <button type="button" class="br-pill-btn br-pill-btn--accent owner-only" id="brImportTxtBtn" title="导入本地 .txt 电子书全本">+ IMPORT .TXT</button>
+        <input type="file" id="brTxtFileInput" accept=".txt,text/plain" hidden />
+        <button type="button" class="br-close-btn" id="brCloseBtn" aria-label="关闭阅读器">CLOSE ×</button>
+      </div>
+      <!-- Thin 2px Fashion Crimson Reading Progress Line -->
+      <div class="br-progress-line" aria-hidden="true"><span id="brReadProgressFill"></span></div>
+    </header>
+
+    <div class="br-stage" id="brStage">
+      <!-- PHASE A: FRONT-COVER-ONLY SPOTLIGHT (Glides & Shrinks to Top-Left Corner!) -->
+      <div class="book-cover-stage" id="book3dWrap">
+        <div class="book-cover-grid">
+          <div class="book-cover-tilt-scene" id="book3dScene" title="点击封面直接开始阅读">
+            <div class="book-cover-plate" id="book3dObj">
+              <img id="book3dCoverImg" src="" alt="" draggable="false" />
+              <div class="book-cover-sheen" id="bookCoverSheen" aria-hidden="true"></div>
+            </div>
+            <div class="book-cover-floor-shadow" aria-hidden="true"></div>
+          </div>
+
+          <div class="book-cover-editorial">
+            <span class="bce-kicker" id="b3dCoverIndex">READING ARCHIVE · 01</span>
+            <h2 class="bce-title" id="b3dBackTitle"></h2>
+            <p class="bce-author" id="b3dBackAuthor"></p>
+            <div class="bce-rule" aria-hidden="true"></div>
+            <blockquote class="bce-quote" id="b3dBackQuote"></blockquote>
+            <div class="bce-actions">
+              <button type="button" class="br-open-cta" id="brFlipOpenBtn">开始阅读 →</button>
+              <span class="bce-hint" id="bceMetaStat">CLICK COVER TO READ</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PHASE B: SPACIOUS WEREAD-INSPIRED PURE-WHITE READING WORKSPACE -->
+      <div class="wr-workspace" id="bookSpreadWrap">
+        <!-- Docked Top-Left Miniature Book Cover Card -->
+        <aside class="wr-docked-cover" id="wrDockedCover" aria-label="当前书籍封面">
+          <button type="button" class="wr-mini-cover-btn" id="wrMiniCoverBtn" title="点击放大查看封面">
+            <img id="wrMiniCoverImg" src="" alt="" />
+          </button>
+          <div class="wr-docked-meta">
+            <strong id="wrDockedTitle"></strong>
+            <span id="wrDockedAuthor"></span>
+            <em id="wrDockedStat"></em>
+          </div>
+          <button type="button" class="wr-docked-toc-btn" id="wrDockedTocBtn">☰ 章节目录</button>
+        </aside>
+
+        <!-- Spacious Centered Pure-White Reading Canvas (WeRead Web Aesthetic!) -->
+        <main class="wr-scroll-canvas" id="wrScrollCanvas" aria-label="正文阅读区">
+          <article class="wr-paper-column" id="wrPaperColumn">
+            <header class="wr-chapter-header">
+              <span class="wr-chapter-kicker" id="wrChapterKicker">CHAPTER 01</span>
+              <h1 class="wr-chapter-heading" id="wrChapterHeading">章节标题</h1>
+              <div class="wr-chapter-rule" aria-hidden="true"></div>
+            </header>
+
+            <div class="wr-prose-body" id="wrProseBody"></div>
+
+            <!-- Spacious WeRead-Style Chapter Bottom Navigation -->
+            <footer class="wr-chapter-footer" id="wrChapterFooter">
+              <button type="button" class="wr-chap-nav-btn" id="brPrevSpreadBtn">← 上一章</button>
+              <span class="wr-chap-counter" id="brPageReadout">01 / 12</span>
+              <button type="button" class="wr-chap-nav-btn wr-chap-nav-btn--primary" id="brNextSpreadBtn">下一章 →</button>
+            </footer>
+          </article>
+        </main>
+
+        <!-- Iconic WeRead-Style Minimalist Floating Right Action Rail -->
+        <aside class="wr-right-rail" aria-label="阅读工具栏">
+          <button type="button" class="wr-rail-btn" id="wrRailTocBtn" title="目录">
+            <span class="wr-rail-ico">☰</span>
+            <span class="wr-rail-lbl">目录</span>
+          </button>
+          <button type="button" class="wr-rail-btn" id="brFontUpBtn" title="放大字号">
+            <span class="wr-rail-ico">A+</span>
+            <span class="wr-rail-lbl" id="wrFontSizeLbl">18px</span>
+          </button>
+          <button type="button" class="wr-rail-btn" id="brFontDownBtn" title="缩小字号">
+            <span class="wr-rail-ico">A-</span>
+            <span class="wr-rail-lbl">字号</span>
+          </button>
+          <button type="button" class="wr-rail-btn" id="wrLayoutToggleBtn" title="切换单栏沉浸 / 宽屏双栏">
+            <span class="wr-rail-ico">▯▯</span>
+            <span class="wr-rail-lbl" id="wrLayoutLbl">单栏</span>
+          </button>
+          <button type="button" class="wr-rail-btn" id="brNoteJumpBtn" title="读书随笔与摘录">
+            <span class="wr-rail-ico">✎</span>
+            <span class="wr-rail-lbl">随笔</span>
+          </button>
+          <button type="button" class="wr-rail-btn" id="wrScrollTopBtn" title="回到本章顶部">
+            <span class="wr-rail-ico">↑</span>
+            <span class="wr-rail-lbl">顶部</span>
+          </button>
+        </aside>
+
+        <!-- Slide-Over Pure-White Chapter TOC Drawer -->
+        <aside class="wr-side-drawer wr-side-drawer--left" id="wrTocDrawer" aria-label="书籍目录" hidden>
+          <div class="wr-drawer-head">
+            <div>
+              <span class="wr-drawer-kicker">CONTENTS</span>
+              <h3 id="wrTocTitle">目录</h3>
+            </div>
+            <button type="button" class="wr-drawer-close" id="wrTocCloseBtn" aria-label="关闭目录">×</button>
+          </div>
+          <div class="wr-toc-list" id="wrTocList"></div>
+        </aside>
+
+        <!-- Slide-Over Pure-White Reading Notes Drawer -->
+        <aside class="wr-side-drawer wr-side-drawer--right" id="wrNotesDrawer" aria-label="读书随笔" hidden>
+          <div class="wr-drawer-head">
+            <div>
+              <span class="wr-drawer-kicker">READING NOTES</span>
+              <h3 id="wrNotesTitle">我的读书随笔</h3>
+            </div>
+            <button type="button" class="wr-drawer-close" id="wrNotesCloseBtn" aria-label="关闭随笔">×</button>
+          </div>
+          <div class="wr-notes-body">
+            <p class="wr-notes-hint" id="wrNotesHint">馆主读书摘录与随笔（访客仅可阅读）。</p>
+            <textarea class="wr-notes-textarea" id="wrNotesTextarea" readonly placeholder="暂无读书随笔。"></textarea>
+            <div class="wr-notes-actions owner-only">
+              <button type="button" class="br-pill-btn br-pill-btn--accent" id="wrSaveNoteBtn">SAVE NOTE</button>
+              <button type="button" class="br-pill-btn" id="wrClearTxtBtn" hidden>清除已导入 TXT</button>
+            </div>
+          </div>
+        </aside>
+
+        <!-- Click-Outside Dimmer for Drawers -->
+        <div class="wr-drawer-scrim" id="wrDrawerScrim" hidden></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="assets/flower-thumbs/lily-atlas.js"></script>
+  <script src="assets/books/books-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
