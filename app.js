@@ -587,8 +587,8 @@
       artMeta: {
         fig: "FIG. 01 · 35.3606° N 138.7274° E",
         sub: "MT. FUJI · SHINKANSEN · BLUEPRINT",
-        accent: [138, 182, 255],
-        spark: [255, 82, 104],
+        accent: [30, 91, 255],
+        spark: [224, 52, 72],
         glyphs: "01/\\[]::+·ΔƒN°",
       },
       soundtrack: {
@@ -624,8 +624,8 @@
       artMeta: {
         fig: "FIG. 02 · 33.4996° N 126.5312° E",
         sub: "JEJU COAST · CCD · WIND ARCHIVE",
-        accent: [110, 198, 255],
-        spark: [96, 240, 255],
+        accent: [14, 134, 150],
+        spark: [30, 91, 255],
         glyphs: "02~≈/\\::+·◦°",
       },
       soundtrack: {
@@ -648,8 +648,8 @@
       artMeta: {
         fig: "FIG. 02 · 33.4996° N 126.5312° E",
         sub: "JEJU COAST · CCD · WIND ARCHIVE",
-        accent: [110, 198, 255],
-        spark: [96, 240, 255],
+        accent: [14, 134, 150],
+        spark: [30, 91, 255],
         glyphs: "02~≈/\\::+·◦°",
       },
           defaultNote: "挟才与郭支海水浴场，索尼 CCD 直出的薄荷青蓝海水、火山礁石潮池与浅滩秋千。",
@@ -708,8 +708,8 @@
       artMeta: {
         fig: "FIG. 03 · 37.5665° N 126.9780° E",
         sub: "SEOUL · BUSAN · STADIUM BEAM",
-        accent: [138, 182, 255],
-        spark: [255, 76, 98],
+        accent: [30, 91, 255],
+        spark: [218, 42, 68],
         glyphs: "03|/\\[]::+·XO",
       },
       soundtrack: {
@@ -817,8 +817,8 @@
       artMeta: {
         fig: "FIG. 04 · 35MM · ISO 200 C-41",
         sub: "FUJI C200 · OPTICAL RAY DIAGRAM",
-        accent: [138, 182, 255],
-        spark: [92, 232, 146],
+        accent: [24, 79, 168],
+        spark: [27, 138, 86],
         glyphs: "04[]::+·ƒ35mm",
       },
       soundtrack: {
@@ -841,8 +841,8 @@
       artMeta: {
         fig: "FIG. 04 · 35MM · ISO 200 C-41",
         sub: "FUJI C200 · OPTICAL RAY DIAGRAM",
-        accent: [138, 182, 255],
-        spark: [92, 232, 146],
+        accent: [24, 79, 168],
+        spark: [27, 138, 86],
         glyphs: "04[]::+·ƒ35mm",
       },
           defaultNote: "「这胶卷洗出来把我高兴了... 第一卷大成功！」——济州果冻海、白色圆桌咖啡、逆光大风车、樱花公交与 HELLO JEJU。",
@@ -928,6 +928,7 @@
   let viewingShelfBookId = null;
   let activeShelfTrackId = "al-popstar";
   let activeShelfTrackSubId = null;
+  let shelfTrackSwitching = false;
   let shelfTrackBounds = { start: 0, end: 0 };
   let currentTrackBounds = { start: 0, end: 0 };
   let diarySaveTimer = null;
@@ -1541,6 +1542,8 @@
     lyricFloatDock.style.setProperty("--lyric-glow", glow);
     shelfPlayerBar.style.setProperty("--lyric-accent", color);
     if (spTrackSwitcher) spTrackSwitcher.style.setProperty("--lyric-accent", color);
+    const sr = document.getElementById("soundRoom");
+    if (sr) sr.style.setProperty("--room-lyric-accent", color);
   }
 
   function resolveAlbumAccentColor(al) {
@@ -1772,7 +1775,15 @@
     const playing = !shelfAudio.paused;
     const ms = document.getElementById("musicStatus");
     if (ms) ms.textContent = playing ? "NOW PLAYING" : "STANDBY";
-    if (typeof soundRoom !== "undefined" && soundRoom) soundRoom.classList.toggle("playing", playing);
+    const sr = document.getElementById("soundRoom");
+    if (sr) {
+      const activeTheme = playing || shelfTrackSwitching;
+      if (activeTheme) {
+        const curAl = getShelfAlbums().find((x) => x.id === activeShelfTrackId);
+        if (curAl) sr.style.setProperty("--room-lyric-accent", resolveAlbumAccentColor(curAl));
+      }
+      sr.classList.toggle("playing", activeTheme);
+    }
     shelfPlayerBar.classList.toggle("is-playing", playing);
     lyricFloatDock.classList.toggle("is-playing", playing);
     spPlayIcon.textContent = playing ? "❚❚" : "▶";
@@ -1881,6 +1892,7 @@
     if (!bgmAudio.paused) bgmAudio.pause();
     if (!albumAudio.paused) pauseAlbumTrack(false);
 
+    shelfTrackSwitching = true;
     if (shelfAudio.getAttribute("src") !== src) {
       shelfAudio.src = src;
       shelfAudio.load();
@@ -1894,9 +1906,12 @@
     }
     try {
       await shelfAudio.play();
+      shelfTrackSwitching = false;
       syncShelfPlayerUI();
       showToast(`正在播放：${(targetTrack && (targetTrack.fullTitle || targetTrack.title)) || al.trackTitle || al.title}`);
     } catch {
+      shelfTrackSwitching = false;
+      syncShelfPlayerUI();
       showToast("音频加载中，请再点一次播放");
     }
   }
@@ -3680,8 +3695,8 @@
     for(let i=0;i<8;i++){
       c.rotate(tau/8);
       const blade=c.createLinearGradient(0,-114,95,-96);
-      blade.addColorStop(0,"rgba(255,255,255,.28)");
-      blade.addColorStop(1,"rgba(120,190,255,.04)");
+      blade.addColorStop(0,"rgba(18,24,42,.15)");
+      blade.addColorStop(1,"rgba(30,91,255,.03)");
       c.fillStyle=blade;
       c.beginPath();
       c.moveTo(0,0);
@@ -3689,12 +3704,12 @@
       c.closePath();
       c.fill();
     }
-    c.strokeStyle="rgba(255,255,255,.82)";
+    c.strokeStyle="rgba(18,22,34,.68)";
     c.lineWidth=.45;
     for(const r of [151,189]){
       c.beginPath();c.arc(0,0,r,0,tau);c.stroke();
     }
-    c.fillStyle="rgba(255,255,255,.9)";
+    c.fillStyle="rgba(16,20,32,.78)";
     for(let i=0;i<180;i++){
       const major=i%15===0;
       c.fillRect(-.34,major?-199:-185,major?1:.68,major?17:6);
@@ -4902,30 +4917,39 @@
   detailNextBtn.addEventListener("click", () => openAlbumDetail(activeAlbumIdx + 1, null));
 
   // ------------------------------------------------------------------------
-  // 10. UNIFIED DIARY, POP-OUT STICKERS, GOOGLE BLOBS & GUESTBOOK
+  // 10. UNIFIED DIARY, POP-OUT STICKERS, GOOGLE BLOBS & GUESTBOOK (Null-safe when sidebar omitted)
   // ------------------------------------------------------------------------
   function closePopDrawers() {
-    emojiDrawer.hidden = true;
-    stickerDrawer.hidden = true;
-    gbEmojiPopover.hidden = true;
-    toggleEmojiDrawerBtn.classList.remove("is-open");
-    toggleEmojiDrawerBtn.setAttribute("aria-expanded", "false");
-    toggleStickerDrawerBtn.classList.remove("is-open");
-    toggleStickerDrawerBtn.setAttribute("aria-expanded", "false");
+    if (emojiDrawer) emojiDrawer.hidden = true;
+    if (stickerDrawer) stickerDrawer.hidden = true;
+    if (gbEmojiPopover) gbEmojiPopover.hidden = true;
+    if (toggleEmojiDrawerBtn) {
+      toggleEmojiDrawerBtn.classList.remove("is-open");
+      toggleEmojiDrawerBtn.setAttribute("aria-expanded", "false");
+    }
+    if (toggleStickerDrawerBtn) {
+      toggleStickerDrawerBtn.classList.remove("is-open");
+      toggleStickerDrawerBtn.setAttribute("aria-expanded", "false");
+    }
   }
 
-  toggleEmojiDrawerBtn.addEventListener("click", () => {
-    const willOpen = emojiDrawer.hidden;
-    closePopDrawers();
-    if (willOpen) { emojiDrawer.hidden = false; toggleEmojiDrawerBtn.classList.add("is-open"); toggleEmojiDrawerBtn.setAttribute("aria-expanded", "true"); }
-  });
-  toggleStickerDrawerBtn.addEventListener("click", () => {
-    const willOpen = stickerDrawer.hidden;
-    closePopDrawers();
-    if (willOpen) { stickerDrawer.hidden = false; toggleStickerDrawerBtn.classList.add("is-open"); toggleStickerDrawerBtn.setAttribute("aria-expanded", "true"); }
-  });
+  if (toggleEmojiDrawerBtn && emojiDrawer) {
+    toggleEmojiDrawerBtn.addEventListener("click", () => {
+      const willOpen = emojiDrawer.hidden;
+      closePopDrawers();
+      if (willOpen) { emojiDrawer.hidden = false; toggleEmojiDrawerBtn.classList.add("is-open"); toggleEmojiDrawerBtn.setAttribute("aria-expanded", "true"); }
+    });
+  }
+  if (toggleStickerDrawerBtn && stickerDrawer) {
+    toggleStickerDrawerBtn.addEventListener("click", () => {
+      const willOpen = stickerDrawer.hidden;
+      closePopDrawers();
+      if (willOpen) { stickerDrawer.hidden = false; toggleStickerDrawerBtn.classList.add("is-open"); toggleStickerDrawerBtn.setAttribute("aria-expanded", "true"); }
+    });
+  }
 
   function initEmojiDrawer() {
+    if (!emojiCategoryTabs || !emojiDrawerBody) return;
     emojiCategoryTabs.innerHTML = "";
     EMOJI_CATEGORIES.forEach((cat) => {
       const btn = document.createElement("button");
@@ -4941,18 +4965,21 @@
     });
     renderEmojiDrawerBody();
 
-    gbEmojiPopover.innerHTML = "";
-    EMOJI_CATEGORIES.filter((c) => c.type === "unicode").forEach((c) => {
-      c.items.forEach((em) => {
-        const b = document.createElement("button");
-        b.type = "button"; b.className = "emoji-pick-btn"; b.textContent = em;
-        b.addEventListener("click", () => insertAtCursor(gbMessage, em));
-        gbEmojiPopover.appendChild(b);
+    if (gbEmojiPopover && gbMessage) {
+      gbEmojiPopover.innerHTML = "";
+      EMOJI_CATEGORIES.filter((c) => c.type === "unicode").forEach((c) => {
+        c.items.forEach((em) => {
+          const b = document.createElement("button");
+          b.type = "button"; b.className = "emoji-pick-btn"; b.textContent = em;
+          b.addEventListener("click", () => insertAtCursor(gbMessage, em));
+          gbEmojiPopover.appendChild(b);
+        });
       });
-    });
+    }
   }
 
   function renderEmojiDrawerBody() {
+    if (!emojiDrawerBody) return;
     const cat = EMOJI_CATEGORIES.find((c) => c.id === activeEmojiCatId) || EMOJI_CATEGORIES[0];
     emojiDrawerBody.innerHTML = "";
     if (cat.type === "blobs") {
@@ -4967,13 +4994,14 @@
       cat.items.forEach((em) => {
         const btn = document.createElement("button");
         btn.type = "button"; btn.className = "emoji-pick-btn"; btn.textContent = em;
-        btn.addEventListener("click", () => { insertAtCursor(diaryTextarea, em); persistDiaryText(); });
+        btn.addEventListener("click", () => { if (diaryTextarea) { insertAtCursor(diaryTextarea, em); persistDiaryText(); } });
         emojiDrawerBody.appendChild(btn);
       });
     }
   }
 
   function insertAtCursor(textarea, text) {
+    if (!textarea) return;
     const start = textarea.selectionStart ?? textarea.value.length;
     const end = textarea.selectionEnd ?? textarea.value.length;
     textarea.value = textarea.value.slice(0, start) + text + textarea.value.slice(end);
@@ -4982,6 +5010,7 @@
   }
 
   function renderStickerDrawer(album) {
+    if (!stickerDrawerGrid || !stickerDrawerLabel) return;
     const list = album.stickers || JAPAN_STICKERS;
     stickerDrawerLabel.textContent = `DIE-CUT STICKERS · 异形贴纸 (${list.length})`;
     stickerDrawerGrid.innerHTML = "";
@@ -5001,21 +5030,25 @@
   }
 
   function persistDiaryText() {
+    if (!diaryTextarea) return;
     const store = loadStore(DIARY_KEY);
     store[getScopeKey()] = diaryTextarea.value;
     saveStore(DIARY_KEY, store);
-    diarySaveIndicator.textContent = "已保存";
+    if (diarySaveIndicator) diarySaveIndicator.textContent = "已保存";
   }
 
-  diaryTextarea.addEventListener("input", () => {
-    if (!isOwnerMode) return;
-    diarySaveIndicator.textContent = "保存中...";
-    autoGrowDiary();
-    clearTimeout(diarySaveTimer);
-    diarySaveTimer = setTimeout(persistDiaryText, 350);
-  });
+  if (diaryTextarea) {
+    diaryTextarea.addEventListener("input", () => {
+      if (!isOwnerMode) return;
+      if (diarySaveIndicator) diarySaveIndicator.textContent = "保存中...";
+      autoGrowDiary();
+      clearTimeout(diarySaveTimer);
+      diarySaveTimer = setTimeout(persistDiaryText, 350);
+    });
+  }
 
   function autoGrowDiary() {
+    if (!diaryTextarea || !diarySheet) return;
     diaryTextarea.style.height = "auto";
     const nextH = Math.max(540, diaryTextarea.scrollHeight + 140);
     diaryTextarea.style.height = `${nextH}px`;
@@ -5038,6 +5071,7 @@
   }
 
   function addPinnedItem(payload) {
+    if (!diarySheet) return;
     const items = getPinnedItems();
     const maxZ = items.reduce((m, i) => Math.max(m, i.z || 1), 1);
     const w = diarySheet.clientWidth || 320;
@@ -5058,16 +5092,18 @@
   }
 
   function renderDiaryAndStickers() {
+    if (!diaryTextarea || !diaryScopePill) return;
     const scopeKey = getScopeKey();
     diaryScopePill.textContent = getScopeLabel();
     const diaryStore = loadStore(DIARY_KEY);
     diaryTextarea.value = diaryStore[scopeKey] !== undefined ? diaryStore[scopeKey] : getDefaultNoteForCurrentScope();
-    diarySaveIndicator.textContent = "已自动保存";
+    if (diarySaveIndicator) diarySaveIndicator.textContent = "已自动保存";
     autoGrowDiary();
     renderPinnedLayer();
   }
 
   function renderPinnedLayer() {
+    if (!diaryStickerLayer) return;
     const items = getPinnedItems();
     diaryStickerLayer.innerHTML = "";
     items.forEach((item) => {
@@ -5104,43 +5140,50 @@
     syncStickerEditBar();
   }
 
-  function syncStickerEditBar() { stickerEditBar.hidden = !getPinnedItems().some((i) => i.id === selectedPinnedId); }
-  diaryTextarea.addEventListener("focus", () => {
-    selectedPinnedId = null;
-    diaryStickerLayer.querySelectorAll(".pinned-item").forEach((n) => n.classList.remove("is-selected"));
-    syncStickerEditBar();
-  });
+  function syncStickerEditBar() { if (stickerEditBar) stickerEditBar.hidden = !getPinnedItems().some((i) => i.id === selectedPinnedId); }
+  if (diaryTextarea) {
+    diaryTextarea.addEventListener("focus", () => {
+      selectedPinnedId = null;
+      if (diaryStickerLayer) diaryStickerLayer.querySelectorAll(".pinned-item").forEach((n) => n.classList.remove("is-selected"));
+      syncStickerEditBar();
+    });
+  }
 
   function mutateSelectedSticker(fn) {
     if (!selectedPinnedId) return;
     savePinnedItems(fn(getPinnedItems()));
     renderPinnedLayer();
   }
-  stRotL.addEventListener("click", () => mutateSelectedSticker((l) => l.map((i) => i.id === selectedPinnedId ? { ...i, rot: (i.rot || 0) - 10 } : i)));
-  stRotR.addEventListener("click", () => mutateSelectedSticker((l) => l.map((i) => i.id === selectedPinnedId ? { ...i, rot: (i.rot || 0) + 10 } : i)));
-  stSmall.addEventListener("click", () => mutateSelectedSticker((l) => l.map((i) => i.id === selectedPinnedId ? { ...i, scale: clamp((i.scale || 1) - 0.12, 0.45, 2.2) } : i)));
-  stBig.addEventListener("click", () => mutateSelectedSticker((l) => l.map((i) => i.id === selectedPinnedId ? { ...i, scale: clamp((i.scale || 1) + 0.12, 0.45, 2.2) } : i)));
-  stTop.addEventListener("click", () => mutateSelectedSticker((l) => { const mz = l.reduce((m, i) => Math.max(m, i.z || 1), 1); return l.map((i) => i.id === selectedPinnedId ? { ...i, z: mz + 1 } : i); }));
-  stDel.addEventListener("click", () => { mutateSelectedSticker((l) => l.filter((i) => i.id !== selectedPinnedId)); selectedPinnedId = null; syncStickerEditBar(); });
-  resetStickersBtn.addEventListener("click", () => { const s = loadStore(DIARY_STICKERS_KEY); delete s[getScopeKey()]; saveStore(DIARY_STICKERS_KEY, s); selectedPinnedId = null; renderPinnedLayer(); showToast("已重置本页贴纸"); });
+  if (stRotL) stRotL.addEventListener("click", () => mutateSelectedSticker((l) => l.map((i) => i.id === selectedPinnedId ? { ...i, rot: (i.rot || 0) - 10 } : i)));
+  if (stRotR) stRotR.addEventListener("click", () => mutateSelectedSticker((l) => l.map((i) => i.id === selectedPinnedId ? { ...i, rot: (i.rot || 0) + 10 } : i)));
+  if (stSmall) stSmall.addEventListener("click", () => mutateSelectedSticker((l) => l.map((i) => i.id === selectedPinnedId ? { ...i, scale: clamp((i.scale || 1) - 0.12, 0.45, 2.2) } : i)));
+  if (stBig) stBig.addEventListener("click", () => mutateSelectedSticker((l) => l.map((i) => i.id === selectedPinnedId ? { ...i, scale: clamp((i.scale || 1) + 0.12, 0.45, 2.2) } : i)));
+  if (stTop) stTop.addEventListener("click", () => mutateSelectedSticker((l) => { const mz = l.reduce((m, i) => Math.max(m, i.z || 1), 1); return l.map((i) => i.id === selectedPinnedId ? { ...i, z: mz + 1 } : i); }));
+  if (stDel) stDel.addEventListener("click", () => { mutateSelectedSticker((l) => l.filter((i) => i.id !== selectedPinnedId)); selectedPinnedId = null; syncStickerEditBar(); });
+  if (resetStickersBtn) resetStickersBtn.addEventListener("click", () => { const s = loadStore(DIARY_STICKERS_KEY); delete s[getScopeKey()]; saveStore(DIARY_STICKERS_KEY, s); selectedPinnedId = null; renderPinnedLayer(); showToast("已重置本页贴纸"); });
 
-  diaryPolaroidInput.addEventListener("change", async (e) => {
-    const files = Array.from(e.target.files || []).filter((f) => f.type.startsWith("image/"));
-    for (const f of files) {
-      try { addPinnedItem({ type: "polaroid", src: await compressFileToDataUrl(f, 520) }); } catch {}
-    }
-    diaryPolaroidInput.value = "";
-    if (files.length) showToast(`已贴入 ${files.length} 张生活拍立得`);
-  });
+  if (diaryPolaroidInput) {
+    diaryPolaroidInput.addEventListener("change", async (e) => {
+      const files = Array.from(e.target.files || []).filter((f) => f.type.startsWith("image/"));
+      for (const f of files) {
+        try { addPinnedItem({ type: "polaroid", src: await compressFileToDataUrl(f, 520) }); } catch {}
+      }
+      diaryPolaroidInput.value = "";
+      if (files.length) showToast(`已贴入 ${files.length} 张生活拍立得`);
+    });
+  }
 
   // Guestbook
-  toggleGbEmojiBtn.addEventListener("click", () => { gbEmojiPopover.hidden = !gbEmojiPopover.hidden; });
+  if (toggleGbEmojiBtn && gbEmojiPopover) {
+    toggleGbEmojiBtn.addEventListener("click", () => { gbEmojiPopover.hidden = !gbEmojiPopover.hidden; });
+  }
   function formatNow() {
     const d = new Date(), p = (n) => String(n).padStart(2, "0");
     return `${d.getFullYear()}.${p(d.getMonth() + 1)}.${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`;
   }
 
   function renderGuestbook() {
+    if (!guestbookList || !guestbookScopePill || !guestbookCountBadge) return;
     const scopeKey = getScopeKey();
     const store = loadStore(GUESTBOOK_KEY);
     const entries = Array.isArray(store[scopeKey]) ? store[scopeKey] : [];
@@ -5190,20 +5233,22 @@
     });
   }
 
-  guestbookForm.addEventListener("submit", (e) => {
-    e.preventDefault();
-    const author = gbAuthor.value.trim(), message = gbMessage.value.trim();
-    if (!author || !message) return;
-    const scopeKey = getScopeKey();
-    const store = loadStore(GUESTBOOK_KEY);
-    if (!Array.isArray(store[scopeKey])) store[scopeKey] = [];
-    store[scopeKey].unshift({ id: `gb-${Date.now()}`, author, role: gbRole.value, message, time: formatNow() });
-    saveStore(GUESTBOOK_KEY, store);
-    gbMessage.value = "";
-    gbEmojiPopover.hidden = true;
-    renderGuestbook();
-    showToast("留言已发布");
-  });
+  if (guestbookForm) {
+    guestbookForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const author = gbAuthor.value.trim(), message = gbMessage.value.trim();
+      if (!author || !message) return;
+      const scopeKey = getScopeKey();
+      const store = loadStore(GUESTBOOK_KEY);
+      if (!Array.isArray(store[scopeKey])) store[scopeKey] = [];
+      store[scopeKey].unshift({ id: `gb-${Date.now()}`, author, role: gbRole.value, message, time: formatNow() });
+      saveStore(GUESTBOOK_KEY, store);
+      gbMessage.value = "";
+      if (gbEmojiPopover) gbEmojiPopover.hidden = true;
+      renderGuestbook();
+      showToast("留言已发布");
+    });
+  }
 
   // ------------------------------------------------------------------------
   // 11. Lightbox & Profile Editor

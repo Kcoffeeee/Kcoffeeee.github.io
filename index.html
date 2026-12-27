@@ -443,12 +443,12 @@
         </aside>
       </header>
 
-      <!-- MAIN SPLIT: LEFT 2/3 ZERO-CROP PHOTOBOOK + RIGHT 1/3 LONG DIARY & GUESTBOOK -->
+      <!-- FULL-WIDTH MONOGRAPH GALLERY WORKSPACE (Chapter Strip + Spacious Horizontal Exhibition Carousel) -->
       <div class="album-split-workspace">
         <div class="workspace-gallery">
           <section class="subalbums-strip" id="subalbumsSection" hidden>
             <div class="subalbums-strip-head">
-              <span class="meta-key">CHAPTERS / 分类小相册（点击任意小相册展开左右浏览）</span>
+              <span class="meta-key">CHAPTERS / 分类小相册（点击任意小相册展开横向画册）</span>
               <span class="subalbum-hint-badge" id="subalbumHintBadge">SELECT CHAPTER</span>
               <button type="button" class="subalbum-all-btn" id="subalbumAllBtn" hidden>ALL</button>
             </div>
@@ -461,98 +461,6 @@
             <button type="button" class="close-project-btn" id="closeProjectBtn">CLOSE ALBUM</button>
           </div>
         </div>
-
-        <!-- RIGHT 1/3: UNIFIED LONG DIARY + POP-OUT STICKERS / GOOGLE EMOJIS (INCL. PIG!) + GUESTBOOK -->
-        <aside class="workspace-sidebar" aria-label="旅行随笔与留言区">
-          <section class="diary-column-card">
-            <div class="diary-top-bar">
-              <div>
-                <span class="meta-key">TRAVEL DIARY / 我的随笔</span>
-                <span class="scope-pill" id="diaryScopePill">JAPAN</span>
-              </div>
-              <span class="save-indicator owner-only" id="diarySaveIndicator">已自动保存</span>
-            </div>
-
-            <div class="diary-tool-strip owner-only">
-              <button type="button" class="tool-pill-btn" id="toggleEmojiDrawerBtn" aria-expanded="false">
-                <span>☺</span><span>Emoji / 谷歌表情</span>
-              </button>
-              <button type="button" class="tool-pill-btn" id="toggleStickerDrawerBtn" aria-expanded="false">
-                <span>✦</span><span>异形贴纸</span>
-              </button>
-              <label class="tool-pill-btn" for="diaryPolaroidInput" title="上传生活照片以拍立得贴到随笔里">
-                <span>＋</span><span>贴生活照</span>
-                <input type="file" id="diaryPolaroidInput" accept="image/*" multiple hidden />
-              </label>
-            </div>
-
-            <div class="pop-drawer" id="emojiDrawer" hidden>
-              <div class="drawer-tabs" id="emojiCategoryTabs" role="tablist"></div>
-              <div class="drawer-scroll-body" id="emojiDrawerBody"></div>
-              <p class="drawer-tip">点击文字 Emoji 插入光标；点击谷歌经典表情（含谷歌猪）贴到随笔页上</p>
-            </div>
-
-            <div class="pop-drawer" id="stickerDrawer" hidden>
-              <div class="drawer-head-row">
-                <span class="meta-key" id="stickerDrawerLabel">REAL DIE-CUT STICKERS · 异形实拍贴纸</span>
-                <button type="button" class="text-link-btn" id="resetStickersBtn">恢复默认</button>
-              </div>
-              <div class="sticker-scroll-grid" id="stickerDrawerGrid"></div>
-              <p class="drawer-tip">点击异形贴纸贴到随笔里，可拖拽到文字旁、旋转或缩放</p>
-            </div>
-
-            <div class="sticker-edit-bar" id="stickerEditBar" hidden>
-              <span class="meta-key">调整选中贴纸</span>
-              <div class="sticker-edit-btns">
-                <button type="button" id="stRotL" title="左旋">↺</button>
-                <button type="button" id="stRotR" title="右旋">↻</button>
-                <button type="button" id="stSmall" title="缩小">−</button>
-                <button type="button" id="stBig" title="放大">+</button>
-                <button type="button" id="stTop" title="置顶">↑</button>
-                <button type="button" id="stDel" class="danger" title="移除">×</button>
-              </div>
-            </div>
-
-            <div class="diary-sheet" id="diarySheet">
-              <textarea
-                id="diaryTextarea"
-                class="diary-long-input"
-                rows="16"
-                placeholder="在这里写下当时的心境、天气与细节……上方可随时贴入谷歌经典表情（含谷歌猪）、实拍异形贴纸与生活拍立得。"
-              ></textarea>
-              <div class="diary-sticker-layer" id="diaryStickerLayer"></div>
-            </div>
-          </section>
-
-          <section class="guestbook-column-card" id="guestbookSection">
-            <div class="diary-top-bar">
-              <div>
-                <span class="meta-key">GUESTBOOK / 留言板</span>
-                <span class="scope-pill" id="guestbookScopePill">JAPAN</span>
-              </div>
-              <span class="meta-key" id="guestbookCountBadge">0 条</span>
-            </div>
-
-            <form class="guestbook-form" id="guestbookForm">
-              <div class="gb-inputs-row">
-                <input type="text" id="gbAuthor" maxlength="24" placeholder="你的称呼 / Nickname" required />
-                <select id="gbRole" aria-label="留言身份">
-                  <option value="visitor">参观者</option>
-                  <option value="owner">站主</option>
-                </select>
-              </div>
-              <textarea id="gbMessage" rows="3" maxlength="500" placeholder="给这个相册留句话吧..." required></textarea>
-
-              <div class="gb-bottom-row">
-                <button type="button" class="tool-pill-btn tool-pill-btn--sm" id="toggleGbEmojiBtn">☺ 选 Emoji</button>
-                <button type="submit" class="solid-btn">发布留言</button>
-              </div>
-              <div class="gb-emoji-popover" id="gbEmojiPopover" hidden></div>
-            </form>
-
-            <div class="guestbook-list" id="guestbookList"></div>
-          </section>
-        </aside>
       </div>
     </div>
   </section>
