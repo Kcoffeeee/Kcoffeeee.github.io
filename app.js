@@ -183,17 +183,89 @@
       note: "Frank Ocean《channel ORANGE》—— 无损完整版《Lost》。",
     },
     {
-      id: "al-swimgood",
-      title: "nostalgia, ULTRA. / Swim Good",
+      id: "al-nostalgia",
+      title: "nostalgia, ULTRA.",
       artist: "Frank Ocean",
       year: "2011",
-      color: "#1B6B82",
-      cover: "assets/covers/swim-good.jpg",
-      trackTitle: "Swim Good",
-      audioSrc: "assets/music/full-swim-good.mp3",
+      color: "#D95610",
+      cover: "assets/covers/nostalgia-ultra.jpg",
+      trackTitle: "Strawberry Swing (feat. Chris Martin)",
+      audioSrc: "assets/music/fo-strawberry-swing.m4a",
       startSec: 0,
       endSec: 0,
-      note: "Frank Ocean — 完整版《Swim Good》，蓝色海浪与克制深情。",
+      tracks: [
+        {
+          id: "tr-strawberry",
+          num: "01",
+          title: "Strawberry Swing",
+          fullTitle: "Strawberry Swing (feat. Chris Martin)",
+          feat: "feat. Chris Martin",
+          duration: "03:55",
+          audioSrc: "assets/music/fo-strawberry-swing.m4a",
+          startSec: 0,
+          endSec: 0,
+        },
+        {
+          id: "tr-wedding",
+          num: "02",
+          title: "American Wedding",
+          fullTitle: "American Wedding",
+          feat: "",
+          duration: "07:01",
+          audioSrc: "assets/music/fo-american-wedding.m4a",
+          startSec: 0,
+          endSec: 0,
+        },
+      ],
+      note: "Frank Ocean《nostalgia, ULTRA.》—— 收录《Strawberry Swing (feat. Chris Martin)》与《American Wedding》，橘色宝马 E30 与旧日胶片质感。",
+    },
+    {
+      id: "al-lonnybreaux",
+      title: "The Lonny Breaux Collection",
+      artist: "Frank Ocean",
+      year: "2011",
+      color: "#0B8F56",
+      cover: "assets/covers/lonny-breaux.jpg",
+      trackTitle: "One Look [Prod. Midi Mafia]",
+      audioSrc: "assets/music/fo-one-look.m4a",
+      startSec: 0,
+      endSec: 0,
+      tracks: [
+        {
+          id: "tr-onelook",
+          num: "01",
+          title: "One Look",
+          fullTitle: "One Look [Prod. Midi Mafia]",
+          feat: "Prod. Midi Mafia",
+          duration: "03:47",
+          audioSrc: "assets/music/fo-one-look.m4a",
+          startSec: 0,
+          endSec: 0,
+        },
+        {
+          id: "tr-openair",
+          num: "02",
+          title: "Open Air",
+          fullTitle: "Open Air",
+          feat: "",
+          duration: "03:35",
+          audioSrc: "assets/music/fo-open-air.m4a",
+          startSec: 0,
+          endSec: 0,
+        },
+        {
+          id: "tr-timemach",
+          num: "03",
+          title: "Time Machine",
+          fullTitle: "Time Machine [Prod. Midi Mafia]",
+          feat: "Prod. Midi Mafia",
+          duration: "03:28",
+          audioSrc: "assets/music/fo-time-machine.m4a",
+          startSec: 0,
+          endSec: 0,
+        },
+      ],
+      note: "Frank Ocean《The Lonny Breaux Collection》—— 收录早期经典三曲《One Look》《Open Air》《Time Machine》。",
     },
     {
       id: "al-hmhas",
@@ -370,6 +442,8 @@
   // 3. 6-PETAL 3D SCULPTURAL LILY CURATION (48 Hand-Picked Moments Originals)
   //    2 Staggered Botanical Whorls (3 Inner + 3 Outer Recurved Pointed Lily Petals)
   // ------------------------------------------------------------------------
+  const JP_DATA = window.JAPAN_CURATED_DATA || null;
+
   const FLOWER_PETALS = [
     {
       id: "lily-japan-1",
@@ -382,18 +456,16 @@
       angle: 0,
       thumbOffset: 0,
       sources: [
-        { src: "assets/albums/japan/fuji-01.jpg", ax: 0.22, ay: 0.20, side: "left", tag: "01 · BG", label: "河口湖富士山" },
-        { src: "assets/albums/japan/kyoto-04.jpg", ax: 0.43, ay: 0.51, side: "left", tag: "02 · HERO", label: "奈良小鹿" },
-        { src: "assets/albums/japan/life-04.jpg", ax: 0.20, ay: 0.78, side: "left", tag: "03 · SNACK", label: "酱油烤团子" },
-        { src: "assets/albums/japan/fav-08.jpg", ax: 0.77, ay: 0.27, side: "right", tag: "04 · TALISMAN", label: "金阁寺御札" },
-        { src: "assets/albums/japan/kyoto-10.jpg", ax: 0.79, ay: 0.77, side: "right", tag: "05 · OBJECT", label: "京都蓝贩卖机" },
+        { src: "assets/albums/japan-fav/fuji-24.jpg", ax: 0.22, ay: 0.22, side: "left", tag: "01 · BG", label: "河口湖富士山" },
+        { src: "assets/albums/japan-fav/food-life-18.jpg", ax: 0.21, ay: 0.77, side: "left", tag: "02 · DRINK", label: "琥珀冰美式" },
+        { src: "assets/albums/japan-fav/kyoto-nara-24.jpg", ax: 0.51, ay: 0.45, side: "right", tag: "03 · HERO", label: "金阁寺御札" },
+        { src: "assets/albums/japan-fav/kyoto-nara-31.jpg", ax: 0.80, ay: 0.76, side: "right", tag: "04 · OBJECT", label: "京都蓝贩卖机" },
       ],
       photos: [
-        "assets/albums/japan/fuji-01.jpg",
-        "assets/albums/japan/kyoto-04.jpg",
-        "assets/albums/japan/fav-08.jpg",
-        "assets/albums/japan/life-04.jpg",
-        "assets/albums/japan/kyoto-10.jpg",
+        "assets/albums/japan-fav/fuji-24.jpg",
+        "assets/albums/japan-fav/kyoto-nara-24.jpg",
+        "assets/albums/japan-fav/food-life-18.jpg",
+        "assets/albums/japan-fav/kyoto-nara-31.jpg",
       ],
     },
     {
@@ -402,23 +474,21 @@
       subId: "osaka",
       num: "02",
       title: "JAPAN · OSAKA, KAMAKURA & TOKYO",
-      meta: "2025.07 · SHINKAI TRAM · ENODEN · GINZA",
+      meta: "2025.07 · SHINKAI TRAM · ENODEN · SHINSEKAI",
       whorl: 1,
       angle: 60,
       thumbOffset: 8,
       sources: [
-        { src: "assets/albums/japan/life-01.jpg", ax: 0.23, ay: 0.22, side: "left", tag: "01 · BOOK", label: "吉本芭娜娜《厨房》" },
-        { src: "assets/albums/japan/kamakura-02.jpg", ax: 0.44, ay: 0.51, side: "left", tag: "02 · HERO", label: "江之电绿色车厢" },
-        { src: "assets/albums/japan/kamakura-08.jpg", ax: 0.21, ay: 0.80, side: "left", tag: "03 · TILE", label: "镰仓贝壳地砖" },
-        { src: "assets/albums/japan/m-osaka-shinkai.jpg", ax: 0.77, ay: 0.19, side: "right", tag: "04 · BG", label: "大阪新海诚铁轨" },
-        { src: "assets/albums/japan/life-02.jpg", ax: 0.78, ay: 0.77, side: "right", tag: "05 · DRINK", label: "琥珀冰美式" },
+        { src: "assets/albums/japan-fav/food-life-21.jpg", ax: 0.23, ay: 0.22, side: "left", tag: "01 · BOOK", label: "吉本芭娜娜《厨房》" },
+        { src: "assets/albums/japan-fav/kamakura-10.jpg", ax: 0.45, ay: 0.51, side: "left", tag: "02 · HERO", label: "江之电绿色车厢" },
+        { src: "assets/albums/japan-fav/osaka-09.jpg", ax: 0.76, ay: 0.20, side: "right", tag: "03 · BG", label: "大阪新海诚铁轨" },
+        { src: "assets/albums/japan-fav/osaka-33.jpg", ax: 0.78, ay: 0.78, side: "right", tag: "04 · LANTERN", label: "新世界红灯笼" },
       ],
       photos: [
-        "assets/albums/japan/m-osaka-shinkai.jpg",
-        "assets/albums/japan/kamakura-02.jpg",
-        "assets/albums/japan/life-01.jpg",
-        "assets/albums/japan/kamakura-08.jpg",
-        "assets/albums/japan/life-02.jpg",
+        "assets/albums/japan-fav/osaka-09.jpg",
+        "assets/albums/japan-fav/kamakura-10.jpg",
+        "assets/albums/japan-fav/food-life-21.jpg",
+        "assets/albums/japan-fav/osaka-33.jpg",
       ],
     },
     {
@@ -522,6 +592,7 @@
   ];
 
   const LANDSCAPE_SET = new Set([
+    ...(JP_DATA && Array.isArray(JP_DATA.landscapes) ? JP_DATA.landscapes : []),
     "assets/albums/japan/fuji-01.jpg","assets/albums/japan/fuji-03.jpg","assets/albums/japan/kamakura-01.jpg","assets/albums/japan/kamakura-04.jpg",
     "assets/albums/japan/osaka-02.jpg","assets/albums/japan/osaka-05.jpg","assets/albums/japan/osaka-09.jpg","assets/albums/japan/osaka-10.jpg",
     "assets/albums/japan/m-osaka-sunplaza.jpg","assets/albums/japan/m-osaka-usj.jpg","assets/albums/japan/m-osaka-moat.jpg",
@@ -578,11 +649,12 @@
     {
       id: "japan",
       titleEn: "JAPAN",
-      titleCn: "日本 · 大阪 / 奈良京都 / 富士山 / 镰仓 / 东京",
+      titleCn: "日本收藏档案 · 大阪 / 奈良京都 / 富士山 / 镰仓 / 东京",
       shortLabel: "Japan '25",
-      location: "OSAKA · KYOTO · FUJI · TOKYO",
+      location: "OSAKA · KYOTO · FUJI · KAMAKURA · TOKYO",
       time: "2025.07",
-      cover: "assets/albums/japan/fuji-01.jpg",
+      cover: (JP_DATA && JP_DATA.covers && JP_DATA.covers.album) || "assets/albums/japan-fav/fuji-24.jpg",
+      heroVideo: "assets/videos/japan/japan-hero-loop.mp4",
       headerArt: "assets/art/japan-header.jpg",
       artMeta: {
         fig: "FIG. 01 · 35.3606° N 138.7274° E",
@@ -592,24 +664,69 @@
         glyphs: "01/\\[]::+·ΔƒN°",
       },
       soundtrack: {
-        title: "I'll Take Care of You (feat. Yebba)",
-        artist: "Tyler, The Creator · DON'T TAP THE GLASS",
-        src: "assets/music/full-dont-tap-the-glass.m4a",
+        id: "jp-youya-broken-heart",
+        title: "Mr. \"Broken Heart\"",
+        artist: "YOUYA · foolish foolish",
+        shortLabel: "01 YOUYA",
+        src: "assets/music/jp-youya-broken-heart.m4a",
         coverType: "img",
-        coverSrc: "assets/covers/dont-tap-the-glass.jpg",
+        coverSrc: "assets/covers/jp-youya-broken-heart.jpg",
+        accent: "#1E5BFF",
+        lyricKey: "jp-youya-broken-heart",
         startSec: 0,
         endSec: 0,
       },
+      soundtracks: [
+        {
+          id: "jp-youya-broken-heart",
+          title: "Mr. \"Broken Heart\"",
+          artist: "YOUYA · foolish foolish",
+          shortLabel: "01 YOUYA",
+          src: "assets/music/jp-youya-broken-heart.m4a",
+          coverType: "img",
+          coverSrc: "assets/covers/jp-youya-broken-heart.jpg",
+          accent: "#1E5BFF",
+          lyricKey: "jp-youya-broken-heart",
+          startSec: 0,
+          endSec: 0,
+        },
+        {
+          id: "jp-utada-one-last-kiss",
+          title: "One Last Kiss",
+          artist: "宇多田光 (Hikaru Utada) · One Last Kiss",
+          shortLabel: "02 宇多田光",
+          src: "assets/music/jp-utada-one-last-kiss.m4a",
+          coverType: "img",
+          coverSrc: "assets/covers/jp-utada-one-last-kiss.jpg",
+          accent: "#D95B43",
+          lyricKey: "jp-utada-one-last-kiss",
+          startSec: 0,
+          endSec: 0,
+        },
+        {
+          id: "jp-suda-sayonara-elegy",
+          title: "さよならエレジー",
+          artist: "菅田将晖 (Masaki Suda) · Sayonara Elegy",
+          shortLabel: "03 菅田将晖",
+          src: "assets/music/jp-suda-sayonara-elegy.m4a",
+          coverType: "img",
+          coverSrc: "assets/covers/jp-suda-sayonara-elegy.jpg",
+          accent: "#C83228",
+          lyricKey: "jp-suda-sayonara-elegy",
+          startSec: 0,
+          endSec: 0,
+        },
+      ],
       stickers: JAPAN_STICKERS,
       defaultStickers: JAPAN_STARTER_STICKERS,
-      defaultNote: "2025.07 · 日本盛夏记事\n\n从大阪通天阁与道顿堀出发，在奈良遇见小鹿，在京都金阁寺与鸭川感受夏风，去河口湖看晴空下的富士山，沿着镰仓湘南海岸坐江之电，最后停在银座街角与东京湾的粉紫暮色里。",
+      defaultNote: "2025.07 · 日本盛夏手机收藏全集",
       subAlbums: [
-        { id: "osaka", titleEn: "OSAKA", titleCn: "大阪 · 新海诚铁轨 / 通天阁 / 落日", cover: "assets/albums/japan/m-osaka-shinkai.jpg", defaultNote: "「OSAKA就来了半天我已经一辈子忘不了你了」——新海诚蓝天铁轨、橙色落日路口、道顿堀运河、通天阁与热腾腾的葱花拉面。", photos: ["assets/albums/japan/m-osaka-shinkai.jpg","assets/albums/japan/m-osaka-sunset-1.jpg","assets/albums/japan/m-osaka-sunset-2.jpg","assets/albums/japan/m-osaka-sunplaza.jpg","assets/albums/japan/m-osaka-bay.jpg","assets/albums/japan/m-osaka-usj.jpg","assets/albums/japan/m-osaka-moat.jpg","assets/albums/japan/m-osaka-canal.jpg","assets/albums/japan/m-osaka-wheel.jpg","assets/albums/japan/m-osaka-tsutenkaku.jpg","assets/albums/japan/m-osaka-shinsekai.jpg","assets/albums/japan/m-osaka-ramen.jpg","assets/albums/japan/m-osaka-overpass.jpg","assets/albums/japan/osaka-02.jpg","assets/albums/japan/osaka-01.jpg","assets/albums/japan/osaka-05.jpg","assets/albums/japan/fav-12.jpg","assets/albums/japan/fav-13.jpg","assets/albums/japan/fav-14.jpg"] },
-        { id: "kyoto-nara", titleEn: "KYOTO & NARA", titleCn: "京都 · 奈良", cover: "assets/albums/japan/kyoto-01.jpg", defaultNote: "奈良小鹿、金阁寺倒影与御札、东大寺白云与蓝色贩卖机。", photos: ["assets/albums/japan/kyoto-01.jpg","assets/albums/japan/kyoto-02.jpg","assets/albums/japan/kyoto-03.jpg","assets/albums/japan/kyoto-04.jpg","assets/albums/japan/kyoto-05.jpg","assets/albums/japan/kyoto-06.jpg","assets/albums/japan/kyoto-07.jpg","assets/albums/japan/kyoto-08.jpg","assets/albums/japan/kyoto-09.jpg","assets/albums/japan/kyoto-10.jpg","assets/albums/japan/kyoto-11.jpg","assets/albums/japan/fav-01.jpg","assets/albums/japan/fav-02.jpg","assets/albums/japan/fav-03.jpg","assets/albums/japan/fav-04.jpg","assets/albums/japan/fav-05.jpg","assets/albums/japan/fav-06.jpg","assets/albums/japan/fav-07.jpg","assets/albums/japan/fav-08.jpg","assets/albums/japan/fav-09.jpg","assets/albums/japan/fav-10.jpg","assets/albums/japan/fav-11.jpg"] },
-        { id: "fuji", titleEn: "MT. FUJI", titleCn: "富士山 · 河口湖", cover: "assets/albums/japan/fuji-01.jpg", defaultNote: "晴朗完整的河口湖富士山、山间暮色与忍野八海清泉。", photos: ["assets/albums/japan/fuji-01.jpg","assets/albums/japan/fuji-02.jpg","assets/albums/japan/fuji-04.jpg","assets/albums/japan/fuji-03.jpg","assets/albums/japan/fuji-05.jpg","assets/albums/japan/fuji-06.jpg","assets/albums/japan/fuji-07.jpg","assets/albums/japan/fuji-08.jpg","assets/albums/japan/fav-15.jpg","assets/albums/japan/fav-16.jpg","assets/albums/japan/fav-17.jpg","assets/albums/japan/fav-18.jpg","assets/albums/japan/fav-19.jpg","assets/albums/japan/fav-20.jpg","assets/albums/japan/fav-21.jpg","assets/albums/japan/fav-22.jpg"] },
-        { id: "kamakura", titleEn: "KAMAKURA", titleCn: "镰仓 · 江之岛", cover: "assets/albums/japan/kamakura-01.jpg", defaultNote: "湘南海岸的红色敞篷车、贝壳地砖与绿色江之电。", photos: ["assets/albums/japan/kamakura-01.jpg","assets/albums/japan/kamakura-02.jpg","assets/albums/japan/kamakura-03.jpg","assets/albums/japan/kamakura-04.jpg","assets/albums/japan/kamakura-05.jpg","assets/albums/japan/kamakura-06.jpg","assets/albums/japan/kamakura-07.jpg","assets/albums/japan/kamakura-08.jpg","assets/albums/japan/fav-23.jpg","assets/albums/japan/fav-24.jpg","assets/albums/japan/fav-25.jpg","assets/albums/japan/fav-26.jpg","assets/albums/japan/fav-27.jpg"] },
-        { id: "tokyo", titleEn: "TOKYO & GINZA", titleCn: "东京 · 银座 / 铁桥落日 / 羽田", cover: "assets/albums/japan/m-tokyo-redbridge.jpg", defaultNote: "驯服谷歌走出银座迷宫、红色铁桥落日、秋叶原街景、彩虹大桥暮色与羽田 140 号登机口的归途晚霞。", photos: ["assets/albums/japan/m-tokyo-rail.jpg","assets/albums/japan/m-tokyo-ginza-1.jpg","assets/albums/japan/m-tokyo-ginza-2.jpg","assets/albums/japan/m-tokyo-crossing.jpg","assets/albums/japan/m-tokyo-redbridge.jpg","assets/albums/japan/m-tokyo-sunset.jpg","assets/albums/japan/m-tokyo-twilight.jpg","assets/albums/japan/m-tokyo-bay.jpg","assets/albums/japan/m-tokyo-airport.jpg","assets/albums/japan/m-tokyo-gate140.jpg","assets/albums/japan/m-tokyo-wingnight.jpg","assets/albums/japan/m-tokyo-wingsunset.jpg","assets/albums/japan/tokyo-01.jpg","assets/albums/japan/tokyo-02.jpg","assets/albums/japan/tokyo-05.jpg","assets/albums/japan/fav-28.jpg","assets/albums/japan/fav-29.jpg","assets/albums/japan/fav-30.jpg","assets/albums/japan/fav-31.jpg","assets/albums/japan/fav-32.jpg","assets/albums/japan/fav-33.jpg","assets/albums/japan/fav-34.jpg","assets/albums/japan/fav-35.jpg","assets/albums/japan/fav-36.jpg","assets/albums/japan/fav-37.jpg","assets/albums/japan/fav-38.jpg","assets/albums/japan/fav-39.jpg","assets/albums/japan/fav-40.jpg","assets/albums/japan/fav-41.jpg","assets/albums/japan/fav-42.jpg"] },
-        { id: "food-life", titleEn: "FOOD & LIFE", titleCn: "美食与碎片", cover: "assets/albums/japan/life-01.jpg", defaultNote: "吉本芭娜娜《厨房》、炸猪排定食、琥珀冰美式、拉面与味噌烤团子。", photos: ["assets/albums/japan/life-01.jpg","assets/albums/japan/m-tokyo-meal.jpg","assets/albums/japan/life-02.jpg","assets/albums/japan/life-03.jpg","assets/albums/japan/life-04.jpg","assets/albums/japan/life-05.jpg","assets/albums/japan/life-06.jpg","assets/albums/japan/life-07.jpg","assets/albums/japan/life-08.jpg","assets/albums/japan/life-09.jpg","assets/albums/japan/life-10.jpg","assets/albums/japan/fav-43.jpg","assets/albums/japan/fav-44.jpg","assets/albums/japan/fav-45.jpg","assets/albums/japan/fav-46.jpg","assets/albums/japan/fav-47.jpg","assets/albums/japan/fav-48.jpg","assets/albums/japan/fav-49.jpg","assets/albums/japan/fav-50.jpg"] },
+        { id: "osaka", titleEn: "OSAKA", titleCn: "大阪 · 新海诚铁轨 / 道顿堀 / 通天阁 / 落日", cover: (JP_DATA && JP_DATA.covers && JP_DATA.covers.osaka) || "assets/albums/japan-fav/osaka-09.jpg", defaultNote: "大阪关西机场、新海诚蓝天铁轨、大阪城、道顿堀、通天阁与夏日高速视频。", photos: (JP_DATA && JP_DATA.chapters && JP_DATA.chapters.osaka) || [] },
+        { id: "kyoto-nara", titleEn: "NARA & KYOTO", titleCn: "奈良 · 京都 · 金阁寺与街巷", cover: (JP_DATA && JP_DATA.covers && JP_DATA.covers["kyoto-nara"]) || "assets/albums/japan-fav/kyoto-nara-18.jpg", defaultNote: "奈良小鹿、金阁寺倒影与御札、夏日绿意和蓝色贩卖机。", photos: (JP_DATA && JP_DATA.chapters && JP_DATA.chapters["kyoto-nara"]) || [] },
+        { id: "fuji", titleEn: "MT. FUJI", titleCn: "富士山 · 河口湖 · 忍野八海", cover: (JP_DATA && JP_DATA.covers && JP_DATA.covers.fuji) || "assets/albums/japan-fav/fuji-24.jpg", defaultNote: "从黄昏山路驶向晴空河口湖富士山与清泉。", photos: (JP_DATA && JP_DATA.chapters && JP_DATA.chapters.fuji) || [] },
+        { id: "kamakura", titleEn: "KAMAKURA", titleCn: "镰仓 · 湘南海岸 · 江之电", cover: (JP_DATA && JP_DATA.covers && JP_DATA.covers.kamakura) || "assets/albums/japan-fav/kamakura-08.jpg", defaultNote: "湘南碧海、绿色江之电与阳光海滨街道视频。", photos: (JP_DATA && JP_DATA.chapters && JP_DATA.chapters.kamakura) || [] },
+        { id: "tokyo", titleEn: "TOKYO & GINZA", titleCn: "东京 · 秋叶原 / 银座 / 彩虹大桥 / 羽田", cover: (JP_DATA && JP_DATA.covers && JP_DATA.covers.tokyo) || "assets/albums/japan-fav/tokyo-29.jpg", defaultNote: "秋叶原街角、银座建筑、东京湾暮色、高架夕阳视频与羽田归途云海。", photos: (JP_DATA && JP_DATA.chapters && JP_DATA.chapters.tokyo) || [] },
+        { id: "food-life", titleEn: "FOOD & DETAILS", titleCn: "美食 · 饮品与旅途碎片", cover: (JP_DATA && JP_DATA.covers && JP_DATA.covers["food-life"]) || "assets/albums/japan-fav/food-life-21.jpg", defaultNote: "吉本芭娜娜《厨房》、拉面定食、烤团子、冰美式与便利店甜品。", photos: (JP_DATA && JP_DATA.chapters && JP_DATA.chapters["food-life"]) || [] },
       ],
     },
     {
@@ -881,7 +998,7 @@
 
   // Persistence Keys
   const PROFILE_KEY = "jr_black_profile_v7";
-  const SHELF_ALBUMS_KEY = "jr_shelf_albums_v12";
+  const SHELF_ALBUMS_KEY = "jr_shelf_albums_v13";
   const SHELF_BOOKS_KEY = "jr_shelf_books_v13";
   const BOOK_NOTES_KEY = "jr_book_notes_v1";
   const BOOK_CUSTOM_TXT_KEY = "jr_book_txt_v1";
@@ -907,7 +1024,8 @@
     "al-spergy":        "#A82424", // Daniel Caesar Son Of Spergy velvet crimson
     "al-flowerboy":     "#C97A00", // Tyler Flower Boy deep sunflower honey
     "al-channelorange": "#E65C00", // Frank Ocean channel ORANGE signature orange
-    "al-swimgood":      "#0E8696", // Frank Ocean Swim Good deep aqua teal
+    "al-nostalgia":     "#D95610", // Frank Ocean nostalgia, ULTRA. burnt BMW E30 orange
+    "al-lonnybreaux":   "#0B8F56", // Frank Ocean The Lonny Breaux Collection signature emerald green
     "al-hmhas":         "#16689E", // Billie Eilish HIT ME HARD AND SOFT ocean abyss blue
     "al-dawnfm":        "#1D64A8", // The Weeknd Dawn FM synth slate-blue
     "al-blonde":        "#1B7A54", // Frank Ocean Blonde deep sage-emerald
@@ -1152,6 +1270,7 @@
   const detailTopCounter = document.getElementById("detailTopCounter");
 
   const albumHeroBanner = document.querySelector(".album-hero-banner");
+  const heroBgVideo = document.getElementById("heroBgVideo");
   const detailKicker = document.getElementById("detailKicker");
   const detailTitleEn = document.getElementById("detailTitleEn");
   const detailTitleCn = document.getElementById("detailTitleCn");
@@ -1173,6 +1292,10 @@
   const albumCoverImg = document.getElementById("albumCoverImg");
   const albumTrackTitle = document.getElementById("albumTrackTitle");
   const albumTrackArtist = document.getElementById("albumTrackArtist");
+  const albumTrackSwitcher = document.getElementById("albumTrackSwitcher");
+  const albumLyricsFloat = document.getElementById("albumLyricsFloat");
+  const albumLyricCurr = document.getElementById("albumLyricCurr");
+  const albumLyricNext = document.getElementById("albumLyricNext");
   const albumPlayBtn = document.getElementById("albumPlayBtn");
   const albumPlayIcon = document.getElementById("albumPlayIcon");
   const albumSeekBar = document.getElementById("albumSeekBar");
@@ -1665,6 +1788,14 @@
     if (customMap[storeKey]) {
       activeLyricLines = parseLrcText(customMap[storeKey]);
       if (!activeLyricLines.length) activeLyricPlain = customMap[storeKey].split(/\r?\n/).map((s) => s.trim()).filter(Boolean);
+      syncLyricToTime(shelfAudio.currentTime || 0);
+      return;
+    }
+
+    // 1.5. Check bundled LRC directly embedded for Frank Ocean mixtape tracks
+    if (window.FRANK_BUNDLED_LRCS && window.FRANK_BUNDLED_LRCS[storeKey]) {
+      activeLyricLines = parseLrcText(window.FRANK_BUNDLED_LRCS[storeKey]);
+      if (!activeLyricLines.length) activeLyricPlain = window.FRANK_BUNDLED_LRCS[storeKey].split(/\r?\n/).map((s) => s.trim()).filter(Boolean);
       syncLyricToTime(shelfAudio.currentTime || 0);
       return;
     }
@@ -4400,11 +4531,200 @@
     );
   }
 
-  function setupAlbumPlayer(album, sub) {
-    const st = (sub && sub.soundtrack) ? sub.soundtrack : album.soundtrack;
+  let albumTrackIndexByAlbum = {};
+  let activeAlbumTrackList = [];
+  let activeAlbumLyrics = { mode: "none", synced: [], plain: [] };
+  let heroColorTimer = 0;
+  let heroSampleCanvas = null;
+  let heroSampleCtx = null;
+  let lastCarouselDir = 1;
+
+  function stopHeroVideoColorSampler() {
+    if (heroColorTimer) {
+      clearInterval(heroColorTimer);
+      heroColorTimer = 0;
+    }
+    if (heroBgVideo && !heroBgVideo.paused) {
+      try { heroBgVideo.pause(); } catch {}
+    }
+  }
+
+  function applyAdaptiveHeroColorsFromVideo() {
+    if (!heroBgVideo || heroBgVideo.hidden || !albumHeroBanner || detailView.hidden) return;
+    if (heroBgVideo.readyState < 2) return;
+    if (!heroSampleCanvas) {
+      heroSampleCanvas = document.createElement("canvas");
+      heroSampleCanvas.width = 24;
+      heroSampleCanvas.height = 14;
+      heroSampleCtx = heroSampleCanvas.getContext("2d", { willReadFrequently: true });
+    }
+    try {
+      heroSampleCtx.drawImage(heroBgVideo, 0, 0, 24, 14);
+      const d = heroSampleCtx.getImageData(0, 0, 14, 14).data; // Sample left 58% behind the hero typography!
+      let sr = 0, sg = 0, sb = 0, cnt = 0;
+      for (let i = 0; i < d.length; i += 4) {
+        sr += d[i]; sg += d[i + 1]; sb += d[i + 2]; cnt++;
+      }
+      if (!cnt) return;
+      const r = sr / cnt, g = sg / cnt, b = sb / cnt;
+      const lum = 0.299 * r + 0.587 * g + 0.114 * b;
+      const warmth = (r - b) / 255; // >0 warm golden sunset, <0 cool cobalt sky
+
+      if (lum > 142) {
+        // Bright sky / sunlit daylight frame -> Deep luminous ink harmonized with the live sky hue!
+        const inkR = Math.round(clamp(12 + (warmth > 0.08 ? 36 : 0), 8, 56));
+        const inkG = Math.round(clamp(18 + (warmth < -0.05 ? 10 : 6), 12, 46));
+        const inkB = Math.round(clamp(32 + (warmth < -0.05 ? 46 : 8), 20, 88));
+        const accColor = warmth > 0.06 ? "#b8471c" : "#1246d6";
+        albumHeroBanner.style.setProperty("--hero-ink", `rgb(${inkR}, ${inkG}, ${inkB})`);
+        albumHeroBanner.style.setProperty("--hero-sub", `rgba(${inkR}, ${inkG}, ${inkB}, 0.80)`);
+        albumHeroBanner.style.setProperty("--hero-meta", `rgba(${inkR}, ${inkG}, ${inkB}, 0.58)`);
+        albumHeroBanner.style.setProperty("--hero-accent", accColor);
+        albumHeroBanner.style.setProperty("--hero-shadow", "0 1px 18px rgba(255, 255, 255, 0.52)");
+        albumHeroBanner.style.setProperty("--hero-veil-a", "rgba(255, 255, 255, 0.36)");
+        albumHeroBanner.style.setProperty("--hero-veil-b", "rgba(255, 255, 255, 0.04)");
+      } else {
+        // Deeper sunset / twilight expressway frame -> Luminous warm cream / sky-tinted white!
+        const creamR = Math.round(clamp(248 + warmth * 20, 236, 255));
+        const creamG = Math.round(clamp(244 + warmth * 8, 232, 252));
+        const creamB = Math.round(clamp(240 - warmth * 24, 214, 255));
+        const accColor = warmth > 0.05 ? "#ffd28a" : "#b8d6ff";
+        albumHeroBanner.style.setProperty("--hero-ink", `rgb(${creamR}, ${creamG}, ${creamB})`);
+        albumHeroBanner.style.setProperty("--hero-sub", `rgba(${creamR}, ${creamG}, ${creamB}, 0.86)`);
+        albumHeroBanner.style.setProperty("--hero-meta", `rgba(${creamR}, ${creamG}, ${creamB}, 0.66)`);
+        albumHeroBanner.style.setProperty("--hero-accent", accColor);
+        albumHeroBanner.style.setProperty("--hero-shadow", "0 2px 24px rgba(8, 12, 24, 0.48)");
+        albumHeroBanner.style.setProperty("--hero-veil-a", "rgba(10, 14, 24, 0.42)");
+        albumHeroBanner.style.setProperty("--hero-veil-b", "rgba(10, 14, 24, 0.10)");
+      }
+    } catch {}
+  }
+
+  function startHeroVideoColorSampler() {
+    stopHeroVideoColorSampler();
+    if (!heroBgVideo || heroBgVideo.hidden) return;
+    heroBgVideo.play().catch(() => {});
+    applyAdaptiveHeroColorsFromVideo();
+    heroColorTimer = setInterval(applyAdaptiveHeroColorsFromVideo, 140);
+  }
+
+  function loadAlbumFloatingLyrics(st) {
+    activeAlbumLyrics = { mode: "none", synced: [], plain: [] };
+    if (!albumLyricsFloat || !albumLyricCurr || !albumLyricNext) return;
+    const raw = (st && st.lyricKey && JP_DATA && JP_DATA.lyrics) ? JP_DATA.lyrics[st.lyricKey] : null;
+    if (!raw || (!raw.synced && !raw.plain)) {
+      albumLyricsFloat.hidden = true;
+      return;
+    }
+    albumLyricsFloat.hidden = false;
+    if (raw.synced) {
+      const parsed = parseLrcText(raw.synced);
+      if (parsed.length) {
+        activeAlbumLyrics = { mode: "synced", synced: parsed, plain: [] };
+        albumLyricCurr.textContent = parsed[0].text;
+        albumLyricNext.textContent = parsed[1] ? parsed[1].text : "";
+        return;
+      }
+    }
+    const plainLines = String(raw.plain || "").split(/\r?\n/).map((s) => s.trim()).filter(Boolean);
+    if (plainLines.length) {
+      activeAlbumLyrics = { mode: "plain", synced: [], plain: plainLines };
+      albumLyricCurr.textContent = plainLines[0];
+      albumLyricNext.textContent = plainLines[1] || "";
+    } else {
+      albumLyricsFloat.hidden = true;
+    }
+  }
+
+  function updateAlbumFloatingLyrics() {
+    if (!albumLyricsFloat || albumLyricsFloat.hidden || !isDisplayedTrackActiveOnPlayer()) return;
+    if (activeAlbumLyrics.mode === "synced" && activeAlbumLyrics.synced.length) {
+      const t = albumAudio.currentTime || 0;
+      const arr = activeAlbumLyrics.synced;
+      let idx = 0;
+      for (let i = 0; i < arr.length; i++) {
+        if (arr[i].t <= t + 0.15) idx = i;
+        else break;
+      }
+      albumLyricCurr.textContent = arr[idx].text;
+      albumLyricNext.textContent = arr[idx + 1] ? arr[idx + 1].text : "";
+    } else if (activeAlbumLyrics.mode === "plain" && activeAlbumLyrics.plain.length) {
+      const dur = Number.isFinite(albumAudio.duration) && albumAudio.duration > 1 ? albumAudio.duration : 220;
+      const frac = clamp((albumAudio.currentTime || 0) / dur, 0, 0.999);
+      const arr = activeAlbumLyrics.plain;
+      const idx = Math.min(arr.length - 1, Math.floor(frac * arr.length));
+      albumLyricCurr.textContent = arr[idx];
+      albumLyricNext.textContent = arr[idx + 1] || "";
+    }
+  }
+
+  function renderAlbumTrackSwitcher(album, list, curIdx) {
+    if (!albumTrackSwitcher) return;
+    if (!Array.isArray(list) || list.length <= 1) {
+      albumTrackSwitcher.hidden = true;
+      albumTrackSwitcher.innerHTML = "";
+      return;
+    }
+    albumTrackSwitcher.hidden = false;
+    albumTrackSwitcher.innerHTML = "";
+
+    const prevBtn = document.createElement("button");
+    prevBtn.type = "button";
+    prevBtn.className = "ats-arrow";
+    prevBtn.textContent = "‹";
+    prevBtn.title = "上一首";
+    prevBtn.addEventListener("click", () => switchAlbumSoundtrack(album, (curIdx - 1 + list.length) % list.length, true));
+
+    const chips = document.createElement("div");
+    chips.className = "ats-chips";
+    list.forEach((tr, i) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "ats-chip" + (i === curIdx ? " is-active" : "");
+      btn.textContent = tr.shortLabel || `0${i + 1}`;
+      btn.title = `${tr.title} — ${tr.artist}`;
+      btn.addEventListener("click", () => switchAlbumSoundtrack(album, i, true));
+      chips.appendChild(btn);
+    });
+
+    const nextBtn = document.createElement("button");
+    nextBtn.type = "button";
+    nextBtn.className = "ats-arrow";
+    nextBtn.textContent = "›";
+    nextBtn.title = "下一首";
+    nextBtn.addEventListener("click", () => switchAlbumSoundtrack(album, (curIdx + 1) % list.length, true));
+
+    albumTrackSwitcher.appendChild(prevBtn);
+    albumTrackSwitcher.appendChild(chips);
+    albumTrackSwitcher.appendChild(nextBtn);
+  }
+
+  function switchAlbumSoundtrack(album, nextIdx, autoPlay = false) {
+    if (!album || !Array.isArray(album.soundtracks) || !album.soundtracks.length) return;
+    albumTrackIndexByAlbum[album.id] = ((nextIdx % album.soundtracks.length) + album.soundtracks.length) % album.soundtracks.length;
+    const sub = album.subAlbums && activeSubAlbumId && activeSubAlbumId !== "all"
+      ? album.subAlbums.find((s) => s.id === activeSubAlbumId)
+      : null;
+    setupAlbumPlayer(album, sub, true);
+    if (autoPlay) playAlbumTrack();
+  }
+
+  function setupAlbumPlayer(album, sub, forceSwitch = false) {
+    const hasMulti = !(sub && sub.soundtrack) && Array.isArray(album.soundtracks) && album.soundtracks.length > 0;
+    activeAlbumTrackList = hasMulti ? album.soundtracks : [];
+    const trIdx = hasMulti ? (albumTrackIndexByAlbum[album.id] || 0) : 0;
+    const st = (sub && sub.soundtrack)
+      ? sub.soundtrack
+      : (hasMulti ? album.soundtracks[trIdx] : album.soundtrack);
+
     displayedAlbumSoundtrack = st;
     albumTrackTitle.textContent = st.title;
     albumTrackArtist.textContent = st.artist;
+    if (albumPlayerCard) {
+      albumPlayerCard.style.setProperty("--album-lyric-accent", st.accent || "#1E5BFF");
+    }
+    renderAlbumTrackSwitcher(album, activeAlbumTrackList, trIdx);
+    loadAlbumFloatingLyrics(st);
 
     if (st.coverType === "video") {
       albumCoverImg.hidden = true;
@@ -4418,8 +4738,8 @@
       albumCoverImg.src = st.coverSrc || album.cover;
     }
 
-    // Do NOT interrupt another album's soundtrack if it is still playing across views!
-    if (!albumAudio.paused && activeAlbumAudioMeta && activeAlbumAudioMeta.src !== st.src) {
+    // Do NOT interrupt another album's soundtrack unless the user explicitly switched tracks!
+    if (!forceSwitch && !albumAudio.paused && activeAlbumAudioMeta && activeAlbumAudioMeta.src !== st.src) {
       albumSeekBar.value = 0;
       albumCurrentTime.textContent = "00:00";
       const estDur = st.endSec > st.startSec ? st.endSec - st.startSec : 0;
@@ -4432,7 +4752,7 @@
     if (albumAudio.getAttribute("src") !== st.src) {
       albumAudio.src = st.src;
       albumAudio.load();
-      activeAlbumAudioMeta = { src: st.src, title: st.title, artist: st.artist, start: st.startSec || 0, end: st.endSec || 0 };
+      activeAlbumAudioMeta = { src: st.src, title: st.title, artist: st.artist, start: st.startSec || 0, end: st.endSec || 0, albumId: album.id };
       albumSeekBar.value = 0;
       albumCurrentTime.textContent = "00:00";
       const dur = currentTrackBounds.end > currentTrackBounds.start ? currentTrackBounds.end - currentTrackBounds.start : 0;
@@ -4441,6 +4761,7 @@
       const start = currentTrackBounds.start || 0;
       const end = currentTrackBounds.end > 0 ? currentTrackBounds.end : albumAudio.duration;
       albumDurationTime.textContent = formatTime(Math.max(0, end - start));
+      updateAlbumFloatingLyrics();
     }
     syncAlbumPlayerUI();
   }
@@ -4523,9 +4844,19 @@
     const elapsed = Math.max(0, albumAudio.currentTime - start);
     albumCurrentTime.textContent = formatTime(elapsed);
     albumSeekBar.value = String(Math.min(100, (elapsed / total) * 100));
+    updateAlbumFloatingLyrics();
   });
 
   albumAudio.addEventListener("ended", () => {
+    // Auto-advance to next track if current album has a multi-track playlist (e.g. Japan 3-album playlist!)
+    const curAlbum = ALBUMS[activeAlbumIdx];
+    if (curAlbum && Array.isArray(curAlbum.soundtracks) && curAlbum.soundtracks.length > 1 && isDisplayedTrackActiveOnPlayer()) {
+      const curIdx = albumTrackIndexByAlbum[curAlbum.id] || 0;
+      if (curIdx < curAlbum.soundtracks.length - 1) {
+        switchAlbumSoundtrack(curAlbum, curIdx + 1, true);
+        return;
+      }
+    }
     albumSeekBar.value = "0";
     albumCurrentTime.textContent = "00:00";
     activeAlbumAudioMeta = null;
@@ -4573,6 +4904,7 @@
 
   function closeAlbumDetail() {
     // Keep any currently playing album soundtrack playing smoothly across views until it finishes!
+    stopHeroVideoColorSampler();
     closePopDrawers();
     detailView.hidden = true;
     homeView.hidden = false;
@@ -4643,18 +4975,33 @@
     detailTime.textContent = album.time;
     detailArchiveMeta.textContent = album.subAlbums ? `${total} PHOTOS · ${album.subAlbums.length} CHAPTERS` : `${total} PHOTOS`;
 
-    if (album.headerArt) {
-      heroArtCol.hidden = false;
-      heroArtImg.src = album.headerArt;
-      heroArtImg.alt = `${album.titleEn} 主题插画`;
-      const meta = album.artMeta || {};
-      if (heroArtFig) heroArtFig.textContent = meta.fig || `FIG. ${String(activeAlbumIdx + 1).padStart(2, "0")} · ${album.location}`;
-      if (heroArtMetaLeft) heroArtMetaLeft.textContent = meta.sub || "VECTOR BLUEPRINT · ARCHIVE";
-      if (typeof syncHeroArtCodeWave === "function") syncHeroArtCodeWave(album);
+    if (album.heroVideo && heroBgVideo) {
+      albumHeroBanner.classList.add("has-hero-video");
       albumHeroBanner.classList.remove("no-art");
-    } else {
       heroArtCol.hidden = true;
-      albumHeroBanner.classList.add("no-art");
+      heroBgVideo.hidden = false;
+      if (heroBgVideo.getAttribute("src") !== album.heroVideo) {
+        heroBgVideo.src = album.heroVideo;
+        heroBgVideo.load();
+      }
+      startHeroVideoColorSampler();
+    } else {
+      stopHeroVideoColorSampler();
+      albumHeroBanner.classList.remove("has-hero-video");
+      if (heroBgVideo) heroBgVideo.hidden = true;
+      if (album.headerArt) {
+        heroArtCol.hidden = false;
+        heroArtImg.src = album.headerArt;
+        heroArtImg.alt = `${album.titleEn} 主题插画`;
+        const meta = album.artMeta || {};
+        if (heroArtFig) heroArtFig.textContent = meta.fig || `FIG. ${String(activeAlbumIdx + 1).padStart(2, "0")} · ${album.location}`;
+        if (heroArtMetaLeft) heroArtMetaLeft.textContent = meta.sub || "VECTOR BLUEPRINT · ARCHIVE";
+        if (typeof syncHeroArtCodeWave === "function") syncHeroArtCodeWave(album);
+        albumHeroBanner.classList.remove("no-art");
+      } else {
+        heroArtCol.hidden = true;
+        albumHeroBanner.classList.add("no-art");
+      }
     }
 
     if (album.subAlbums && album.subAlbums.length) {
@@ -4712,6 +5059,7 @@
       return;
     }
     if (nextIdx < 0) return;
+    lastCarouselDir = delta >= 0 ? 1 : -1;
     activeCarouselIdx = nextIdx;
     renderZeroCropPhotobook();
     syncNextChapterCueHighlight();
@@ -4731,7 +5079,7 @@
       gate.className = "pb-chapter-gate";
       gate.innerHTML = `
         <div class="pb-gate-icon" aria-hidden="true">◎</div>
-        <h3 class="pb-gate-title">点击上方任意小相册，展开左右切图浏览</h3>
+        <h3 class="pb-gate-title">点击上方任意小相册，展开悬浮画册浏览</h3>
         <p class="pb-gate-sub">${escapeHtml(album.titleEn)} · ${album.subAlbums.length} CHAPTERS · SELECT A ROLL TO BEGIN</p>
         <div class="pb-gate-pills"></div>
       `;
@@ -4757,6 +5105,8 @@
 
     const idx = clamp(activeCarouselIdx, 0, currentPhotosFlat.length - 1);
     const src = currentPhotosFlat[idx];
+    const prevSrc = idx > 0 ? currentPhotosFlat[idx - 1] : null;
+    const nextSrc = idx < currentPhotosFlat.length - 1 ? currentPhotosFlat[idx + 1] : null;
     const isVideo = /\.mp4$/i.test(src);
     const notesStore = loadStore(PHOTO_NOTES_KEY);
     const savedNote = notesStore[src] || "";
@@ -4766,10 +5116,20 @@
     const wrap = document.createElement("div");
     wrap.className = "pb-carousel";
 
-    const posterAttr = isVideo ? `poster="${src.replace(/\.mp4$/i, ".jpg")}"` : "";
-    const mediaHtml = isVideo
-      ? `<video src="${src}" ${posterAttr} controls playsinline preload="metadata"></video><span class="video-badge-pill">LIVE VIDEO</span>`
-      : `<img src="${src}" alt="${escapeHtml(sub ? sub.titleCn : album.titleCn)}" />`;
+    const buildCardInner = (pSrc, isGhost) => {
+      if (/\.mp4$/i.test(pSrc)) {
+        if (isGhost) return `<div class="pb-ghost-video">▶ CLIP</div>`;
+        return `<video src="${pSrc}" controls playsinline preload="metadata"></video><span class="video-badge-pill">LIVE VIDEO</span>`;
+      }
+      return `<img src="${pSrc}" alt="${escapeHtml(sub ? sub.titleCn : album.titleCn)}" draggable="false" />`;
+    };
+
+    const prevCardHtml = prevSrc
+      ? `<div class="pb-float-card pb-float-card--prev" id="pbGhostPrev" title="上一张">${buildCardInner(prevSrc, true)}</div>`
+      : "";
+    const nextCardHtml = nextSrc
+      ? `<div class="pb-float-card pb-float-card--next" id="pbGhostNext" title="下一张">${buildCardInner(nextSrc, true)}</div>`
+      : "";
 
     wrap.innerHTML = `
       <div class="pb-carousel-head">
@@ -4782,7 +5142,13 @@
 
       <div class="pb-stage" id="pbStage">
         <button type="button" class="pb-nav-arrow pb-nav-arrow--prev" id="pbPrevBtn" aria-label="上一张" ${idx <= 0 ? "disabled" : ""}>‹</button>
-        <div class="pb-media-frame">${mediaHtml}</div>
+        <div class="pb-float-deck" id="pbFloatDeck">
+          ${prevCardHtml}
+          <div class="pb-float-card pb-float-card--active" id="pbActiveCard" style="--enter-from:${lastCarouselDir > 0 ? "52px" : "-52px"}">
+            ${buildCardInner(src, false)}
+          </div>
+          ${nextCardHtml}
+        </div>
         <button type="button" class="pb-nav-arrow pb-nav-arrow--next" id="pbNextBtn" aria-label="${isLastPhoto && nextInfo ? "进入下一章" : "下一张"}" ${isLastPhoto && !nextInfo ? "disabled" : ""}>›</button>
         <button type="button" class="photo-note-trigger">${savedNote ? "编辑备注" : "+ 添加备注"}</button>
       </div>
@@ -4810,6 +5176,9 @@
     `;
 
     const stage = wrap.querySelector("#pbStage");
+    const activeCard = wrap.querySelector("#pbActiveCard");
+    const ghostPrev = wrap.querySelector("#pbGhostPrev");
+    const ghostNext = wrap.querySelector("#pbGhostNext");
     const prevBtn = wrap.querySelector("#pbPrevBtn");
     const nextBtn = wrap.querySelector("#pbNextBtn");
     const cueGoBtn = wrap.querySelector("#pbCueGoBtn");
@@ -4822,37 +5191,75 @@
 
     prevBtn.addEventListener("click", (e) => { e.stopPropagation(); stepAlbumCarousel(-1); });
     nextBtn.addEventListener("click", (e) => { e.stopPropagation(); stepAlbumCarousel(1); });
+    if (ghostPrev) ghostPrev.addEventListener("click", (e) => { e.stopPropagation(); stepAlbumCarousel(-1); });
+    if (ghostNext) ghostNext.addEventListener("click", (e) => { e.stopPropagation(); stepAlbumCarousel(1); });
     if (cueGoBtn && nextInfo) {
       cueGoBtn.addEventListener("click", () => stepAlbumCarousel(1));
     }
 
-    // Touch / pointer horizontal swipe support on the stage
-    let swipeX = null;
+    // Airy floating 3D micro-tilt on hover + real-time follow drag-to-glide!
+    let dragStartX = null;
+    let dragMoved = 0;
+    stage.addEventListener("pointermove", (e) => {
+      if (dragStartX !== null) {
+        const dx = e.clientX - dragStartX;
+        dragMoved = Math.abs(dx);
+        stage.style.setProperty("--drag-x", `${clamp(dx, -160, 160).toFixed(1)}px`);
+        return;
+      }
+      if (!activeCard || isVideo) return;
+      const rect = stage.getBoundingClientRect();
+      const nx = clamp((e.clientX - rect.left) / rect.width, 0, 1) - 0.5;
+      const ny = clamp((e.clientY - rect.top) / rect.height, 0, 1) - 0.5;
+      activeCard.style.setProperty("--tilt-y", `${(nx * 6.5).toFixed(2)}deg`);
+      activeCard.style.setProperty("--tilt-x", `${(-ny * 5.0).toFixed(2)}deg`);
+    });
+    stage.addEventListener("pointerleave", () => {
+      if (activeCard) {
+        activeCard.style.setProperty("--tilt-x", "0deg");
+        activeCard.style.setProperty("--tilt-y", "0deg");
+      }
+      if (dragStartX !== null) {
+        dragStartX = null;
+        stage.classList.remove("is-dragging");
+        stage.style.setProperty("--drag-x", "0px");
+      }
+    });
     stage.addEventListener("pointerdown", (e) => {
       if (e.target.closest("button, video")) return;
-      swipeX = e.clientX;
+      dragStartX = e.clientX;
+      dragMoved = 0;
+      stage.classList.add("is-dragging");
     });
     stage.addEventListener("pointerup", (e) => {
-      if (swipeX === null) return;
-      const dx = e.clientX - swipeX;
-      swipeX = null;
-      if (Math.abs(dx) > 42) {
+      if (dragStartX === null) return;
+      const dx = e.clientX - dragStartX;
+      dragStartX = null;
+      stage.classList.remove("is-dragging");
+      stage.style.setProperty("--drag-x", "0px");
+      if (Math.abs(dx) > 48) {
         stepAlbumCarousel(dx < 0 ? 1 : -1);
       }
     });
 
     if (isVideo) {
-      const vidEl = wrap.querySelector("video");
-      vidEl.addEventListener("play", () => {
-        if (!bgmAudio.paused) bgmAudio.pause();
-        if (!shelfAudio.paused) pauseShelfTrack(false);
-        if (!albumAudio.paused) pauseAlbumTrack(false);
-      });
-      vidEl.addEventListener("pause", () => resumeTimelessIfAllowed());
-      vidEl.addEventListener("ended", () => resumeTimelessIfAllowed());
+      const vidEl = activeCard.querySelector("video");
+      if (vidEl) {
+        vidEl.addEventListener("play", () => {
+          if (!bgmAudio.paused) bgmAudio.pause();
+          if (!shelfAudio.paused) pauseShelfTrack(false);
+          if (!albumAudio.paused) pauseAlbumTrack(false);
+        });
+        vidEl.addEventListener("pause", () => resumeTimelessIfAllowed());
+        vidEl.addEventListener("ended", () => resumeTimelessIfAllowed());
+      }
     } else {
-      const imgEl = wrap.querySelector(".pb-media-frame img");
-      if (imgEl) imgEl.addEventListener("click", () => openPhotoLightbox(idx));
+      const imgEl = activeCard.querySelector("img");
+      if (imgEl) {
+        imgEl.addEventListener("click", () => {
+          if (dragMoved < 8) openPhotoLightbox(idx);
+        });
+      }
     }
 
     const openEditor = (e) => {
