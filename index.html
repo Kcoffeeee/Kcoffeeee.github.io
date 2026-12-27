@@ -157,57 +157,41 @@
 
       <!-- PART 3 (FAR RIGHT): 360° 3D CANON PRIMA MINI + MOUSE-REACTIVE CODE WAVE -> 3D BLOOMING LILY -->
       <section class="col-collage col-camera" id="collageSection" aria-label="Canon Prima Mini 3D 胶片相机入口">
-        <div class="ascii-camera-card" id="asciiCameraTrigger" role="button" tabindex="0" aria-label="拖拽360度旋转胶片相机，点击进入3D绽放百合花相册">
+        <div class="ascii-camera-card" id="asciiCameraTrigger">
           <div class="cam-hud-top">
-            <span class="cam-hud-tag">[01] CANON_PRIMA_MINI · 3D</span>
-            <div class="cam-hud-right">
-              <button type="button" class="cam-fx-toggle" id="camFxToggleBtn" title="切换代码波动强度">CODE WAVE · ON</button>
-              <span class="cam-hud-tag cam-hud-tag--live">● 360° ORBIT</span>
-            </div>
+            <span><b>04</b> &nbsp; CANON PRIMA MINI</span>
+            <button type="button" class="cam-fx-toggle" id="camFxToggleBtn" aria-pressed="false">CODE WAVE · OFF</button>
           </div>
-
-          <div class="ascii-canvas-wrap" id="asciiCanvasWrap">
-            <!-- Real-Time GPU WebGL 360° 3D Modeled Canon Prima Mini -->
+          <div class="ascii-canvas-wrap" id="asciiCanvasWrap" role="button" tabindex="0" aria-label="拖动或用方向键旋转相机，点击或按回车进入百合花相册">
             <canvas id="camera3dCanvas" width="760" height="600" aria-hidden="true"></canvas>
-            <!-- Dynamic Mouse-Reactive Kinetic Code Wave Layer Synchronized to 3D Camera -->
-            <canvas id="asciiCameraCanvas" width="760" height="600" aria-hidden="true"></canvas>
-            <!-- Crisp Architectural Callout Annotations -->
-            <span class="cam-callout cam-callout--tl"><span>[01] DRAG 360° TO ORBIT</span></span>
-            <span class="cam-callout cam-callout--tr"><span>[02] AIAF FLASH</span></span>
-            <span class="cam-callout cam-callout--bl"><span>[03] 35MM FILM ROLL</span></span>
-            <span class="cam-callout cam-callout--br"><span>[04] LENS 32mm f/3.5</span></span>
-            <!-- Iconic Pulsing Cobalt-Blue Shutter Dot Dynamically Tracked to the 3D Lens -->
-            <span class="cam-blue-lens-dot" id="camBlueLensDot" aria-hidden="true"></span>
+            <span class="cam-callout cam-callout--tl">[01] &nbsp; DRAG 360°</span>
+            <span class="cam-callout cam-callout--tr">[02] &nbsp; AiAF</span>
+            <span class="cam-callout cam-callout--bl">[03] &nbsp; 35MM FILM</span>
+            <span class="cam-callout cam-callout--br">[04] &nbsp; 32mm ƒ/3.5</span>
           </div>
-
           <div class="cam-hud-bottom">
-            <div class="cam-rolls-preview">
-              <span>01 JAPAN</span>
-              <span>02 KOREA</span>
-              <span>03 JEJU</span>
-              <span>04 FILM 35MM</span>
-            </div>
+            <span>JAPAN &nbsp; KOREA &nbsp; JEJU &nbsp; FILM</span>
             <button type="button" class="cam-enter-pill" id="camEnterLilyBtn">CLICK TO BLOOM ↗</button>
           </div>
-        </div>
-
-        <div class="collage-hover-bar">
-          <span class="hover-bar-index">ARCHIVE 04</span>
-          <span class="hover-bar-title">DRAG CAMERA 360° · CLICK TO BLOOM 3D LILY</span>
-          <span class="hover-bar-hint">JAPAN · KOREA · JEJU · FILM →</span>
         </div>
       </section>
     </main>
   </div>
 
-  <!-- ======================================================================
-       TRANSITION PORTAL: LOCKED-60FPS SHUTTER FLASH + COBALT-BLUE IRIS RING
-       ====================================================================== -->
+  <!-- Photographic iris and floating lens scale -->
   <div class="iris-portal" id="irisPortal" aria-hidden="true">
     <div class="iris-flash" id="irisFlash"></div>
     <div class="iris-ring-wrap" id="irisRingWrap">
-      <div class="iris-ring-halo"></div>
-      <div class="iris-ring-core"></div>
+      <svg viewBox="0 0 400 400" fill="none">
+        <defs><path id="lensType" d="M200 32a168 168 0 1 1-.01 0"/></defs>
+        <g stroke="currentColor">
+          <circle cx="200" cy="200" r="151" stroke-width=".6"/>
+          <circle cx="200" cy="200" r="189" stroke-width=".5"/>
+          <circle cx="200" cy="200" r="182" stroke-width="6" stroke-dasharray=".7 5.653"/>
+          <circle cx="200" cy="200" r="191" stroke-width="16" stroke-dasharray="1.2 48.805"/>
+        </g>
+        <text fill="currentColor" font-family="monospace" font-size="7.5" letter-spacing="2.5"><textPath href="#lensType" textLength="1055">CANON PRIMA MINI　 •　 32mm  1:3.5　 /　 35MM　 •　 PHOTO ARCHIVE　 /　 01 JAPAN　 •　 02 KOREA　 •　 03 JEJU　 •　 04 FILM　 /　</textPath></text>
+      </svg>
     </div>
   </div>
 
@@ -230,9 +214,7 @@
     </header>
 
     <!-- Monumental Translucent Background Typography (Echoing Reference Video) -->
-    <div class="flower-bg-word" aria-hidden="true">BLOOM ARCHIVE</div>
-
-    <!-- 60FPS Hardware-Accelerated 3D Sculptural Lily Canvas Stage -->
+    <div class="flower-bg-word" aria-hidden="true">Selected</div>
     <div class="flower-stage" id="flowerStage">
       <canvas id="lilyCanvas" aria-label="3D 绽放百合花相册画布"></canvas>
     </div>
@@ -810,6 +792,7 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
+  <script src="assets/sculptures/meshes.js"></script>
   <script src="assets/flower-thumbs/lily-atlas.js"></script>
   <script src="assets/books/books-data.js"></script>
   <script src="app.js"></script>

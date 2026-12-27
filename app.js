@@ -951,10 +951,7 @@
   const wrDrawerScrim = document.getElementById("wrDrawerScrim");
 
   // 360° 3D Canon Prima Mini Camera, Dynamic Code Wave, Iris Transition & WebGL 3D Sculptural Lily DOM
-  const asciiCameraTrigger = document.getElementById("asciiCameraTrigger");
   const camera3dCanvas = document.getElementById("camera3dCanvas");
-  const asciiCameraCanvas = document.getElementById("asciiCameraCanvas");
-  const camBlueLensDot = document.getElementById("camBlueLensDot");
   const camFxToggleBtn = document.getElementById("camFxToggleBtn");
   const camEnterLilyBtn = document.getElementById("camEnterLilyBtn");
   const irisPortal = document.getElementById("irisPortal");
@@ -1233,6 +1230,7 @@
 
   // Smooth 3D Wheel Animation Loop
   function animateWheel() {
+    if (homeView.hidden || lilyOpenState) { requestAnimationFrame(animateWheel); return; }
     if (!homeView.hidden && !wheelDragging && !wheelHovering) {
       targetRotY -= 0.13;
     }
@@ -2341,885 +2339,6 @@
   }
 
   // ------------------------------------------------------------------------
-  // 7A. TRUE 360° ORBITABLE WEBGL 3D CANON PRIMA MINI + MOUSE-REACTIVE CODE WAVE
-  // ------------------------------------------------------------------------
-  let camScrambleBoost = 0;
-  let camCodeMode = 0; // 0 = Full Kinetic Code Wave, 1 = Subtle Rim Wave, 2 = Pure 3D Studio Model
-  let camYaw = -0.34;
-  let camPitch = 0.22;
-  let camVelYaw = 0;
-  let camVelPitch = 0;
-  let camDragging = false;
-  let camDragMoved = 0;
-  let camDragStartX = 0;
-  let camDragStartY = 0;
-  let camHovering = false;
-  let camCursorPx = { x: -999, y: -999, vx: 0, vy: 0 };
-  const camRipples = [];
-
-  // Procedural High-Res Front & Back Camera Textures (Zero CORS, 100% Crisp 3D Detail!)
-  function createCanonFrontTexture() {
-    const c = document.createElement("canvas");
-    c.width = 1024; c.height = 512;
-    const ctx = c.getContext("2d");
-    // Glossy obsidian body base with subtle brushed clearcoat sheen
-    const bg = ctx.createLinearGradient(0, 0, 1024, 512);
-    bg.addColorStop(0, "#1c2029");
-    bg.addColorStop(0.32, "#11141c");
-    bg.addColorStop(0.7, "#161a24");
-    bg.addColorStop(1, "#0d1017");
-    ctx.fillStyle = bg;
-    ctx.fillRect(0, 0, 1024, 512);
-
-    // Recessed glossy upper visor band (viewfinder + flash zone)
-    const band = ctx.createLinearGradient(0, 36, 0, 165);
-    band.addColorStop(0, "#0b0d12");
-    band.addColorStop(1, "#1a1f2b");
-    ctx.fillStyle = band;
-    ctx.fillRect(280, 36, 670, 128);
-    ctx.strokeStyle = "rgba(255,255,255,0.14)";
-    ctx.lineWidth = 3;
-    ctx.strokeRect(280, 36, 670, 128);
-
-    // Subtle curved grip highlight contour on left side
-    const grip = ctx.createRadialGradient(220, 290, 20, 220, 290, 220);
-    grip.addColorStop(0, "rgba(255,255,255,0.09)");
-    grip.addColorStop(0.65, "rgba(255,255,255,0.02)");
-    grip.addColorStop(1, "rgba(0,0,0,0)");
-    ctx.fillStyle = grip;
-    ctx.fillRect(40, 120, 360, 350);
-
-    // Classic Canon Wordmark (top-left front)
-    ctx.save();
-    ctx.fillStyle = "#E5EAF2";
-    ctx.font = "700 56px Georgia, 'Times New Roman', serif";
-    ctx.letterSpacing = "2px";
-    ctx.fillText("Canon", 96, 152);
-    ctx.restore();
-
-    // PRIMA MINI Typography (top-right below flash)
-    ctx.fillStyle = "#D4DBE6";
-    ctx.font = "500 32px 'Space Grotesk', Inter, sans-serif";
-    ctx.fillText("PRIMA", 726, 220);
-    ctx.font = "400 42px 'Space Grotesk', Inter, sans-serif";
-    ctx.fillText("MINI", 760, 266);
-
-    // Lower glossy horizontal trim strip + RED EYE REDUCTION + crimson AiAF
-    ctx.fillStyle = "rgba(255,255,255,0.07)";
-    ctx.fillRect(500, 386, 460, 52);
-    ctx.fillStyle = "rgba(255,255,255,0.18)";
-    ctx.fillRect(500, 384, 460, 2);
-
-    ctx.fillStyle = "#C2CAD8";
-    ctx.font = "500 20px 'Space Grotesk', Inter, sans-serif";
-    ctx.fillText("RED EYE REDUCTION", 554, 420);
-
-    ctx.fillStyle = "#E53935";
-    ctx.font = "700 22px 'Space Grotesk', Inter, sans-serif";
-    ctx.fillText("AiAF", 804, 420);
-
-    // Subtle lens bezel shadow ring where 3D lens mounts
-    const lr = ctx.createRadialGradient(544, 272, 95, 544, 272, 168);
-    lr.addColorStop(0, "rgba(0,0,0,0.92)");
-    lr.addColorStop(0.78, "rgba(0,0,0,0.45)");
-    lr.addColorStop(1, "rgba(0,0,0,0)");
-    ctx.fillStyle = lr;
-    ctx.beginPath();
-    ctx.arc(544, 272, 168, 0, Math.PI * 2);
-    ctx.fill();
-
-    return c;
-  }
-
-  function createCanonBackTexture() {
-    const c = document.createElement("canvas");
-    c.width = 1024; c.height = 512;
-    const ctx = c.getContext("2d");
-    // Matte-black camera rear body
-    const bg = ctx.createLinearGradient(0, 0, 1024, 512);
-    bg.addColorStop(0, "#151820");
-    bg.addColorStop(0.5, "#101319");
-    bg.addColorStop(1, "#181c26");
-    ctx.fillStyle = bg;
-    ctx.fillRect(0, 0, 1024, 512);
-
-    // Film door hinge seam
-    ctx.strokeStyle = "rgba(255,255,255,0.16)";
-    ctx.lineWidth = 3;
-    ctx.strokeRect(110, 88, 790, 368);
-
-    // Textured ergonomic thumb-grip ribs on right side
-    ctx.fillStyle = "rgba(255,255,255,0.06)";
-    for (let i = 0; i < 6; i++) {
-      ctx.fillRect(790, 140 + i * 26, 84, 10);
-    }
-
-    // Rear Viewfinder Eyepiece (top-center)
-    ctx.fillStyle = "#080a0f";
-    ctx.fillRect(434, 46, 152, 94);
-    ctx.strokeStyle = "rgba(180,196,220,0.34)";
-    ctx.lineWidth = 4;
-    ctx.strokeRect(434, 46, 152, 94);
-    const vfGrad = ctx.createLinearGradient(452, 62, 568, 122);
-    vfGrad.addColorStop(0, "#1E5BFF");
-    vfGrad.addColorStop(0.5, "#0d1a38");
-    vfGrad.addColorStop(1, "#182b52");
-    ctx.fillStyle = vfGrad;
-    ctx.fillRect(452, 62, 116, 62);
-
-    // Green & Amber Focus Indicator LEDs next to eyepiece
-    ctx.fillStyle = "#22C55E";
-    ctx.beginPath(); ctx.arc(614, 78, 8, 0, Math.PI * 2); ctx.fill();
-    ctx.fillStyle = "#F59E0B";
-    ctx.beginPath(); ctx.arc(614, 108, 8, 0, Math.PI * 2); ctx.fill();
-
-    // 35mm Film Canister Check Window (shows Fuji C200 roll peeking inside!)
-    ctx.fillStyle = "#090b10";
-    ctx.fillRect(216, 174, 150, 210);
-    ctx.strokeStyle = "rgba(255,255,255,0.28)";
-    ctx.lineWidth = 4;
-    ctx.strokeRect(216, 174, 150, 210);
-    // Film cartridge inside window
-    const filmGrad = ctx.createLinearGradient(230, 186, 352, 186);
-    filmGrad.addColorStop(0, "#0E6B47");
-    filmGrad.addColorStop(0.45, "#199665");
-    filmGrad.addColorStop(1, "#0A4A31");
-    ctx.fillStyle = filmGrad;
-    ctx.fillRect(230, 188, 122, 182);
-    ctx.fillStyle = "#F5D042";
-    ctx.fillRect(230, 294, 122, 42);
-    ctx.fillStyle = "#FFFFFF";
-    ctx.font = "700 22px 'Space Grotesk', sans-serif";
-    ctx.fillText("FUJI", 262, 238);
-    ctx.font = "700 28px 'Space Grotesk', sans-serif";
-    ctx.fillText("200", 262, 274);
-    ctx.fillStyle = "#0F172A";
-    ctx.font = "700 17px ui-monospace, monospace";
-    ctx.fillText("36 EXP", 254, 321);
-    // Glass diagonal sheen over window
-    ctx.fillStyle = "rgba(255,255,255,0.14)";
-    ctx.beginPath();
-    ctx.moveTo(216, 174); ctx.lineTo(316, 174); ctx.lineTo(216, 290);
-    ctx.closePath(); ctx.fill();
-
-    // Rear Canon serial engraving
-    ctx.fillStyle = "rgba(210,220,235,0.52)";
-    ctx.font = "500 18px ui-monospace, monospace";
-    ctx.fillText("QUARTZ DATE · 35MM FILM BACK · MADE IN JAPAN", 412, 342);
-    ctx.fillStyle = "rgba(210,220,235,0.34)";
-    ctx.font = "400 16px ui-monospace, monospace";
-    ctx.fillText("CANON INC. · ARCHIVE EDITION NO. 0026", 412, 376);
-
-    return c;
-  }
-
-  function createCanonTopTexture() {
-    const c = document.createElement("canvas");
-    c.width = 1024; c.height = 320;
-    const ctx = c.getContext("2d");
-    const bg = ctx.createLinearGradient(0, 0, 1024, 320);
-    bg.addColorStop(0, "#1c212b");
-    bg.addColorStop(0.5, "#12151d");
-    bg.addColorStop(1, "#191e28");
-    ctx.fillStyle = bg;
-    ctx.fillRect(0, 0, 1024, 320);
-
-    // Classic green LCD Frame Counter Screen
-    ctx.fillStyle = "#0a0c10";
-    ctx.fillRect(360, 74, 240, 148);
-    ctx.fillStyle = "#8EA68B";
-    ctx.fillRect(376, 88, 208, 120);
-    ctx.fillStyle = "#162116";
-    ctx.font = "700 68px ui-monospace, monospace";
-    ctx.fillText("24", 464, 172);
-    ctx.font = "700 18px ui-monospace, monospace";
-    ctx.fillText("AUTO", 392, 122);
-    ctx.fillText("⚡", 396, 184);
-
-    // Mode micro-labels
-    ctx.fillStyle = "rgba(220,228,240,0.68)";
-    ctx.font = "600 18px 'Space Grotesk', sans-serif";
-    ctx.fillText("MODE", 648, 134);
-    ctx.fillText("SELF", 648, 198);
-    ctx.fillText("SHUTTER", 168, 250);
-
-    return c;
-  }
-
-  function initAsciiFilmCamera() {
-    if (!camera3dCanvas || !asciiCameraCanvas) return;
-
-    // 1. Setup WebGL 3D Canon Prima Mini Renderer
-    const gl = camera3dCanvas.getContext("webgl", { alpha: true, antialias: true, premultipliedAlpha: true, preserveDrawingBuffer: true });
-    const asciiCtx = asciiCameraCanvas.getContext("2d");
-
-    // Offscreen tiny luminance/silhouette sampler (100% same-origin untainted!)
-    const COLS = 68;
-    const ROWS = 52;
-    const tinyCanvas = document.createElement("canvas");
-    tinyCanvas.width = COLS;
-    tinyCanvas.height = ROWS;
-    const tinyCtx = tinyCanvas.getContext("2d", { willReadFrequently: true });
-
-    let camGL = null;
-    if (gl) {
-      const vsSrc = `
-        attribute vec3 aPos;
-        attribute vec3 aNorm;
-        attribute vec2 aUv;
-        attribute vec4 aCol;
-        attribute float aMat;
-        uniform mat4 uMVP;
-        uniform mat4 uModel;
-        varying vec3 vNorm;
-        varying vec3 vWorldPos;
-        varying vec2 vUv;
-        varying vec4 vCol;
-        varying float vMat;
-        void main() {
-          vec4 wp = uModel * vec4(aPos, 1.0);
-          vWorldPos = wp.xyz;
-          vNorm = normalize(mat3(uModel) * aNorm);
-          vUv = aUv;
-          vCol = aCol;
-          vMat = aMat;
-          gl_Position = uMVP * vec4(aPos, 1.0);
-        }
-      `;
-      const fsSrc = `
-        precision highp float;
-        varying vec3 vNorm;
-        varying vec3 vWorldPos;
-        varying vec2 vUv;
-        varying vec4 vCol;
-        varying float vMat;
-        uniform sampler2D uFrontTex;
-        uniform sampler2D uBackTex;
-        uniform sampler2D uTopTex;
-        uniform float uTime;
-        void main() {
-          vec3 N = normalize(vNorm);
-          vec3 V = normalize(vec3(0.0, 0.15, 5.4) - vWorldPos);
-
-          // 3-Point Photography Studio Lighting (crisp on white gallery bg!)
-          vec3 L1 = normalize(vec3(-0.55, 0.85, 0.92));
-          vec3 L2 = normalize(vec3(0.82, 0.30, 0.55));
-          vec3 L3 = normalize(vec3(0.0, -0.70, -0.85));
-
-          float d1 = max(dot(N, L1), 0.0);
-          float d2 = max(dot(N, L2), 0.0);
-          float d3 = max(dot(N, L3), 0.0);
-
-          vec3 H1 = normalize(L1 + V);
-          vec3 H2 = normalize(L2 + V);
-          float fresnel = pow(1.0 - max(dot(N, V), 0.0), 3.0);
-
-          vec3 base = vCol.rgb;
-          float specPow = 48.0;
-          float specStrength = 0.55;
-
-          if (vMat > 0.5 && vMat < 1.5) {
-            // Front Faceplate Texture
-            base = texture2D(uFrontTex, vUv).rgb;
-            specPow = 76.0;
-            specStrength = 0.72;
-          } else if (vMat > 1.5 && vMat < 2.5) {
-            // Back Film Door Texture
-            base = texture2D(uBackTex, vUv).rgb;
-            specPow = 36.0;
-            specStrength = 0.35;
-          } else if (vMat > 2.5 && vMat < 3.5) {
-            // Top Plate Texture
-            base = texture2D(uTopTex, vUv).rgb;
-            specPow = 60.0;
-            specStrength = 0.62;
-          } else if (vMat > 3.5 && vMat < 4.5) {
-            // Multi-Coated Iridescent Blue-Violet Canon 32mm Glass Lens!
-            float r = length(vUv * 2.0 - 1.0);
-            vec3 coat = mix(vec3(0.04, 0.08, 0.18), vec3(0.14, 0.42, 1.0), smoothstep(0.18, 0.82, r));
-            coat += vec3(0.32, 0.56, 1.0) * pow(max(0.0, 1.0 - abs(r - 0.56) * 5.0), 2.0) * 0.75;
-            float shimmer = 0.5 + 0.5 * sin(uTime * 1.8 + r * 6.0);
-            base = mix(coat, vec3(0.45, 0.72, 1.0), fresnel * 0.65 + shimmer * 0.08);
-            specPow = 160.0;
-            specStrength = 1.35;
-          } else if (vMat > 4.5 && vMat < 5.5) {
-            // Xenon Flash Ribbed Reflector Glass
-            float ribs = 0.5 + 0.5 * sin(vUv.x * 94.0);
-            base = mix(vec3(0.78, 0.84, 0.94), vec3(0.98, 0.99, 1.0), ribs * 0.65);
-            specPow = 120.0;
-            specStrength = 1.1;
-          } else if (vMat > 5.5) {
-            // Brushed Silver Metallic Ring / Shutter Button
-            specPow = 96.0;
-            specStrength = 0.95;
-          }
-
-          float s1 = pow(max(dot(N, H1), 0.0), specPow);
-          float s2 = pow(max(dot(N, H2), 0.0), specPow * 0.65);
-
-          vec3 col = base * (0.34 + 0.62 * d1 + 0.28 * d2 + 0.20 * d3);
-          col += vec3(1.0, 1.0, 1.0) * s1 * specStrength;
-          col += vec3(0.42, 0.64, 1.0) * s2 * specStrength * 0.45;
-          col += vec3(0.30, 0.52, 1.0) * fresnel * 0.34;
-
-          gl_FragColor = vec4(col * vCol.a, vCol.a);
-        }
-      `;
-      const prog = compileGLProgram(gl, vsSrc, fsSrc);
-
-      // Build High-Poly Procedural 3D Canon Prima Mini Mesh
-      const pos = [], norm = [], uv = [], col = [], mat = [], idx = [];
-      function pushVert(x, y, z, nx, ny, nz, u, v, r, g, b, a, m) {
-        const i = pos.length / 3;
-        pos.push(x, y, z);
-        const l = Math.hypot(nx, ny, nz) || 1;
-        norm.push(nx / l, ny / l, nz / l);
-        uv.push(u, v);
-        col.push(r, g, b, a);
-        mat.push(m);
-        return i;
-      }
-      function addQuad(a, b, c, d) {
-        idx.push(a, b, c, a, c, d);
-      }
-
-      // A. Sculpted Rounded Superellipse Body (Width 3.12, Height 1.84, Depth 1.04)
-      function superEllipse(ang, rx, ry, n) {
-        const ca = Math.cos(ang), sa = Math.sin(ang);
-        return [
-          Math.sign(ca) * Math.pow(Math.abs(ca), 2 / n) * rx,
-          Math.sign(sa) * Math.pow(Math.abs(sa), 2 / n) * ry,
-        ];
-      }
-      const PERIM = 56;
-      const SLICES = 14;
-      const bodyRing = [];
-      for (let s = 0; s <= SLICES; s++) {
-        const t = s / SLICES; // 0 = back (-Z), 1 = front (+Z)
-        const zBase = (t - 0.5) * 1.02;
-        // Smooth chamfer taper near front and back edges
-        const edgeDist = Math.min(t, 1 - t);
-        const bevel = edgeDist < 0.18 ? Math.sin((edgeDist / 0.18) * Math.PI * 0.5) : 1.0;
-        const scale = 0.86 + 0.14 * bevel;
-        const row = [];
-        for (let p = 0; p <= PERIM; p++) {
-          const ang = (p / PERIM) * Math.PI * 2;
-          const [ex, ey] = superEllipse(ang, 1.56 * scale, 0.92 * scale, 5.2);
-          // Ergonomic front-left finger grip bulge (Canon Prima Mini signature curve!)
-          const gripFactor = Math.max(0, Math.min(1, (-ex - 0.15) / 1.1)) * Math.max(0, 1 - Math.abs(ey) / 0.95);
-          const zGrip = t > 0.5 ? gripFactor * 0.16 * Math.sin(((t - 0.5) / 0.5) * Math.PI * 0.5) : 0;
-          const z = zBase + zGrip;
-          const nx = ex * 0.65;
-          const ny = ey * 1.05;
-          const nz = (edgeDist < 0.18 ? (t < 0.5 ? -1.4 : 1.4) * (1 - bevel) : 0) + zGrip * 0.6;
-          row.push(pushVert(ex, ey, z, nx, ny, nz, p / PERIM, t, 0.085, 0.098, 0.128, 1.0, 0.0));
-        }
-        bodyRing.push(row);
-      }
-      for (let s = 0; s < SLICES; s++) {
-        for (let p = 0; p < PERIM; p++) {
-          addQuad(bodyRing[s][p], bodyRing[s + 1][p], bodyRing[s + 1][p + 1], bodyRing[s][p + 1]);
-        }
-      }
-
-      // B. Sculpted Front Faceplate (Textured with Canon / PRIMA MINI / RED EYE REDUCTION AiAF)
-      const FCOLS = 24, FROWS = 14;
-      const frontGrid = [];
-      for (let r = 0; r <= FROWS; r++) {
-        const vr = r / FROWS;
-        const row = [];
-        for (let c = 0; c <= FCOLS; c++) {
-          const uc = c / FCOLS;
-          const sx = (uc * 2 - 1);
-          const sy = (1 - vr * 2);
-          // Clamp softly inside superellipse contour
-          const rad = Math.pow(Math.pow(Math.abs(sx), 5.2) + Math.pow(Math.abs(sy), 5.2), 1 / 5.2);
-          const k = rad > 1 ? 1 / rad : 1;
-          const x = sx * k * 1.44;
-          const y = sy * k * 0.84;
-          const gripFactor = Math.max(0, Math.min(1, (-x - 0.12) / 1.15)) * Math.max(0, 1 - Math.abs(y) / 0.9);
-          const z = 0.515 + gripFactor * 0.145;
-          row.push(pushVert(x, y, z, gripFactor * -0.18, 0, 1, uc, vr, 1, 1, 1, 1, 1.0));
-        }
-        frontGrid.push(row);
-      }
-      for (let r = 0; r < FROWS; r++) {
-        for (let c = 0; c < FCOLS; c++) {
-          addQuad(frontGrid[r][c], frontGrid[r + 1][c], frontGrid[r + 1][c + 1], frontGrid[r][c + 1]);
-        }
-      }
-
-      // C. Back Film Door Plate (Textured with Eyepiece, LEDs & Fuji 200 Film Window!)
-      const b0 = pushVert(1.42,  0.82, -0.515, 0,0,-1, 0,0, 1,1,1,1, 2.0);
-      const b1 = pushVert(-1.42, 0.82, -0.515, 0,0,-1, 1,0, 1,1,1,1, 2.0);
-      const b2 = pushVert(-1.42,-0.82, -0.515, 0,0,-1, 1,1, 1,1,1,1, 2.0);
-      const b3 = pushVert(1.42, -0.82, -0.515, 0,0,-1, 0,1, 1,1,1,1, 2.0);
-      addQuad(b0, b3, b2, b1);
-
-      // D. Top Control Plate Decal (LCD Counter "24" + Shutter Labels)
-      const t0 = pushVert(-1.32, 0.925, -0.36, 0,1,0, 0,0, 1,1,1,1, 3.0);
-      const t1 = pushVert(1.32,  0.925, -0.36, 0,1,0, 1,0, 1,1,1,1, 3.0);
-      const t2 = pushVert(1.32,  0.925,  0.36, 0,1,0, 1,1, 1,1,1,1, 3.0);
-      const t3 = pushVert(-1.32, 0.925,  0.36, 0,1,0, 0,1, 1,1,1,1, 3.0);
-      addQuad(t0, t3, t2, t1);
-
-      // Helper: Add 3D Cylinder / Beveled Ring along Z axis
-      function addZTube(cx, cy, z0, z1, r0, r1, segs, cr, cg, cb, mType) {
-        const ring0 = [], ring1 = [];
-        for (let i = 0; i <= segs; i++) {
-          const a = (i / segs) * Math.PI * 2;
-          const ca = Math.cos(a), sa = Math.sin(a);
-          ring0.push(pushVert(cx + ca * r0, cy + sa * r0, z0, ca, sa, 0.15, i / segs, 0, cr, cg, cb, 1, mType));
-          ring1.push(pushVert(cx + ca * r1, cy + sa * r1, z1, ca, sa, 0.15, i / segs, 1, cr, cg, cb, 1, mType));
-        }
-        for (let i = 0; i < segs; i++) addQuad(ring0[i], ring0[i + 1], ring1[i + 1], ring1[i]);
-      }
-      function addZAnnulus(cx, cy, z, rIn, rOut, segs, nz, cr, cg, cb, mType) {
-        const ri = [], ro = [];
-        for (let i = 0; i <= segs; i++) {
-          const a = (i / segs) * Math.PI * 2;
-          const ca = Math.cos(a), sa = Math.sin(a);
-          ri.push(pushVert(cx + ca * rIn, cy + sa * rIn, z, 0, 0, nz, 0.5 + ca * 0.5, 0.5 + sa * 0.5, cr, cg, cb, 1, mType));
-          ro.push(pushVert(cx + ca * rOut, cy + sa * rOut, z, 0, 0, nz, 0.5 + ca * 0.5, 0.5 + sa * 0.5, cr, cg, cb, 1, mType));
-        }
-        for (let i = 0; i < segs; i++) addQuad(ri[i], ro[i], ro[i + 1], ri[i + 1]);
-      }
-
-      // E. Protruding Multi-Step 32mm f/3.5 Lens Barrel (Center at x=0.12, y=-0.04)
-      const LX = 0.12, LY = -0.04;
-      addZTube(LX, LY, 0.50, 0.64, 0.53, 0.50, 44, 0.10, 0.12, 0.16, 0.0);
-      addZAnnulus(LX, LY, 0.64, 0.43, 0.50, 44, 1, 0.16, 0.19, 0.25, 0.0);
-      // Brushed Metallic Precision Ring
-      addZTube(LX, LY, 0.64, 0.72, 0.44, 0.42, 44, 0.58, 0.64, 0.74, 6.0);
-      addZAnnulus(LX, LY, 0.72, 0.34, 0.42, 44, 1, 0.22, 0.26, 0.34, 6.0);
-      // Recessed Inner Lens Collar
-      addZTube(LX, LY, 0.66, 0.72, 0.34, 0.34, 40, 0.05, 0.06, 0.09, 0.0);
-      // Multi-Coated Iridescent Blue Curved Optical Glass Element!
-      const LSEG = 36, LRING = 8;
-      const lensGrid = [];
-      for (let r = 0; r <= LRING; r++) {
-        const fr = r / LRING;
-        const rad = fr * 0.34;
-        const zCurve = 0.685 + Math.cos(fr * Math.PI * 0.5) * 0.045;
-        const row = [];
-        for (let s = 0; s <= LSEG; s++) {
-          const a = (s / LSEG) * Math.PI * 2;
-          const ca = Math.cos(a), sa = Math.sin(a);
-          row.push(pushVert(LX + ca * rad, LY + sa * rad, zCurve, ca * fr * 0.4, sa * fr * 0.4, 1.0, 0.5 + ca * fr * 0.5, 0.5 + sa * fr * 0.5, 1, 1, 1, 1, 4.0));
-        }
-        lensGrid.push(row);
-      }
-      for (let r = 0; r < LRING; r++) {
-        for (let s = 0; s < LSEG; s++) addQuad(lensGrid[r][s], lensGrid[r + 1][s], lensGrid[r + 1][s + 1], lensGrid[r][s + 1]);
-      }
-
-      // F. Top-Right Xenon Flash Window (Ribbed Chrome Glass)
-      const fx0 = 0.66, fx1 = 1.24, fy0 = 0.44, fy1 = 0.72, fz = 0.535;
-      const fl0 = pushVert(fx0, fy1, fz, 0,0,1, 0,0, 1,1,1,1, 5.0);
-      const fl1 = pushVert(fx1, fy1, fz, 0,0,1, 1,0, 1,1,1,1, 5.0);
-      const fl2 = pushVert(fx1, fy0, fz, 0,0,1, 1,1, 1,1,1,1, 5.0);
-      const fl3 = pushVert(fx0, fy0, fz, 0,0,1, 0,1, 1,1,1,1, 5.0);
-      addQuad(fl0, fl3, fl2, fl1);
-
-      // G. Front Optical Viewfinder Window
-      const vx0 = -0.18, vx1 = 0.10, vy0 = 0.47, vy1 = 0.70, vz = 0.535;
-      const vf0 = pushVert(vx0, vy1, vz, 0,0,1, 0,0, 0.08,0.14,0.28,1, 4.0);
-      const vf1 = pushVert(vx1, vy1, vz, 0,0,1, 1,0, 0.08,0.14,0.28,1, 4.0);
-      const vf2 = pushVert(vx1, vy0, vz, 0,0,1, 1,1, 0.08,0.14,0.28,1, 4.0);
-      const vf3 = pushVert(vx0, vy0, vz, 0,0,1, 0,1, 0.08,0.14,0.28,1, 4.0);
-      addQuad(vf0, vf3, vf2, vf1);
-
-      // H. Top Metallic Shutter Release Button (x=-0.94, y=0.92..1.02, z=0.06)
-      const SSEG = 24;
-      const shBot = [], shTop = [];
-      for (let i = 0; i <= SSEG; i++) {
-        const a = (i / SSEG) * Math.PI * 2;
-        const ca = Math.cos(a), sa = Math.sin(a);
-        shBot.push(pushVert(-0.94 + ca * 0.22, 0.91, 0.06 + sa * 0.14, ca, 0.2, sa, 0,0, 0.68,0.73,0.82,1, 6.0));
-        shTop.push(pushVert(-0.94 + ca * 0.19, 1.01, 0.06 + sa * 0.12, ca * 0.3, 1.0, sa * 0.3, 0,1, 0.82,0.86,0.92,1, 6.0));
-      }
-      for (let i = 0; i < SSEG; i++) addQuad(shBot[i], shTop[i], shTop[i + 1], shBot[i + 1]);
-      const shCenter = pushVert(-0.94, 1.02, 0.06, 0, 1, 0, 0.5, 0.5, 0.86, 0.90, 0.96, 1, 6.0);
-      for (let i = 0; i < SSEG; i++) idx.push(shCenter, shTop[i + 1], shTop[i]);
-
-      // I. Left-Side 3D Braided Wrist-Strap Loop (Matching the User's Real Canon Photo!)
-      const STRAP_U = 28, STRAP_V = 8;
-      const strapRings = [];
-      for (let u = 0; u <= STRAP_U; u++) {
-        const a = (u / STRAP_U) * Math.PI * 2;
-        const cx = -1.78 - Math.cos(a) * 0.42;
-        const cy = -0.34 + Math.sin(a) * 0.30;
-        const cz = Math.sin(a * 2) * 0.07;
-        const tx = Math.sin(a) * 0.42, ty = Math.cos(a) * 0.30;
-        const tl = Math.hypot(tx, ty) || 1;
-        const n1x = -ty / tl, n1y = tx / tl;
-        const ring = [];
-        for (let v = 0; v <= STRAP_V; v++) {
-          const b = (v / STRAP_V) * Math.PI * 2;
-          const rad = 0.048;
-          const px = cx + n1x * Math.cos(b) * rad;
-          const py = cy + n1y * Math.cos(b) * rad;
-          const pz = cz + Math.sin(b) * rad;
-          const braid = 0.14 + 0.07 * Math.sin(u * 4.5 + v * 2.0);
-          ring.push(pushVert(px, py, pz, n1x * Math.cos(b), n1y * Math.cos(b), Math.sin(b), 0, 0, braid, braid + 0.01, braid + 0.03, 1, 0.0));
-        }
-        strapRings.push(ring);
-      }
-      for (let u = 0; u < STRAP_U; u++) {
-        for (let v = 0; v < STRAP_V; v++) {
-          addQuad(strapRings[u][v], strapRings[u + 1][v], strapRings[u + 1][v + 1], strapRings[u][v + 1]);
-        }
-      }
-
-      // Upload Geometry & Textures to GPU ONCE
-      function uploadBuf(arr, target = gl.ARRAY_BUFFER) {
-        const b = gl.createBuffer();
-        gl.bindBuffer(target, b);
-        gl.bufferData(target, target === gl.ELEMENT_ARRAY_BUFFER ? new Uint16Array(arr) : new Float32Array(arr), gl.STATIC_DRAW);
-        return b;
-      }
-      function uploadCanvasTex(cnv) {
-        const tex = gl.createTexture();
-        gl.bindTexture(gl.TEXTURE_2D, tex);
-        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
-        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
-        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
-        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, cnv);
-        return tex;
-      }
-
-      camGL = {
-        prog,
-        posBuf: uploadBuf(pos),
-        normBuf: uploadBuf(norm),
-        uvBuf: uploadBuf(uv),
-        colBuf: uploadBuf(col),
-        matBuf: uploadBuf(mat),
-        idxBuf: uploadBuf(idx, gl.ELEMENT_ARRAY_BUFFER),
-        count: idx.length,
-        frontTex: uploadCanvasTex(createCanonFrontTexture()),
-        backTex: uploadCanvasTex(createCanonBackTexture()),
-        topTex: uploadCanvasTex(createCanonTopTexture()),
-        locs: {
-          aPos: gl.getAttribLocation(prog, "aPos"),
-          aNorm: gl.getAttribLocation(prog, "aNorm"),
-          aUv: gl.getAttribLocation(prog, "aUv"),
-          aCol: gl.getAttribLocation(prog, "aCol"),
-          aMat: gl.getAttribLocation(prog, "aMat"),
-          uMVP: gl.getUniformLocation(prog, "uMVP"),
-          uModel: gl.getUniformLocation(prog, "uModel"),
-          uFrontTex: gl.getUniformLocation(prog, "uFrontTex"),
-          uBackTex: gl.getUniformLocation(prog, "uBackTex"),
-          uTopTex: gl.getUniformLocation(prog, "uTopTex"),
-          uTime: gl.getUniformLocation(prog, "uTime"),
-        },
-      };
-    }
-
-    // 2. Interactive 360° Drag-to-Orbit + Mouse Ripple Wave Spawner
-    let lastRippleTime = 0;
-    function spawnRipple(nx, ny, strength) {
-      camRipples.push({ x: nx, y: ny, born: performance.now(), strength: clamp(strength, 0.35, 1.6) });
-      if (camRipples.length > 10) camRipples.shift();
-    }
-
-    asciiCameraTrigger.addEventListener("pointerenter", () => { camHovering = true; });
-    asciiCameraTrigger.addEventListener("pointerleave", () => {
-      camHovering = false;
-      camCursorPx.x = -999;
-      camCursorPx.y = -999;
-    });
-
-    asciiCameraTrigger.addEventListener("pointerdown", (e) => {
-      if (e.target.closest("#camFxToggleBtn, #camEnterLilyBtn")) return;
-      camDragging = true;
-      camDragMoved = 0;
-      camDragStartX = e.clientX;
-      camDragStartY = e.clientY;
-      asciiCameraTrigger.classList.add("is-dragging");
-      try { asciiCameraTrigger.setPointerCapture(e.pointerId); } catch {}
-    });
-
-    asciiCameraTrigger.addEventListener("pointermove", (e) => {
-      const rect = asciiCameraCanvas.getBoundingClientRect();
-      const nx = ((e.clientX - rect.left) / rect.width) * COLS;
-      const ny = ((e.clientY - rect.top) / rect.height) * ROWS;
-      const vx = nx - (camCursorPx.x < -500 ? nx : camCursorPx.x);
-      const vy = ny - (camCursorPx.y < -500 ? ny : camCursorPx.y);
-      camCursorPx.x = nx;
-      camCursorPx.y = ny;
-      camCursorPx.vx = vx;
-      camCursorPx.vy = vy;
-
-      const speed = Math.hypot(vx, vy);
-      const now = performance.now();
-      if (speed > 0.65 && now - lastRippleTime > 55) {
-        spawnRipple(nx, ny, 0.55 + speed * 0.16);
-        lastRippleTime = now;
-      }
-
-      if (camDragging) {
-        const dx = e.clientX - camDragStartX;
-        const dy = e.clientY - camDragStartY;
-        camDragMoved += Math.abs(dx) + Math.abs(dy);
-        camDragStartX = e.clientX;
-        camDragStartY = e.clientY;
-        camVelYaw = dx * 0.0115;
-        camVelPitch = dy * 0.0085;
-        camYaw += camVelYaw;
-        camPitch = clamp(camPitch + camVelPitch, -1.15, 1.15);
-      }
-    });
-
-    asciiCameraTrigger.addEventListener("pointerup", (e) => {
-      if (!camDragging) return;
-      camDragging = false;
-      asciiCameraTrigger.classList.remove("is-dragging");
-      try { asciiCameraTrigger.releasePointerCapture(e.pointerId); } catch {}
-      // Short click (< 7px movement) opens the 3D Lily! Dragging orbits 360° smoothly!
-      if (camDragMoved < 7 && !e.target.closest("#camFxToggleBtn")) {
-        spawnRipple(camCursorPx.x, camCursorPx.y, 1.5);
-        triggerCameraToFlowerTransition();
-      }
-    });
-
-    asciiCameraTrigger.addEventListener("pointercancel", () => {
-      camDragging = false;
-      asciiCameraTrigger.classList.remove("is-dragging");
-    });
-
-    if (camEnterLilyBtn) {
-      camEnterLilyBtn.addEventListener("click", (e) => {
-        e.stopPropagation();
-        triggerCameraToFlowerTransition();
-      });
-    }
-
-    if (camFxToggleBtn) {
-      camFxToggleBtn.addEventListener("click", (e) => {
-        e.stopPropagation();
-        camCodeMode = (camCodeMode + 1) % 3;
-        const labels = ["CODE WAVE · ON", "CODE WAVE · RIM", "3D MODEL · PURE"];
-        camFxToggleBtn.textContent = labels[camCodeMode];
-        camFxToggleBtn.classList.toggle("is-subtle", camCodeMode > 0);
-        camScrambleBoost = 0.8;
-      });
-    }
-
-    // 3. Locked-60FPS 3D Camera + Flowing Mouse-Wave Code Renderer
-    const RAMP = " .,:;+*?%S#@";
-    const CODE_WAVE_CHARS = "01{}[]<>/\\*#+=~λ§≡";
-    const W = asciiCameraCanvas.width;
-    const H = asciiCameraCanvas.height;
-    const cellW = W / COLS;
-    const cellH = H / ROWS;
-    let lastCodeDraw = 0;
-
-    function renderCameraLoop(ts) {
-      requestAnimationFrame(renderCameraLoop);
-      if (homeView.hidden || isFlowerOpen()) return;
-
-      // Inertial 360° Spin Physics + Gentle Showcase Auto-Orbit
-      if (!camDragging) {
-        camYaw += camVelYaw;
-        camPitch = clamp(camPitch + camVelPitch, -1.15, 1.15);
-        camVelYaw *= 0.92;
-        camVelPitch *= 0.90;
-        if (Math.abs(camVelYaw) < 0.0008) {
-          camYaw += camHovering ? 0.0022 : 0.0052;
-        }
-      }
-      if (camScrambleBoost > 0.01) camScrambleBoost *= 0.88;
-      else camScrambleBoost = 0;
-
-      // A. Render 360° WebGL Canon Prima Mini
-      let mvp = null;
-      if (gl && camGL) {
-        gl.viewport(0, 0, camera3dCanvas.width, camera3dCanvas.height);
-        gl.clearColor(0, 0, 0, 0);
-        gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
-        gl.enable(gl.DEPTH_TEST);
-        gl.enable(gl.BLEND);
-        gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
-
-        const floatY = Math.sin(ts * 0.0018) * 0.06;
-        const aspect = camera3dCanvas.width / camera3dCanvas.height;
-        const proj = mat4Perspective((34 * Math.PI) / 180, aspect, 0.5, 30.0);
-        const view = mat4Translate(0.08, floatY, -5.25);
-        const model = mat4Mul(mat4RotX(camPitch), mat4RotY(camYaw));
-        mvp = mat4Mul(proj, mat4Mul(view, model));
-
-        gl.useProgram(camGL.prog);
-        gl.uniformMatrix4fv(camGL.locs.uMVP, false, mvp);
-        gl.uniformMatrix4fv(camGL.locs.uModel, false, model);
-        gl.uniform1f(camGL.locs.uTime, ts * 0.001);
-
-        gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, camGL.frontTex); gl.uniform1i(camGL.locs.uFrontTex, 0);
-        gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, camGL.backTex);  gl.uniform1i(camGL.locs.uBackTex, 1);
-        gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, camGL.topTex);   gl.uniform1i(camGL.locs.uTopTex, 2);
-
-        const bindAttr = (buf, loc, size) => {
-          gl.bindBuffer(gl.ARRAY_BUFFER, buf);
-          gl.enableVertexAttribArray(loc);
-          gl.vertexAttribPointer(loc, size, gl.FLOAT, false, 0, 0);
-        };
-        bindAttr(camGL.posBuf, camGL.locs.aPos, 3);
-        bindAttr(camGL.normBuf, camGL.locs.aNorm, 3);
-        bindAttr(camGL.uvBuf, camGL.locs.aUv, 2);
-        bindAttr(camGL.colBuf, camGL.locs.aCol, 4);
-        bindAttr(camGL.matBuf, camGL.locs.aMat, 1);
-
-        gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, camGL.idxBuf);
-        gl.drawElements(gl.TRIANGLES, camGL.count, gl.UNSIGNED_SHORT, 0);
-
-        // Project the 3D Lens Center onto Screen % so the pulsing Cobalt Dot tracks 360°!
-        if (camBlueLensDot) {
-          const lensScreen = projectMat4Point([0.12, -0.04, 0.74], mvp, 100, 100);
-          // Check front-facing visibility using rotated +Z normal
-          const nzFront = Math.cos(camYaw) * Math.cos(camPitch);
-          if (lensScreen && nzFront > 0.12) {
-            camBlueLensDot.style.left = `${lensScreen.x.toFixed(2)}%`;
-            camBlueLensDot.style.top = `${lensScreen.y.toFixed(2)}%`;
-            camBlueLensDot.style.opacity = String(clamp((nzFront - 0.12) * 2.2, 0, 1));
-          } else {
-            camBlueLensDot.style.opacity = "0";
-          }
-        }
-      }
-
-      // B. Render Mouse-Reactive Dynamic Code Wave Synchronized to Live 3D Camera Silhouette
-      if (ts - lastCodeDraw < 30) return;
-      lastCodeDraw = ts;
-
-      asciiCtx.clearRect(0, 0, W, H);
-      if (camCodeMode === 2) return; // Pure 3D Glossy Studio Mode
-
-      // Sample live 3D silhouette into tiny 68x52 grid (<0.15ms, zero CORS!)
-      tinyCtx.clearRect(0, 0, COLS, ROWS);
-      tinyCtx.drawImage(camera3dCanvas, 0, 0, COLS, ROWS);
-      const pxData = tinyCtx.getImageData(0, 0, COLS, ROWS).data;
-
-      // Prune expired mouse ripples (> 1.45s)
-      const now = performance.now();
-      while (camRipples.length && now - camRipples[0].born > 1450) camRipples.shift();
-
-      // Project lens position into grid coords for electric cobalt highlight
-      let lensGridX = COLS * 0.54, lensGridY = ROWS * 0.50;
-      if (mvp) {
-        const lp = projectMat4Point([0.12, -0.04, 0.74], mvp, COLS, ROWS);
-        if (lp) { lensGridX = lp.x; lensGridY = lp.y; }
-      }
-
-      asciiCtx.font = `600 ${Math.floor(cellH * 0.94)}px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace`;
-      asciiCtx.textAlign = "center";
-      asciiCtx.textBaseline = "middle";
-
-      const tSec = ts * 0.0028;
-      const scanRow = ((ts * 0.022) % (ROWS + 14)) - 7;
-      const tStep = Math.floor(ts / 95);
-
-      for (let r = 0; r < ROWS; r++) {
-        for (let c = 0; c < COLS; c++) {
-          const off = (r * COLS + c) * 4;
-          const a = pxData[off + 3];
-          if (a < 28) continue;
-
-          const lum = (pxData[off] * 0.299 + pxData[off + 1] * 0.587 + pxData[off + 2] * 0.114) / 255;
-          const density = clamp(1.0 - lum * 0.85, 0.14, 1.0);
-
-          // Edge detection for subtle rim mode (or silhouette rim glow!)
-          const isEdge = (
-            c === 0 || c === COLS - 1 || r === 0 || r === ROWS - 1 ||
-            pxData[off - 1] < 28 || pxData[off + 7] < 28 ||
-            pxData[off - COLS * 4 + 3] < 28 || pxData[off + COLS * 4 + 3] < 28
-          );
-
-          // Mouse proximity + dynamic fluid wake ripples!
-          const mdx = c - camCursorPx.x;
-          const mdy = r - camCursorPx.y;
-          const mDist = Math.hypot(mdx, mdy);
-
-          let waveDispX = 0;
-          let waveDispY = 0;
-          let waveEnergy = 0;
-
-          // Continuous interactive magnetic wave around cursor
-          if (camHovering && mDist < 24) {
-            const falloff = Math.exp(-mDist * 0.11);
-            const ringWave = Math.sin(mDist * 0.78 - tSec * 3.4) * falloff;
-            const nx = mDist > 0.1 ? mdx / mDist : 0;
-            const ny = mDist > 0.1 ? mdy / mDist : 0;
-            waveDispX += nx * (ringWave * 6.5 + falloff * 5.2) + camCursorPx.vx * falloff * 0.45;
-            waveDispY += ny * (ringWave * 6.5 + falloff * 5.2) + camCursorPx.vy * falloff * 0.45;
-            waveEnergy += Math.abs(ringWave) * 1.15;
-          }
-
-          // Expanding circular ripples spawned along mouse movement path!
-          for (let k = 0; k < camRipples.length; k++) {
-            const rp = camRipples[k];
-            const age = (now - rp.born) * 0.001;
-            const rdx = c - rp.x;
-            const rdy = r - rp.y;
-            const rDist = Math.hypot(rdx, rdy);
-            const front = age * 28.0;
-            const delta = rDist - front;
-            const envelope = Math.exp(-(delta * delta) / 24.0) * Math.max(0, 1 - age / 1.45) * rp.strength;
-            if (envelope > 0.02) {
-              const osc = Math.cos(delta * 0.72) * envelope;
-              const inv = rDist > 0.1 ? 1 / rDist : 0;
-              waveDispX += rdx * inv * osc * 8.0;
-              waveDispY += rdy * inv * osc * 8.0;
-              waveEnergy += envelope * 1.25;
-            }
-          }
-
-          const scanBoost = Math.exp(-Math.pow((r - scanRow) * 0.36, 2)) * 0.55;
-          const lensDist = Math.hypot(c - lensGridX, r - lensGridY);
-          const nearLens = lensDist < 8.5;
-
-          // In Subtle Rim Mode: only show glowing edges, scanline & mouse wave crests!
-          if (camCodeMode === 1 && !isEdge && waveEnergy < 0.14 && scanBoost < 0.22 && !nearLens) continue;
-
-          // Clarity window directly under cursor parts the code gracefully so glossy 3D camera shines through!
-          let visibility = camHovering ? clamp((mDist - 5.5) / 11.5, 0.10, 0.92) : 0.72;
-          if (camCodeMode === 1) visibility = clamp(visibility * 0.9 + waveEnergy * 0.65, 0.25, 0.98);
-          if (waveEnergy > 0.22 || scanBoost > 0.28 || camScrambleBoost > 0.15) {
-            visibility = Math.max(visibility, clamp(0.45 + waveEnergy * 0.65 + scanBoost * 0.5, 0.45, 0.98));
-          }
-
-          // Select kinetic character
-          let ch;
-          const hash = ((r * 37 + c * 19 + tStep) & 31);
-          if (waveEnergy > 0.18 || scanBoost > 0.24 || camScrambleBoost > 0.12) {
-            ch = CODE_WAVE_CHARS[(hash + Math.floor(waveEnergy * 12)) % CODE_WAVE_CHARS.length];
-          } else {
-            const rampIdx = clamp(Math.floor((density + Math.sin(c * 0.25 + r * 0.3 + tSec) * 0.08) * (RAMP.length - 1)), 1, RAMP.length - 1);
-            ch = RAMP[rampIdx];
-          }
-
-          const alpha = clamp((0.26 + density * 0.64 + waveEnergy * 0.38 + scanBoost * 0.35) * visibility, 0.08, 0.98);
-          if (waveEnergy > 0.38) {
-            // Vivid Electric Cobalt-Cyan Crest!
-            asciiCtx.fillStyle = `rgba(30, 91, 255, ${alpha.toFixed(2)})`;
-          } else if (nearLens || scanBoost > 0.22 || isEdge) {
-            asciiCtx.fillStyle = `rgba(42, 108, 255, ${(alpha * 0.92).toFixed(2)})`;
-          } else {
-            asciiCtx.fillStyle = `rgba(12, 16, 26, ${(alpha * 0.86).toFixed(2)})`;
-          }
-
-          const drawX = (c + 0.5) * cellW + waveDispX;
-          const drawY = (r + 0.5) * cellH + waveDispY;
-          asciiCtx.fillText(ch, drawX, drawY);
-        }
-      }
-    }
-    requestAnimationFrame(renderCameraLoop);
-  }
-
-  // ------------------------------------------------------------------------
-  // 7B. HIGH-RES WEBGL 3D SCULPTURAL PORCELAIN-GLASS LILY (EXACT REFERENCE VIDEO!)
-  // ------------------------------------------------------------------------
   const FLOWER_FLAT_PHOTOS = [];
   FLOWER_PETALS.forEach((petal, pIdx) => {
     petal.photos.forEach((src, localIdx) => {
@@ -3235,113 +2354,256 @@
       });
     });
   });
-
-  // 8 crisp photo frames inlaid along each curved sculptural lily petal (1 - 2 - 3 - 2 botanical rhythm!)
-  const LILY_TILE_UVS = [
-    { u0: 0.12, u1: 0.29, v0: -0.44, v1: 0.44 },
-    { u0: 0.31, u1: 0.49, v0: -0.76, v1: -0.05 },
-    { u0: 0.31, u1: 0.49, v0:  0.05, v1:  0.76 },
-    { u0: 0.51, u1: 0.70, v0: -0.84, v1: -0.30 },
-    { u0: 0.51, u1: 0.70, v0: -0.25, v1:  0.25 },
-    { u0: 0.51, u1: 0.70, v0:  0.30, v1:  0.84 },
-    { u0: 0.72, u1: 0.88, v0: -0.66, v1: -0.05 },
-    { u0: 0.72, u1: 0.88, v0:  0.05, v1:  0.66 },
-  ];
-
-  // Shared 3D Lily Camera & Spring Bloom State
-  let lilyYaw = -0.26;
-  let lilyPitch = 0.88;
-  let lilyTargetYaw = -0.26;
-  let lilyTargetPitch = 0.88;
-  let lilyCamDist = 6.2;
-  let lilyTargetDist = 6.2;
-  let lilyBloom = 0.06;
-  let lilyTargetBloom = 1.0;
-  let lilyHighlightAlbum = null;
-  let lilyHoverTileIdx = -1;
-  let lilyLastMVP = null;
-  let lilyViewportW = window.innerWidth;
-  let lilyViewportH = window.innerHeight;
-  let lilyOpenState = false;
-
-  let flowerDragging = false;
-  let flowerDragMoved = 0;
-  let flowerDragX = 0;
-  let flowerDragY = 0;
-  let flowerIsInside = false;
-  let spotlightIdx = 0;
-
-  function isFlowerOpen() { return lilyOpenState; }
-
-  // Analytical 3D Lily Surface Point (Matches WebGL Vertex Shader 1:1 for Exact Hit-Testing!)
-  function lilyPetalPointGL(petal, u, v, b) {
-    const isOuter = petal.whorl === 1;
-    const len = isOuter ? 2.95 : 2.72;
-    const maxHalfW = isOuter ? 0.94 : 0.84;
-
-    // Graceful organic lily silhouette: slender throat -> lush sculptural belly -> pointed curled tip
-    const widthFactor = Math.pow(Math.sin(Math.pow(u, 0.72) * Math.PI), 0.72);
-    const halfW = maxHalfW * widthFactor;
-
-    const flare = (isOuter ? 1.08 : 0.94) * b;
-    const r = 0.12 + len * (0.14 * u + 0.94 * flare * Math.pow(u, 1.10) - 0.10 * flare * Math.pow(u, 3.1));
-    const yRise = len * (0.95 * u * (1.0 - 0.44 * flare) + 0.34 * flare * Math.sin(u * Math.PI * 0.96) - 0.28 * flare * Math.pow(u, 2.7));
-
-    // Delicate concave cupping + central keel + soft natural petal-edge ripple
-    const cup = (0.20 + 0.12 * (1.0 - b)) * (1.0 - v * v) * Math.sin(u * Math.PI);
-    const ruffle = 0.025 * Math.sin(u * 13.0) * v * v * Math.sin(u * Math.PI);
-    const midrib = 0.045 * (1.0 - Math.abs(v)) * Math.sin(u * Math.PI);
-
-    const localR = r - cup * 0.25;
-    const localY = yRise + cup * 0.52 - midrib + ruffle + (isOuter ? -0.07 : 0.05) - 0.55;
-    const localX = v * halfW;
-
-    const ang = (petal.angle * Math.PI) / 180;
-    const ca = Math.cos(ang), sa = Math.sin(ang);
-    return [
-      localX * ca - localR * sa,
-      localY,
-      localX * sa + localR * ca,
-    ];
-  }
-
-  function pointInQuad(px, py, q) {
-    let inside = false;
-    for (let i = 0, j = 3; i < 4; j = i++) {
-      const xi = q[i].x, yi = q[i].y, xj = q[j].x, yj = q[j].y;
-      if (((yi > py) !== (yj > py)) && (px < ((xj - xi) * (py - yi)) / (yj - yi + 1e-7) + xi)) {
-        inside = !inside;
-      }
+  // Blender exports two absolute shapes, with normals and UVs for each vertex.
+  // Both renderers reuse the same indexed layout and a single draw per frame.
+  const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+  const modelVertex = `
+    precision highp float;
+    attribute vec3 position, normal, bud, budNormal, tag;
+    uniform mat4 mvp, rotation;
+    uniform float scale, bloom;
+    varying vec3 P, N, T, R;
+    void main() {
+      float t = smoothstep(0.,1., bloom * 1.12 - mod(tag.z,2.)*.12);
+      P = mix(bud,position,t) / scale;
+      N = mat3(rotation) * mix(budNormal,normal,t);
+      R = mat3(rotation) * P;
+      T = vec3(tag.xy/32767.,tag.z);
+      gl_Position = mvp * vec4(P,1.);
+    }`;
+  const studio = `
+    precision highp float;
+    varying vec3 P,N,T,R;
+    uniform sampler2D sheet;
+    uniform vec3 eye;
+    uniform vec4 fx;
+    float sq(float x){return x*x;}
+    float softbox(vec3 r, vec3 dir, float power){
+      return pow(max(.0,dot(r,normalize(dir))),power);
     }
-    return inside;
+    vec3 light(vec3 r){
+      float a=softbox(r,vec3(-.64,.88,.43),8.);
+      float b=softbox(r,vec3(.87,.5,-.3),16.);
+      float c=softbox(r,vec3(.55,-.94,.04),15.);
+      float strip=exp(-sq((r.y-.68+r.x*.26)*16.));
+      return vec3(.88,.94,1.)*(a+b*.86+strip*.52)+vec3(1.,.84,.69)*c*.66;
+    }
+  `;
+  const cameraFragment = studio + `
+    uniform vec3 colors[18];
+    void main(){
+      vec3 v=normalize(eye-R),n=normalize(N);
+      vec3 r=reflect(-v,n);
+      int id=int(T.z+.5);
+      vec3 base=colors[0];
+      for(int i=1;i<18;i++) if(i==id)base=colors[i];
+      float key=max(0.,dot(n,normalize(vec3(-.58,.87,.56))));
+      float rim=pow(1.-abs(dot(n,v)),3.);
+      float shine=id==3?.85:(id==4||id==5?.37:(id==2||id==11?.28:.18));
+      float grain=fract(52.982*fract(dot(gl_FragCoord.xy,vec2(.06711,.00584))))-.5;
+      vec3 col=base*(.64+.66*key+.22*n.y)+light(r)*shine+vec3(.32,.38,.48)*rim;
+      col+=grain*.022;
+      vec2 q=P.xy-vec2(2.,-4.);
+      if(id==0||id==4||id==9){
+        col+=vec3(.088,.097,.11)*exp(-sq((P.y+.12*P.x-11.)/19.))*(id==4?.23:1.);
+        col+=.035*exp(-sq((P.x-.2*P.y-34.)/26.));
+        col*=.64+.36*smoothstep(15.,19.,length(q-vec2(1.,-.9)));
+        col+=.048*exp(-sq((P.x+27.+.32*P.y)/16.))*(.5+.5*n.y);
+      }
+      if(id==3||id==5||id==12||id==11){
+        col+=vec3(.78,.86,1.)*softbox(r,vec3(.45,.25,.9),100.)*.64;
+        col+=.055*sin(12.*r.y);
+      }
+      if(id==12 && P.y<10.){
+        vec2 p=q/7.9;
+        float d=length(p);
+        vec2 b=p+r.xy*.26;
+        col=vec3(.028,.028,.068)+vec3(.17,.12,.41)*exp(-sq((length(b)-.67)*4.));
+        col+=vec3(.035,.16,.32)*exp(-sq((length(p-.26*r.xy)-.69)*8.));
+        col+=vec3(.8,.43,.16)*exp(-sq((length(b)-.82)*14.))*max(0.,-p.y);
+        col+=.18*light(r)+vec3(.08,.19,.44)*exp(-sq((d-.88)*40.));
+        col*=.36+.64*smoothstep(.12,.48,d);
+        col+=vec3(.58,.77,1.)*exp(-sq(length(b+vec2(.27,-.32))*8.));
+        col+=.76*exp(-sq(length(b-vec2(.27,.2))*17.));
+      }
+      if(id==6){
+        col=vec3(.9,.92,.96)*(.91+.08*cos(7.*P.x)+.08*cos(4.*P.y));
+        col+=.16*exp(-sq(P.y-21.))-.25*smoothstep(2.8,4.2,abs(P.y-21.));
+      }
+      if(id==8&&P.y>31.)col=vec3(.51,.56,.51);
+      vec2 uv=(vec2(P.x,-P.y)+vec2(64.,32.))/vec2(128.,128.);
+      if(P.z<0.)uv=vec2(1.-uv.x,uv.y+.5);
+      if((P.z>16.5&&(id==0||id==11))||(P.z< -18.2&&(id==9||id==10))){
+        vec4 ink=texture2D(sheet,uv);
+        col=mix(col,ink.rgb*(.82+.22*key),ink.a);
+      }
+      if(fx.w>0.){
+        vec2 cell=gl_FragCoord.xy/fx.z;
+        vec2 g=floor(cell);
+        float wave=exp(-sq((g.x-fx.x+3.*sin(g.y*.24+fx.y))/5.));
+        float i=mod(floor(g.x*1.7+g.y*4.3+fx.y*4.),8.);
+        float mark=texture2D(sheet,(vec2(8.+i*32.,2032.)+vec2(24.,-28.)*(fract(cell)-.5))/2048.).a;
+        col=mix(col,vec3(.23,.52,1.),wave*mark*fx.w);
+      }
+      gl_FragColor=vec4(col,1.);
+    }`;
+
+  function makePrintSheet() {
+    const sheet = document.createElement("canvas");
+    sheet.width = sheet.height = 2048;
+    const c = sheet.getContext("2d");
+    c.translate(1024,512);
+    c.scale(16,16);
+    c.textAlign="center";
+    c.textBaseline="middle";
+    function print(s,x,y,size,font="Arial",color="#f3f4f5",w=1){
+      c.save();
+      c.translate(x,-y);
+      c.scale(w,1);
+      c.fillStyle=color;
+      c.font="bold "+size+"px "+font;
+      c.fillText(s,0,0);
+      c.restore();
+    }
+    print("Canon",-41,18.2,6.7,"Georgia","#f4f4f6",.92);
+    print("PRIMA",31,4.8,3.4,"Arial","#ebeced",1.23);
+    print("MINI",31,-.15,6,"Arial","#ebeced",.82);
+    print("AiAF",1,-24,3.1);
+    print("RED EYE REDUCTION",21,-24,1.98);
+    print("•",42,-24,4,"Arial","#f94a35");
+    for(const [s,sign] of [["CANON LENS",1],["32mm  1:3.5",-1]]){
+      [...s].forEach((ch,i)=>{
+        c.save();
+        c.translate(2,4);
+        c.rotate(sign*(i-(s.length-1)/2)*.145);
+        print(ch,0,sign*13.2,1.97,"Arial","#fff");
+        c.restore();
+      });
+    }
+    c.translate(0,64);
+    c.fillStyle="#185d47";
+    c.fillRect(27.5,-5,9,18);
+    c.fillStyle="#e9ba38";
+    c.fillRect(27.5,6.3,9,4);
+    print("FUJI",32,1,2);
+    print("200",32,-3,3.8);
+    print("36 EXP",32,-8.3,1.66,"Arial","#201c16");
+    print("CANON INC.    MADE IN JAPAN",-1,-11,1.78,"monospace","#a6a7ac");
+    print("PRIMA MINI   •   35mm",-1,-7.7,1.6,"monospace","#9b9fa7");
+    c.resetTransform();
+    c.font="bold 23px monospace";
+    c.fillStyle="#fff";
+    [..."01><+/:*"].forEach((ch,i)=>c.fillText(ch,10+32*i,2032));
+    return sheet;
   }
 
-  function hitTestLilyTiles(mx, my) {
-    if (!lilyLastMVP) return null;
-    let best = null;
-    let bestZ = Infinity;
-    const effBloom = clamp(lilyBloom, 0.05, 1.05);
-    for (let pIdx = 0; pIdx < FLOWER_PETALS.length; pIdx++) {
-      const petal = FLOWER_PETALS[pIdx];
-      for (let tIdx = 0; tIdx < LILY_TILE_UVS.length; tIdx++) {
-        const uv = LILY_TILE_UVS[tIdx];
-        const q = [
-          projectMat4Point(lilyPetalPointGL(petal, uv.u0, uv.v0, effBloom), lilyLastMVP, lilyViewportW, lilyViewportH),
-          projectMat4Point(lilyPetalPointGL(petal, uv.u0, uv.v1, effBloom), lilyLastMVP, lilyViewportW, lilyViewportH),
-          projectMat4Point(lilyPetalPointGL(petal, uv.u1, uv.v1, effBloom), lilyLastMVP, lilyViewportW, lilyViewportH),
-          projectMat4Point(lilyPetalPointGL(petal, uv.u1, uv.v0, effBloom), lilyLastMVP, lilyViewportW, lilyViewportH),
-        ];
-        if (!q[0] || !q[1] || !q[2] || !q[3]) continue;
-        if (pointInQuad(mx, my, q)) {
-          const avgZ = (q[0].z + q[1].z + q[2].z + q[3].z) * 0.25;
-          if (avgZ < bestZ) {
-            bestZ = avgZ;
-            best = { flatIdx: petal.thumbOffset + tIdx, pIdx };
-          }
+  // Each band has one or two photographs. The same limits drive picking.
+  const bands = [[.095,.265,.60,1],[.268,.445,.88,2],[.448,.625,.91,2],
+                 [.628,.798,.86,2],[.801,.935,.53,1]];
+  const lilyFragment = studio + `
+    float windowSdf(vec2 p){
+      vec2 d=abs(p-.5)-vec2(.409,.407);
+      return length(max(d,0.))+min(max(d.x,d.y),0.)-.046;
+    }
+    void main(){
+      vec3 v=normalize(eye-R),n=normalize(N);
+      if(dot(n,v)<0.)n=-n;
+      vec3 r=reflect(-v,n);
+      float key=max(.0,dot(n,normalize(vec3(-.58,.94,.57))));
+      float rim=pow(1.-max(0.,dot(n,v)),2.);
+      vec3 env=light(r);
+      vec3 metal=vec3(.09,.12,.17)+vec3(.34,.41,.49)*(.5+.5*r.y)+env*.85;
+      metal+=.35*exp(-sq((r.x+.24)*20.));
+      vec3 color=metal;
+      if(T.z<19.){
+        if(T.z<14.5)color*=.41;
+        if(abs(T.z-16.)<.2) color=vec3(.62,.35,.12)+vec3(.54,.48,.29)*key+env*.41;
+      }else{
+        float u=T.x,w=T.y,idx=T.z-20.;
+        float groove=exp(-abs(w)*62.);
+        float edge=smoothstep(.88,1.,abs(w));
+        float veins=sin((w-.05*sin(9.*u+w))*95.+u*7.);
+        float shadow=.68+.32*smoothstep(.0,.38,u);
+        vec3 pearl=vec3(.89,.925,.99)*(.74+.26*key+.09*n.y);
+        pearl+=.27*env+vec3(.10,.12,.15)*rim+.013*veins-.095*groove;
+        pearl+=vec3(.04,.024,-.012)*cos(8.*rim+4.*u);
+        pearl=mix(pearl,metal,.72*edge+.22*groove);
+        pearl+=.38*exp(-sq((abs(w)-.97)*70.));
+        color=pearl*shadow;
+        vec4 band=vec4(0.,1.,.01,0.);
+        float first=0.;
+        ${bands.map(([a,b,w,count],i)=>`
+          if(u>=${a} && u<=${b}){band=vec4(${a},${b},${w},${count}.);first=${[0,1,3,5,7][i]}.;}`).join("")}
+        if(band.w>.5 && abs(w)<band.z){
+          float x=(.5-.5*w/band.z)*band.w;
+          vec2 local=vec2(fract(x),1.-(u-band.x)/(band.y-band.x));
+          float d=windowSdf(local);
+          float frame=first+floor(x);
+          vec2 photoUV=idx<.5||idx>4.5||abs(idx-1.)<.5 ? 1.-local : local;
+          vec2 uv=(vec2(frame,idx)+clamp(photoUV,.025,.975))*.125;
+          vec3 photo=texture2D(sheet,uv).rgb;
+          float hover=1.-step(.4,abs(idx*8.+frame-fx.x));
+          photo=photo*(.98+.12*hover)+.052*env;
+          photo*=1.-.2*smoothstep(-.047,.0,d);
+          color=mix(color,vec3(.44,.49,.58),.38*exp(-sq((d-.042)*39.)));
+          color=mix(color,mix(vec3(1.),vec3(.14,.42,1.),hover),1.-smoothstep(.018,.042,d));
+          color=mix(color,photo,1.-smoothstep(-.009,.009,d));
         }
+        if(fx.y>=0. && abs(idx-fx.y)>.3 && abs(idx-fx.z)>.3) color=mix(color,vec3(.96,.97,1.),.62);
       }
+      gl_FragColor=vec4(color,1.);
+    }`;
+
+  function mountMesh(canvas, data, fragment) {
+    const gl=canvas.getContext("webgl",{alpha:true,antialias:true});
+    if(!gl || !data) return null;
+    const program=compileGLProgram(gl,modelVertex,fragment);
+    if(!program) return null;
+    gl.useProgram(program);
+    const uniform=name=>gl.getUniformLocation(program,name);
+    const loc=Object.fromEntries(["mvp","rotation","bloom","eye","fx"].map(k=>[k,uniform(k)]));
+    const decode=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+    const vertices=new Int16Array(decode(data[0]).buffer);
+    const indices=new Uint16Array(decode(data[1]).buffer);
+    function upload(target,buffer){
+      gl.bindBuffer(target,gl.createBuffer());
+      gl.bufferData(target,buffer,gl.STATIC_DRAW);
     }
-    return best;
+    upload(gl.ARRAY_BUFFER,vertices);
+    upload(gl.ELEMENT_ARRAY_BUFFER,indices);
+    ["position","normal","bud","budNormal","tag"].forEach((name,i)=>{
+      const a=gl.getAttribLocation(program,name);
+      if(a<0)return;
+      gl.enableVertexAttribArray(a);
+      gl.vertexAttribPointer(a,3,gl.SHORT,false,30,i*6);
+    });
+    gl.uniform1f(uniform("scale"),data[2]);
+    if(fragment===cameraFragment)gl.uniform3fv(uniform("colors[0]"),window.archiveMeshes.palette.flatMap(c=>c.match(/../g).map(h=>parseInt(h,16)/255)));
+    gl.enable(gl.DEPTH_TEST);
+    gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());
+    gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array([215,222,241,255]));
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);
+    function texture(img){
+      gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,img);
+      gl.generateMipmap(gl.TEXTURE_2D);
+      gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);
+      const ext=gl.getExtension("EXT_texture_filter_anisotropic");
+      if(ext)gl.texParameterf(gl.TEXTURE_2D,ext.TEXTURE_MAX_ANISOTROPY_EXT,Math.min(4,gl.getParameter(ext.MAX_TEXTURE_MAX_ANISOTROPY_EXT)));
+    }
+    function draw(rot,eye,fov,bloom,fx){
+      const proj=mat4Perspective(fov,canvas.width/canvas.height,.055,600);
+      const mvp=mat4Mul(proj,mat4Mul(mat4Translate(...eye.map(x=>-x)),rot));
+      gl.viewport(0,0,canvas.width,canvas.height);
+      gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+      gl.uniformMatrix4fv(loc.mvp,false,mvp);
+      gl.uniformMatrix4fv(loc.rotation,false,rot);
+      gl.uniform3fv(loc.eye,eye);
+      gl.uniform4fv(loc.fx,fx);
+      gl.uniform1f(loc.bloom,bloom);
+      gl.drawElements(gl.TRIANGLES,indices.length,gl.UNSIGNED_SHORT,0);
+      return mvp;
+    }
+    return {texture,draw,vertices,scale:data[2]};
   }
 
   function buildFlowerGallery() {
@@ -3362,7 +2624,8 @@
         const matchPetalIdx = FLOWER_PETALS.findIndex((p) => p.albumId === al.id);
         if (matchPetalIdx >= 0) {
           setFlowerReadout(matchPetalIdx);
-          lilyTargetYaw = -((FLOWER_PETALS[matchPetalIdx].angle * Math.PI) / 180) + 0.12;
+          const goal = Math.PI - FLOWER_PETALS[matchPetalIdx].angle * Math.PI / 180;
+          lilyTargetYaw += Math.atan2(Math.sin(goal-lilyTargetYaw),Math.cos(goal-lilyTargetYaw));
         }
       });
       row.addEventListener("mouseleave", () => { lilyHighlightAlbum = null; });
@@ -3378,658 +2641,302 @@
     flowerActiveSub.textContent = p.meta;
   }
 
-  // Initialize & Pre-Warm High-Res GPU WebGL Sculptural Lily Engine ONCE at Page Load!
-  let lilyGLState = null;
-  function initWebGLLily() {
-    if (!lilyCanvas) return;
-    const gl = lilyCanvas.getContext("webgl", { alpha: true, antialias: true, premultipliedAlpha: true });
-    if (!gl) return;
+  let lilyOpenState=false, transitionBusy=false, spotlightIdx=0;
+  let lilyTargetYaw=.04, lilyYaw=.04, lilyPitch=.79, lilyTargetPitch=.79;
+  let lilyTargetDist=6.2, lilyCamDist=6.2, lilyHighlightAlbum=null;
+  let flowerIsInside=false, lilyHoverTileIdx=-1, lilyLastMVP, bloomStart=-Infinity;
+  let cameraMesh, lilyMesh, anchor=null, cameraVisible=true;
+  let camYaw=-.41, camPitch=.27, camRoll=.092, yawGoal=camYaw, pitchGoal=camPitch;
+  let camCodeMode=0, waveX=0, pointerOver=false;
+  const wrap=document.getElementById("asciiCanvasWrap");
+  const smooth=t=>{t=clamp(t,0,1);return t*t*(3-2*t);};
+  const orbit=(yaw,pitch)=>mat4Mul(mat4RotX(pitch),mat4RotY(yaw));
+  const frameFit=(canvas,w,h,limit)=>{
+    const d=Math.min(devicePixelRatio||1,2,Math.sqrt(limit/Math.max(1,w*h)));
+    const width=Math.max(1,Math.round(w*d)),height=Math.max(1,Math.round(h*d));
+    if(canvas.width!==width||canvas.height!==height){canvas.width=width;canvas.height=height;}
+  };
 
-    // 1. Petal Program (GPU Parametric Bloom + Analytical Normals + Porcelain Glass + Inlaid Glossy Photo Windows!)
-    const petalVS = `
-      attribute vec2 aUv;       // (u in 0..1, v in -1..1)
-      attribute vec4 aMeta;     // x=angleRad, y=whorl(0/1), z=thumbOffset, w=petalIndex
-      uniform mat4 uMVP;
-      uniform mat4 uModel;
-      uniform float uBloom;
-      varying vec2 vUv;
-      varying vec3 vWorldPos;
-      varying vec3 vNorm;
-      varying float vOffset;
-      varying float vPetalIdx;
+  function drawCamera(t) {
+    if(!cameraMesh)return;
+    const idle=reducedMotion.matches?0:1;
+    const rot=mat4Mul(mat4RotZ(camRoll+.01*idle*Math.sin(t*.72)),orbit(camYaw+.038*idle*Math.sin(t*.76),camPitch));
+    const w=camera3dCanvas.width,h=camera3dCanvas.height;
+    const cell=w/64;
+    const scan=pointerOver?waveX*64:((t*12)%100)-18;
+    const m=cameraMesh.draw(rot,[0,-1.2*idle*Math.sin(t*1.22),210],.547,1,[scan,t,cell,camCodeMode]);
+    anchor=rot[10]>.1?projectMat4Point([2,-4,20.6],m,1,1):null;
+  }
 
-      vec3 evalPetal(float u, float v, float ang, float isOuter, float b) {
-        float len = mix(2.72, 2.95, isOuter);
-        float maxHalfW = mix(0.84, 0.94, isOuter);
-        float uc = clamp(u, 0.001, 0.999);
-        float widthFactor = pow(sin(pow(uc, 0.72) * 3.14159265), 0.72);
-        float halfW = maxHalfW * widthFactor;
+  function drawFlower(ts) {
+    if(!lilyMesh)return;
+    const elapsed=ts-bloomStart;
+    const fly=smooth(elapsed/1130);
+    const bloom=clamp((elapsed-60)/920,0,1);
+    const aspect=lilyCanvas.width/lilyCanvas.height;
+    const inside=smooth((4.85-lilyCamDist)/2.23);
+    const pitch=lilyPitch+(.52*(1-fly));
+    const rot=orbit(lilyYaw-1.24*(1-fly),pitch);
+    const fit=Math.max(1,1.27/aspect);
+    const distance=lilyCamDist*(fit*1.105*(1-inside)+inside)+1.6*(1-fly);
+    const eye=[(aspect>1.38?.34:0)*(1-inside),.08+1.26*inside,distance];
+    const focus=FLOWER_PETALS.map((p,i)=>p.albumId===lilyHighlightAlbum?i:-1).filter(i=>i>=0);
+    lilyLastMVP=lilyMesh.draw(rot,eye,.817,bloom,[lilyHoverTileIdx,focus[0]??-1,focus[1]??-1,0]);
+  }
 
-        float flare = mix(0.94, 1.08, isOuter) * b;
-        float r = 0.12 + len * (0.14 * uc + 0.94 * flare * pow(uc, 1.10) - 0.10 * flare * pow(uc, 3.1));
-        float yRise = len * (0.95 * uc * (1.0 - 0.44 * flare) + 0.34 * flare * sin(uc * 3.14159265 * 0.96) - 0.28 * flare * pow(uc, 2.7));
-
-        float sU = sin(uc * 3.14159265);
-        float cup = (0.20 + 0.12 * (1.0 - b)) * (1.0 - v * v) * sU;
-        float ruffle = 0.025 * sin(uc * 13.0) * v * v * sU;
-        float midrib = 0.045 * (1.0 - abs(v)) * sU;
-
-        float localR = r - cup * 0.25;
-        float localY = yRise + cup * 0.52 - midrib + ruffle + mix(0.05, -0.07, isOuter) - 0.55;
-        float localX = v * halfW;
-
-        float ca = cos(ang), sa = sin(ang);
-        return vec3(localX * ca - localR * sa, localY, localX * sa + localR * ca);
-      }
-
-      void main() {
-        float u = aUv.x;
-        float v = aUv.y;
-        float ang = aMeta.x;
-        float isOuter = aMeta.y;
-
-        vec3 p = evalPetal(u, v, ang, isOuter, uBloom);
-        float eps = 0.014;
-        vec3 pu = evalPetal(min(0.999, u + eps), v, ang, isOuter, uBloom) - evalPetal(max(0.001, u - eps), v, ang, isOuter, uBloom);
-        vec3 pv = evalPetal(u, min(1.0, v + eps), ang, isOuter, uBloom) - evalPetal(u, max(-1.0, v - eps), ang, isOuter, uBloom);
-        vec3 cN = cross(pv, pu);
-        vec3 nLocal = normalize(length(cN) > 0.00001 ? cN : vec3(0.0, 1.0, 0.0));
-
-        vUv = aUv;
-        vOffset = aMeta.z;
-        vPetalIdx = aMeta.w;
-        vec4 wp = uModel * vec4(p, 1.0);
-        vWorldPos = wp.xyz;
-        vNorm = normalize(mat3(uModel) * nLocal);
-        gl_Position = uMVP * vec4(p, 1.0);
-      }
-    `;
-
-    const petalFS = `
-      precision highp float;
-      varying vec2 vUv;
-      varying vec3 vWorldPos;
-      varying vec3 vNorm;
-      varying float vOffset;
-      varying float vPetalIdx;
-
-      uniform sampler2D uAtlas;
-      uniform float uHoverTile;
-      uniform float uDimMask[6];
-      uniform float uCamDist;
-
-      // Clean rounded-box SDF in tile local coords [0..1]
-      float tileMask(vec2 p, vec4 box, out vec2 localUv, out float borderDist) {
-        vec2 sz = vec2(box.y - box.x, box.w - box.z);
-        localUv = vec2((p.x - box.x) / sz.x, (p.y - box.z) / sz.y);
-        vec2 q = abs(localUv - 0.5) - vec2(0.455, 0.455);
-        float d = length(max(q, 0.0)) + min(max(q.x, q.y), 0.0) - 0.032;
-        borderDist = d;
-        return 1.0 - smoothstep(-0.008, 0.012, d);
-      }
-
-      void main() {
-        vec3 N = normalize(vNorm);
-        if (!gl_FrontFacing) N = -N;
-        vec3 V = normalize(vec3(0.0, 0.0, uCamDist) - vWorldPos);
-
-        // Soft Gallery Studio 3-Point Porcelain-Glass Lighting
-        vec3 L1 = normalize(vec3(-0.45, 0.85, 0.78));
-        vec3 L2 = normalize(vec3(0.75, 0.35, 0.52));
-        vec3 L3 = normalize(vec3(0.0, -0.65, 0.45));
-        float d1 = max(dot(N, L1), 0.0);
-        float d2 = max(dot(N, L2), 0.0);
-        float d3 = max(dot(N, L3), 0.0);
-        vec3 H1 = normalize(L1 + V);
-        float spec = pow(max(dot(N, H1), 0.0), 64.0);
-        float fresnel = pow(1.0 - max(dot(N, V), 0.0), 2.6);
-
-        // Translucent Cool-Porcelain Pearl Base (Matching Reference Video Frame 08!)
-        float throatShadow = mix(0.78, 1.0, smoothstep(0.0, 0.28, vUv.x));
-        float midribGroove = 1.0 - 0.055 * exp(-abs(vUv.y) * 9.0) * sin(vUv.x * 3.14159);
-        float shade = (0.64 + 0.30 * d1 + 0.14 * d2 + 0.08 * d3) * throatShadow * midribGroove;
-        vec3 porcelain = vec3(0.955, 0.968, 0.992) * shade;
-        porcelain += vec3(0.76, 0.84, 0.98) * fresnel * 0.28;
-        porcelain += vec3(1.0, 1.0, 1.0) * spec * 0.48;
-
-        // Subtle cool-silver petal edge definition so white petal reads crisply on #FFFFFF white!
-        float edgeRim = smoothstep(0.84, 0.99, abs(vUv.y)) + smoothstep(0.90, 0.995, vUv.x);
-        porcelain = mix(porcelain, vec3(0.74, 0.80, 0.90), clamp(edgeRim, 0.0, 1.0) * 0.52);
-
-        // Evaluate the 8 inlaid glossy photo frames on this petal
-        float u = vUv.x;
-        float v = vUv.y;
-        float bestM = 0.0;
-        float bestBorder = 1.0;
-        vec2 bestLocal = vec2(0.5);
-        float matchedTile = -1.0;
-
-        vec2 luv; float bd; float m;
-        // Tile 0 (throat)
-        m = tileMask(vec2(u, v), vec4(0.12, 0.29, -0.44, 0.44), luv, bd);
-        if (m > bestM || (bestM < 0.01 && bd < bestBorder)) { bestM = m; bestBorder = min(bestBorder, bd); if (m > 0.01) { bestLocal = luv; matchedTile = 0.0; } }
-        // Tile 1 & 2 (lower belly)
-        m = tileMask(vec2(u, v), vec4(0.31, 0.49, -0.76, -0.05), luv, bd);
-        if (m > bestM || (bestM < 0.01 && bd < bestBorder)) { bestM = m; bestBorder = min(bestBorder, bd); if (m > 0.01) { bestLocal = luv; matchedTile = 1.0; } }
-        m = tileMask(vec2(u, v), vec4(0.31, 0.49, 0.05, 0.76), luv, bd);
-        if (m > bestM || (bestM < 0.01 && bd < bestBorder)) { bestM = m; bestBorder = min(bestBorder, bd); if (m > 0.01) { bestLocal = luv; matchedTile = 2.0; } }
-        // Tile 3, 4, 5 (lush widest mid)
-        m = tileMask(vec2(u, v), vec4(0.51, 0.70, -0.84, -0.30), luv, bd);
-        if (m > bestM || (bestM < 0.01 && bd < bestBorder)) { bestM = m; bestBorder = min(bestBorder, bd); if (m > 0.01) { bestLocal = luv; matchedTile = 3.0; } }
-        m = tileMask(vec2(u, v), vec4(0.51, 0.70, -0.25, 0.25), luv, bd);
-        if (m > bestM || (bestM < 0.01 && bd < bestBorder)) { bestM = m; bestBorder = min(bestBorder, bd); if (m > 0.01) { bestLocal = luv; matchedTile = 4.0; } }
-        m = tileMask(vec2(u, v), vec4(0.51, 0.70, 0.30, 0.84), luv, bd);
-        if (m > bestM || (bestM < 0.01 && bd < bestBorder)) { bestM = m; bestBorder = min(bestBorder, bd); if (m > 0.01) { bestLocal = luv; matchedTile = 5.0; } }
-        // Tile 6 & 7 (graceful upper taper)
-        m = tileMask(vec2(u, v), vec4(0.72, 0.88, -0.66, -0.05), luv, bd);
-        if (m > bestM || (bestM < 0.01 && bd < bestBorder)) { bestM = m; bestBorder = min(bestBorder, bd); if (m > 0.01) { bestLocal = luv; matchedTile = 6.0; } }
-        m = tileMask(vec2(u, v), vec4(0.72, 0.88, 0.05, 0.66), luv, bd);
-        if (m > bestM || (bestM < 0.01 && bd < bestBorder)) { bestM = m; bestBorder = min(bestBorder, bd); if (m > 0.01) { bestLocal = luv; matchedTile = 7.0; } }
-
-        vec3 finalCol = porcelain;
-
-        // Crisp recessed ceramic mullion shadow right around each inlaid photo window
-        float bezelGlow = exp(-max(0.0, bestBorder) * 34.0);
-        finalCol = mix(finalCol, vec3(0.76, 0.81, 0.90), bezelGlow * 0.28 * (1.0 - bestM));
-
-        if (bestM > 0.01 && matchedTile >= 0.0) {
-          float flatIdx = vOffset + matchedTile;
-          float aCol = mod(flatIdx, 8.0);
-          float aRow = floor(flatIdx / 8.0);
-          // Map tile UV cleanly inside 2048x2048 POT atlas (8x6 tiles, each 0.125 x 0.125)
-          vec2 padUv = clamp(bestLocal, 0.03, 0.97);
-          vec2 atlasUv = vec2((aCol + padUv.y) * 0.125, (aRow + (1.0 - padUv.x)) * 0.125);
-          vec3 photo = texture2D(uAtlas, atlasUv).rgb;
-          // Preserve vivid crisp photo color with subtle glass sheen & recessed depth
-          photo = photo * (0.86 + 0.18 * d1) + vec3(0.95, 0.98, 1.0) * spec * 0.16;
-
-          // Subtle inner photo frame shadow
-          float innerShadow = smoothstep(-0.055, 0.0, bestBorder);
-          photo *= mix(1.0, 0.88, innerShadow);
-
-          // Highlight hovered tile in vivid Electric Cobalt #1E5BFF!
-          float isHov = 1.0 - step(0.5, abs(flatIdx - uHoverTile));
-          if (isHov > 0.5) {
-            float rimH = smoothstep(-0.075, -0.005, bestBorder);
-            photo = mix(photo, vec3(0.118, 0.357, 1.0), rimH * 0.88);
-            photo *= 1.07;
-          }
-          finalCol = mix(finalCol, photo, bestM);
+  // Project the exported mesh for picking. Cache shared vertices for each
+  // pointer sample and interpolate UVs with perspective correction.
+  function hitTestLilyTiles(x,y) {
+    if(!lilyLastMVP||performance.now()-bloomStart<930)return null;
+    const {vertices:v,scale}=lilyMesh;
+    let best=null,depth=Infinity;
+    const m=lilyLastMVP;
+    function project(i) {
+      const a=v[i]/scale,b=v[i+1]/scale,c=v[i+2]/scale;
+      const p=projectMat4Point([a,b,c],m,innerWidth,innerHeight);
+      if(p){p.u=v[i+12]/32767;p.v=v[i+13]/32767;}
+      return p;
+    }
+    function check(a,b,c,k) {
+      if(!a||!b||!c)return;
+      const area=(b.y-c.y)*(a.x-c.x)+(c.x-b.x)*(a.y-c.y);
+      if(Math.abs(area)<.0001)return;
+      let s=((b.y-c.y)*(x-c.x)+(c.x-b.x)*(y-c.y))/area;
+      let t=((c.y-a.y)*(x-c.x)+(a.x-c.x)*(y-c.y))/area;
+      let h=1-s-t;
+      if(s<0||t<0||h<0)return;
+      s/=a.w;t/=b.w;h/=c.w;
+      const z=1/(s+t+h);
+      if(z>=depth)return;
+      depth=z;best=null;
+      const u=(s*a.u+t*b.u+h*c.u)*z,w=(s*a.v+t*b.v+h*c.v)*z;
+      let idx=k*8;
+      for(const [lo,hi,width,count] of bands){
+        const col=(.5-.5*w/width)*count;
+        if(u>=lo&&u<=hi&&col>=0&&col<count&&Math.abs(col%1-.5)<.46&&Math.abs((u-lo)/(hi-lo)-.5)<.46){
+          best={flatIdx:idx+Math.floor(col),pIdx:k};break;
         }
-
-        // Apply chapter hover dimming smoothly
-        float dim = 1.0;
-        if (vPetalIdx < 0.5) dim = uDimMask[0];
-        else if (vPetalIdx < 1.5) dim = uDimMask[1];
-        else if (vPetalIdx < 2.5) dim = uDimMask[2];
-        else if (vPetalIdx < 3.5) dim = uDimMask[3];
-        else if (vPetalIdx < 4.5) dim = uDimMask[4];
-        else dim = uDimMask[5];
-
-        // Feather outer petal silhouette smoothly (zero jagged edges & zero depth-clipping!)
-        float silAlpha = 1.0 - smoothstep(0.955, 1.0, abs(vUv.y));
-        silAlpha *= 1.0 - smoothstep(0.97, 1.0, vUv.x);
-        float alpha = clamp(silAlpha * mix(0.45, 0.97, dim), 0.0, 1.0);
-        if (alpha < 0.05) discard;
-        finalCol = mix(vec3(0.95, 0.96, 0.99), finalCol, mix(0.55, 1.0, dim));
-
-        gl_FragColor = vec4(finalCol * alpha, alpha);
+        idx+=count;
       }
-    `;
-
-    // 2. Botanical Stem & Stamens Program (Dark Sleek Chrome Stem + Pearlescent Stamens + Cobalt Anthers)
-    const botVS = `
-      attribute vec3 aPos;
-      attribute vec3 aNorm;
-      attribute vec4 aCol;
-      uniform mat4 uMVP;
-      uniform mat4 uModel;
-      varying vec3 vNorm;
-      varying vec3 vWorldPos;
-      varying vec4 vCol;
-      void main() {
-        vec4 wp = uModel * vec4(aPos, 1.0);
-        vWorldPos = wp.xyz;
-        vNorm = normalize(mat3(uModel) * aNorm);
-        vCol = aCol;
-        gl_Position = uMVP * vec4(aPos, 1.0);
-      }
-    `;
-    const botFS = `
-      precision highp float;
-      varying vec3 vNorm;
-      varying vec3 vWorldPos;
-      varying vec4 vCol;
-      uniform float uCamDist;
-      void main() {
-        vec3 N = normalize(vNorm);
-        vec3 V = normalize(vec3(0.0, 0.0, uCamDist) - vWorldPos);
-        vec3 L1 = normalize(vec3(-0.4, 0.85, 0.8));
-        vec3 L2 = normalize(vec3(0.8, 0.3, 0.5));
-        float d1 = max(dot(N, L1), 0.0);
-        float d2 = max(dot(N, L2), 0.0);
-        float spec = pow(max(dot(N, normalize(L1 + V)), 0.0), 72.0);
-        float fres = pow(1.0 - max(dot(N, V), 0.0), 2.8);
-        vec3 col = vCol.rgb * (0.36 + 0.58 * d1 + 0.24 * d2) + vec3(1.0) * spec * 0.55 + vec3(0.35, 0.58, 1.0) * fres * 0.3;
-        gl_FragColor = vec4(col * vCol.a, vCol.a);
-      }
-    `;
-
-    const petalProg = compileGLProgram(gl, petalVS, petalFS);
-    const botProg = compileGLProgram(gl, botVS, botFS);
-    if (!petalProg || !botProg) return;
-
-    // Build High-Res 44x24 Smooth Mesh for all 6 Petals (12,672 triangles on GPU!)
-    const U_SEG = 44, V_SEG = 24;
-    const pUvs = [], pMeta = [], pIdx = [];
-    FLOWER_PETALS.forEach((petal, pIdxNum) => {
-      const baseV = pUvs.length / 2;
-      const angRad = (petal.angle * Math.PI) / 180;
-      for (let iu = 0; iu <= U_SEG; iu++) {
-        const u = iu / U_SEG;
-        for (let iv = 0; iv <= V_SEG; iv++) {
-          const v = -1 + (2 * iv) / V_SEG;
-          pUvs.push(u, v);
-          pMeta.push(angRad, petal.whorl, petal.thumbOffset, pIdxNum);
+    }
+    // Blender grid is 81 by 33. A two-edge stride keeps pointer work bounded.
+    for(let k=0;k<6;k++){
+      let last;
+      for(let i=0;i<=80;i+=2){
+        const row=[];
+        for(let j=0;j<=32;j+=2){
+          const p=project(((k*81+i)*33+j)*15);
+          row.push(p);
+          if(!last||!j)continue;
+          const a=last[j/2-1],b=last[j/2],c=row[j/2-1];
+          if(a&&b&&c&&p&&(x<Math.min(a.x,b.x,c.x,p.x)||x>Math.max(a.x,b.x,c.x,p.x)||y<Math.min(a.y,b.y,c.y,p.y)||y>Math.max(a.y,b.y,c.y,p.y)))continue;
+          check(a,b,p,k);check(a,p,c,k);
         }
+        last=row;
       }
-      const stride = V_SEG + 1;
-      for (let iu = 0; iu < U_SEG; iu++) {
-        for (let iv = 0; iv < V_SEG; iv++) {
-          const a = baseV + iu * stride + iv;
-          const b = a + 1;
-          const c = a + stride + 1;
-          const d = a + stride;
-          pIdx.push(a, b, c, a, c, d);
-        }
+    }
+    return best;
+  }
+
+  let pendingPick=null,drag=null;
+  function bindOrbit(el,isFlower) {
+    el.addEventListener("pointerdown",e=>{
+      if(!e.isPrimary||e.button!==0||transitionBusy||e.target.closest("button"))return;
+      drag={id:e.pointerId,x:e.clientX,y:e.clientY,total:0};
+      el.setPointerCapture(e.pointerId);
+      el.classList.add("is-dragging");
+    });
+    el.addEventListener("pointermove",e=>{
+      if(!e.isPrimary)return;
+      if(!drag){
+        if(isFlower)pendingPick=[e.clientX,e.clientY];
+        else waveX=e.offsetX/el.clientWidth;
+        return;
+      }
+      if(drag.id!==e.pointerId)return;
+      const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
+      drag.total+=Math.abs(dx)+Math.abs(dy);
+      drag.x=e.clientX;drag.y=e.clientY;
+      if(isFlower){
+        lilyTargetYaw+=dx*.008;
+        lilyTargetPitch=clamp(lilyTargetPitch+dy*.005,-.28,1.54);
+        lilyHoverTileIdx=-1;
+      }else{
+        yawGoal+=dx*.011;
+        pitchGoal=clamp(pitchGoal+dy*.009,-1.38,1.38);
       }
     });
-
-    // Build Sleek Curved Dark-Chrome Botanical Stem + 6 Arched Stamens + Cobalt Anthers
-    const bPos = [], bNorm = [], bCol = [], bIdx = [];
-    function pushBotVert(x, y, z, nx, ny, nz, r, g, b, a) {
-      const i = bPos.length / 3;
-      bPos.push(x, y, z);
-      const l = Math.hypot(nx, ny, nz) || 1;
-      bNorm.push(nx / l, ny / l, nz / l);
-      bCol.push(r, g, b, a);
-      return i;
-    }
-    function addTubePath(pts, radii, colFn, segs = 10) {
-      const rings = [];
-      for (let i = 0; i < pts.length; i++) {
-        const p = pts[i];
-        const prev = pts[Math.max(0, i - 1)];
-        const next = pts[Math.min(pts.length - 1, i + 1)];
-        let tx = next[0] - prev[0], ty = next[1] - prev[1], tz = next[2] - prev[2];
-        const tl = Math.hypot(tx, ty, tz) || 1;
-        tx /= tl; ty /= tl; tz /= tl;
-        // Orthonormal frame
-        const ref = Math.abs(ty) < 0.9 ? [0, 1, 0] : [1, 0, 0];
-        let nx = ty * ref[2] - tz * ref[1], ny = tz * ref[0] - tx * ref[2], nz = tx * ref[1] - ty * ref[0];
-        const nl = Math.hypot(nx, ny, nz) || 1;
-        nx /= nl; ny /= nl; nz /= nl;
-        const bx = ty * nz - tz * ny, by = tz * nx - tx * nz, bz = tx * ny - ty * nx;
-        const rad = radii[i];
-        const [cr, cg, cb, ca] = colFn(i / (pts.length - 1));
-        const ring = [];
-        for (let s = 0; s <= segs; s++) {
-          const a = (s / segs) * Math.PI * 2;
-          const c = Math.cos(a), sn = Math.sin(a);
-          const dx = nx * c + bx * sn, dy = ny * c + by * sn, dz = nz * c + bz * sn;
-          ring.push(pushBotVert(p[0] + dx * rad, p[1] + dy * rad, p[2] + dz * rad, dx, dy, dz, cr, cg, cb, ca));
-        }
-        rings.push(ring);
-      }
-      for (let i = 0; i < rings.length - 1; i++) {
-        for (let s = 0; s < segs; s++) {
-          bIdx.push(rings[i][s], rings[i + 1][s], rings[i + 1][s + 1], rings[i][s], rings[i + 1][s + 1], rings[i][s + 1]);
-        }
-      }
-    }
-
-    // Sleek Dark-Obsidian Chrome Stem curving cleanly down (matches reference video frame 08!)
-    const stemPts = [], stemRads = [];
-    for (let i = 0; i <= 24; i++) {
-      const t = i / 24;
-      stemPts.push([Math.sin(t * 1.55) * 0.24, -0.45 - t * 2.95, -t * 0.22]);
-      stemRads.push(0.088 * (1 - t * 0.28));
-    }
-    addTubePath(stemPts, stemRads, (t) => [0.10 + t * 0.05, 0.13 + t * 0.06, 0.20 + t * 0.08, Math.max(0, 1 - Math.pow(t, 2.8))], 12);
-
-    // 6 Graceful Curved Stamens + Sculptural Cobalt Pollen Anthers
-    for (let s = 0; s < 6; s++) {
-      const ang = ((s * 60 + 30) * Math.PI) / 180;
-      const ca = Math.cos(ang), sa = Math.sin(ang);
-      const pts = [], rads = [];
-      for (let k = 0; k <= 12; k++) {
-        const t = k / 12;
-        const radOut = 0.06 + Math.pow(t, 1.35) * 0.68;
-        const y = -0.44 + t * 1.18 - Math.pow(t, 3.0) * 0.14;
-        pts.push([ca * radOut, y, sa * radOut]);
-        rads.push(0.017 * (1 - t * 0.25));
-      }
-      addTubePath(pts, rads, (t) => [0.76 - t * 0.12, 0.82 - t * 0.08, 0.92, 0.94], 7);
-
-      // 3D Anther Capsule Tip in Electric Cobalt!
-      const tip = pts[pts.length - 1];
-      const aPts = [
-        [tip[0] - sa * 0.065, tip[1] - 0.01, tip[2] + ca * 0.065],
-        [tip[0],              tip[1] + 0.015, tip[2]],
-        [tip[0] + sa * 0.065, tip[1] - 0.01, tip[2] - ca * 0.065],
-      ];
-      addTubePath(aPts, [0.012, 0.044, 0.012], () => [0.118, 0.357, 1.0, 1.0], 8);
-    }
-
-    const mkBuf = (arr, target = gl.ARRAY_BUFFER) => {
-      const b = gl.createBuffer();
-      gl.bindBuffer(target, b);
-      gl.bufferData(target, target === gl.ELEMENT_ARRAY_BUFFER ? new Uint16Array(arr) : new Float32Array(arr), gl.STATIC_DRAW);
-      return b;
-    };
-
-    // Upload Zero-CORS 2048x2048 Power-of-Two Photo Atlas ONCE at Boot!
-    const atlasTex = gl.createTexture();
-    gl.bindTexture(gl.TEXTURE_2D, atlasTex);
-    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array([235, 240, 248, 255]));
-    if (window.LILY_ATLAS_DATAURL) {
-      const atlasImg = new Image();
-      atlasImg.onload = () => {
-        gl.bindTexture(gl.TEXTURE_2D, atlasTex);
-        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, atlasImg);
-        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
-        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
-        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
-        gl.generateMipmap(gl.TEXTURE_2D);
-        const aniso = gl.getExtension("EXT_texture_filter_anisotropic") || gl.getExtension("WEBKIT_EXT_texture_filter_anisotropic");
-        if (aniso) {
-          const maxA = gl.getParameter(aniso.MAX_TEXTURE_MAX_ANISOTROPY_EXT);
-          gl.texParameterf(gl.TEXTURE_2D, aniso.TEXTURE_MAX_ANISOTROPY_EXT, Math.min(8, maxA));
-        }
-        // Render 1 pre-warm frame so GPU pipelines are hot before user clicks!
-        drawLilyWebGLFrame(performance.now(), true);
-      };
-      atlasImg.src = window.LILY_ATLAS_DATAURL;
-    }
-
-    lilyGLState = {
-      gl,
-      petalProg,
-      botProg,
-      atlasTex,
-      pUvBuf: mkBuf(pUvs),
-      pMetaBuf: mkBuf(pMeta),
-      pIdxBuf: mkBuf(pIdx, gl.ELEMENT_ARRAY_BUFFER),
-      pCount: pIdx.length,
-      bPosBuf: mkBuf(bPos),
-      bNormBuf: mkBuf(bNorm),
-      bColBuf: mkBuf(bCol),
-      bIdxBuf: mkBuf(bIdx, gl.ELEMENT_ARRAY_BUFFER),
-      bCount: bIdx.length,
-      pLoc: {
-        aUv: gl.getAttribLocation(petalProg, "aUv"),
-        aMeta: gl.getAttribLocation(petalProg, "aMeta"),
-        uMVP: gl.getUniformLocation(petalProg, "uMVP"),
-        uModel: gl.getUniformLocation(petalProg, "uModel"),
-        uBloom: gl.getUniformLocation(petalProg, "uBloom"),
-        uAtlas: gl.getUniformLocation(petalProg, "uAtlas"),
-        uHoverTile: gl.getUniformLocation(petalProg, "uHoverTile"),
-        uDimMask: gl.getUniformLocation(petalProg, "uDimMask") || gl.getUniformLocation(petalProg, "uDimMask[0]"),
-        uCamDist: gl.getUniformLocation(petalProg, "uCamDist"),
-      },
-      bLoc: {
-        aPos: gl.getAttribLocation(botProg, "aPos"),
-        aNorm: gl.getAttribLocation(botProg, "aNorm"),
-        aCol: gl.getAttribLocation(botProg, "aCol"),
-        uMVP: gl.getUniformLocation(botProg, "uMVP"),
-        uModel: gl.getUniformLocation(botProg, "uModel"),
-        uCamDist: gl.getUniformLocation(botProg, "uCamDist"),
-      },
-    };
+    el.addEventListener("lostpointercapture",()=>{drag=null;el.classList.remove("is-dragging");});
+    el.addEventListener("pointerup",e=>{
+      if(!drag||e.pointerId!==drag.id)return;
+      const tap=drag.total<7;
+      drag=null;
+      if(!tap)return;
+      if(!isFlower)return triggerCameraToFlowerTransition();
+      const hit=hitTestLilyTiles(e.clientX,e.clientY);
+      if(hit)openFlowerSpotlight(hit.flatIdx);
+    });
   }
 
-  function resizeLilyCanvas() {
-    if (!lilyCanvas) return;
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    lilyViewportW = window.innerWidth;
-    lilyViewportH = window.innerHeight;
-    lilyCanvas.width = Math.round(lilyViewportW * dpr);
-    lilyCanvas.height = Math.round(lilyViewportH * dpr);
+  function setInside(value){
+    flowerIsInside=value;
+    flowerView.classList.toggle("is-inside",value);
+    flowerStepBtn.textContent=value?"STEP OUT ↙":"STEP INSIDE ↗";
   }
-  window.addEventListener("resize", () => {
-    resizeLilyCanvas();
-    if (isFlowerOpen()) drawLilyWebGLFrame(performance.now(), true);
-  });
-
-  function drawLilyWebGLFrame(ts, force = false) {
-    if (!lilyGLState) return;
-    if (!force && (!isFlowerOpen() || !flowerSpotlight.hidden)) return;
-    const { gl, petalProg, botProg, pLoc, bLoc } = lilyGLState;
-
-    // Gentle orbital drift & silky spring damping
-    if (!flowerDragging && !flowerIsInside && !lilyHighlightAlbum) {
-      lilyTargetYaw += 0.0024;
-    }
-    lilyYaw += (lilyTargetYaw - lilyYaw) * 0.095;
-    lilyPitch += (lilyTargetPitch - lilyPitch) * 0.095;
-    lilyCamDist += (lilyTargetDist - lilyCamDist) * 0.095;
-    lilyBloom += (lilyTargetBloom - lilyBloom) * 0.082;
-
-    const breath = Math.sin(ts * 0.0014) * 0.016;
-    const effBloom = clamp(lilyBloom + breath, 0.04, 1.04);
-
-    gl.viewport(0, 0, lilyCanvas.width, lilyCanvas.height);
-    gl.clearColor(0, 0, 0, 0);
-    gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
-    gl.enable(gl.DEPTH_TEST);
-    gl.enable(gl.BLEND);
-    gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
-
-    const aspect = lilyCanvas.width / lilyCanvas.height;
-    const proj = mat4Perspective((40 * Math.PI) / 180, aspect, 0.2, 40.0);
-    const shiftX = flowerIsInside ? 0.0 : -0.18;
-    const shiftY = flowerIsInside ? -0.08 : -0.12;
-    const view = mat4Translate(shiftX, shiftY, -lilyCamDist);
-    const model = mat4Mul(mat4RotX(lilyPitch), mat4RotY(lilyYaw));
-    const mvp = mat4Mul(proj, mat4Mul(view, model));
-    lilyLastMVP = mvp;
-
-    // Pass 1: Sleek Dark-Chrome Stem & 6 Cobalt-Tipped Stamens
-    gl.useProgram(botProg);
-    gl.uniformMatrix4fv(bLoc.uMVP, false, mvp);
-    gl.uniformMatrix4fv(bLoc.uModel, false, model);
-    gl.uniform1f(bLoc.uCamDist, lilyCamDist);
-    const bindB = (buf, loc, sz) => {
-      gl.bindBuffer(gl.ARRAY_BUFFER, buf);
-      gl.enableVertexAttribArray(loc);
-      gl.vertexAttribPointer(loc, sz, gl.FLOAT, false, 0, 0);
-    };
-    bindB(lilyGLState.bPosBuf, bLoc.aPos, 3);
-    bindB(lilyGLState.bNormBuf, bLoc.aNorm, 3);
-    bindB(lilyGLState.bColBuf, bLoc.aCol, 4);
-    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, lilyGLState.bIdxBuf);
-    gl.drawElements(gl.TRIANGLES, lilyGLState.bCount, gl.UNSIGNED_SHORT, 0);
-
-    // Pass 2: 6 Sculptural Porcelain-Glass Lily Petals with 48 Crisp Inlaid Photo Frames
-    gl.useProgram(petalProg);
-    gl.uniformMatrix4fv(pLoc.uMVP, false, mvp);
-    gl.uniformMatrix4fv(pLoc.uModel, false, model);
-    gl.uniform1f(pLoc.uBloom, effBloom);
-    gl.uniform1f(pLoc.uHoverTile, lilyHoverTileIdx);
-    gl.uniform1f(pLoc.uCamDist, lilyCamDist);
-
-    const dimArr = new Float32Array(6);
-    for (let i = 0; i < 6; i++) {
-      dimArr[i] = (!lilyHighlightAlbum || FLOWER_PETALS[i].albumId === lilyHighlightAlbum) ? 1.0 : 0.25;
-    }
-    gl.uniform1fv(pLoc.uDimMask, dimArr);
-
-    gl.activeTexture(gl.TEXTURE0);
-    gl.bindTexture(gl.TEXTURE_2D, lilyGLState.atlasTex);
-    gl.uniform1i(pLoc.uAtlas, 0);
-
-    bindB(lilyGLState.pUvBuf, pLoc.aUv, 2);
-    bindB(lilyGLState.pMetaBuf, pLoc.aMeta, 4);
-    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, lilyGLState.pIdxBuf);
-    gl.drawElements(gl.TRIANGLES, lilyGLState.pCount, gl.UNSIGNED_SHORT, 0);
-  }
-
-  function renderLilyLoop(ts) {
-    requestAnimationFrame(renderLilyLoop);
-    drawLilyWebGLFrame(ts, false);
-  }
-  resizeLilyCanvas();
-  initWebGLLily();
-  requestAnimationFrame(renderLilyLoop);
-
-  // Interactive Orbit, Hover Hit-Test, Click-to-Spotlight & Scroll Zoom on WebGL 3D Lily
-  flowerStage.addEventListener("pointerdown", (e) => {
-    flowerDragging = true;
-    flowerDragMoved = 0;
-    flowerDragX = e.clientX;
-    flowerDragY = e.clientY;
-  });
-
-  window.addEventListener("pointermove", (e) => {
-    if (flowerDragging) {
-      const dx = e.clientX - flowerDragX;
-      const dy = e.clientY - flowerDragY;
-      flowerDragMoved += Math.abs(dx) + Math.abs(dy);
-      flowerDragX = e.clientX;
-      flowerDragY = e.clientY;
-      lilyTargetYaw += dx * 0.0075;
-      lilyTargetPitch = clamp(lilyTargetPitch + dy * 0.0055, -0.35, 1.32);
-      return;
-    }
-    if (isFlowerOpen() && flowerSpotlight.hidden) {
-      const rect = lilyCanvas.getBoundingClientRect();
-      const hit = hitTestLilyTiles(e.clientX - rect.left, e.clientY - rect.top);
-      if (hit) {
-        lilyHoverTileIdx = hit.flatIdx;
-        flowerStage.style.cursor = "pointer";
-        setFlowerReadout(hit.pIdx);
-      } else {
-        lilyHoverTileIdx = -1;
-        flowerStage.style.cursor = "grab";
-      }
-    }
-  });
-
-  window.addEventListener("pointerup", (e) => {
-    if (!flowerDragging) return;
-    flowerDragging = false;
-    if (flowerDragMoved < 6 && isFlowerOpen() && flowerSpotlight.hidden) {
-      const rect = lilyCanvas.getBoundingClientRect();
-      const hit = hitTestLilyTiles(e.clientX - rect.left, e.clientY - rect.top);
-      if (hit) openFlowerSpotlight(hit.flatIdx);
-    }
-  });
-
-  flowerStage.addEventListener("wheel", (e) => {
+  flowerStage.addEventListener("wheel",e=>{
     e.preventDefault();
-    lilyTargetDist = clamp(lilyTargetDist + e.deltaY * 0.0045, 2.55, 8.8);
-    flowerIsInside = lilyTargetDist < 3.85;
-    flowerView.classList.toggle("is-inside", flowerIsInside);
-    flowerStepBtn.textContent = flowerIsInside ? "STEP OUT ↙" : "STEP INSIDE ↗";
-  }, { passive: false });
-
-  flowerStepBtn.addEventListener("click", () => {
-    flowerIsInside = !flowerIsInside;
-    flowerView.classList.toggle("is-inside", flowerIsInside);
-    if (flowerIsInside) {
-      lilyTargetDist = 2.75;
-      lilyTargetPitch = 1.12;
-      flowerStepBtn.textContent = "STEP OUT ↙";
-    } else {
-      lilyTargetDist = 6.2;
-      lilyTargetPitch = 0.88;
-      flowerStepBtn.textContent = "STEP INSIDE ↗";
-    }
+    lilyTargetDist=clamp(lilyTargetDist+e.deltaY*.004,2.08,8.6);
+    setInside(lilyTargetDist<3.9);
+  },{passive:false});
+  flowerStepBtn.addEventListener("click",()=>{
+    setInside(!flowerIsInside);
+    lilyTargetDist=flowerIsInside?2.08:6.2;
+    lilyTargetPitch=flowerIsInside?1.24:.79;
+    if(flowerIsInside)lilyTargetYaw=Math.round(lilyTargetYaw/(Math.PI/3))*(Math.PI/3);
   });
 
-  // Zero-Lag Locked-60FPS GPU Shutter Flash + Expanding Cobalt-Blue Iris Portal -> Sculptural Lily!
-  let transitionBusy = false;
-  function setFlowerOpen(open, instant = false) {
-    lilyOpenState = open;
-    flowerView.setAttribute("aria-hidden", String(!open));
-    if (open) {
-      flowerView.classList.remove("is-closing");
-      flowerView.classList.add("is-open");
-      drawLilyWebGLFrame(performance.now(), true);
-    } else {
-      flowerView.classList.remove("is-open");
-      if (!instant) {
-        flowerView.classList.add("is-closing");
-        setTimeout(() => flowerView.classList.remove("is-closing"), 440);
-      } else {
-        flowerView.classList.remove("is-closing");
+  function initAsciiFilmCamera(){
+    cameraMesh=mountMesh(camera3dCanvas,window.archiveMeshes?.camera,cameraFragment);
+    lilyMesh=mountMesh(lilyCanvas,window.archiveMeshes?.lily,lilyFragment);
+    if(cameraMesh) cameraMesh.texture(makePrintSheet());
+    else wrap.classList.add("no-model");
+    if(!lilyMesh)flowerView.classList.add("no-model");
+    const resize=()=>{
+      frameFit(camera3dCanvas,wrap.clientWidth,wrap.clientHeight,1150000);
+      frameFit(lilyCanvas,innerWidth,innerHeight,2200000);
+    };
+    resize();
+    new ResizeObserver(resize).observe(wrap);
+    window.addEventListener("resize",resize);
+    new IntersectionObserver(([entry])=>{cameraVisible=entry.isIntersecting;}).observe(wrap);
+    const atlas=new Image();
+    atlas.onload=()=>{
+      lilyMesh?.texture(atlas);
+      if(!lilyOpenState)drawFlower(performance.now());
+    };
+    atlas.src=window.LILY_ATLAS_DATAURL;
+    bindOrbit(wrap,false);
+    bindOrbit(flowerStage,true);
+    wrap.addEventListener("pointerenter",()=>{pointerOver=true;});
+    wrap.addEventListener("pointerleave",()=>{pointerOver=false;});
+    flowerStage.addEventListener("pointerleave",()=>{lilyHoverTileIdx=-1;pendingPick=null;});
+    camFxToggleBtn.addEventListener("click",()=>{
+      camCodeMode=camCodeMode?0:.92;
+      camFxToggleBtn.textContent="CODE WAVE · "+(camCodeMode?"ON":"OFF");
+      camFxToggleBtn.setAttribute("aria-pressed",String(!!camCodeMode));
+    });
+    camEnterLilyBtn.addEventListener("click",triggerCameraToFlowerTransition);
+    wrap.addEventListener("keydown",e=>{
+      if(e.key==="Enter"||e.key===" "){e.preventDefault();triggerCameraToFlowerTransition();}
+      if(e.key==="ArrowRight"||e.key==="ArrowLeft")yawGoal+=e.key==="ArrowRight"?.32:-.32;
+    });
+    let prev=performance.now();
+    function render(ts){
+      requestAnimationFrame(render);
+      const dt=clamp((ts-prev)*.001,0,.07);
+      prev=ts;
+      if(lilyOpenState&&flowerSpotlight.hidden){
+        if(!drag&&!flowerIsInside&&!lilyHighlightAlbum&&lilyHoverTileIdx<0&&!reducedMotion.matches)lilyTargetYaw+=dt*.104;
+        const ease=1-Math.exp(-dt*(drag?19:6.8));
+        lilyPitch+=(lilyTargetPitch-lilyPitch)*ease;
+        lilyYaw+=(lilyTargetYaw-lilyYaw)*ease;
+        lilyCamDist+=(lilyTargetDist-lilyCamDist)*ease;
+        drawFlower(ts);
+        if(pendingPick&&!drag){
+          const hit=hitTestLilyTiles(...pendingPick);
+          pendingPick=null;
+          if(hit&&lilyHoverTileIdx!==hit.flatIdx)setFlowerReadout(hit.pIdx);
+          lilyHoverTileIdx=hit?.flatIdx??-1;
+          flowerStage.style.cursor=hit?"pointer":"grab";
+        }
+      }else if(!lilyOpenState&&!homeView.hidden&&cameraVisible){
+        const ease=1-Math.exp(-dt*17);
+        camYaw+=(yawGoal-camYaw)*ease;
+        camPitch+=(pitchGoal-camPitch)*ease;
+        drawCamera(ts*.001);
       }
     }
+    requestAnimationFrame(render);
   }
 
-  function triggerCameraToFlowerTransition() {
-    if (transitionBusy) return;
-    transitionBusy = true;
-    camScrambleBoost = 1.0;
-
-    // Anchor expanding Cobalt-Blue Iris Portal directly onto the 3D Camera's Blue Lens!
-    let originX = window.innerWidth * 0.76;
-    let originY = window.innerHeight * 0.50;
-    const anchorEl = camBlueLensDot && parseFloat(camBlueLensDot.style.opacity || "1") > 0.2 ? camBlueLensDot : asciiCameraTrigger;
-    if (anchorEl) {
-      const r = anchorEl.getBoundingClientRect();
-      originX = r.left + r.width * 0.5;
-      originY = r.top + r.height * 0.5;
+  function setFlowerOpen(open,instant=false){
+    lilyOpenState=open;
+    homeView.inert=open;
+    document.documentElement.classList.toggle("viewing-lily",open);
+    flowerView.setAttribute("aria-hidden",String(!open));
+    flowerView.classList.toggle("is-open",open);
+    flowerView.classList.toggle("is-closing",!open&&!instant);
+    if(open)drawFlower(performance.now());
+    else if(!instant){
+      setTimeout(()=>flowerView.classList.remove("is-closing"),360);
+      wrap.focus({preventScroll:true});
     }
-    const ox = `${Math.round(originX)}px`;
-    const oy = `${Math.round(originY)}px`;
-    irisPortal.style.setProperty("--iris-x", ox);
-    irisPortal.style.setProperty("--iris-y", oy);
-    flowerView.style.setProperty("--iris-x", ox);
-    flowerView.style.setProperty("--iris-y", oy);
-
-    // Prepare graceful unfurling bloom state BEFORE opening the GPU circular aperture (ZERO reflow!)
-    flowerIsInside = false;
-    flowerView.classList.remove("is-inside");
-    flowerStepBtn.textContent = "STEP INSIDE ↗";
-    lilyBloom = 0.08;
-    lilyTargetBloom = 1.0;
-    lilyCamDist = 7.8;
-    lilyTargetDist = 6.2;
-    lilyYaw = -0.82;
-    lilyTargetYaw = -0.26;
-    lilyPitch = 1.18;
-    lilyTargetPitch = 0.88;
-    lilyHighlightAlbum = null;
-    lilyHoverTileIdx = -1;
-    flowerSpotlight.hidden = true;
-    setFlowerReadout(0);
-
-    // Fire GPU Iris Ring + Clip-Path Aperture simultaneously on next rAF for butter-smooth 60FPS!
-    irisPortal.classList.remove("is-active");
-    void irisPortal.offsetWidth;
-    irisPortal.classList.add("is-active");
-
-    requestAnimationFrame(() => {
-      detailView.hidden = true;
-      setFlowerOpen(true);
-    });
-
-    setTimeout(() => {
-      irisPortal.classList.remove("is-active");
-      transitionBusy = false;
-    }, 760);
   }
 
-  asciiCameraTrigger.addEventListener("keydown", (e) => {
-    if (e.key === "Enter" || e.key === " ") { e.preventDefault(); triggerCameraToFlowerTransition(); }
-  });
-
-  flowerBackHomeBtn.addEventListener("click", () => {
-    flowerSpotlight.hidden = true;
-    homeView.hidden = false;
-    setFlowerOpen(false, false);
+  // The blue exposure travels from the actual lens to screen centre. Only
+  // one circular mask reveals the gallery, with the engraved dial above it.
+  async function triggerCameraToFlowerTransition(){
+    if(transitionBusy||lilyOpenState)return;
+    transitionBusy=true;
+    const rect=wrap.getBoundingClientRect();
+    const x=rect.left+rect.width*(anchor?.x??.5)-innerWidth/2;
+    const y=rect.top+rect.height*(anchor?.y??.5)-innerHeight/2;
+    const radius=Math.hypot(innerWidth,innerHeight)*.53;
+    setInside(false);
+    lilyYaw=lilyTargetYaw=.04;
+    lilyPitch=lilyTargetPitch=.79;
+    lilyCamDist=lilyTargetDist=6.2;
+    lilyHighlightAlbum=null;
+    lilyHoverTileIdx=-1;
+    pendingPick=null;
+    flowerSpotlight.hidden=true;
+    detailView.hidden=true;
+    setFlowerReadout(0);
+    const instant=reducedMotion.matches;
+    const animations=[];
+    function play(el,keyframes,duration,easing="linear"){
+      const a=el.animate(keyframes,{duration,easing,fill:"both"});
+      animations.push(a);
+      return a.finished;
+    }
+    try{
+      bloomStart=instant?-Infinity:performance.now()+345;
+      setFlowerOpen(true);
+      if(!instant){
+        irisPortal.classList.add("is-active");
+        const disk=document.getElementById("irisFlash");
+        const dial=document.getElementById("irisRingWrap");
+        const motion=(a,s,r)=>`translate3d(${x*a}px,${y*a}px,0) scale(${s}) rotate(${r}deg)`;
+        play(wrap,[{transform:"scale(1)"},{transform:"scale(1.32)"}],410,"cubic-bezier(.52,0,.85,.4)");
+        play(dial,[
+          {transform:motion(1,.01,-90),opacity:0},
+          {transform:motion(0,.55,-30),opacity:1,offset:.34},
+          {transform:motion(0,.74,-8),opacity:1,offset:.54},
+          {transform:motion(0,1.04,10),opacity:1,offset:.71},
+          {transform:motion(0,radius/(innerHeight*.32),43),opacity:0}
+        ],1200);
+        play(disk,[{transform:motion(1,.012,0)},{transform:motion(0,radius/128,0)}],398,"cubic-bezier(.58,.02,.22,1)");
+        const ring=Math.min(innerWidth,innerHeight);
+        await play(flowerView,[
+          {clipPath:"circle(0px at 50% 50%)"},
+          {clipPath:"circle(0px at 50% 50%)",offset:.33,easing:"ease-out"},
+          {clipPath:`circle(${ring*.25}px at 50% 50%)`,offset:.54},
+          {clipPath:`circle(${ring*.36}px at 50% 50%)`,offset:.71,easing:"cubic-bezier(.52,0,.55,1)"},
+          {clipPath:`circle(${radius}px at 50% 50%)`}
+        ],1200);
+      }
+      flowerBackHomeBtn.focus({preventScroll:true});
+    }finally{
+      animations.forEach(a=>a.cancel());
+      irisPortal.classList.remove("is-active");
+      transitionBusy=false;
+    }
+  }
+  flowerBackHomeBtn.addEventListener("click",()=>{
+    if(transitionBusy)return;
+    flowerSpotlight.hidden=true;
+    homeView.hidden=false;
+    setFlowerOpen(false,reducedMotion.matches);
   });
 
   // 7C. Editorial Photo Spotlight (Inside 3D Lily Gallery)
@@ -4833,6 +3740,7 @@
       if (e.key === "ArrowRight") openFlowerSpotlight(spotlightIdx + 1);
     } else if (e.key === "Escape") {
       [addAlbumModal, viewAlbumModal, addBookModal, viewBookModal, profileModal, lrcModal].forEach((m) => { m.hidden = true; });
+      if (lilyOpenState && !transitionBusy) flowerBackHomeBtn.click();
     }
   });
 
