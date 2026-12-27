@@ -29,6 +29,43 @@
       note: "Tinashe《Popstar》—— 无损完整版《I'd Rather Be Alone》，冷冽又迷人的夜色 R&B。",
     },
     {
+      id: "al-gtavi",
+      title: "Grand Theft Auto VI: Original Score",
+      artist: "Justice",
+      year: "2026",
+      color: "#221226",
+      cover: "assets/covers/gtavi-score.jpg",
+      trackTitle: "My Only Vice (feat. The Weeknd)",
+      audioSrc: "assets/music/full-gtavi-my-only-vice.m4a",
+      startSec: 0,
+      endSec: 0,
+      tracks: [
+        {
+          id: "tr-vice",
+          num: "01",
+          title: "My Only Vice",
+          fullTitle: "My Only Vice (feat. The Weeknd)",
+          feat: "feat. The Weeknd",
+          duration: "04:59",
+          audioSrc: "assets/music/full-gtavi-my-only-vice.m4a",
+          startSec: 0,
+          endSec: 0,
+        },
+        {
+          id: "tr-flower",
+          num: "02",
+          title: "Flower In A Hurricane",
+          fullTitle: "Flower In A Hurricane (feat. Tame Impala, SZA & King Gizzard)",
+          feat: "feat. Tame Impala, SZA & King Gizzard",
+          duration: "03:45",
+          audioSrc: "assets/music/full-gtavi-flower-in-a-hurricane.m4a",
+          startSec: 0,
+          endSec: 0,
+        },
+      ],
+      note: "Justice《Grand Theft Auto VI: Original Score》—— 收录两首重磅合作单曲：《My Only Vice (feat. The Weeknd)》与《Flower In A Hurricane (feat. Tame Impala, SZA & King Gizzard)》。",
+    },
+    {
       id: "al-petal",
       title: "petal",
       artist: "Ariana Grande",
@@ -344,15 +381,19 @@
       whorl: 0,
       angle: 0,
       thumbOffset: 0,
+      sources: [
+        { src: "assets/albums/japan/fuji-01.jpg", ax: 0.22, ay: 0.20, side: "left", tag: "01 · BG", label: "河口湖富士山" },
+        { src: "assets/albums/japan/kyoto-04.jpg", ax: 0.43, ay: 0.51, side: "left", tag: "02 · HERO", label: "奈良小鹿" },
+        { src: "assets/albums/japan/life-04.jpg", ax: 0.20, ay: 0.78, side: "left", tag: "03 · SNACK", label: "酱油烤团子" },
+        { src: "assets/albums/japan/fav-08.jpg", ax: 0.77, ay: 0.27, side: "right", tag: "04 · TALISMAN", label: "金阁寺御札" },
+        { src: "assets/albums/japan/kyoto-10.jpg", ax: 0.79, ay: 0.77, side: "right", tag: "05 · OBJECT", label: "京都蓝贩卖机" },
+      ],
       photos: [
         "assets/albums/japan/fuji-01.jpg",
-        "assets/albums/japan/kyoto-01.jpg",
-        "assets/albums/japan/fuji-02.jpg",
-        "assets/albums/japan/kyoto-02.jpg",
-        "assets/albums/japan/fuji-04.jpg",
-        "assets/albums/japan/kyoto-03.jpg",
-        "assets/albums/japan/fuji-05.jpg",
-        "assets/albums/japan/kyoto-05.jpg",
+        "assets/albums/japan/kyoto-04.jpg",
+        "assets/albums/japan/fav-08.jpg",
+        "assets/albums/japan/life-04.jpg",
+        "assets/albums/japan/kyoto-10.jpg",
       ],
     },
     {
@@ -365,15 +406,19 @@
       whorl: 1,
       angle: 60,
       thumbOffset: 8,
+      sources: [
+        { src: "assets/albums/japan/life-01.jpg", ax: 0.23, ay: 0.22, side: "left", tag: "01 · BOOK", label: "吉本芭娜娜《厨房》" },
+        { src: "assets/albums/japan/kamakura-02.jpg", ax: 0.44, ay: 0.51, side: "left", tag: "02 · HERO", label: "江之电绿色车厢" },
+        { src: "assets/albums/japan/kamakura-08.jpg", ax: 0.21, ay: 0.80, side: "left", tag: "03 · TILE", label: "镰仓贝壳地砖" },
+        { src: "assets/albums/japan/m-osaka-shinkai.jpg", ax: 0.77, ay: 0.19, side: "right", tag: "04 · BG", label: "大阪新海诚铁轨" },
+        { src: "assets/albums/japan/life-02.jpg", ax: 0.78, ay: 0.77, side: "right", tag: "05 · DRINK", label: "琥珀冰美式" },
+      ],
       photos: [
         "assets/albums/japan/m-osaka-shinkai.jpg",
-        "assets/albums/japan/kamakura-01.jpg",
-        "assets/albums/japan/m-osaka-sunset-1.jpg",
-        "assets/albums/japan/m-osaka-tsutenkaku.jpg",
-        "assets/albums/japan/m-tokyo-ginza-1.jpg",
-        "assets/albums/japan/m-tokyo-redbridge.jpg",
-        "assets/albums/japan/m-tokyo-twilight.jpg",
-        "assets/albums/japan/m-tokyo-wingsunset.jpg",
+        "assets/albums/japan/kamakura-02.jpg",
+        "assets/albums/japan/life-01.jpg",
+        "assets/albums/japan/kamakura-08.jpg",
+        "assets/albums/japan/life-02.jpg",
       ],
     },
     {
@@ -382,19 +427,23 @@
       subId: "concert",
       num: "03",
       title: "KOREA · THE WEEKND LIVE",
-      meta: "2026.10.07 · GOYANG STADIUM",
+      meta: "2026.10.07 · GOYANG STADIUM · SORAYAMA",
       whorl: 0,
       angle: 120,
       thumbOffset: 16,
+      sources: [
+        { src: "assets/albums/korea/m-seoul-namsan-tower.jpg", ax: 0.20, ay: 0.33, side: "left", tag: "01 · TOWER", label: "南山塔 THE WEEKND" },
+        { src: "assets/albums/korea/m-live-redcloaks.jpg", ax: 0.20, ay: 0.79, side: "left", tag: "02 · BG", label: "赤红斗篷舞台" },
+        { src: "assets/albums/korea/seoul-add-05.jpg", ax: 0.77, ay: 0.17, side: "right", tag: "03 · PASS", label: "往返登机牌" },
+        { src: "assets/albums/korea/m-live-statue.jpg", ax: 0.52, ay: 0.48, side: "right", tag: "04 · HERO", label: "空山基金色雕像" },
+        { src: "assets/albums/korea/m-live-ticket.jpg", ax: 0.77, ay: 0.81, side: "right", tag: "05 · TICKET", label: "盆栽演唱会门票" },
+      ],
       photos: [
         "assets/albums/korea/m-live-statue.jpg",
-        "assets/albums/korea/m-live-redsilh.jpg",
-        "assets/albums/korea/m-live-greenlaser.jpg",
-        "assets/albums/korea/m-live-blueface.jpg",
-        "assets/albums/korea/m-live-pinkmist.jpg",
         "assets/albums/korea/m-live-redcloaks.jpg",
-        "assets/albums/korea/m-live-purple.jpg",
-        "assets/albums/korea/m-live-whiteburst.jpg",
+        "assets/albums/korea/m-seoul-namsan-tower.jpg",
+        "assets/albums/korea/seoul-add-05.jpg",
+        "assets/albums/korea/m-live-ticket.jpg",
       ],
     },
     {
@@ -403,19 +452,23 @@
       subId: "busan",
       num: "04",
       title: "KOREA · SEOUL & BUSAN",
-      meta: "2026.10 · NAMSAN · HAN RIVER · GWANGALLI",
+      meta: "2026.10 · EULJIRO · MYEONGDONG · GWANGALLI",
       whorl: 1,
       angle: 180,
       thumbOffset: 24,
+      sources: [
+        { src: "assets/albums/korea/seoul-add-02.jpg", ax: 0.24, ay: 0.20, side: "left", tag: "01 · TICKET", label: "首尔巴士票 456486" },
+        { src: "assets/albums/korea/m-seoul-duskbus.jpg", ax: 0.36, ay: 0.48, side: "left", tag: "02 · HERO", label: "乙支路 · 崇礼门路牌" },
+        { src: "assets/albums/korea/m-seoul-signs.jpg", ax: 0.22, ay: 0.78, side: "left", tag: "03 · SIGN", label: "明洞 GENTLE MONSTER 招牌" },
+        { src: "assets/albums/korea/m-busan-bridge-1.jpg", ax: 0.78, ay: 0.20, side: "right", tag: "04 · BG", label: "釜山广安大桥" },
+        { src: "assets/albums/korea/m-busan-cafe.jpg", ax: 0.76, ay: 0.77, side: "right", tag: "05 · DESSERT", label: "焦糖芝士冰淇淋可颂松饼" },
+      ],
       photos: [
         "assets/albums/korea/m-busan-bridge-1.jpg",
-        "assets/albums/korea/m-busan-umbrella.jpg",
-        "assets/albums/korea/m-seoul-namsan-view.jpg",
-        "assets/albums/korea/m-seoul-hanbridge.jpg",
-        "assets/albums/korea/m-busan-cafe.jpg",
-        "assets/albums/korea/m-busan-goldbridge.jpg",
         "assets/albums/korea/m-seoul-duskbus.jpg",
-        "assets/albums/korea/m-seoul-hantrain.jpg",
+        "assets/albums/korea/seoul-add-02.jpg",
+        "assets/albums/korea/m-seoul-signs.jpg",
+        "assets/albums/korea/m-busan-cafe.jpg",
       ],
     },
     {
@@ -428,15 +481,19 @@
       whorl: 0,
       angle: 240,
       thumbOffset: 32,
+      sources: [
+        { src: "assets/albums/jeju/m-ccd-island.jpg", ax: 0.23, ay: 0.20, side: "left", tag: "01 · BG", label: "CCD 挟才果冻海" },
+        { src: "assets/albums/jeju/m-rain-grandpa.jpg", ax: 0.47, ay: 0.50, side: "left", tag: "02 · HERO", label: "黄帽石头爷爷" },
+        { src: "assets/albums/jeju/m-rain-umbrella.jpg", ax: 0.21, ay: 0.79, side: "left", tag: "03 · UMBRELLA", label: "济州柑橘雨伞" },
+        { src: "assets/albums/jeju/m-ccd-mermaid.jpg", ax: 0.79, ay: 0.27, side: "right", tag: "04 · STATUE", label: "海女玄武岩雕像" },
+        { src: "assets/albums/jeju/m-rain-noodle.jpg", ax: 0.78, ay: 0.78, side: "right", tag: "05 · FOOD", label: "太阳蛋炸酱面" },
+      ],
       photos: [
         "assets/albums/jeju/m-ccd-island.jpg",
-        "assets/albums/jeju/m-ccd-sakura-road.jpg",
-        "assets/albums/jeju/m-ccd-mermaid.jpg",
-        "assets/albums/jeju/m-ccd-bus.jpg",
-        "assets/albums/jeju/m-ccd-swing.jpg",
-        "assets/albums/jeju/m-ccd-shallows.jpg",
-        "assets/albums/jeju/m-rain-neon-1.jpg",
         "assets/albums/jeju/m-rain-grandpa.jpg",
+        "assets/albums/jeju/m-ccd-mermaid.jpg",
+        "assets/albums/jeju/m-rain-umbrella.jpg",
+        "assets/albums/jeju/m-rain-noodle.jpg",
       ],
     },
     {
@@ -449,15 +506,17 @@
       whorl: 1,
       angle: 300,
       thumbOffset: 40,
+      sources: [
+        { src: "assets/albums/film/j1-09-windmills1.jpg", ax: 0.23, ay: 0.21, side: "left", tag: "01 · BG", label: "济州 35mm 逆光风车" },
+        { src: "assets/albums/film/j1-06-cafe1.jpg", ax: 0.43, ay: 0.50, side: "left", tag: "02 · HERO", label: "白桌浓缩咖啡与玻璃杯" },
+        { src: "assets/albums/film/f2-04-plates.jpg", ax: 0.77, ay: 0.25, side: "right", tag: "03 · CERAMIC", label: "Fuji C200 陶瓷画盘" },
+        { src: "assets/albums/jeju/film-08-sheet.jpg", ax: 0.74, ay: 0.79, side: "right", tag: "04 · FILM", label: "第一卷 35mm 胶片条" },
+      ],
       photos: [
         "assets/albums/film/j1-09-windmills1.jpg",
-        "assets/albums/film/j1-14-sakura1.jpg",
-        "assets/albums/film/j1-02-jellysea.jpg",
         "assets/albums/film/j1-06-cafe1.jpg",
-        "assets/albums/film/j1-19-hellojeju.jpg",
-        "assets/albums/film/f2-03-nightsakura.jpg",
-        "assets/albums/film/f2-08-bluestadium.jpg",
-        "assets/albums/film/f2-13-bridge.jpg",
+        "assets/albums/film/f2-04-plates.jpg",
+        "assets/albums/jeju/film-08-sheet.jpg",
       ],
     },
   ];
@@ -467,6 +526,9 @@
     "assets/albums/japan/osaka-02.jpg","assets/albums/japan/osaka-05.jpg","assets/albums/japan/osaka-09.jpg","assets/albums/japan/osaka-10.jpg",
     "assets/albums/japan/m-osaka-sunplaza.jpg","assets/albums/japan/m-osaka-usj.jpg","assets/albums/japan/m-osaka-moat.jpg",
     "assets/albums/japan/m-tokyo-meal.jpg","assets/albums/japan/m-tokyo-sunset.jpg","assets/albums/japan/m-tokyo-airport.jpg",
+    "assets/albums/japan/fav-15.jpg","assets/albums/japan/fav-16.jpg","assets/albums/japan/fav-17.jpg","assets/albums/japan/fav-18.jpg","assets/albums/japan/fav-20.jpg","assets/albums/japan/fav-21.jpg","assets/albums/japan/fav-25.jpg","assets/albums/japan/fav-37.jpg","assets/albums/japan/fav-38.jpg","assets/albums/japan/fav-40.jpg","assets/albums/japan/fav-41.jpg","assets/albums/japan/fav-43.jpg","assets/albums/japan/fav-45.jpg","assets/albums/japan/fav-48.jpg",
+    "assets/albums/korea/live-add-01.jpg","assets/albums/korea/live-add-02.jpg","assets/albums/korea/live-add-03.jpg","assets/albums/korea/live-add-04.jpg","assets/albums/korea/live-add-05.jpg","assets/albums/korea/live-add-06.jpg","assets/albums/korea/live-add-07.jpg","assets/albums/korea/live-add-11.jpg","assets/albums/korea/live-add-12.jpg","assets/albums/korea/live-add-13.jpg",
+    "assets/albums/korea/seoul-add-01.jpg","assets/albums/korea/seoul-add-05.jpg","assets/albums/korea/seoul-add-08.jpg",
     "assets/phone/jeju-windmills.jpg","assets/phone/jeju-coast.jpg","assets/phone/jeju-shallows.jpg","assets/phone/jeju-cove.jpg","assets/phone/jeju-waves.jpg","assets/phone/jeju-horizon.jpg",
     "assets/albums/jeju/ccd-sakura-01.jpg","assets/albums/jeju/ccd-sakura-02.jpg","assets/albums/jeju/ccd-sakura-03.jpg",
     "assets/albums/jeju/ccd-sea-01.jpg","assets/albums/jeju/ccd-sea-02.jpg","assets/albums/jeju/ccd-sea-04.jpg","assets/albums/jeju/ccd-sea-05.jpg",
@@ -522,6 +584,13 @@
       time: "2025.07",
       cover: "assets/albums/japan/fuji-01.jpg",
       headerArt: "assets/art/japan-header.jpg",
+      artMeta: {
+        fig: "FIG. 01 · 35.3606° N 138.7274° E",
+        sub: "MT. FUJI · SHINKANSEN · BLUEPRINT",
+        accent: [138, 182, 255],
+        spark: [255, 82, 104],
+        glyphs: "01/\\[]::+·ΔƒN°",
+      },
       soundtrack: {
         title: "I'll Take Care of You (feat. Yebba)",
         artist: "Tyler, The Creator · DON'T TAP THE GLASS",
@@ -535,12 +604,12 @@
       defaultStickers: JAPAN_STARTER_STICKERS,
       defaultNote: "2025.07 · 日本盛夏记事\n\n从大阪通天阁与道顿堀出发，在奈良遇见小鹿，在京都金阁寺与鸭川感受夏风，去河口湖看晴空下的富士山，沿着镰仓湘南海岸坐江之电，最后停在银座街角与东京湾的粉紫暮色里。",
       subAlbums: [
-        { id: "osaka", titleEn: "OSAKA", titleCn: "大阪 · 新海诚铁轨 / 通天阁 / 落日", cover: "assets/albums/japan/m-osaka-shinkai.jpg", defaultNote: "「OSAKA就来了半天我已经一辈子忘不了你了」——新海诚蓝天铁轨、橙色落日路口、道顿堀运河、通天阁与热腾腾的葱花拉面。", photos: ["assets/albums/japan/m-osaka-shinkai.jpg","assets/albums/japan/m-osaka-sunset-1.jpg","assets/albums/japan/m-osaka-sunset-2.jpg","assets/albums/japan/m-osaka-sunplaza.jpg","assets/albums/japan/m-osaka-bay.jpg","assets/albums/japan/m-osaka-usj.jpg","assets/albums/japan/m-osaka-moat.jpg","assets/albums/japan/m-osaka-canal.jpg","assets/albums/japan/m-osaka-wheel.jpg","assets/albums/japan/m-osaka-tsutenkaku.jpg","assets/albums/japan/m-osaka-shinsekai.jpg","assets/albums/japan/m-osaka-ramen.jpg","assets/albums/japan/m-osaka-overpass.jpg","assets/albums/japan/osaka-02.jpg","assets/albums/japan/osaka-01.jpg","assets/albums/japan/osaka-05.jpg"] },
-        { id: "kyoto-nara", titleEn: "KYOTO & NARA", titleCn: "京都 · 奈良", cover: "assets/albums/japan/kyoto-01.jpg", defaultNote: "奈良小鹿、金阁寺倒影、东大寺白云与蓝色贩卖机。", photos: ["assets/albums/japan/kyoto-01.jpg","assets/albums/japan/kyoto-02.jpg","assets/albums/japan/kyoto-03.jpg","assets/albums/japan/kyoto-04.jpg","assets/albums/japan/kyoto-05.jpg","assets/albums/japan/kyoto-06.jpg","assets/albums/japan/kyoto-07.jpg","assets/albums/japan/kyoto-08.jpg","assets/albums/japan/kyoto-09.jpg","assets/albums/japan/kyoto-10.jpg","assets/albums/japan/kyoto-11.jpg"] },
-        { id: "fuji", titleEn: "MT. FUJI", titleCn: "富士山 · 河口湖", cover: "assets/albums/japan/fuji-01.jpg", defaultNote: "晴朗完整的河口湖富士山与忍野八海清泉。", photos: ["assets/albums/japan/fuji-01.jpg","assets/albums/japan/fuji-02.jpg","assets/albums/japan/fuji-04.jpg","assets/albums/japan/fuji-03.jpg","assets/albums/japan/fuji-05.jpg","assets/albums/japan/fuji-06.jpg","assets/albums/japan/fuji-07.jpg","assets/albums/japan/fuji-08.jpg"] },
-        { id: "kamakura", titleEn: "KAMAKURA", titleCn: "镰仓 · 江之岛", cover: "assets/albums/japan/kamakura-01.jpg", defaultNote: "湘南海岸的红色敞篷车、贝壳地砖与绿色江之电。", photos: ["assets/albums/japan/kamakura-01.jpg","assets/albums/japan/kamakura-02.jpg","assets/albums/japan/kamakura-03.jpg","assets/albums/japan/kamakura-04.jpg","assets/albums/japan/kamakura-05.jpg","assets/albums/japan/kamakura-06.jpg","assets/albums/japan/kamakura-07.jpg","assets/albums/japan/kamakura-08.jpg"] },
-        { id: "tokyo", titleEn: "TOKYO & GINZA", titleCn: "东京 · 银座 / 铁桥落日 / 羽田", cover: "assets/albums/japan/m-tokyo-redbridge.jpg", defaultNote: "驯服谷歌走出银座迷宫、红色铁桥落日、粉紫暮色与羽田 140 号登机口的归途晚霞。", photos: ["assets/albums/japan/m-tokyo-rail.jpg","assets/albums/japan/m-tokyo-ginza-1.jpg","assets/albums/japan/m-tokyo-ginza-2.jpg","assets/albums/japan/m-tokyo-crossing.jpg","assets/albums/japan/m-tokyo-redbridge.jpg","assets/albums/japan/m-tokyo-sunset.jpg","assets/albums/japan/m-tokyo-twilight.jpg","assets/albums/japan/m-tokyo-bay.jpg","assets/albums/japan/m-tokyo-airport.jpg","assets/albums/japan/m-tokyo-gate140.jpg","assets/albums/japan/m-tokyo-wingnight.jpg","assets/albums/japan/m-tokyo-wingsunset.jpg","assets/albums/japan/tokyo-01.jpg","assets/albums/japan/tokyo-02.jpg","assets/albums/japan/tokyo-05.jpg"] },
-        { id: "food-life", titleEn: "FOOD & LIFE", titleCn: "美食与碎片", cover: "assets/albums/japan/life-01.jpg", defaultNote: "吉本芭娜娜《厨房》、炸猪排定食、琥珀冰美式、拉面与味噌烤团子。", photos: ["assets/albums/japan/life-01.jpg","assets/albums/japan/m-tokyo-meal.jpg","assets/albums/japan/life-02.jpg","assets/albums/japan/life-03.jpg","assets/albums/japan/life-04.jpg","assets/albums/japan/life-05.jpg","assets/albums/japan/life-06.jpg","assets/albums/japan/life-07.jpg","assets/albums/japan/life-08.jpg","assets/albums/japan/life-09.jpg","assets/albums/japan/life-10.jpg"] },
+        { id: "osaka", titleEn: "OSAKA", titleCn: "大阪 · 新海诚铁轨 / 通天阁 / 落日", cover: "assets/albums/japan/m-osaka-shinkai.jpg", defaultNote: "「OSAKA就来了半天我已经一辈子忘不了你了」——新海诚蓝天铁轨、橙色落日路口、道顿堀运河、通天阁与热腾腾的葱花拉面。", photos: ["assets/albums/japan/m-osaka-shinkai.jpg","assets/albums/japan/m-osaka-sunset-1.jpg","assets/albums/japan/m-osaka-sunset-2.jpg","assets/albums/japan/m-osaka-sunplaza.jpg","assets/albums/japan/m-osaka-bay.jpg","assets/albums/japan/m-osaka-usj.jpg","assets/albums/japan/m-osaka-moat.jpg","assets/albums/japan/m-osaka-canal.jpg","assets/albums/japan/m-osaka-wheel.jpg","assets/albums/japan/m-osaka-tsutenkaku.jpg","assets/albums/japan/m-osaka-shinsekai.jpg","assets/albums/japan/m-osaka-ramen.jpg","assets/albums/japan/m-osaka-overpass.jpg","assets/albums/japan/osaka-02.jpg","assets/albums/japan/osaka-01.jpg","assets/albums/japan/osaka-05.jpg","assets/albums/japan/fav-12.jpg","assets/albums/japan/fav-13.jpg","assets/albums/japan/fav-14.jpg"] },
+        { id: "kyoto-nara", titleEn: "KYOTO & NARA", titleCn: "京都 · 奈良", cover: "assets/albums/japan/kyoto-01.jpg", defaultNote: "奈良小鹿、金阁寺倒影与御札、东大寺白云与蓝色贩卖机。", photos: ["assets/albums/japan/kyoto-01.jpg","assets/albums/japan/kyoto-02.jpg","assets/albums/japan/kyoto-03.jpg","assets/albums/japan/kyoto-04.jpg","assets/albums/japan/kyoto-05.jpg","assets/albums/japan/kyoto-06.jpg","assets/albums/japan/kyoto-07.jpg","assets/albums/japan/kyoto-08.jpg","assets/albums/japan/kyoto-09.jpg","assets/albums/japan/kyoto-10.jpg","assets/albums/japan/kyoto-11.jpg","assets/albums/japan/fav-01.jpg","assets/albums/japan/fav-02.jpg","assets/albums/japan/fav-03.jpg","assets/albums/japan/fav-04.jpg","assets/albums/japan/fav-05.jpg","assets/albums/japan/fav-06.jpg","assets/albums/japan/fav-07.jpg","assets/albums/japan/fav-08.jpg","assets/albums/japan/fav-09.jpg","assets/albums/japan/fav-10.jpg","assets/albums/japan/fav-11.jpg"] },
+        { id: "fuji", titleEn: "MT. FUJI", titleCn: "富士山 · 河口湖", cover: "assets/albums/japan/fuji-01.jpg", defaultNote: "晴朗完整的河口湖富士山、山间暮色与忍野八海清泉。", photos: ["assets/albums/japan/fuji-01.jpg","assets/albums/japan/fuji-02.jpg","assets/albums/japan/fuji-04.jpg","assets/albums/japan/fuji-03.jpg","assets/albums/japan/fuji-05.jpg","assets/albums/japan/fuji-06.jpg","assets/albums/japan/fuji-07.jpg","assets/albums/japan/fuji-08.jpg","assets/albums/japan/fav-15.jpg","assets/albums/japan/fav-16.jpg","assets/albums/japan/fav-17.jpg","assets/albums/japan/fav-18.jpg","assets/albums/japan/fav-19.jpg","assets/albums/japan/fav-20.jpg","assets/albums/japan/fav-21.jpg","assets/albums/japan/fav-22.jpg"] },
+        { id: "kamakura", titleEn: "KAMAKURA", titleCn: "镰仓 · 江之岛", cover: "assets/albums/japan/kamakura-01.jpg", defaultNote: "湘南海岸的红色敞篷车、贝壳地砖与绿色江之电。", photos: ["assets/albums/japan/kamakura-01.jpg","assets/albums/japan/kamakura-02.jpg","assets/albums/japan/kamakura-03.jpg","assets/albums/japan/kamakura-04.jpg","assets/albums/japan/kamakura-05.jpg","assets/albums/japan/kamakura-06.jpg","assets/albums/japan/kamakura-07.jpg","assets/albums/japan/kamakura-08.jpg","assets/albums/japan/fav-23.jpg","assets/albums/japan/fav-24.jpg","assets/albums/japan/fav-25.jpg","assets/albums/japan/fav-26.jpg","assets/albums/japan/fav-27.jpg"] },
+        { id: "tokyo", titleEn: "TOKYO & GINZA", titleCn: "东京 · 银座 / 铁桥落日 / 羽田", cover: "assets/albums/japan/m-tokyo-redbridge.jpg", defaultNote: "驯服谷歌走出银座迷宫、红色铁桥落日、秋叶原街景、彩虹大桥暮色与羽田 140 号登机口的归途晚霞。", photos: ["assets/albums/japan/m-tokyo-rail.jpg","assets/albums/japan/m-tokyo-ginza-1.jpg","assets/albums/japan/m-tokyo-ginza-2.jpg","assets/albums/japan/m-tokyo-crossing.jpg","assets/albums/japan/m-tokyo-redbridge.jpg","assets/albums/japan/m-tokyo-sunset.jpg","assets/albums/japan/m-tokyo-twilight.jpg","assets/albums/japan/m-tokyo-bay.jpg","assets/albums/japan/m-tokyo-airport.jpg","assets/albums/japan/m-tokyo-gate140.jpg","assets/albums/japan/m-tokyo-wingnight.jpg","assets/albums/japan/m-tokyo-wingsunset.jpg","assets/albums/japan/tokyo-01.jpg","assets/albums/japan/tokyo-02.jpg","assets/albums/japan/tokyo-05.jpg","assets/albums/japan/fav-28.jpg","assets/albums/japan/fav-29.jpg","assets/albums/japan/fav-30.jpg","assets/albums/japan/fav-31.jpg","assets/albums/japan/fav-32.jpg","assets/albums/japan/fav-33.jpg","assets/albums/japan/fav-34.jpg","assets/albums/japan/fav-35.jpg","assets/albums/japan/fav-36.jpg","assets/albums/japan/fav-37.jpg","assets/albums/japan/fav-38.jpg","assets/albums/japan/fav-39.jpg","assets/albums/japan/fav-40.jpg","assets/albums/japan/fav-41.jpg","assets/albums/japan/fav-42.jpg"] },
+        { id: "food-life", titleEn: "FOOD & LIFE", titleCn: "美食与碎片", cover: "assets/albums/japan/life-01.jpg", defaultNote: "吉本芭娜娜《厨房》、炸猪排定食、琥珀冰美式、拉面与味噌烤团子。", photos: ["assets/albums/japan/life-01.jpg","assets/albums/japan/m-tokyo-meal.jpg","assets/albums/japan/life-02.jpg","assets/albums/japan/life-03.jpg","assets/albums/japan/life-04.jpg","assets/albums/japan/life-05.jpg","assets/albums/japan/life-06.jpg","assets/albums/japan/life-07.jpg","assets/albums/japan/life-08.jpg","assets/albums/japan/life-09.jpg","assets/albums/japan/life-10.jpg","assets/albums/japan/fav-43.jpg","assets/albums/japan/fav-44.jpg","assets/albums/japan/fav-45.jpg","assets/albums/japan/fav-46.jpg","assets/albums/japan/fav-47.jpg","assets/albums/japan/fav-48.jpg","assets/albums/japan/fav-49.jpg","assets/albums/japan/fav-50.jpg"] },
       ],
     },
     {
@@ -551,7 +620,23 @@
       location: "HYEOPJAE · GWAKJI · JEJU",
       time: "2026.04",
       cover: "assets/albums/jeju/m-ccd-island.jpg",
-      soundtrack: { title: "Timeless", artist: "The Weeknd", src: "assets/bgm-timeless-weeknd-inst.mp4", coverType: "img", coverSrc: "assets/albums/jeju/m-ccd-island.jpg", startSec: 0, endSec: 0 },
+      headerArt: "assets/art/jeju-header.jpg",
+      artMeta: {
+        fig: "FIG. 02 · 33.4996° N 126.5312° E",
+        sub: "JEJU COAST · CCD · WIND ARCHIVE",
+        accent: [110, 198, 255],
+        spark: [96, 240, 255],
+        glyphs: "02~≈/\\::+·◦°",
+      },
+      soundtrack: {
+        title: "West Coast Love",
+        artist: "Emotional Oranges · The Juice: Vol. II",
+        src: "assets/music/jeju-west-coast-love.m4a",
+        coverType: "img",
+        coverSrc: "assets/covers/west-coast-love.jpg",
+        startSec: 0,
+        endSec: 0,
+      },
       defaultNote: "「晴天的济州岛是 26 年给我的第一份礼物」——雨天霓虹与戴黄帽的石头爷爷，转晴后的索尼 CCD 薄荷绿果冻海、樱花隧道、海女雕像与晚霞风车。",
       subAlbums: [
         {
@@ -559,6 +644,14 @@
           titleEn: "CCD JELLY SEA",
           titleCn: "CCD · 果冻海 / 海女雕像 / 郭支",
           cover: "assets/albums/jeju/m-ccd-island.jpg",
+      headerArt: "assets/art/jeju-header.jpg",
+      artMeta: {
+        fig: "FIG. 02 · 33.4996° N 126.5312° E",
+        sub: "JEJU COAST · CCD · WIND ARCHIVE",
+        accent: [110, 198, 255],
+        spark: [96, 240, 255],
+        glyphs: "02~≈/\\::+·◦°",
+      },
           defaultNote: "挟才与郭支海水浴场，索尼 CCD 直出的薄荷青蓝海水、火山礁石潮池与浅滩秋千。",
           photos: [
             "assets/albums/jeju/m-ccd-island.jpg","assets/albums/jeju/m-ccd-mermaid.jpg","assets/albums/jeju/m-ccd-swing.jpg","assets/albums/jeju/m-ccd-tidepool.jpg",
@@ -611,6 +704,14 @@
       location: "SEOUL · BUSAN · GOYANG",
       time: "2026.10",
       cover: "assets/albums/korea/m-live-statue.jpg",
+      headerArt: "assets/art/korea-header.jpg",
+      artMeta: {
+        fig: "FIG. 03 · 37.5665° N 126.9780° E",
+        sub: "SEOUL · BUSAN · STADIUM BEAM",
+        accent: [138, 182, 255],
+        spark: [255, 76, 98],
+        glyphs: "03|/\\[]::+·XO",
+      },
       soundtrack: {
         title: "I'd Rather Be Alone",
         artist: "Tinashe · Popstar",
@@ -642,11 +743,21 @@
             "assets/albums/korea/m-live-ticket.jpg",
             "assets/albums/korea/m-live-lawn.jpg",
             "assets/albums/korea/m-live-statue.jpg",
+            "assets/albums/korea/live-add-08.jpg",
+            "assets/albums/korea/live-add-09.jpg",
+            "assets/albums/korea/live-add-01.jpg",
+            "assets/albums/korea/live-add-10.jpg",
             "assets/albums/korea/m-live-redsilh.jpg",
             "assets/videos/korea/weeknd-red-stage.mp4",
             "assets/albums/korea/m-live-redcloaks.jpg",
+            "assets/albums/korea/live-add-11.jpg",
+            "assets/albums/korea/live-add-02.jpg",
             "assets/albums/korea/m-live-greenlaser.jpg",
             "assets/albums/korea/m-live-greenstage.jpg",
+            "assets/albums/korea/live-add-03.jpg",
+            "assets/albums/korea/live-add-12.jpg",
+            "assets/albums/korea/live-add-04.jpg",
+            "assets/albums/korea/live-add-05.jpg",
             "assets/albums/korea/m-live-blueface.jpg",
             "assets/albums/korea/m-live-pinkmist.jpg",
             "assets/albums/korea/m-live-beams.jpg",
@@ -655,6 +766,9 @@
             "assets/albums/korea/m-live-purple.jpg",
             "assets/albums/korea/m-live-whiteburst.jpg",
             "assets/albums/korea/m-live-bluexo.jpg",
+            "assets/albums/korea/live-add-13.jpg",
+            "assets/albums/korea/live-add-06.jpg",
+            "assets/albums/korea/live-add-07.jpg",
           ],
         },
         {
@@ -670,6 +784,10 @@
             "assets/albums/korea/m-seoul-brickalley.jpg","assets/albums/korea/m-seoul-parknight.jpg","assets/albums/korea/m-seoul-morningalley.jpg",
             "assets/albums/korea/m-seoul-signs.jpg","assets/albums/korea/m-seoul-duskbus.jpg","assets/albums/korea/m-seoul-myeongdong.jpg",
             "assets/albums/korea/m-seoul-stairs.jpg","assets/albums/korea/m-seoul-hantrain.jpg","assets/albums/korea/m-seoul-sunnystreet.jpg",
+            "assets/albums/korea/seoul-add-01.jpg","assets/albums/korea/seoul-add-02.jpg","assets/albums/korea/seoul-add-03.jpg",
+            "assets/albums/korea/seoul-add-04.jpg","assets/albums/korea/seoul-add-05.jpg","assets/albums/korea/seoul-add-06.jpg",
+            "assets/albums/korea/seoul-add-07.jpg","assets/albums/korea/seoul-add-08.jpg","assets/albums/korea/seoul-add-09.jpg",
+            "assets/albums/korea/seoul-add-10.jpg","assets/albums/korea/seoul-add-11.jpg",
           ],
         },
         {
@@ -695,7 +813,23 @@
       location: "JEJU 35MM · FUJI C200",
       time: "2026.04 — 11",
       cover: "assets/albums/film/j1-09-windmills1.jpg",
-      soundtrack: { title: "Timeless", artist: "The Weeknd", src: "assets/bgm-timeless-weeknd-inst.mp4", coverType: "img", coverSrc: "assets/albums/film/j1-09-windmills1.jpg", startSec: 0, endSec: 0 },
+      headerArt: "assets/art/film-header.jpg",
+      artMeta: {
+        fig: "FIG. 04 · 35MM · ISO 200 C-41",
+        sub: "FUJI C200 · OPTICAL RAY DIAGRAM",
+        accent: [138, 182, 255],
+        spark: [92, 232, 146],
+        glyphs: "04[]::+·ƒ35mm",
+      },
+      soundtrack: {
+        title: "Fell Again",
+        artist: "Cikho · Fell Again / Stranger What's Your Name?",
+        src: "assets/music/film-fell-again.m4a",
+        coverType: "img",
+        coverSrc: "assets/covers/fell-again.jpg",
+        startSec: 0,
+        endSec: 0,
+      },
       defaultNote: "完整收录两卷未拼贴的 35mm 胶卷原片：第一卷济州海与风车落日（「第一卷大成功！」）与第二卷富士 C200 釜山首尔夜樱与演唱会（「🎞️2.0」）。",
       subAlbums: [
         {
@@ -703,6 +837,14 @@
           titleEn: "ROLL 01 · JEJU 35MM",
           titleCn: "第一卷 · 济州 35mm 原片（19张无拼贴）",
           cover: "assets/albums/film/j1-09-windmills1.jpg",
+      headerArt: "assets/art/film-header.jpg",
+      artMeta: {
+        fig: "FIG. 04 · 35MM · ISO 200 C-41",
+        sub: "FUJI C200 · OPTICAL RAY DIAGRAM",
+        accent: [138, 182, 255],
+        spark: [92, 232, 146],
+        glyphs: "04[]::+·ƒ35mm",
+      },
           defaultNote: "「这胶卷洗出来把我高兴了... 第一卷大成功！」——济州果冻海、白色圆桌咖啡、逆光大风车、樱花公交与 HELLO JEJU。",
           photos: [
             "assets/albums/film/j1-01-coast.jpg","assets/albums/film/j1-02-jellysea.jpg","assets/albums/film/j1-03-waves.jpg","assets/albums/film/j1-04-island.jpg",
@@ -739,7 +881,7 @@
 
   // Persistence Keys
   const PROFILE_KEY = "jr_black_profile_v7";
-  const SHELF_ALBUMS_KEY = "jr_shelf_albums_v11";
+  const SHELF_ALBUMS_KEY = "jr_shelf_albums_v12";
   const SHELF_BOOKS_KEY = "jr_shelf_books_v13";
   const BOOK_NOTES_KEY = "jr_book_notes_v1";
   const BOOK_CUSTOM_TXT_KEY = "jr_book_txt_v1";
@@ -755,6 +897,7 @@
   // Cover-Matched High-Contrast Editorial Ink Colors (for Floating Lyrics Dock on Gallery White #FFFFFF!)
   const ALBUM_COVER_PALETTE = {
     "al-popstar":       "#B8476B", // Tinashe Popstar deep dusty rose
+    "al-gtavi":         "#C81D8C", // Justice Grand Theft Auto VI neon Vice City magenta-violet
     "al-petal":         "#262B36", // Ariana petal monochrome graphite ink
     "al-dttg":          "#D62828", // Tyler DON'T TAP THE GLASS vivid crimson
     "al-midwest":       "#C95F28", // Chappell Roan theater burnt coral-gold
@@ -775,7 +918,8 @@
 
   // State
   let activeAlbumIdx = 0;
-  let activeSubAlbumId = "all";
+  let activeSubAlbumId = null;
+  let activeCarouselIdx = 0;
   let activeEmojiCatId = "gblobs";
   let currentPhotosFlat = [];
   let currentLightboxIdx = 0;
@@ -783,6 +927,7 @@
   let viewingShelfAlbumId = null;
   let viewingShelfBookId = null;
   let activeShelfTrackId = "al-popstar";
+  let activeShelfTrackSubId = null;
   let shelfTrackBounds = { start: 0, end: 0 };
   let currentTrackBounds = { start: 0, end: 0 };
   let diarySaveTimer = null;
@@ -791,9 +936,9 @@
 
   // 3D Wheel Orbit State
   let wheelRotY = -18;
-  let wheelRotX = -7;
+  let wheelRotX = -9.5;
   let targetRotY = -18;
-  let targetRotX = -7;
+  let targetRotX = -9.5;
   let wheelHovering = false;
   let wheelDragging = false;
   let wheelDragMoved = 0;
@@ -807,12 +952,21 @@
   const albumAudio = document.getElementById("albumAudio");
   const audioToggleBtn = document.getElementById("audioToggleBtn");
   const audioLabel = document.getElementById("audioLabel");
+  const bgmConsole = document.getElementById("bgmConsole");
+  const bgmNowTrack = document.getElementById("bgmNowTrack");
+  const bgmSourceTag = document.getElementById("bgmSourceTag");
+  const bgmBackTimelessBtn = document.getElementById("bgmBackTimelessBtn");
+  const bgmMuteBtn = document.getElementById("bgmMuteBtn");
+  const bgmVolumeSlider = document.getElementById("bgmVolumeSlider");
+  const bgmVolumeVal = document.getElementById("bgmVolumeVal");
   const detailAudioBtn = document.getElementById("detailAudioBtn");
   const detailAudioLabel = document.getElementById("detailAudioLabel");
+  const detailBackTimelessBtn = document.getElementById("detailBackTimelessBtn");
 
   const homeView = document.getElementById("homeView");
   const detailView = document.getElementById("detailView");
   const wheelViewport = document.getElementById("wheelViewport");
+  const wheelScene = document.getElementById("wheelScene");
   const wheelPivot = document.getElementById("wheelPivot");
   const wheelPrevBtn = document.getElementById("wheelPrevBtn");
   const wheelResetBtn = document.getElementById("wheelResetBtn");
@@ -828,6 +982,7 @@
   const spPlayBtn = document.getElementById("spPlayBtn");
   const spPlayIcon = document.getElementById("spPlayIcon");
   const spNoteBtn = document.getElementById("spNoteBtn");
+  const spTrackSwitcher = document.getElementById("spTrackSwitcher");
 
   // Floating Synced Lyrics Dock & LRC Editor Modal DOM
   const lyricFloatDock = document.getElementById("lyricFloatDock");
@@ -842,6 +997,7 @@
   const resetLrcBtn = document.getElementById("resetLrcBtn");
 
   const bookRack = document.getElementById("bookRack");
+  const bookGlideThumb = document.getElementById("bookGlideThumb");
   const bookCountBadge = document.getElementById("bookCountBadge");
   const bookScrollPrevBtn = document.getElementById("bookScrollPrevBtn");
   const bookScrollNextBtn = document.getElementById("bookScrollNextBtn");
@@ -961,26 +1117,31 @@
   const flowerBackHomeBtn = document.getElementById("flowerBackHomeBtn");
   const flowerAudioBtn = document.getElementById("flowerAudioBtn");
   const flowerAudioLabel = document.getElementById("flowerAudioLabel");
+  const flowerBackTimelessBtn = document.getElementById("flowerBackTimelessBtn");
   const flowerActiveNum = document.getElementById("flowerActiveNum");
   const flowerActiveTitle = document.getElementById("flowerActiveTitle");
   const flowerActiveSub = document.getElementById("flowerActiveSub");
   const flowerStepBtn = document.getElementById("flowerStepBtn");
   const flowerIndexList = document.getElementById("flowerIndexList");
 
-  // Flower Photo Spotlight DOM
+  // Flower Editorial Index Spread DOM
   const flowerSpotlight = document.getElementById("flowerSpotlight");
   const spotlightCounter = document.getElementById("spotlightCounter");
   const spotlightOpenAlbumBtn = document.getElementById("spotlightOpenAlbumBtn");
   const spotlightBackBtn = document.getElementById("spotlightBackBtn");
   const spotlightPrevBtn = document.getElementById("spotlightPrevBtn");
   const spotlightNextBtn = document.getElementById("spotlightNextBtn");
-  const spotlightPrevThumb = document.getElementById("spotlightPrevThumb");
-  const spotlightNextThumb = document.getElementById("spotlightNextThumb");
   const spotlightMainImg = document.getElementById("spotlightMainImg");
   const spotlightKicker = document.getElementById("spotlightKicker");
   const spotlightTitle = document.getElementById("spotlightTitle");
   const spotlightMetaLine = document.getElementById("spotlightMetaLine");
   const spotlightMetaSub = document.getElementById("spotlightMetaSub");
+  const spotlightIndexStage = document.getElementById("spotlightIndexStage");
+  const spotlightLeaderSvg = document.getElementById("spotlightLeaderSvg");
+  const spotlightLeftCol = document.getElementById("spotlightLeftCol");
+  const spotlightRightCol = document.getElementById("spotlightRightCol");
+  const spotlightPlateWrap = document.getElementById("spotlightPlateWrap");
+  const spotlightAnchors = document.getElementById("spotlightAnchors");
 
   // Detail View DOM
   const backGalleryBtn = document.getElementById("backGalleryBtn");
@@ -997,7 +1158,13 @@
   const detailTime = document.getElementById("detailTime");
   const detailArchiveMeta = document.getElementById("detailArchiveMeta");
   const heroArtCol = document.getElementById("heroArtCol");
+  const heroArtStage = document.getElementById("heroArtStage");
   const heroArtImg = document.getElementById("heroArtImg");
+  const heroArtCanvas = document.getElementById("heroArtCanvas");
+  const heroArtFig = document.getElementById("heroArtFig");
+  const heroArtFxBtn = document.getElementById("heroArtFxBtn");
+  const heroArtMetaLeft = document.getElementById("heroArtMetaLeft");
+  const heroArtMetaRight = document.getElementById("heroArtMetaRight");
 
   const albumPlayerCard = document.getElementById("albumPlayerCard");
   const playerStatusDot = document.getElementById("playerStatusDot");
@@ -1014,6 +1181,7 @@
   const subalbumsSection = document.getElementById("subalbumsSection");
   const subalbumsGrid = document.getElementById("subalbumsGrid");
   const subalbumAllBtn = document.getElementById("subalbumAllBtn");
+  const subalbumHintBadge = document.getElementById("subalbumHintBadge");
   const photobookWall = document.getElementById("photobookWall");
 
   // Diary & Guestbook DOM
@@ -1059,6 +1227,7 @@
   const viewAlbumTitle = document.getElementById("viewAlbumTitle");
   const viewAlbumArtist = document.getElementById("viewAlbumArtist");
   const viewAlbumTrack = document.getElementById("viewAlbumTrack");
+  const viewAlbumTracks = document.getElementById("viewAlbumTracks");
   const viewAlbumNote = document.getElementById("viewAlbumNote");
   const deleteShelfAlbumBtn = document.getElementById("deleteShelfAlbumBtn");
   const modalPlayAlbumBtn = document.getElementById("modalPlayAlbumBtn");
@@ -1178,19 +1347,51 @@
     return merged;
   }
 
+  let wheelZPush = -195;
+
+  function computeWheelGeometry(count) {
+    const availW = Math.max(280, (wheelViewport && wheelViewport.clientWidth) || 680);
+    const baseCard = count >= 14 ? 86 : (count >= 8 ? 98 : 122);
+    const baseGap = count >= 14 ? 13 : 15;
+    const baseRadius = count >= 8
+      ? Math.round((count * (baseCard + baseGap)) / (2 * Math.PI))
+      : clamp(128 + Math.max(0, count - 4) * 20, 128, 210);
+    // Guarantee 100% of the 360-degree circular ring stays completely exposed inside availW
+    const targetHalfSpan = availW * 0.43;
+    const estHalfSpan = baseRadius * 0.88 + baseCard * 0.54;
+    const scale = Math.min(1.6, targetHalfSpan / Math.max(1, estHalfSpan));
+    const cardSize = Math.round(clamp(baseCard * scale, 40, 148));
+    const radius = Math.round(baseRadius * scale);
+    const perspective = Math.round(clamp(availW * 1.65, 760, 1280));
+    const zPush = -Math.round(radius * 0.72);
+    return { cardSize, radius, perspective, zPush };
+  }
+
+  function applyWheelResponsiveLayout() {
+    const cards = wheelPivot.querySelectorAll(".wheel-card");
+    const count = cards.length || wheelItemCount || 17;
+    const { cardSize, radius, perspective, zPush } = computeWheelGeometry(count);
+    wheelZPush = zPush;
+    wheelPivot.style.setProperty("--card-sz", `${cardSize}px`);
+    if (wheelScene) wheelScene.style.perspective = `${perspective}px`;
+    cards.forEach((card, idx) => {
+      const angle = (360 / count) * idx;
+      card.style.transform = `rotateY(${angle}deg) translateZ(${radius}px)`;
+    });
+  }
+
   function renderAlbumWheel() {
     const list = getShelfAlbums();
     wheelPivot.innerHTML = "";
     const count = list.length;
     wheelItemCount = count;
-    const cardSize = count >= 14 ? 92 : (count >= 8 ? 104 : 132);
-    const gap = count >= 14 ? 14 : 16;
-    const radius = count >= 8
-      ? Math.round((count * (cardSize + gap)) / (2 * Math.PI))
-      : clamp(128 + Math.max(0, count - 4) * 20, 128, 210);
+    const { cardSize, radius, perspective, zPush } = computeWheelGeometry(count);
+    wheelZPush = zPush;
     wheelPivot.style.setProperty("--card-sz", `${cardSize}px`);
+    if (wheelScene) wheelScene.style.perspective = `${perspective}px`;
     const albumCountBadge = document.getElementById("albumCountBadge");
     if (albumCountBadge) albumCountBadge.textContent = `${String(count).padStart(2, "0")} ALBUMS · DRAG OR SCROLL · CLICK COVER TO PLAY`;
+    document.getElementById("albumTotal").textContent=count+" ALBUMS";
 
     list.forEach((al, idx) => {
       const angle = (360 / count) * idx;
@@ -1205,12 +1406,14 @@
         ? `<img src="${al.cover}" alt="${escapeHtml(al.title)}" draggable="false" />`
         : `<span class="wheel-card-typo" style="--cover-color:${al.color || "#222"}">${escapeHtml(al.title)}</span>`;
 
+      const hasMulti = Array.isArray(al.tracks) && al.tracks.length > 1;
       card.innerHTML = `
         ${coverHtml}
+        ${hasMulti ? `<span class="wheel-track-badge" aria-hidden="true">${al.tracks.length} TRACKS</span>` : ""}
         <span class="wheel-playing-dot" aria-hidden="true">${al.id === activeShelfTrackId && !shelfAudio.paused ? "❚❚" : "▶"}</span>
         <span class="wheel-card-overlay">
           <strong>${escapeHtml(al.title)}</strong>
-          <span>${escapeHtml(al.trackTitle || al.artist)}</span>
+          <span>${escapeHtml(hasMulti ? `${al.tracks.length} 首可选 · ${al.tracks[0].title}` : (al.trackTitle || al.artist))}</span>
         </span>
       `;
 
@@ -1228,17 +1431,23 @@
     syncShelfPlayerUI();
   }
 
+  if (typeof ResizeObserver !== "undefined" && wheelViewport) {
+    new ResizeObserver(() => applyWheelResponsiveLayout()).observe(wheelViewport);
+  }
+  window.addEventListener("resize", applyWheelResponsiveLayout);
+
   // Smooth 3D Wheel Animation Loop
-  function animateWheel() {
-    if (homeView.hidden || lilyOpenState) { requestAnimationFrame(animateWheel); return; }
-    if (!homeView.hidden && !wheelDragging && !wheelHovering) {
-      targetRotY -= 0.13;
-    }
-    wheelRotY += (targetRotY - wheelRotY) * 0.085;
-    wheelRotX += (targetRotX - wheelRotX) * 0.085;
-    const zPush = wheelItemCount >= 14 ? -150 : (wheelItemCount >= 8 ? -95 : -20);
-    wheelPivot.style.transform = `translateZ(${zPush}px) rotateX(${wheelRotX.toFixed(2)}deg) rotateY(${wheelRotY.toFixed(2)}deg)`;
+  let lastWheelFrame=0;
+  function animateWheel(ts) {
     requestAnimationFrame(animateWheel);
+    if(currentRoom!==soundRoom){lastWheelFrame=0;return;}
+    const dt=lastWheelFrame?Math.min(.05,(ts-lastWheelFrame)*.001):1/60;
+    lastWheelFrame=ts;
+    if(!wheelDragging&&!wheelHovering&&!reducedMotion.matches)targetRotY-=7.8*dt;
+    const ease=1-Math.exp(-5.33*dt);
+    wheelRotY+=(targetRotY-wheelRotY)*ease;
+    wheelRotX+=(targetRotX-wheelRotX)*ease;
+    wheelPivot.style.transform=`translateZ(${wheelZPush}px) rotateX(${wheelRotX.toFixed(2)}deg) rotateY(${wheelRotY.toFixed(2)}deg)`;
   }
   requestAnimationFrame(animateWheel);
 
@@ -1270,6 +1479,7 @@
   });
 
   window.addEventListener("pointerup", () => { wheelDragging = false; });
+  window.addEventListener("pointercancel",()=>{wheelDragging=false;});
 
   wheelPrevBtn.addEventListener("click", () => {
     const step = 360 / Math.max(1, getShelfAlbums().length);
@@ -1281,7 +1491,7 @@
   });
   wheelResetBtn.addEventListener("click", () => {
     targetRotY = -18;
-    targetRotX = -7;
+    targetRotX = -9.5;
   });
 
   // Shelf Album Audio Engine + Cover-Tinted Floating Synced Lyrics Engine
@@ -1299,12 +1509,38 @@
     return `rgba(${(num >> 16) & 255}, ${(num >> 8) & 255}, ${num & 255}, ${alpha})`;
   }
 
+  function getAlbumTracks(al) {
+    if (!al) return [];
+    if (Array.isArray(al.tracks) && al.tracks.length) return al.tracks;
+    return [
+      {
+        id: "tr-default",
+        num: "01",
+        title: al.trackTitle || al.title,
+        fullTitle: al.trackTitle || al.title,
+        feat: "",
+        duration: "",
+        audioSrc: al.audioSrc || "",
+        startSec: al.startSec || 0,
+        endSec: al.endSec || 0,
+      },
+    ];
+  }
+
+  function resolveActiveTrack(al, preferredSubId = null) {
+    const tracks = getAlbumTracks(al);
+    if (!tracks.length) return null;
+    const subId = preferredSubId || activeShelfTrackSubId;
+    return tracks.find((t) => t.id === subId) || tracks[0];
+  }
+
   function applyLyricAccentColor(hex) {
     const color = hex || "#1A1A1F";
     const glow = hexToRgba(color, 0.22);
     lyricFloatDock.style.setProperty("--lyric-accent", color);
     lyricFloatDock.style.setProperty("--lyric-glow", glow);
     shelfPlayerBar.style.setProperty("--lyric-accent", color);
+    if (spTrackSwitcher) spTrackSwitcher.style.setProperty("--lyric-accent", color);
   }
 
   function resolveAlbumAccentColor(al) {
@@ -1379,6 +1615,8 @@
 
   function syncLyricToTime(sec) {
     const al = getShelfAlbums().find((x) => x.id === activeShelfTrackId);
+    const tr = resolveActiveTrack(al);
+    const displayTrack = (tr && (tr.fullTitle || tr.title)) || (al && (al.trackTitle || al.title)) || "♪";
     if (activeLyricLines.length) {
       let idx = -1;
       for (let i = 0; i < activeLyricLines.length; i++) {
@@ -1388,7 +1626,7 @@
       if (idx === lastRenderedLyricIdx) return;
       lastRenderedLyricIdx = idx;
       if (idx < 0) {
-        setLyricDisplay(al ? `${al.trackTitle || al.title} — ${al.artist}` : "♪", activeLyricLines[0].text, true);
+        setLyricDisplay(al ? `${displayTrack} — ${al.artist}` : "♪", activeLyricLines[0].text, true);
       } else {
         const cur = activeLyricLines[idx].text;
         const nxt = activeLyricLines[idx + 1] ? activeLyricLines[idx + 1].text : "✦";
@@ -1404,8 +1642,16 @@
     }
   }
 
-  async function loadLyricsForAlbum(al) {
+  function getLyricStoreKey(al, tr) {
+    if (!al) return "";
+    return tr && tr.id && tr.id !== "tr-default" ? `${al.id}:${tr.id}` : al.id;
+  }
+
+  async function loadLyricsForAlbum(al, tr = null) {
     if (!al) return;
+    const trackObj = tr || resolveActiveTrack(al);
+    const storeKey = getLyricStoreKey(al, trackObj);
+    const trackLabel = (trackObj && (trackObj.fullTitle || trackObj.title)) || al.trackTitle || al.title;
     const seq = ++lyricFetchSeq;
     activeLyricLines = [];
     activeLyricPlain = [];
@@ -1413,16 +1659,16 @@
 
     // 1. Check user's custom LRC override first
     const customMap = loadStore(LRC_CUSTOM_KEY);
-    if (customMap[al.id]) {
-      activeLyricLines = parseLrcText(customMap[al.id]);
-      if (!activeLyricLines.length) activeLyricPlain = customMap[al.id].split(/\r?\n/).map((s) => s.trim()).filter(Boolean);
+    if (customMap[storeKey]) {
+      activeLyricLines = parseLrcText(customMap[storeKey]);
+      if (!activeLyricLines.length) activeLyricPlain = customMap[storeKey].split(/\r?\n/).map((s) => s.trim()).filter(Boolean);
       syncLyricToTime(shelfAudio.currentTime || 0);
       return;
     }
 
     // 2. Check cached LRCLIB result
     const cacheMap = loadStore(LRC_CACHE_KEY);
-    const cached = cacheMap[al.id];
+    const cached = cacheMap[storeKey];
     if (cached && (cached.synced || cached.plain)) {
       if (cached.synced) activeLyricLines = parseLrcText(cached.synced);
       else if (cached.plain) activeLyricPlain = cached.plain.split(/\r?\n/).map((s) => s.trim()).filter(Boolean);
@@ -1431,8 +1677,8 @@
     }
 
     // 3. Live fetch synced LRC from LRCLIB (CORS-enabled free API)
-    setLyricDisplay(`${al.trackTitle || al.title} · ${al.artist}`, "正在匹配实时同步歌词...", false);
-    const cleanTrack = String(al.trackTitle || al.title).replace(/\s*\(feat\.[^)]*\)/gi, "").trim();
+    setLyricDisplay(`${trackLabel} · ${al.artist}`, "正在匹配实时同步歌词...", false);
+    const cleanTrack = String((trackObj && trackObj.title) || trackLabel).replace(/\s*\(feat\.[^)]*\)/gi, "").trim();
     const cleanArtist = String(al.artist || "").trim();
 
     try {
@@ -1456,35 +1702,77 @@
       if (seq !== lyricFetchSeq) return; // track switched while fetching
       if (hit) {
         const nextCache = loadStore(LRC_CACHE_KEY);
-        nextCache[al.id] = { synced: hit.syncedLyrics || "", plain: hit.plainLyrics || "" };
+        nextCache[storeKey] = { synced: hit.syncedLyrics || "", plain: hit.plainLyrics || "" };
         saveStore(LRC_CACHE_KEY, nextCache);
         if (hit.syncedLyrics) activeLyricLines = parseLrcText(hit.syncedLyrics);
         else if (hit.plainLyrics) activeLyricPlain = hit.plainLyrics.split(/\r?\n/).map((s) => s.trim()).filter(Boolean);
         syncLyricToTime(shelfAudio.currentTime || 0);
       } else {
-        setLyricDisplay(`${al.trackTitle || al.title} — ${al.artist}`, "暂未收录在线歌词 · 点右侧 LRC 可手动贴入", false);
+        setLyricDisplay(`${trackLabel} — ${al.artist}`, isOwnerMode ? "暂无歌词 · 点 LRC 可导入" : al.title, false);
       }
     } catch {
       if (seq !== lyricFetchSeq) return;
-      setLyricDisplay(`${al.trackTitle || al.title} — ${al.artist}`, "离线模式 · 点右侧 LRC 可导入本地歌词", false);
+      setLyricDisplay(`${trackLabel} — ${al.artist}`, isOwnerMode ? "离线模式 · 点 LRC 可导入本地歌词" : al.title, false);
     }
   }
 
-  function loadShelfPlayerDisplay(al) {
+  function renderTrackSwitcher(al) {
+    if (!spTrackSwitcher) return;
+    const tracks = getAlbumTracks(al);
+    if (!al || tracks.length <= 1) {
+      spTrackSwitcher.hidden = true;
+      spTrackSwitcher.innerHTML = "";
+      return;
+    }
+    const activeTr = resolveActiveTrack(al);
+    const playing = !shelfAudio.paused;
+    spTrackSwitcher.innerHTML = "";
+    tracks.forEach((tr, idx) => {
+      const isCurrent = activeTr && tr.id === activeTr.id;
+      const chip = document.createElement("button");
+      chip.type = "button";
+      chip.className = "sp-track-chip" + (isCurrent ? " is-active" : "") + (isCurrent && playing ? " is-playing" : "");
+      chip.dataset.trackId = tr.id;
+      chip.title = `${tr.fullTitle || tr.title}${tr.duration ? " · " + tr.duration : ""}`;
+      chip.innerHTML = `
+        <span class="sp-track-num">${escapeHtml(tr.num || String(idx + 1).padStart(2, "0"))}</span>
+        <span class="sp-track-eq" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="sp-track-name">${escapeHtml(tr.title)}</span>
+        ${tr.duration ? `<span class="sp-track-dur">${escapeHtml(tr.duration)}</span>` : ""}
+      `;
+      chip.addEventListener("click", () => {
+        playShelfAlbum(al, tr.id);
+      });
+      spTrackSwitcher.appendChild(chip);
+    });
+    spTrackSwitcher.hidden = false;
+  }
+
+  function loadShelfPlayerDisplay(al, preferredSubId = null) {
     if (!al) return;
+    const tracks = getAlbumTracks(al);
+    const trackObj = preferredSubId
+      ? (tracks.find((t) => t.id === preferredSubId) || tracks[0])
+      : (activeShelfTrackId === al.id ? resolveActiveTrack(al) : tracks[0]);
+
     activeShelfTrackId = al.id;
-    shelfTrackBounds = { start: al.startSec || 0, end: al.endSec || 0 };
-    spTrackTitle.textContent = al.trackTitle || al.title;
+    activeShelfTrackSubId = trackObj ? trackObj.id : null;
+    shelfTrackBounds = { start: (trackObj && trackObj.startSec) || 0, end: (trackObj && trackObj.endSec) || 0 };
+    spTrackTitle.textContent = (trackObj && (trackObj.fullTitle || trackObj.title)) || al.trackTitle || al.title;
     spArtist.textContent = `${al.artist} · ${al.title}`;
     spThumb.innerHTML = al.cover
       ? `<img src="${al.cover}" alt="${escapeHtml(al.title)}" />`
       : `<span>${escapeHtml(al.title.slice(0, 4))}</span>`;
     applyLyricAccentColor(resolveAlbumAccentColor(al));
-    loadLyricsForAlbum(al);
+    renderTrackSwitcher(al);
+    loadLyricsForAlbum(al, trackObj);
   }
 
   function syncShelfPlayerUI() {
     const playing = !shelfAudio.paused;
+    const ms = document.getElementById("musicStatus");
+    if (ms) ms.textContent = playing ? "NOW PLAYING" : "STANDBY";
+    if (typeof soundRoom !== "undefined" && soundRoom) soundRoom.classList.toggle("playing", playing);
     shelfPlayerBar.classList.toggle("is-playing", playing);
     lyricFloatDock.classList.toggle("is-playing", playing);
     spPlayIcon.textContent = playing ? "❚❚" : "▶";
@@ -1496,6 +1784,14 @@
       const dot = card.querySelector(".wheel-playing-dot");
       if (dot) dot.textContent = isThisPlaying ? "❚❚" : "▶";
     });
+
+    if (spTrackSwitcher && !spTrackSwitcher.hidden) {
+      spTrackSwitcher.querySelectorAll(".sp-track-chip").forEach((chip) => {
+        const isCurrent = chip.dataset.trackId === activeShelfTrackSubId;
+        chip.classList.toggle("is-active", isCurrent);
+        chip.classList.toggle("is-playing", isCurrent && playing);
+      });
+    }
   }
 
   // Custom LRC Editor Modal Handlers
@@ -1504,10 +1800,12 @@
     if (!isOwnerMode) return;
     const al = getShelfAlbums().find((x) => x.id === activeShelfTrackId);
     if (!al) return;
-    lrcModalTrackLabel.textContent = `${al.trackTitle || al.title} — ${al.artist}`;
+    const tr = resolveActiveTrack(al);
+    const storeKey = getLyricStoreKey(al, tr);
+    lrcModalTrackLabel.textContent = `${(tr && (tr.fullTitle || tr.title)) || al.trackTitle || al.title} — ${al.artist}`;
     const customMap = loadStore(LRC_CUSTOM_KEY);
     const cacheMap = loadStore(LRC_CACHE_KEY);
-    lrcTextarea.value = customMap[al.id] || (cacheMap[al.id] && (cacheMap[al.id].synced || cacheMap[al.id].plain)) || "";
+    lrcTextarea.value = customMap[storeKey] || (cacheMap[storeKey] && (cacheMap[storeKey].synced || cacheMap[storeKey].plain)) || "";
     lrcFileInput.value = "";
     lrcModal.hidden = false;
   });
@@ -1524,27 +1822,31 @@
     e.preventDefault();
     const al = getShelfAlbums().find((x) => x.id === activeShelfTrackId);
     if (!al) return;
+    const tr = resolveActiveTrack(al);
+    const storeKey = getLyricStoreKey(al, tr);
     const text = lrcTextarea.value.trim();
     const customMap = loadStore(LRC_CUSTOM_KEY);
-    if (text) customMap[al.id] = text;
-    else delete customMap[al.id];
+    if (text) customMap[storeKey] = text;
+    else delete customMap[storeKey];
     saveStore(LRC_CUSTOM_KEY, customMap);
     lrcModal.hidden = true;
-    loadLyricsForAlbum(al);
+    loadLyricsForAlbum(al, tr);
     showToast("歌词已保存并同步");
   });
 
   resetLrcBtn.addEventListener("click", () => {
     const al = getShelfAlbums().find((x) => x.id === activeShelfTrackId);
     if (!al) return;
+    const tr = resolveActiveTrack(al);
+    const storeKey = getLyricStoreKey(al, tr);
     const customMap = loadStore(LRC_CUSTOM_KEY);
     const cacheMap = loadStore(LRC_CACHE_KEY);
-    delete customMap[al.id];
-    delete cacheMap[al.id];
+    delete customMap[storeKey];
+    delete cacheMap[storeKey];
     saveStore(LRC_CUSTOM_KEY, customMap);
     saveStore(LRC_CACHE_KEY, cacheMap);
     lrcModal.hidden = true;
-    loadLyricsForAlbum(al);
+    loadLyricsForAlbum(al, tr);
     showToast("正在重新匹配在线同步歌词...");
   });
 
@@ -1554,16 +1856,23 @@
     if (autoResumeBgm) resumeTimelessIfAllowed();
   }
 
-  async function playShelfAlbum(al) {
+  async function playShelfAlbum(al, preferredSubId = null) {
     if (!al) return;
-    const isSame = activeShelfTrackId === al.id;
-    if (isSame && !shelfAudio.paused) {
+    const tracks = getAlbumTracks(al);
+    const targetTrack = preferredSubId
+      ? (tracks.find((t) => t.id === preferredSubId) || tracks[0])
+      : (activeShelfTrackId === al.id ? resolveActiveTrack(al) : tracks[0]);
+
+    const isSameAlbum = activeShelfTrackId === al.id;
+    const isSameTrack = isSameAlbum && (!targetTrack || activeShelfTrackSubId === targetTrack.id);
+    if (isSameTrack && !shelfAudio.paused) {
       pauseShelfTrack(true);
       return;
     }
 
-    loadShelfPlayerDisplay(al);
-    if (!al.audioSrc) {
+    loadShelfPlayerDisplay(al, targetTrack ? targetTrack.id : null);
+    const src = (targetTrack && targetTrack.audioSrc) || al.audioSrc;
+    if (!src) {
       syncShelfPlayerUI();
       showToast(`《${al.title}》尚未绑定音频，可点击添加时上传歌曲`);
       return;
@@ -1572,9 +1881,12 @@
     if (!bgmAudio.paused) bgmAudio.pause();
     if (!albumAudio.paused) pauseAlbumTrack(false);
 
-    if (shelfAudio.getAttribute("src") !== al.audioSrc) {
-      shelfAudio.src = al.audioSrc;
+    if (shelfAudio.getAttribute("src") !== src) {
+      shelfAudio.src = src;
       shelfAudio.load();
+      spSeekBar.value = "0";
+      spSeekBar.style.setProperty("--seek-pct", "0%");
+      spTime.textContent = "00:00";
     }
     const { start, end } = shelfTrackBounds;
     if (shelfAudio.currentTime < start || (end > 0 && shelfAudio.currentTime >= end - 0.5)) {
@@ -1583,16 +1895,16 @@
     try {
       await shelfAudio.play();
       syncShelfPlayerUI();
-      showToast(`正在播放：${al.trackTitle || al.title}`);
+      showToast(`正在播放：${(targetTrack && (targetTrack.fullTitle || targetTrack.title)) || al.trackTitle || al.title}`);
     } catch {
-      showToast("音频加载中，请再点一次封面播放");
+      showToast("音频加载中，请再点一次播放");
     }
   }
 
   spPlayBtn.addEventListener("click", () => {
     const list = getShelfAlbums();
     const cur = list.find((x) => x.id === activeShelfTrackId) || list[0];
-    playShelfAlbum(cur);
+    playShelfAlbum(cur, activeShelfTrackSubId);
   });
 
   shelfAudio.addEventListener("timeupdate", () => {
@@ -1607,14 +1919,26 @@
       return;
     }
     const elapsed = Math.max(0, shelfAudio.currentTime - start);
+    const pct = Math.min(100, (elapsed / total) * 100);
     spTime.textContent = formatTime(elapsed);
-    spSeekBar.value = String(Math.min(100, (elapsed / total) * 100));
+    spSeekBar.value = String(pct);
+    spSeekBar.style.setProperty("--seek-pct", `${pct.toFixed(2)}%`);
     syncLyricToTime(shelfAudio.currentTime);
   });
 
   shelfAudio.addEventListener("ended", () => {
     spSeekBar.value = "0";
+    spSeekBar.style.setProperty("--seek-pct", "0%");
     spTime.textContent = "00:00";
+    const al = getShelfAlbums().find((x) => x.id === activeShelfTrackId);
+    const tracks = getAlbumTracks(al);
+    if (al && tracks.length > 1) {
+      const curIdx = tracks.findIndex((t) => t.id === activeShelfTrackSubId);
+      if (curIdx >= 0 && curIdx < tracks.length - 1) {
+        playShelfAlbum(al, tracks[curIdx + 1].id);
+        return;
+      }
+    }
     syncShelfPlayerUI();
     resumeTimelessIfAllowed();
   });
@@ -1625,16 +1949,46 @@
   spSeekBar.addEventListener("input", () => {
     const start = shelfTrackBounds.start || 0;
     const end = shelfTrackBounds.end > 0 ? shelfTrackBounds.end : (shelfAudio.duration || 1);
-    shelfAudio.currentTime = start + (Number(spSeekBar.value) / 100) * Math.max(1, end - start);
+    const pct = Number(spSeekBar.value) || 0;
+    spSeekBar.style.setProperty("--seek-pct", `${pct.toFixed(2)}%`);
+    shelfAudio.currentTime = start + (pct / 100) * Math.max(1, end - start);
     syncLyricToTime(shelfAudio.currentTime);
   });
 
   function openShelfAlbumModal(al) {
     if (!al) return;
     viewingShelfAlbumId = al.id;
+    const tracks = getAlbumTracks(al);
     viewAlbumTitle.textContent = al.title;
     viewAlbumArtist.textContent = `${al.artist}${al.year ? " · " + al.year : ""}`;
-    viewAlbumTrack.textContent = al.trackTitle ? `TRACK · ${al.trackTitle}` : "";
+    viewAlbumTrack.textContent = tracks.length > 1
+      ? `TRACKLIST · ${tracks.length} SONGS`
+      : (al.trackTitle ? `TRACK · ${al.trackTitle}` : "");
+    if (viewAlbumTracks) {
+      if (tracks.length > 1) {
+        viewAlbumTracks.innerHTML = "";
+        tracks.forEach((tr, idx) => {
+          const row = document.createElement("button");
+          row.type = "button";
+          const isCur = activeShelfTrackId === al.id && activeShelfTrackSubId === tr.id;
+          row.className = "vm-track-row" + (isCur ? " is-active" : "");
+          row.innerHTML = `
+            <span class="vm-track-num">${escapeHtml(tr.num || String(idx + 1).padStart(2, "0"))}</span>
+            <span class="vm-track-title">${escapeHtml(tr.fullTitle || tr.title)}</span>
+            <span class="vm-track-dur">${escapeHtml(tr.duration || "")}</span>
+          `;
+          row.addEventListener("click", () => {
+            viewAlbumModal.hidden = true;
+            playShelfAlbum(al, tr.id);
+          });
+          viewAlbumTracks.appendChild(row);
+        });
+        viewAlbumTracks.hidden = false;
+      } else {
+        viewAlbumTracks.hidden = true;
+        viewAlbumTracks.innerHTML = "";
+      }
+    }
     viewAlbumNote.textContent = al.note || "暂无乐评。";
     viewAlbumArt.style.background = al.color || "#181818";
     viewAlbumArt.innerHTML = al.cover ? `<img src="${al.cover}" alt="${escapeHtml(al.title)}" />` : `<span>${escapeHtml(al.title)}</span>`;
@@ -1972,7 +2326,7 @@
   }
 
   async function openBook3dExperience(bk, bookIndex, totalCount) {
-    if (bookPortalBusy) return;
+    if (bookPortalBusy || roomBusy) return;
     bookPortalBusy = true;
     clearTimeout(coverAutoDockTimer);
     activeReaderBook = bk;
@@ -1997,25 +2351,13 @@
     bookReaderOverlay.style.setProperty("--br-font-size", `${readerFontSize}px`);
     if (wrFontSizeLbl) wrFontSizeLbl.textContent = `${Math.round(readerFontSize)}px`;
 
-    // Kick off lazy-loading of book chapters in parallel with the Crimson Slash Transition!
     const loadPromise = prepareChaptersForBook(bk);
-
-    // Launch Fashion Crimson Slash Wipe (Zero Lag!)
-    bookPortal.classList.remove("is-active");
-    void bookPortal.offsetWidth;
-    bookPortal.classList.add("is-active");
-
-    setTimeout(() => {
-      readerOpenState = true;
-      bookReaderOverlay.setAttribute("aria-hidden", "false");
-      bookReaderOverlay.classList.add("is-open");
-      setReaderMode("3d");
-    }, 230);
-
-    setTimeout(() => {
-      bookPortal.classList.remove("is-active");
-      bookPortalBusy = false;
-    }, 640);
+    readerOpenState = true;
+    libraryRoom.inert=true;
+    bookReaderOverlay.setAttribute("aria-hidden", "false");
+    bookReaderOverlay.classList.add("is-open");
+    setReaderMode("3d");
+    silverReveal(bookReaderOverlay,true,true).finally(()=>{bookPortalBusy=false;});
 
     const { chapters, stat } = await loadPromise;
     if (activeReaderBook && activeReaderBook.id === bk.id) {
@@ -2040,6 +2382,9 @@
     clearTimeout(coverAutoDockTimer);
     closeBookDrawers();
     readerOpenState = false;
+    libraryRoom.inert=false;
+    displayedBook=-1;
+    scheduleFloatingBooks();
     bookReaderOverlay.classList.remove("is-open", "mode-3d", "mode-read");
     bookReaderOverlay.setAttribute("aria-hidden", "true");
   }
@@ -2171,13 +2516,120 @@
     });
   }
 
+  // Measured in book centres so the first and last volumes can be selected too.
+  let selectedBook=2, shelfBooks=[], displayedBook=-1;
+  let bookDragMoved=0, bookDrag=null, bookFloatRaf=0, settleTimer;
+  const folio=n=>String(n).padStart(2,"0");
+  function positionBook(index,animate=true){
+    const el=bookRack.children[clamp(index,0,bookRack.children.length-1)];
+    if(!el||(libraryRoom.hidden&&!libraryRoom.classList.contains("preparing")))return;
+
+    bookRack.scrollTo({left:el.offsetLeft+(el.offsetWidth-bookRack.clientWidth)*.5,
+      behavior:animate&&!reducedMotion.matches?"smooth":"instant"});
+    scheduleFloatingBooks();
+  }
+
+  function updateFloatingBooks(){
+    bookFloatRaf=0;
+    const w=bookRack.clientWidth;
+    if(!w)return;
+    const center=bookRack.scrollLeft+w*.5;
+    let shortest=Infinity;
+    // Read the uniform card spacing once before writing any transforms.
+    const cards=bookRack.children;
+    if(!cards.length)return;
+    const width=cards[0].offsetWidth;
+    const step=width+parseFloat(getComputedStyle(bookRack).columnGap);
+    const first=cards[0].offsetLeft+width*.5;
+    const maxScroll=Math.max(1,bookRack.scrollWidth-w);
+    for(let i=0;i<cards.length;i++){
+      const el=cards[i];
+      const d=first+i*step-center;
+      if(Math.abs(d)<shortest){selectedBook=i;shortest=Math.abs(d);}
+      const n=clamp(d/(width*1.15),-3,3);
+      if(el._bookPosition===n)continue;
+      el._bookPosition=n;
+      const weight=Math.min(1,Math.abs(n));
+      el.style.setProperty("--lift",(-24+weight*32+Math.abs(n)*6)+"px");
+      el.style.setProperty("--turn",(-Math.sign(n)*weight*19)+"deg");
+      el.style.setProperty("--size",1.055-.18*weight-.045*Math.abs(n));
+      el.style.opacity=1-Math.abs(n)*.135;
+    }
+    const bk=shelfBooks[selectedBook];
+    if(bk&&displayedBook!==selectedBook){
+      displayedBook=selectedBook;
+      document.getElementById("selectionNumber").textContent="Nº "+folio(selectedBook+1);
+      document.getElementById("selectionTitle").textContent=bk.title;
+      document.getElementById("selectionAuthor").textContent=[bk.author,bk.year].filter(Boolean).join("　·　");
+      document.getElementById("selectionOpen").textContent=loadStore(BOOK_PROGRESS_KEY,{})[bk.id]!=null?"继续阅读 ↗":"开始阅读 ↗";
+      document.getElementById("shelfPosition").textContent=folio(selectedBook+1)+" / "+folio(shelfBooks.length);
+      bookScrollPrevBtn.disabled=selectedBook===0;
+      bookScrollNextBtn.disabled=selectedBook===shelfBooks.length-1;
+    }
+    const thumb=100/Math.max(1,shelfBooks.length);
+    bookGlideThumb.style.width=thumb+"%";
+    bookGlideThumb.style.left=(100-thumb)*bookRack.scrollLeft/maxScroll+"%";
+  }
+  function scheduleFloatingBooks(){
+    if(!bookFloatRaf)bookFloatRaf=requestAnimationFrame(updateFloatingBooks);
+  }
+  function settleBooks(){
+    clearTimeout(settleTimer);
+    settleTimer=setTimeout(()=>{
+      if(bookDrag||readerOpenState||libraryRoom.hidden)return;
+      updateFloatingBooks();
+      positionBook(selectedBook);
+    },145);
+  }
+  bookRack.addEventListener("scroll",scheduleFloatingBooks,{passive:true});
+  bookRack.addEventListener("wheel",e=>{
+    e.preventDefault();
+    const delta=Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY;
+    bookRack.scrollLeft+=delta*(e.deltaMode===1?18:1.4);
+    settleBooks();
+  },{passive:false});
+  bookRack.addEventListener("pointerdown",e=>{
+    if(!e.isPrimary||e.button!==0)return;
+    clearTimeout(settleTimer);
+    bookDragMoved=0;
+    bookDrag={id:e.pointerId,x:e.clientX,start:bookRack.scrollLeft,last:e.clientX,velocity:0,time:e.timeStamp};
+    bookRack.classList.add("is-dragging");
+  });
+  window.addEventListener("pointermove",e=>{
+    if(!bookDrag||e.pointerId!==bookDrag.id)return;
+    const dx=e.clientX-bookDrag.x;
+    bookDragMoved=Math.max(bookDragMoved,Math.abs(dx));
+    if(bookDragMoved>7&&!bookRack.hasPointerCapture(e.pointerId))bookRack.setPointerCapture(e.pointerId);
+    bookDrag.velocity=(bookDrag.last-e.clientX)/Math.max(6,e.timeStamp-bookDrag.time);
+    bookDrag.last=e.clientX;bookDrag.time=e.timeStamp;
+    bookRack.scrollLeft=bookDrag.start-dx;
+  });
+  function releaseShelf(e){
+    if(!bookDrag||e.pointerId!==bookDrag.id)return;
+    const speed=e.timeStamp-bookDrag.time<90?bookDrag.velocity:0;
+    bookDrag=null;
+    bookRack.classList.remove("is-dragging");
+    if(bookDragMoved<=7)return;
+    updateFloatingBooks();
+    positionBook(selectedBook+Math.round(clamp(speed*1.4,-3,3)));
+  }
+  window.addEventListener("pointerup",releaseShelf);
+  window.addEventListener("pointercancel",releaseShelf);
+  new ResizeObserver(()=>positionBook(selectedBook,false)).observe(bookRack);
+  document.getElementById("selectionOpen").addEventListener("click",()=>{
+    if(shelfBooks[selectedBook])openBook3dExperience(shelfBooks[selectedBook],selectedBook,shelfBooks.length);
+  });
   // Bookshelf Rack Rendering & Scroll Buttons
   function renderBookRack() {
     const list = getShelfBooks();
+    shelfBooks=list;
+    selectedBook=clamp(selectedBook,0,Math.max(0,list.length-1));
+    displayedBook=-1;
+    document.getElementById("bookTotal").textContent=list.length+" BOOKS";
     bookRack.innerHTML = "";
     if (bookCountBadge) {
       const fullCnt = list.filter((x) => x.hasFullBook).length;
-      bookCountBadge.textContent = `${list.length} BOOKS · ${fullCnt} FULL E-BOOKS READY`;
+      bookCountBadge.textContent = `${list.length} BOOKS · ${fullCnt} FULL E-BOOKS · DRAG OR SCROLL`;
     }
 
     list.forEach((bk, idx) => {
@@ -2190,7 +2642,7 @@
         btn.title = `${bk.title} — ${bk.author}${bk.hasFullBook ? "（完整可读）" : ""}`;
         btn.innerHTML = `
           ${bk.hasFullBook ? `<span class="book-pd-dot">${bk.isPublicDomain ? "公版" : "全本"}</span>` : ""}
-          <img src="${bk.cover}" alt="${escapeHtml(bk.title)}" loading="lazy" />
+          <img src="${bk.cover}" alt="${escapeHtml(bk.title)}" loading="${Math.abs(idx-selectedBook)<=4?"eager":"lazy"}" decoding="async" draggable="false" />
           <span class="book-card-caption">${escapeHtml(bk.title)}</span>
         `;
       } else {
@@ -2204,16 +2656,25 @@
         `;
       }
 
-      btn.addEventListener("click", () => openBook3dExperience(bk, idx, list.length));
+      btn.addEventListener("click", (e) => {
+        if (e.detail && bookDragMoved > 7) { e.preventDefault(); return; }
+        positionBook(idx,false);
+        openBook3dExperience(bk, idx, list.length);
+      });
       bookRack.appendChild(btn);
+      if(Math.abs(idx-selectedBook)<=4){
+        btn.querySelector("img")?.decode?.().catch(()=>{});
+      }
     });
+
+    positionBook(selectedBook,false);
   }
 
   if (bookScrollPrevBtn) {
-    bookScrollPrevBtn.addEventListener("click", () => { bookRack.scrollBy({ left: -340, behavior: "smooth" }); });
+    bookScrollPrevBtn.addEventListener("click",()=>positionBook(selectedBook-1));
   }
   if (bookScrollNextBtn) {
-    bookScrollNextBtn.addEventListener("click", () => { bookRack.scrollBy({ left: 340, behavior: "smooth" }); });
+    bookScrollNextBtn.addEventListener("click",()=>positionBook(selectedBook+1));
   }
 
   openAddBookBtn.addEventListener("click", () => {
@@ -2430,7 +2891,10 @@
         col=vec3(.9,.92,.96)*(.91+.08*cos(7.*P.x)+.08*cos(4.*P.y));
         col+=.16*exp(-sq(P.y-21.))-.25*smoothstep(2.8,4.2,abs(P.y-21.));
       }
-      if(id==8&&P.y>31.)col=vec3(.51,.56,.51);
+      if(id==8&&P.y>31.){
+        vec2 lcd=vec2(P.x-9.,P.z)/128.+vec2(.5,.958);
+        col=mix(vec3(.51,.56,.51),vec3(.064,.092,.06),texture2D(sheet,lcd).a);
+      }
       vec2 uv=(vec2(P.x,-P.y)+vec2(64.,32.))/vec2(128.,128.);
       if(P.z<0.)uv=vec2(1.-uv.x,uv.y+.5);
       if((P.z>16.5&&(id==0||id==11))||(P.z< -18.2&&(id==9||id==10))){
@@ -2490,6 +2954,7 @@
     print("36 EXP",32,-8.3,1.66,"Arial","#201c16");
     print("CANON INC.    MADE IN JAPAN",-1,-11,1.78,"monospace","#a6a7ac");
     print("PRIMA MINI   •   35mm",-1,-7.7,1.6,"monospace","#9b9fa7");
+    print("24  ▰",0,-26.62,4.65,"monospace");
     c.resetTransform();
     c.font="bold 23px monospace";
     c.fillStyle="#fff";
@@ -2530,26 +2995,19 @@
         pearl=mix(pearl,metal,.72*edge+.22*groove);
         pearl+=.38*exp(-sq((abs(w)-.97)*70.));
         color=pearl*shadow;
-        vec4 band=vec4(0.,1.,.01,0.);
-        float first=0.;
-        ${bands.map(([a,b,w,count],i)=>`
-          if(u>=${a} && u<=${b}){band=vec4(${a},${b},${w},${count}.);first=${[0,1,3,5,7][i]}.;}`).join("")}
-        if(band.w>.5 && abs(w)<band.z){
-          float x=(.5-.5*w/band.z)*band.w;
-          vec2 local=vec2(fract(x),1.-(u-band.x)/(band.y-band.x));
-          float d=windowSdf(local);
-          float frame=first+floor(x);
-          vec2 photoUV=idx<.5||idx>4.5||abs(idx-1.)<.5 ? 1.-local : local;
-          vec2 uv=(vec2(frame,idx)+clamp(photoUV,.025,.975))*.125;
-          vec3 photo=texture2D(sheet,uv).rgb;
-          float hover=1.-step(.4,abs(idx*8.+frame-fx.x));
-          photo=photo*(.98+.12*hover)+.052*env;
-          photo*=1.-.2*smoothstep(-.047,.0,d);
-          color=mix(color,vec3(.44,.49,.58),.38*exp(-sq((d-.042)*39.)));
-          color=mix(color,mix(vec3(1.),vec3(.14,.42,1.),hover),1.-smoothstep(.018,.042,d));
-          color=mix(color,photo,1.-smoothstep(-.009,.009,d));
-        }
-        if(fx.y>=0. && abs(idx-fx.y)>.3 && abs(idx-fx.z)>.3) color=mix(color,vec3(.96,.97,1.),.62);
+        // Map full petal surface to its bespoke art-zine collage in the 3x2 WebGL atlas (idx 0..5)
+        vec2 pLocal=vec2(.5-.5*w/.88, 1.-(u-.05)/.88);
+        if(idx<.5||idx>4.5||abs(idx-1.)<.5) pLocal=1.-pLocal;
+        float colIdx=mod(floor(idx+.5), 3.);
+        float rowIdx=floor(floor(idx+.5)/3.);
+        vec2 uv=vec2((colIdx+clamp(pLocal.x,.012,.988))/3., (rowIdx+clamp(pLocal.y,.012,.988))/2.);
+        vec3 art=texture2D(sheet,uv).rgb;
+        float hover=1.-step(.4,abs(idx-fx.x));
+        float artMask=smoothstep(.04,.12,u)*(1.-smoothstep(.88,.96,u))*(1.-smoothstep(.76,.91,abs(w)));
+        art=art*(.94+.15*hover)*shadow + .055*env + .08*rim*vec3(.88,.93,1.);
+        color=mix(color,art,artMask*.94);
+        if(hover>.5) color+=vec3(.10,.15,.26)*smoothstep(.70,.92,abs(w));
+        if(fx.y>=0. && abs(idx-fx.y)>.3 && abs(idx-fx.z)>.3) color=mix(color,vec3(.07,.08,.11),.58);
       }
       gl_FragColor=vec4(color,1.);
     }`;
@@ -2562,7 +3020,7 @@
     gl.useProgram(program);
     const uniform=name=>gl.getUniformLocation(program,name);
     const loc=Object.fromEntries(["mvp","rotation","bloom","eye","fx"].map(k=>[k,uniform(k)]));
-    const decode=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+    const decode=s=>Uint8Array.fromBase64?Uint8Array.fromBase64(s):Uint8Array.from(atob(s),c=>c.charCodeAt(0));
     const vertices=new Int16Array(decode(data[0]).buffer);
     const indices=new Uint16Array(decode(data[1]).buffer);
     function upload(target,buffer){
@@ -2575,7 +3033,9 @@
       const a=gl.getAttribLocation(program,name);
       if(a<0)return;
       gl.enableVertexAttribArray(a);
-      gl.vertexAttribPointer(a,3,gl.SHORT,false,30,i*6);
+      // Static meshes alias the two shape inputs. Only tag.z (material) is used.
+      if(data.length===4)gl.vertexAttribPointer(a,3,gl.SHORT,false,14,[0,6,0,6,8][i]);
+      else gl.vertexAttribPointer(a,3,gl.SHORT,false,30,i*6);
     });
     gl.uniform1f(uniform("scale"),data[2]);
     if(fragment===cameraFragment)gl.uniform3fv(uniform("colors[0]"),window.archiveMeshes.palette.flatMap(c=>c.match(/../g).map(h=>parseInt(h,16)/255)));
@@ -2591,7 +3051,9 @@
       if(ext)gl.texParameterf(gl.TEXTURE_2D,ext.TEXTURE_MAX_ANISOTROPY_EXT,Math.min(4,gl.getParameter(ext.MAX_TEXTURE_MAX_ANISOTROPY_EXT)));
     }
     function draw(rot,eye,fov,bloom,fx){
-      const proj=mat4Perspective(fov,canvas.width/canvas.height,.055,600);
+      // Static product shots use a long camera distance. Keep the millimetre
+      // clearances between the foil, baffle and shell in the depth buffer.
+      const proj=mat4Perspective(fov,canvas.width/canvas.height,fragment===objectFragment?100:.055,600);
       const mvp=mat4Mul(proj,mat4Mul(mat4Translate(...eye.map(x=>-x)),rot));
       gl.viewport(0,0,canvas.width,canvas.height);
       gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
@@ -2600,7 +3062,16 @@
       gl.uniform3fv(loc.eye,eye);
       gl.uniform4fv(loc.fx,fx);
       gl.uniform1f(loc.bloom,bloom);
-      gl.drawElements(gl.TRIANGLES,indices.length,gl.UNSIGNED_SHORT,0);
+      const solid=data[3]??indices.length;
+      gl.drawElements(gl.TRIANGLES,solid,gl.UNSIGNED_SHORT,0);
+      if(solid<indices.length){
+        gl.enable(gl.BLEND);
+        gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);
+        gl.depthMask(false);
+        gl.drawElements(gl.TRIANGLES,indices.length-solid,gl.UNSIGNED_SHORT,solid*2);
+        gl.depthMask(true);
+        gl.disable(gl.BLEND);
+      }
       return mvp;
     }
     return {texture,draw,vertices,scale:data[2]};
@@ -2641,6 +3112,415 @@
     flowerActiveSub.textContent = p.meta;
   }
 
+  // Texture coordinates are tied to the model, even as the headband orbits.
+  const objectFragment = studio + `
+    uniform mat4 rotation;
+    void main(){
+      float m=floor(T.z+.5);
+      vec3 n=normalize(N), v=normalize(eye-R);
+      if(dot(n,v)<0.)n=-n;
+      vec3 local=n*mat3(rotation);
+      vec3 w=local*local;
+      w=w*w;
+      w/=w.x+w.y+w.z;
+      vec3 p=P*(m==9.?.044:.082);
+      vec4 a=texture2D(sheet,p.yz)-.5;
+      vec4 b=texture2D(sheet,p.zx)-.5;
+      vec4 c=texture2D(sheet,p.xy)-.5;
+      vec4 tex=w.x*a+w.y*b+w.z*c;
+      vec3 bump=w.x*vec3(0.,a.xy)+w.y*vec3(b.y,0.,b.x)+w.z*vec3(c.xy,0.);
+      n=normalize(n+mat3(rotation)*bump*(m==9.?.68:.078));
+      vec3 r=reflect(-v,n);
+      float f=pow(1.-clamp(dot(n,v),0.,1.),3.);
+      float k=dot(n,normalize(vec3(-.52,.78,.53)));
+      float broad=softbox(r,vec3(-.72,.71,.53),3.6);
+      float rim=softbox(r,vec3(.88,.42,-.29),6.);
+      float panel=exp(-sq((r.y-.46+.29*r.x)*3.6));
+      vec3 cold=vec3(.83,.91,1.);
+      vec3 warm=vec3(1.,.88,.75);
+      float grain=.065*tex.a+.036*tex.b;
+      vec3 body=vec3(.115,.117,.127)*(.85+.43*k+.21*n.y);
+      body+=cold*(.068*broad+.071*rim+.18*f)+warm*.024*max(0.,-r.y);
+      vec3 col=body+grain;
+      if(m==11.)col=body*.91+.033*panel+.035*broad+grain+.046*smoothstep(-.6,.86,n.y+.48*n.x);
+      if(m==12.)col=body*.84+.042*panel+grain*.8;
+      if(m==1.)col=body*.24;
+      if(m==2.)col=body*.92+.13*light(r)+.03*panel;
+      if(m==7.||m==16.){
+        float flash=exp(-sq(9.*(r.x+.35*r.y+.021*P.z+.64+fx.x*1.5)));
+        float band=.5+.5*sin(6.*r.y+1.6*r.x+.23*P.z+fx.x*4.);
+        col=mix(vec3(.74,.46,.21),vec3(1.,.85,.54),.29+.52*band+.15*k);
+        col+=vec3(.19,.23,.37)*flash+.12*light(r)+.16*f;
+        if(m==7.)col*=.86;
+      }
+      if(m==8.)col=vec3(.18,.48,1.);
+      if(m==9.){
+        float line=exp(-sq((r.y-.51+.26*r.x)*9.));
+        float gleam=softbox(r,vec3(-.75,.30,.7),12.);
+        col=vec3(.087,.085,.091)*(.94+.49*k+.24*n.y);
+        col+=cold*(.068*broad+.11*rim+.068*line+.078*gleam+.16*f);
+        col+=.086*tex.b+.043*tex.a;
+        if(P.y<25.){
+          float radius=length(vec2((P.y+46.)/50.,P.z/40.));
+          col*=.55+.45*smoothstep(.49,.79,radius);
+          col*=1.-.33*smoothstep(58.,65.,abs(P.x)-.155*(P.y+46.));
+        }
+      }
+      if(m==10.){
+        float weave=cos(6.8*(P.y+.43*P.z))*sin(6.8*(P.z-.43*P.y));
+        col=vec3(.048+.017*weave+.029*tex.b,.049+.021*weave,.057+.021*weave);
+      }
+      gl_FragColor=vec4(col,1.);
+    }`;
+
+  // Light strips are sampled in reflection space, keeping reflections tied
+  // to the actual normals on the rolled wire, facets and plano lenses.
+  const opticalFragment = studio + `
+    void main(){
+      float id=floor(T.z+.5);
+      vec3 n=normalize(N),v=normalize(eye-R);
+      if(dot(n,v)<0.)n=-n;
+      vec3 r=reflect(-v,n);
+      float edge=pow(1.-clamp(dot(v,n),0.,1.),3.);
+      float l=r.y-.23*r.x+.14*r.z;
+      float u=r.x+.38*r.y+.09*sin(.046*P.x)+fx.x;
+      float narrow=exp(-sq((l-.48)*28.));
+      float strip=exp(-sq((u+.37)*8.));
+      float panel=smoothstep(-.22,.08,l)*(1.-smoothstep(.42,.88,l));
+      float pin=softbox(r,vec3(.52,.57,.63),155.);
+      if(id==13.){
+        float pad=1.-smoothstep(45.,47.,P.z);
+        float sweep=u+.97+P.y*.007;
+        float ray=exp(-sq(sweep*12.));
+        float streak=exp(-sq((sweep-.082)*45.));
+        float sheen=smoothstep(-.16,-.10,sweep)*(1.-smoothstep(.075,.092,sweep));
+        float shade=.11+.135*smoothstep(-12.,21.,P.y)+.31*edge;
+        vec3 glass=mix(vec3(.60,.69,.81),vec3(.78,.83,.90),smoothstep(-13.,12.,P.y));
+        glass+=vec3(.22,.21,.20)*(ray+.75*sheen+.55*streak);
+        glass+=vec3(.08,.055,.025)*exp(-sq((sweep+.18)*15.));
+        glass=mix(glass,vec3(.54,.60,.69)+.36*light(r),pad);
+        float alpha=min(.86,shade+.19*sheen+.14*ray+.28*pad);
+        gl_FragColor=vec4(glass*alpha,alpha);
+        return;
+      }
+      float value=.27+.28*r.y+.17*r.x+.29*panel+.48*strip+.56*narrow;
+      value+=.53*exp(-sq((l+.52)*7.))+.37*exp(-sq((u-.65)*11.));
+      value-=.29*exp(-sq((l+.17)*15.));
+      vec3 silver=mix(vec3(.073,.083,.107),vec3(.97,.987,1.),clamp(value,0.,1.));
+      silver+=.28*light(r)+.63*pin;
+      silver+=.09*vec3(.58,.77,1.)*strip+.095*edge;
+      silver*=.98-.14*smoothstep(36.,90.,-P.z);
+      if(id==15.)silver=.75*silver+.084;
+      if(id==17.)silver+=.22;
+      if(id==1.)silver*=.14;
+      gl_FragColor=vec4(silver,1.);
+    }`;
+
+  // Tileable grain. RG stores the slope of the leather cells, B the relief,
+  // and A the fine pores. Mipmaps filter both layers on the smaller home view.
+  function surfaceGrain(){
+    const size=256, cells=22, heights=new Float32Array(size*size);
+    const img=new ImageData(size,size);
+    let seed=4271;
+    const random=()=>((seed=Math.imul(1664525,seed)+1013904223>>>0)/4294967296);
+    const centers=Float32Array.from({length:cells*cells*2},()=>.08+.84*random());
+    for(let y=0;y<size;y++)for(let x=0;x<size;x++){
+      const u=x/size*cells+.1*Math.sin(y*Math.PI/8);
+      const v=y/size*cells+.14*Math.cos(x*Math.PI/16);
+      const cx=Math.floor(u),cy=Math.floor(v);
+      let first=9,next=9;
+      for(let j=cy-1;j<=cy+1;j++)for(let i=cx-1;i<=cx+1;i++){
+        const off=((j+cells)%cells*cells+(i+cells)%cells)*2;
+        const dist=(u-i-centers[off])**2+(v-j-centers[off+1])**2;
+        if(dist<first){next=first;first=dist;}
+        else next=Math.min(next,dist);
+      }
+      heights[y*size+x]=.78*(1-Math.exp(-6*(Math.sqrt(next)-Math.sqrt(first))))+.22*random();
+    }
+    const h=(x,y)=>heights[(y&255)*size+(x&255)];
+    for(let y=0;y<size;y++)for(let x=0;x<size;x++){
+      const off=(y*size+x)*4;
+      img.data[off]=128+149*(h(x-1,y)-h(x+1,y));
+      img.data[off+1]=128+149*(h(x,y-1)-h(x,y+1));
+      img.data[off+2]=255*(h(x,y)-.1);
+      img.data[off+3]=255*random();
+    }
+    return img;
+  }
+
+  const soundRoom=document.getElementById("soundRoom");
+  const libraryRoom=document.getElementById("libraryRoom");
+  const smallSound=document.getElementById("smallSound");
+  const largeSound=document.getElementById("largeSound");
+  const wipe=document.getElementById("roomTransition");
+  let currentRoom=null, roomBusy=false;
+  const sculptures=[
+    {key:"sound",entry:document.getElementById("headphonesEntry"),canvas:document.getElementById("soundObject"),room:soundRoom,yaw:-.80,pitch:.19,roll:.145},
+    {key:"books",entry:document.getElementById("eyewearEntry"),canvas:document.getElementById("opticalObject"),room:libraryRoom,yaw:-.598,pitch:.263,roll:-.029}
+  ];
+
+  const soundBounds=[];
+  for(let i=0;i<24;i++){
+    const t=i*Math.PI/12;
+    for(const sign of [-1,1]){
+      if(i<=12)soundBounds.push([96*Math.cos(t),9+96*Math.sin(t),sign*14]);
+      for(const [depth,radius] of [[42,.88],[76,1.045],[97,.82]]){
+        const y=50*radius*Math.sin(t);
+        soundBounds.push([sign*(depth+.155*y),y-46-.155*(depth-71),40*radius*Math.cos(t)+.068*y]);
+      }
+    }
+  }
+
+  function fitObject(obj){
+    const canvas=obj.canvas;
+    const w=canvas.clientWidth,h=canvas.clientHeight;
+    if(!w||!h)return;
+    if(obj.key==="sound"){
+      // Reuse one square drawing buffer across both layouts. Only its CSS
+      // size changes on a click, avoiding a full WebGL framebuffer allocation.
+      const side=Math.round(clamp(Math.min(innerWidth*.48,innerHeight*.68)*1.8,640,1120));
+      frameFit(canvas,side,side,side*side);
+    }else frameFit(canvas,w,h,970000,2);
+    obj.dirty=true;
+  }
+  function drawObjects(ts,dt){
+    if(homeView.hidden||lilyOpenState||readerOpenState)return;
+    for(const obj of sculptures){
+      if(!obj.model||(!currentRoom&&!obj.visible)||(currentRoom&&currentRoom!==obj.room))continue;
+      const moving=Math.abs(obj.toYaw-obj.yaw)+Math.abs(obj.toPitch-obj.pitch)>.0003;
+      if(reducedMotion.matches&&!obj.dirty&&!moving)continue;
+      obj.dirty=false;
+      const t=ts*.001, a=1-Math.exp(-dt*18);
+      obj.yaw+=(obj.toYaw-obj.yaw)*a;
+      obj.pitch+=(obj.toPitch-obj.pitch)*a;
+      const idle=obj.drag||reducedMotion.matches?0:1;
+      const audio=obj.key==="sound";
+      const zoom=currentRoom===soundRoom;
+      const yaw=obj.yaw+idle*Math.sin(t*.63)*(zoom ? .095 : .048);
+      const roll=obj.roll+idle*.025*Math.sin(t*.74);
+      const rot=mat4Mul(mat4RotZ(roll),orbit(yaw,obj.pitch));
+      const aspect=obj.canvas.width/obj.canvas.height;
+      const sweep=idle*.20*Math.sin(t*.85);
+      let h=Math.max(zoom?239:247,229/aspect),x=2,y=-1;
+      if(audio){
+        for(const point of soundBounds){
+          const v=projectMat4Point(point,rot,2,2);
+          const bound=Math.max(Math.abs(v.x-1-x)/aspect,Math.abs(1-v.y-y));
+          h=Math.max(h,2.10*bound*415/(415-v.z));
+        }
+      }else{
+        // Frame the long wire temples even when the user looks down from above.
+        let left=Infinity,right=-Infinity,bottom=Infinity,top=-Infinity;
+        for(const s of [-1,1]){
+          for(const [px,py,pz] of [[74,6,43],[37,17,50],[37,-17,49],[73,6,-62],[61,-16,-103]]){
+            const v=projectMat4Point([s*px,py,pz],rot,2,2);
+            const k=415/(415-v.z),dx=(v.x-1)*k,dy=(1-v.y)*k;
+            left=Math.min(left,dx);right=Math.max(right,dx);
+            bottom=Math.min(bottom,dy);top=Math.max(top,dy);
+          }
+        }
+        h=Math.max(81,(top-bottom)*1.38,(right-left)*1.17/aspect);
+        x=(left+right)*.5;
+        y=(bottom+top)*.5;
+      }
+      y+=idle*1.9*Math.sin(t*1.34);
+      obj.model.draw(rot,[x,y,415],2*Math.atan(h/830),1,[sweep,0,0,0]);
+    }
+  }
+
+  function setupObjects(){
+    for(const obj of sculptures){
+      const {entry,canvas,room}=obj;
+      obj.model=mountMesh(canvas,window.studioObjects?.[obj.key],obj.key==="books"?opticalFragment:objectFragment);
+      if(!obj.model)canvas.classList.add("use-still");
+      else if(obj.key==="sound")obj.model.texture(surfaceGrain());
+      obj.toYaw=obj.yaw;obj.toPitch=obj.pitch;obj.visible=true;
+      new ResizeObserver(()=>fitObject(obj)).observe(canvas);
+      new IntersectionObserver(([item])=>{obj.visible=item.isIntersecting;obj.dirty=true;}).observe(canvas);
+      fitObject(obj);
+      let moved=0;
+      canvas.addEventListener("pointerdown",e=>{
+        if(roomBusy||!e.isPrimary||e.button!==0)return;
+        moved=0;obj.drag={x:e.clientX,y:e.clientY,id:e.pointerId};
+        canvas.setPointerCapture(e.pointerId);
+      });
+      canvas.addEventListener("pointermove",e=>{
+        const d=obj.drag;
+        if(!d||e.pointerId!==d.id)return;
+        const dx=e.clientX-d.x,dy=e.clientY-d.y;
+        moved+=Math.abs(dx)+Math.abs(dy);
+        obj.toYaw+=dx*.012;obj.toPitch=clamp(obj.toPitch+dy*.008,-1.44,1.44);
+        d.x=e.clientX;d.y=e.clientY;
+      });
+      canvas.addEventListener("lostpointercapture",()=>{obj.drag=null;});
+      entry.addEventListener("click",e=>{
+        if(e.target===canvas&&e.detail&&moved>6)return;
+        switchRoom(obj,true);
+      });
+      entry.addEventListener("keydown",e=>{
+        if(e.key==="ArrowLeft"||e.key==="ArrowRight"){
+          e.preventDefault();obj.toYaw+=e.key==="ArrowRight" ? .37 : -.37;
+        }
+      });
+      room.querySelector(".leave-room").addEventListener("click",()=>switchRoom(obj,false));
+    }
+    const signal=soundRoom.querySelector(".signal");
+    for(let i=0;i<66;i++){
+      const tick=document.createElement("i");
+      tick.style.height=(3+Math.pow(Math.sin(i*.24),2)*Math.abs(Math.sin(i*8.5))*20)+"px";
+      tick.style.animationDelay=-i*.057+"s";
+      signal.append(tick);
+    }
+  }
+
+  // A single pre-painted highlight travels across the frame. The room is
+  // composited underneath before the sweep starts, including its covers.
+  async function silverReveal(target, enter, reading=false){
+    if(reducedMotion.matches)return;
+    const ms=reading?490:760;
+    const animations=[];
+    const play=(node,keys)=>animations.push(node.animate(keys,{duration:ms,fill:"both"}));
+    const travel=enter?1:-1;
+    const pose=x=>"translate3d("+x*travel+"%,0,0)";
+    bookPortal.classList.toggle("to-reader",reading);
+    bookPortal.classList.add("is-active");
+    try{
+      play(bookPortal.firstElementChild,[
+        {transform:pose(-86),easing:"cubic-bezier(.45,0,.17,1)"},
+        {transform:pose(0),offset:.5,easing:"cubic-bezier(.64,0,.38,1)"},
+        {transform:pose(86)}
+      ]);
+      play(bookPortal.lastElementChild,[
+        {transform:pose(-170),opacity:0},
+        {transform:pose(-50),opacity:1,offset:.28},
+        {transform:pose(56),opacity:1,offset:.70},
+        {transform:pose(170),opacity:0}
+      ]);
+      const a=enter?0:1;
+      play(target,[{opacity:a},{opacity:a,offset:.4},{opacity:1-a,offset:.59},{opacity:1-a}]);
+      if(!reading){
+        const from={transform:"translate3d(0,24px,0) scale(.94)"};
+        const to={transform:"translate3d(0,0,0) scale(1)"};
+        play(bookRack,enter?[from,{...from,offset:.4,easing:"cubic-bezier(.12,.8,.23,1)"},to]:[to,from]);
+      }
+      await animations[0].finished;
+    }finally{
+      animations.forEach(animation=>animation.cancel());
+      bookPortal.classList.remove("is-active","to-reader");
+    }
+  }
+
+  // Warm the first shelf paint while the archive loads. Release the layers
+  // once rasterized, and keep the hidden room out of focus and hit testing.
+  function primeLibrary(){
+    libraryRoom.inert=true;
+    libraryRoom.classList.add("preparing");
+    if(!reducedMotion.matches)bookPortal.classList.add("preparing");
+    positionBook(selectedBook,false);
+    updateFloatingBooks();
+    setTimeout(()=>{
+      libraryRoom.classList.remove("preparing");
+      bookPortal.classList.remove("preparing");
+    },3000);
+  }
+
+  async function showLibrary(obj,enter){
+    const {entry,room}=obj;
+    if(enter){
+      homeView.inert=true;
+      currentRoom=room;
+      room.classList.remove("preparing");
+      bookPortal.classList.remove("preparing");
+      room.inert=false;
+      room.hidden=false;
+      document.documentElement.classList.add("in-collection");
+      positionBook(selectedBook,false);
+      updateFloatingBooks();
+    }else{
+      bookDrag=null;
+      clearTimeout(settleTimer);
+      bookRack.classList.remove("is-dragging");
+    }
+    await silverReveal(room,enter);
+    if(!enter){
+      room.hidden=true;
+      currentRoom=null;
+      homeView.inert=false;
+      document.documentElement.classList.remove("in-collection");
+    }
+    (enter?room.querySelector(".leave-room"):entry).focus({preventScroll:true});
+  }
+
+  function primeSound(){
+    soundRoom.inert=true;
+    soundRoom.classList.add("preparing");
+    applyWheelResponsiveLayout();
+    wheelPivot.style.transform=`translateZ(${wheelZPush}px) rotateX(${wheelRotX}deg) rotateY(${wheelRotY}deg)`;
+    for(const img of wheelPivot.querySelectorAll("img"))img.decode?.().catch(()=>{});
+    setTimeout(()=>{
+      soundRoom.classList.remove("preparing");
+    },3000);
+  }
+
+  async function switchRoom(obj,enter){
+    if(roomBusy||readerOpenState||bookPortalBusy||transitionBusy)return;
+    if(enter ? currentRoom!==null : currentRoom!==obj.room)return;
+    roomBusy=true;
+    const {room,entry,canvas}=obj;
+    const motion=!reducedMotion.matches;
+    const blades=[];
+    function sweep(close){
+      return Promise.all(blades.map((el,i)=>{
+        const folded="scaleY(.002)",open="scaleY(1.04)";
+        if(!close)el.style.transformOrigin=i%2?"bottom":"top";
+        return el.animate(close?[{transform:folded},{transform:open}]:[{transform:open},{transform:folded}],
+          {duration:260,delay:Math.abs(i-16)*9+(i%3)*15,fill:"both",easing:"cubic-bezier(.53,.06,.21,1)"}).finished;
+      }));
+    }
+    try{
+      if(room===libraryRoom){
+        await showLibrary(obj,enter);
+        return;
+      }
+      if(motion){
+        wipe.className="room-transition sound-wipe";
+        for(let i=0;i<33;i++){
+          const blade=document.createElement("div");
+          blade.style.transformOrigin=i%2?"top":"bottom";
+          const amp=.09+.47*Math.abs(Math.sin(i*4.65)+.5*Math.sin(i*1.25));
+          blade.style.setProperty("--amp",amp);
+          blade.style.setProperty("--beat",(-.073*i)+"s");
+          wipe.append(blade);blades.push(blade);
+        }
+        if(enter)canvas.animate([{transform:"none"},{transform:"scale(1.33) rotate(-10deg)"}],{duration:375,easing:"ease-in"});
+        await sweep(true);
+      }
+      currentRoom=enter?room:null;
+      document.documentElement.classList.toggle("in-collection",enter);
+      homeView.inert=enter;
+      room.classList.remove("preparing");
+      room.inert=!enter;
+      room.hidden=!enter;
+      (enter?largeSound:smallSound).append(canvas);
+      fitObject(obj);
+      if(!enter)wheelDragging=false;
+      if(enter){
+        obj.toYaw=-.86;obj.toPitch=.18;
+        applyWheelResponsiveLayout();
+        wheelHovering=false;
+      }
+      if(enter&&motion){
+        wheelViewport.animate([{opacity:.18,transform:"translateX(16%) scale(.74)"},{opacity:1,transform:"none"}],
+          {duration:850,easing:"cubic-bezier(.16,1,.3,1)"});
+        canvas.animate([{transform:"scale(1.38) rotate(11deg)"},{transform:"none"}],{duration:950,easing:"cubic-bezier(.16,1,.3,1)"});
+      }
+      (enter?room.querySelector(".leave-room"):entry).focus({preventScroll:true});
+      if(motion)await sweep(false);
+    }finally{
+      wipe.replaceChildren();roomBusy=false;
+    }
+  }
+
   let lilyOpenState=false, transitionBusy=false, spotlightIdx=0;
   let lilyTargetYaw=.04, lilyYaw=.04, lilyPitch=.79, lilyTargetPitch=.79;
   let lilyTargetDist=6.2, lilyCamDist=6.2, lilyHighlightAlbum=null;
@@ -2651,8 +3531,8 @@
   const wrap=document.getElementById("asciiCanvasWrap");
   const smooth=t=>{t=clamp(t,0,1);return t*t*(3-2*t);};
   const orbit=(yaw,pitch)=>mat4Mul(mat4RotX(pitch),mat4RotY(yaw));
-  const frameFit=(canvas,w,h,limit)=>{
-    const d=Math.min(devicePixelRatio||1,2,Math.sqrt(limit/Math.max(1,w*h)));
+  const frameFit=(canvas,w,h,limit,minRatio=1)=>{
+    const d=Math.min(Math.max(devicePixelRatio||1,minRatio),2,Math.sqrt(limit/Math.max(1,w*h)));
     const width=Math.max(1,Math.round(w*d)),height=Math.max(1,Math.round(h*d));
     if(canvas.width!==width||canvas.height!==height){canvas.width=width;canvas.height=height;}
   };
@@ -2677,9 +3557,9 @@
     const inside=smooth((4.85-lilyCamDist)/2.23);
     const pitch=lilyPitch+(.52*(1-fly));
     const rot=orbit(lilyYaw-1.24*(1-fly),pitch);
-    const fit=Math.max(1,1.27/aspect);
+    const fit=Math.max(1,(aspect < .9 ? .96 : 1.09)/aspect);
     const distance=lilyCamDist*(fit*1.105*(1-inside)+inside)+1.6*(1-fly);
-    const eye=[(aspect>1.38?.34:0)*(1-inside),.08+1.26*inside,distance];
+    const eye=[(aspect > 1.38 ? .34 : 0)*(1-inside)*(fly),-.03+1.37*inside,distance];
     const focus=FLOWER_PETALS.map((p,i)=>p.albumId===lilyHighlightAlbum?i:-1).filter(i=>i>=0);
     lilyLastMVP=lilyMesh.draw(rot,eye,.817,bloom,[lilyHoverTileIdx,focus[0]??-1,focus[1]??-1,0]);
   }
@@ -2710,13 +3590,8 @@
       if(z>=depth)return;
       depth=z;best=null;
       const u=(s*a.u+t*b.u+h*c.u)*z,w=(s*a.v+t*b.v+h*c.v)*z;
-      let idx=k*8;
-      for(const [lo,hi,width,count] of bands){
-        const col=(.5-.5*w/width)*count;
-        if(u>=lo&&u<=hi&&col>=0&&col<count&&Math.abs(col%1-.5)<.46&&Math.abs((u-lo)/(hi-lo)-.5)<.46){
-          best={flatIdx:idx+Math.floor(col),pIdx:k};break;
-        }
-        idx+=count;
+      if(u>=.04&&u<=.96&&Math.abs(w)<.92){
+        best={flatIdx:k,pIdx:k};
       }
     }
     // Blender grid is 81 by 33. A two-edge stride keeps pointer work bounded.
@@ -2795,11 +3670,49 @@
     if(flowerIsInside)lilyTargetYaw=Math.round(lilyTargetYaw/(Math.PI/3))*(Math.PI/3);
   });
 
+  // Rasterise the engraved scale once. Animating a large SVG text path
+  // otherwise incurs a new raster pass at each composited scale.
+  function prepareDial(){
+    const c=document.getElementById("irisRingWrap").getContext("2d");
+    const tau=2*Math.PI;
+    c.translate(640,640);
+    c.scale(3.2,3.2);
+    for(let i=0;i<8;i++){
+      c.rotate(tau/8);
+      const blade=c.createLinearGradient(0,-114,95,-96);
+      blade.addColorStop(0,"rgba(255,255,255,.28)");
+      blade.addColorStop(1,"rgba(120,190,255,.04)");
+      c.fillStyle=blade;
+      c.beginPath();
+      c.moveTo(0,0);
+      c.arc(0,0,150,-tau/4,-tau/8);
+      c.closePath();
+      c.fill();
+    }
+    c.strokeStyle="rgba(255,255,255,.82)";
+    c.lineWidth=.45;
+    for(const r of [151,189]){
+      c.beginPath();c.arc(0,0,r,0,tau);c.stroke();
+    }
+    c.fillStyle="rgba(255,255,255,.9)";
+    for(let i=0;i<180;i++){
+      const major=i%15===0;
+      c.fillRect(-.34,major?-199:-185,major?1:.68,major?17:6);
+      c.rotate(tau/180);
+    }
+    const text="CANON PRIMA MINI   •   32mm  1:3.5   /   35MM   •   PHOTO ARCHIVE   /   01 JAPAN   •   02 KOREA   •   03 JEJU   •   04 FILM   /   ";
+    c.font="7.5px monospace";c.textAlign="center";
+    for(const char of text){c.fillText(char,0,-166);c.rotate(tau/text.length);}
+  }
+
   function initAsciiFilmCamera(){
+    prepareDial();
+    flowerView.inert=true;
+    flowerView.classList.add("is-primed");
     cameraMesh=mountMesh(camera3dCanvas,window.archiveMeshes?.camera,cameraFragment);
     lilyMesh=mountMesh(lilyCanvas,window.archiveMeshes?.lily,lilyFragment);
     if(cameraMesh) cameraMesh.texture(makePrintSheet());
-    else wrap.classList.add("no-model");
+    else {wrap.classList.add("no-model");camFxToggleBtn.hidden=true;}
     if(!lilyMesh)flowerView.classList.add("no-model");
     const resize=()=>{
       frameFit(camera3dCanvas,wrap.clientWidth,wrap.clientHeight,1150000);
@@ -2828,20 +3741,21 @@
     camEnterLilyBtn.addEventListener("click",triggerCameraToFlowerTransition);
     wrap.addEventListener("keydown",e=>{
       if(e.key==="Enter"||e.key===" "){e.preventDefault();triggerCameraToFlowerTransition();}
-      if(e.key==="ArrowRight"||e.key==="ArrowLeft")yawGoal+=e.key==="ArrowRight"?.32:-.32;
+      if(e.key==="ArrowRight"||e.key==="ArrowLeft")yawGoal+=e.key==="ArrowRight" ? .32 : -.32;
     });
     let prev=performance.now();
     function render(ts){
       requestAnimationFrame(render);
       const dt=clamp((ts-prev)*.001,0,.07);
       prev=ts;
+      drawObjects(ts,dt);
       if(lilyOpenState&&flowerSpotlight.hidden){
         if(!drag&&!flowerIsInside&&!lilyHighlightAlbum&&lilyHoverTileIdx<0&&!reducedMotion.matches)lilyTargetYaw+=dt*.104;
         const ease=1-Math.exp(-dt*(drag?19:6.8));
         lilyPitch+=(lilyTargetPitch-lilyPitch)*ease;
         lilyYaw+=(lilyTargetYaw-lilyYaw)*ease;
         lilyCamDist+=(lilyTargetDist-lilyCamDist)*ease;
-        drawFlower(ts);
+        if(ts>=bloomStart)drawFlower(ts);
         if(pendingPick&&!drag){
           const hit=hitTestLilyTiles(...pendingPick);
           pendingPick=null;
@@ -2849,7 +3763,7 @@
           lilyHoverTileIdx=hit?.flatIdx??-1;
           flowerStage.style.cursor=hit?"pointer":"grab";
         }
-      }else if(!lilyOpenState&&!homeView.hidden&&cameraVisible){
+      }else if(!currentRoom&&!lilyOpenState&&!homeView.hidden&&cameraVisible){
         const ease=1-Math.exp(-dt*17);
         camYaw+=(yawGoal-camYaw)*ease;
         camPitch+=(pitchGoal-camPitch)*ease;
@@ -2862,6 +3776,8 @@
   function setFlowerOpen(open,instant=false){
     lilyOpenState=open;
     homeView.inert=open;
+    flowerView.inert=!open;
+    flowerView.classList.remove("is-primed");
     document.documentElement.classList.toggle("viewing-lily",open);
     flowerView.setAttribute("aria-hidden",String(!open));
     flowerView.classList.toggle("is-open",open);
@@ -2874,10 +3790,13 @@
   }
 
   // The blue exposure travels from the actual lens to screen centre. Only
-  // one circular mask reveals the gallery, with the engraved dial above it.
+  // one circular mask reveals the gallery inside the engraved dial.
+  let archiveScrollY=0;
   async function triggerCameraToFlowerTransition(){
     if(transitionBusy||lilyOpenState)return;
     transitionBusy=true;
+    archiveScrollY=window.scrollY;
+    if(document.activeElement instanceof HTMLElement)document.activeElement.blur();
     const rect=wrap.getBoundingClientRect();
     const x=rect.left+rect.width*(anchor?.x??.5)-innerWidth/2;
     const y=rect.top+rect.height*(anchor?.y??.5)-innerHeight/2;
@@ -2937,59 +3856,385 @@
     flowerSpotlight.hidden=true;
     homeView.hidden=false;
     setFlowerOpen(false,reducedMotion.matches);
+    window.scrollTo({top:archiveScrollY,behavior:"instant"});
   });
 
-  // 7C. Editorial Photo Spotlight (Inside 3D Lily Gallery)
-  function openFlowerSpotlight(idx) {
-    if (!FLOWER_FLAT_PHOTOS.length) return;
-    const n = FLOWER_FLAT_PHOTOS.length;
-    spotlightIdx = (idx + n) % n;
-    const item = FLOWER_FLAT_PHOTOS[spotlightIdx];
-    const prevItem = FLOWER_FLAT_PHOTOS[(spotlightIdx - 1 + n) % n];
-    const nextItem = FLOWER_FLAT_PHOTOS[(spotlightIdx + 1) % n];
+  // 7C. Editorial Cutout Index Spread View (Center Collage + Flanking Source Originals + SVG Precision Index Lines)
+  const PETAL_PLATE_ART = [
+    "assets/petals/petal-01.jpg",
+    "assets/petals/petal-02.jpg",
+    "assets/petals/petal-03.jpg",
+    "assets/petals/petal-04.jpg",
+    "assets/petals/petal-05.jpg",
+    "assets/petals/petal-06.jpg",
+  ];
 
-    spotlightCounter.textContent = `( ${String(spotlightIdx + 1).padStart(2, "0")} / ${String(n).padStart(2, "0")} )`;
-    spotlightMainImg.src = item.src;
-    spotlightPrevThumb.src = prevItem.thumbSrc;
-    spotlightNextThumb.src = nextItem.thumbSrc;
-    spotlightKicker.textContent = `${item.num} · ${item.albumId.toUpperCase()}`;
-    spotlightTitle.textContent = item.title;
-    spotlightMetaLine.textContent = item.meta;
-    spotlightMetaSub.textContent = "CLICK 'OPEN FULL ALBUM & DIARY' FOR COMPLETE ROLL, STICKERS & SOUNDTRACK";
+  let activeSpotlightEntries = [];
+  let spotlightLeaderRaf = 0;
+
+  function openAlbumToPhoto(albumId, fallbackSubId, photoSrc) {
+    const albIdx = ALBUMS.findIndex((a) => a.id === albumId);
+    if (albIdx < 0) return;
+    const alb = ALBUMS[albIdx];
+    let matchedSub = fallbackSubId || null;
+    let matchedPhotoIdx = 0;
+
+    if (alb.subAlbums && photoSrc) {
+      for (const s of alb.subAlbums) {
+        const pIdx = s.photos.indexOf(photoSrc);
+        if (pIdx >= 0) {
+          matchedSub = s.id;
+          matchedPhotoIdx = pIdx;
+          break;
+        }
+      }
+    }
+    flowerSpotlight.hidden = true;
+    openAlbumDetail(albIdx, matchedSub);
+    if (matchedPhotoIdx > 0 && currentPhotosFlat.length > matchedPhotoIdx) {
+      activeCarouselIdx = matchedPhotoIdx;
+      renderZeroCropPhotobook();
+      syncNextChapterCueHighlight();
+    }
+  }
+
+  function setSpotlightActiveLink(linkIdx) {
+    if (!spotlightIndexStage) return;
+    const hasLink = linkIdx >= 0;
+    spotlightIndexStage.classList.toggle("has-active-link", hasLink);
+    activeSpotlightEntries.forEach((entry, i) => {
+      const on = i === linkIdx;
+      if (entry.card) entry.card.classList.toggle("is-linked", on);
+      if (entry.dot) entry.dot.classList.toggle("is-linked", on);
+      if (entry.svgGroup) entry.svgGroup.classList.toggle("is-linked", on);
+    });
+  }
+
+  function drawSpotlightLeaderLines() {
+    if (!spotlightLeaderSvg || !spotlightIndexStage || !spotlightMainImg || flowerSpotlight.hidden) return;
+    const stageRect = spotlightIndexStage.getBoundingClientRect();
+    const imgRect = spotlightMainImg.getBoundingClientRect();
+    if (stageRect.width < 10 || imgRect.width < 10 || window.innerWidth <= 980) {
+      spotlightLeaderSvg.innerHTML = "";
+      return;
+    }
+
+    const ns = "http://www.w3.org/2000/svg";
+    spotlightLeaderSvg.setAttribute("viewBox", `0 0 ${stageRect.width.toFixed(1)} ${stageRect.height.toFixed(1)}`);
+    spotlightLeaderSvg.innerHTML = "";
+
+    const plateLeft = imgRect.left - stageRect.left;
+    const plateRight = imgRect.right - stageRect.left;
+    const plateTop = imgRect.top - stageRect.top;
+
+    // Separate left/right entries so gutter channels stagger cleanly without ever crossing
+    let leftRank = 0;
+    let rightRank = 0;
+
+    activeSpotlightEntries.forEach((entry) => {
+      if (!entry.card) return;
+      const cardRect = entry.card.getBoundingClientRect();
+      if (cardRect.width < 4) return;
+
+      const ax = plateLeft + entry.srcData.ax * imgRect.width;
+      const ay = plateTop + entry.srcData.ay * imgRect.height;
+
+      const isLeft = entry.srcData.side === "left";
+      const tx = isLeft ? (cardRect.right - stageRect.left) : (cardRect.left - stageRect.left);
+      const ty = (cardRect.top + cardRect.height * 0.5) - stageRect.top;
+
+      // Dedicated staggered bus channel inside the gutter between center collage and flanking card
+      const gutter = isLeft ? (plateLeft - tx) : (tx - plateRight);
+      const rank = isLeft ? leftRank++ : rightRank++;
+      const frac = 0.30 + rank * 0.22;
+      const busX = isLeft
+        ? (plateLeft - clamp(gutter * frac, 18, Math.max(22, gutter - 14)))
+        : (plateRight + clamp(gutter * frac, 18, Math.max(22, gutter - 14)));
+
+      // Architectural precision path: anchor -> horizontal exit to busX -> vertical segment to card midline -> horizontal into card edge
+      const dy = ty - ay;
+      const chamfer = Math.min(12, Math.abs(dy) * 0.4, Math.abs(busX - ax) * 0.4, Math.abs(tx - busX) * 0.4);
+      const sgnY = dy >= 0 ? 1 : -1;
+      const sgnX = isLeft ? -1 : 1;
+
+      let d;
+      if (Math.abs(dy) < 4) {
+        d = `M ${ax.toFixed(1)} ${ay.toFixed(1)} L ${tx.toFixed(1)} ${ty.toFixed(1)}`;
+      } else {
+        const x1 = busX - sgnX * chamfer;
+        const y1 = ay + sgnY * chamfer;
+        const y2 = ty - sgnY * chamfer;
+        const x2 = busX + sgnX * chamfer;
+        d = `M ${ax.toFixed(1)} ${ay.toFixed(1)} L ${x1.toFixed(1)} ${ay.toFixed(1)} L ${busX.toFixed(1)} ${y1.toFixed(1)} L ${busX.toFixed(1)} ${y2.toFixed(1)} L ${x2.toFixed(1)} ${ty.toFixed(1)} L ${tx.toFixed(1)} ${ty.toFixed(1)}`;
+      }
+
+      const g = document.createElementNS(ns, "g");
+      g.setAttribute("class", "leader-group");
+
+      const halo = document.createElementNS(ns, "path");
+      halo.setAttribute("class", "leader-halo");
+      halo.setAttribute("d", d);
+
+      const line = document.createElementNS(ns, "path");
+      line.setAttribute("class", "leader-path");
+      line.setAttribute("d", d);
+
+      const ring = document.createElementNS(ns, "circle");
+      ring.setAttribute("class", "leader-dot-ring");
+      ring.setAttribute("cx", ax.toFixed(1));
+      ring.setAttribute("cy", ay.toFixed(1));
+      ring.setAttribute("r", "6.5");
+
+      const core = document.createElementNS(ns, "circle");
+      core.setAttribute("class", "leader-dot-core");
+      core.setAttribute("cx", ax.toFixed(1));
+      core.setAttribute("cy", ay.toFixed(1));
+      core.setAttribute("r", "2.8");
+
+      const cardDot = document.createElementNS(ns, "circle");
+      cardDot.setAttribute("class", "leader-card-dot");
+      cardDot.setAttribute("cx", tx.toFixed(1));
+      cardDot.setAttribute("cy", ty.toFixed(1));
+      cardDot.setAttribute("r", "2.6");
+
+      g.appendChild(halo);
+      g.appendChild(line);
+      g.appendChild(ring);
+      g.appendChild(core);
+      g.appendChild(cardDot);
+      spotlightLeaderSvg.appendChild(g);
+      entry.svgGroup = g;
+    });
+  }
+
+  function scheduleSpotlightLines() {
+    cancelAnimationFrame(spotlightLeaderRaf);
+    spotlightLeaderRaf = requestAnimationFrame(() => {
+      drawSpotlightLeaderLines();
+    });
+  }
+
+  if (spotlightMainImg) {
+    spotlightMainImg.addEventListener("load", scheduleSpotlightLines);
+  }
+  if (typeof ResizeObserver !== "undefined" && spotlightIndexStage) {
+    const spotlightRO = new ResizeObserver(() => scheduleSpotlightLines());
+    spotlightRO.observe(spotlightIndexStage);
+  }
+  window.addEventListener("resize", scheduleSpotlightLines);
+
+  function openFlowerSpotlight(petalIdx) {
+    const n = FLOWER_PETALS.length;
+    if (!n) return;
+    spotlightIdx = ((petalIdx % n) + n) % n;
+    const petal = FLOWER_PETALS[spotlightIdx];
+    const plateSrc = PETAL_PLATE_ART[spotlightIdx] || petal.photos[0];
+    const sources = Array.isArray(petal.sources) && petal.sources.length
+      ? petal.sources
+      : petal.photos.map((src, i) => ({
+          src,
+          ax: i % 2 === 0 ? 0.3 : 0.7,
+          ay: 0.22 + (i % 3) * 0.28,
+          side: i % 2 === 0 ? "left" : "right",
+          tag: `${String(i + 1).padStart(2, "0")} · FIG`,
+          label: `原片 ${i + 1}`,
+        }));
+
+    setFlowerReadout(spotlightIdx);
+    spotlightCounter.textContent = `PLATE ${petal.num} / ${String(n).padStart(2, "0")}`;
+    spotlightMainImg.src = plateSrc;
+    spotlightMainImg.alt = `${petal.title} 实拍拼贴展开图`;
+    spotlightKicker.textContent = `${petal.num} · ${petal.albumId.toUpperCase()}`;
+    spotlightTitle.textContent = petal.title;
+    spotlightMetaLine.textContent = petal.meta;
+    if (spotlightMetaSub) {
+      spotlightMetaSub.textContent = `INDEXED ARCHIVE · ${sources.length} SOURCE ORIGINALS · 点击两侧原图直达对应相册`;
+    }
+
+    if (spotlightLeftCol) spotlightLeftCol.innerHTML = "";
+    if (spotlightRightCol) spotlightRightCol.innerHTML = "";
+    if (spotlightAnchors) spotlightAnchors.innerHTML = "";
+    if (spotlightLeaderSvg) spotlightLeaderSvg.innerHTML = "";
+    if (spotlightIndexStage) spotlightIndexStage.classList.remove("has-active-link");
+    activeSpotlightEntries = [];
+
+    // Sort left and right columns strictly top-to-bottom by ay so index leader lines NEVER cross!
+    const leftSources = sources.filter((s) => s.side === "left").sort((a, b) => a.ay - b.ay);
+    const rightSources = sources.filter((s) => s.side !== "left").sort((a, b) => a.ay - b.ay);
+    const ordered = [...leftSources, ...rightSources];
+
+    ordered.forEach((item, idx) => {
+      const isLand = LANDSCAPE_SET.has(item.src);
+      const card = document.createElement("button");
+      card.type = "button";
+      card.className = "spotlight-source-card";
+      card.style.setProperty("--src-ar", isLand ? "4 / 3" : "5 / 4");
+      card.title = `点击查看《${item.label}》所在相册原片`;
+      card.innerHTML = `
+        <div class="spotlight-source-head">
+          <span class="spotlight-source-tag">${escapeHtml(item.tag)}</span>
+          <span class="spotlight-source-go">OPEN ↗</span>
+        </div>
+        <div class="spotlight-source-thumb">
+          <img src="${item.src}" alt="${escapeHtml(item.label)}" loading="eager" />
+        </div>
+        <div class="spotlight-source-caption">
+          <span>${escapeHtml(item.label)}</span>
+          <span class="spotlight-source-hint">ORIGINAL</span>
+        </div>
+      `;
+
+      const dot = document.createElement("button");
+      dot.type = "button";
+      dot.className = "spotlight-anchor-hit";
+      dot.style.left = `${(item.ax * 100).toFixed(2)}%`;
+      dot.style.top = `${(item.ay * 100).toFixed(2)}%`;
+      dot.title = `${item.tag} · ${item.label}（点击跳转相册）`;
+      dot.setAttribute("aria-label", `${item.label} 索引锚点`);
+
+      const onEnter = () => setSpotlightActiveLink(idx);
+      const onLeave = () => setSpotlightActiveLink(-1);
+      const onJump = () => openAlbumToPhoto(petal.albumId, petal.subId, item.src);
+
+      card.addEventListener("mouseenter", onEnter);
+      card.addEventListener("mouseleave", onLeave);
+      card.addEventListener("focus", onEnter);
+      card.addEventListener("blur", onLeave);
+      card.addEventListener("click", onJump);
+
+      dot.addEventListener("mouseenter", onEnter);
+      dot.addEventListener("mouseleave", onLeave);
+      dot.addEventListener("click", onJump);
+
+      const thumbImg = card.querySelector("img");
+      if (thumbImg) thumbImg.addEventListener("load", scheduleSpotlightLines);
+
+      if (item.side === "left" && spotlightLeftCol) spotlightLeftCol.appendChild(card);
+      else if (spotlightRightCol) spotlightRightCol.appendChild(card);
+      if (spotlightAnchors) spotlightAnchors.appendChild(dot);
+
+      activeSpotlightEntries.push({ srcData: item, card, dot, svgGroup: null });
+    });
+
     flowerSpotlight.hidden = false;
+    scheduleSpotlightLines();
+    setTimeout(scheduleSpotlightLines, 90);
+    setTimeout(scheduleSpotlightLines, 260);
   }
 
   spotlightBackBtn.addEventListener("click", () => { flowerSpotlight.hidden = true; });
   spotlightPrevBtn.addEventListener("click", () => openFlowerSpotlight(spotlightIdx - 1));
   spotlightNextBtn.addEventListener("click", () => openFlowerSpotlight(spotlightIdx + 1));
   spotlightOpenAlbumBtn.addEventListener("click", () => {
-    const item = FLOWER_FLAT_PHOTOS[spotlightIdx];
-    const alIdx = ALBUMS.findIndex((a) => a.id === item.albumId);
+    const petal = FLOWER_PETALS[spotlightIdx];
+    if (!petal) return;
     flowerSpotlight.hidden = true;
-    openAlbumDetail(alIdx >= 0 ? alIdx : 0, "all");
+    const alIdx = ALBUMS.findIndex((a) => a.id === petal.albumId);
+    openAlbumDetail(alIdx >= 0 ? alIdx : 0, petal.subId);
   });
 
   // ------------------------------------------------------------------------
-  // 8. GLOBAL BGM & ALBUM DETAIL SOUNDTRACK ENGINE
+  // 8. GLOBAL BGM & PERSISTENT CROSS-PAGE SOUNDTRACK ENGINE
   // ------------------------------------------------------------------------
-  bgmAudio.volume = 0.5;
-  albumAudio.volume = 0.72;
+  let masterVol = 0.78;
+  let lastNonZeroVol = 0.78;
+  let activeAlbumAudioMeta = null; // { src, title, artist, start, end }
+  let displayedAlbumSoundtrack = null;
+  let lastActiveAudioSource = "bgm"; // "bgm" | "album" | "shelf"
+
+  function applyMasterVolume(v) {
+    masterVol = clamp(Number(v), 0, 1);
+    if (masterVol > 0.01) lastNonZeroVol = masterVol;
+    bgmAudio.volume = clamp(masterVol * 0.64, 0, 1);
+    albumAudio.volume = clamp(masterVol * 0.92, 0, 1);
+    shelfAudio.volume = clamp(masterVol * 0.92, 0, 1);
+    const pct = Math.round(masterVol * 100);
+    if (bgmVolumeSlider) {
+      bgmVolumeSlider.value = String(pct);
+      bgmVolumeSlider.style.setProperty("--vol-pct", `${pct}%`);
+    }
+    if (bgmVolumeVal) bgmVolumeVal.textContent = `${pct}%`;
+    if (bgmMuteBtn) bgmMuteBtn.classList.toggle("is-muted", pct === 0);
+  }
+  applyMasterVolume(0.78);
+
+  if (bgmVolumeSlider) {
+    bgmVolumeSlider.addEventListener("input", () => {
+      applyMasterVolume((Number(bgmVolumeSlider.value) || 0) / 100);
+    });
+  }
+  if (bgmMuteBtn) {
+    bgmMuteBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      applyMasterVolume(masterVol > 0.01 ? 0 : (lastNonZeroVol || 0.78));
+    });
+  }
+
+  function getActiveShelfTrackName() {
+    const al = getShelfAlbums().find((x) => x.id === activeShelfTrackId);
+    if (!al) return "专辑音乐";
+    const tr = resolveActiveTrack(al);
+    return (tr && (tr.title || tr.fullTitle)) || al.trackTitle || al.title;
+  }
+
+  function getGlobalAudioState() {
+    if (!albumAudio.paused) {
+      const name = (activeAlbumAudioMeta && activeAlbumAudioMeta.title) || albumTrackTitle.textContent || "相册配乐";
+      return { playing: true, source: "album", title: name, isCustom: true };
+    }
+    if (!shelfAudio.paused) {
+      return { playing: true, source: "shelf", title: getActiveShelfTrackName(), isCustom: true };
+    }
+    if (!bgmAudio.paused) {
+      return { playing: true, source: "bgm", title: "Timeless", isCustom: false };
+    }
+    if (lastActiveAudioSource === "album" && activeAlbumAudioMeta && albumAudio.currentTime > 0 && !albumAudio.ended) {
+      return { playing: false, source: "album", title: activeAlbumAudioMeta.title, isCustom: true };
+    }
+    if (lastActiveAudioSource === "shelf" && shelfAudio.currentTime > 0 && !shelfAudio.ended) {
+      return { playing: false, source: "shelf", title: getActiveShelfTrackName(), isCustom: true };
+    }
+    return { playing: false, source: "bgm", title: "Timeless", isCustom: false };
+  }
 
   function syncBgmUI() {
-    const playing = !bgmAudio.paused;
-    audioToggleBtn.classList.toggle("is-playing", playing);
-    audioToggleBtn.setAttribute("aria-pressed", String(playing));
-    audioLabel.textContent = playing ? "TIMELESS · ON" : "SOUND OFF";
+    const st = getGlobalAudioState();
+    const shortTitle = st.title.length > 18 ? `${st.title.slice(0, 17)}…` : st.title;
 
-    detailAudioBtn.classList.toggle("is-playing", playing);
-    detailAudioBtn.setAttribute("aria-pressed", String(playing));
-    detailAudioLabel.textContent = playing ? "BGM ON" : "BGM OFF";
+    if (bgmConsole) {
+      bgmConsole.classList.toggle("is-playing", st.playing);
+      bgmConsole.classList.toggle("is-custom-track", st.isCustom);
+    }
+    if (bgmNowTrack) bgmNowTrack.textContent = st.title;
+    if (bgmSourceTag) {
+      bgmSourceTag.textContent = st.playing
+        ? (st.source === "bgm" ? "BGM 播放中" : (st.source === "album" ? "相册配乐" : "专辑单曲"))
+        : (st.isCustom ? "已暂停" : "BGM 已暂停");
+    }
+
+    audioToggleBtn.classList.toggle("is-playing", st.playing);
+    audioToggleBtn.setAttribute("aria-pressed", String(st.playing));
+    audioLabel.textContent = st.playing
+      ? "暂停音乐"
+      : (st.isCustom ? "继续播放" : "播放 Timeless");
+
+    if (bgmBackTimelessBtn) bgmBackTimelessBtn.hidden = !st.isCustom;
+
+    const topbarText = st.playing
+      ? `暂停 · ${shortTitle}`
+      : (st.isCustom ? `继续 · ${shortTitle}` : "播放 Timeless");
+
+    detailAudioBtn.classList.toggle("is-playing", st.playing);
+    detailAudioBtn.setAttribute("aria-pressed", String(st.playing));
+    detailAudioLabel.textContent = topbarText;
+    if (detailBackTimelessBtn) detailBackTimelessBtn.hidden = !st.isCustom;
 
     if (flowerAudioBtn && flowerAudioLabel) {
-      flowerAudioBtn.classList.toggle("is-playing", playing);
-      flowerAudioBtn.setAttribute("aria-pressed", String(playing));
-      flowerAudioLabel.textContent = playing ? "BGM ON" : "BGM OFF";
+      flowerAudioBtn.classList.toggle("is-playing", st.playing);
+      flowerAudioBtn.setAttribute("aria-pressed", String(st.playing));
+      flowerAudioLabel.textContent = topbarText;
     }
+    if (flowerBackTimelessBtn) flowerBackTimelessBtn.hidden = !st.isCustom;
   }
 
   function removeBgmUnlockListeners() {
@@ -3004,6 +4249,7 @@
     if (!shelfAudio.paused || !albumAudio.paused) return;
     const playingVid = Array.from(document.querySelectorAll("video")).some((v) => !v.paused && !v.muted);
     if (playingVid) return;
+    lastActiveAudioSource = "bgm";
     if (bgmAudio.paused) {
       const p = bgmAudio.play();
       if (p && typeof p.then === "function") {
@@ -3028,7 +4274,7 @@
       return;
     }
     // Skip clicks that intentionally start an album song or toggle BGM directly (keep listeners alive otherwise!)
-    if (e.target && e.target.closest("#audioToggleBtn, #detailAudioBtn, #flowerAudioBtn, .wheel-card, #spPlayBtn, #albumPlayBtn, #modalPlayAlbumBtn")) {
+    if (e.target && e.target.closest("#audioToggleBtn, #detailAudioBtn, #flowerAudioBtn, #bgmBackTimelessBtn, #detailBackTimelessBtn, #flowerBackTimelessBtn, #bgmMuteBtn, #bgmVolumeSlider, .wheel-card, #spPlayBtn, #albumPlayBtn, #modalPlayAlbumBtn")) {
       return;
     }
     resumeTimelessIfAllowed();
@@ -3044,33 +4290,106 @@
     if (!bgmUnlocked && !userMutedBgm) resumeTimelessIfAllowed();
   });
 
-  async function toggleBgm() {
-    if (bgmAudio.paused) {
-      userMutedBgm = false;
-      bgmUnlocked = true;
-      removeBgmUnlockListeners();
-      if (!shelfAudio.paused) pauseShelfTrack(false);
-      if (!albumAudio.paused) pauseAlbumTrack(false);
-      try { await bgmAudio.play(); syncBgmUI(); showToast("背景音乐已开启 · Timeless"); } catch {}
-    } else {
-      userMutedBgm = true;
-      bgmAudio.pause();
+  async function switchBackToTimeless() {
+    userMutedBgm = false;
+    bgmUnlocked = true;
+    removeBgmUnlockListeners();
+    activeAlbumAudioMeta = null;
+    if (!shelfAudio.paused) pauseShelfTrack(false);
+    if (!albumAudio.paused) pauseAlbumTrack(false);
+    lastActiveAudioSource = "bgm";
+    try {
+      await bgmAudio.play();
+      syncBgmUI();
+      showToast("已切回背景音乐 · Timeless");
+    } catch {
       syncBgmUI();
     }
+  }
+
+  async function toggleBgm() {
+    const st = getGlobalAudioState();
+    if (st.playing) {
+      if (st.source === "album") {
+        lastActiveAudioSource = "album";
+        pauseAlbumTrack(false);
+        showToast(`已暂停 · ${st.title}`);
+      } else if (st.source === "shelf") {
+        lastActiveAudioSource = "shelf";
+        pauseShelfTrack(false);
+        showToast(`已暂停 · ${st.title}`);
+      } else {
+        userMutedBgm = true;
+        bgmAudio.pause();
+        showToast("已暂停背景音乐 · Timeless");
+      }
+      syncBgmUI();
+      return;
+    }
+
+    userMutedBgm = false;
+    bgmUnlocked = true;
+    removeBgmUnlockListeners();
+
+    if (st.source === "album" && activeAlbumAudioMeta) {
+      try {
+        await albumAudio.play();
+        syncAlbumPlayerUI();
+        syncBgmUI();
+        showToast(`继续播放 · ${activeAlbumAudioMeta.title}`);
+      } catch {
+        switchBackToTimeless();
+      }
+      return;
+    }
+
+    if (st.source === "shelf" && shelfAudio.getAttribute("src")) {
+      try {
+        await shelfAudio.play();
+        syncShelfPlayerUI();
+        syncBgmUI();
+        showToast(`继续播放 · ${getActiveShelfTrackName()}`);
+      } catch {
+        switchBackToTimeless();
+      }
+      return;
+    }
+
+    lastActiveAudioSource = "bgm";
+    try {
+      await bgmAudio.play();
+      syncBgmUI();
+      showToast("背景音乐已开启 · Timeless");
+    } catch {}
   }
 
   audioToggleBtn.addEventListener("click", (e) => { e.stopPropagation(); toggleBgm(); });
   detailAudioBtn.addEventListener("click", (e) => { e.stopPropagation(); toggleBgm(); });
   flowerAudioBtn.addEventListener("click", (e) => { e.stopPropagation(); toggleBgm(); });
+  if (bgmBackTimelessBtn) bgmBackTimelessBtn.addEventListener("click", (e) => { e.stopPropagation(); switchBackToTimeless(); });
+  if (detailBackTimelessBtn) detailBackTimelessBtn.addEventListener("click", (e) => { e.stopPropagation(); switchBackToTimeless(); });
+  if (flowerBackTimelessBtn) flowerBackTimelessBtn.addEventListener("click", (e) => { e.stopPropagation(); switchBackToTimeless(); });
+
   bgmAudio.addEventListener("play", syncBgmUI);
   bgmAudio.addEventListener("pause", syncBgmUI);
+  shelfAudio.addEventListener("play", () => { lastActiveAudioSource = "shelf"; syncBgmUI(); });
+  shelfAudio.addEventListener("pause", syncBgmUI);
+  albumAudio.addEventListener("play", () => { lastActiveAudioSource = "album"; syncBgmUI(); });
+  albumAudio.addEventListener("pause", syncBgmUI);
+
+  function isDisplayedTrackActiveOnPlayer() {
+    return Boolean(
+      displayedAlbumSoundtrack &&
+      activeAlbumAudioMeta &&
+      activeAlbumAudioMeta.src === displayedAlbumSoundtrack.src
+    );
+  }
 
   function setupAlbumPlayer(album, sub) {
-    pauseAlbumTrack(false);
     const st = (sub && sub.soundtrack) ? sub.soundtrack : album.soundtrack;
+    displayedAlbumSoundtrack = st;
     albumTrackTitle.textContent = st.title;
     albumTrackArtist.textContent = st.artist;
-    currentTrackBounds = { start: st.startSec || 0, end: st.endSec || 0 };
 
     if (st.coverType === "video") {
       albumCoverImg.hidden = true;
@@ -3084,58 +4403,108 @@
       albumCoverImg.src = st.coverSrc || album.cover;
     }
 
+    // Do NOT interrupt another album's soundtrack if it is still playing across views!
+    if (!albumAudio.paused && activeAlbumAudioMeta && activeAlbumAudioMeta.src !== st.src) {
+      albumSeekBar.value = 0;
+      albumCurrentTime.textContent = "00:00";
+      const estDur = st.endSec > st.startSec ? st.endSec - st.startSec : 0;
+      albumDurationTime.textContent = estDur > 0 ? formatTime(estDur) : "--:--";
+      syncAlbumPlayerUI();
+      return;
+    }
+
+    currentTrackBounds = { start: st.startSec || 0, end: st.endSec || 0 };
     if (albumAudio.getAttribute("src") !== st.src) {
       albumAudio.src = st.src;
       albumAudio.load();
+      activeAlbumAudioMeta = { src: st.src, title: st.title, artist: st.artist, start: st.startSec || 0, end: st.endSec || 0 };
+      albumSeekBar.value = 0;
+      albumCurrentTime.textContent = "00:00";
+      const dur = currentTrackBounds.end > currentTrackBounds.start ? currentTrackBounds.end - currentTrackBounds.start : 0;
+      albumDurationTime.textContent = dur > 0 ? formatTime(dur) : "--:--";
+    } else if (Number.isFinite(albumAudio.duration) && albumAudio.duration > 0) {
+      const start = currentTrackBounds.start || 0;
+      const end = currentTrackBounds.end > 0 ? currentTrackBounds.end : albumAudio.duration;
+      albumDurationTime.textContent = formatTime(Math.max(0, end - start));
     }
-
-    const dur = currentTrackBounds.end > currentTrackBounds.start ? currentTrackBounds.end - currentTrackBounds.start : 0;
-    albumSeekBar.value = 0;
-    albumCurrentTime.textContent = "00:00";
-    albumDurationTime.textContent = dur > 0 ? formatTime(dur) : "03:13";
+    syncAlbumPlayerUI();
   }
 
   function syncAlbumPlayerUI() {
-    const playing = !albumAudio.paused;
+    const isSame = isDisplayedTrackActiveOnPlayer();
+    const playing = isSame && !albumAudio.paused;
     albumPlayerCard.classList.toggle("is-playing", playing);
     albumPlayIcon.textContent = playing ? "❚❚" : "▶";
     playerStatusDot.textContent = playing ? "PLAYING" : "STANDBY";
   }
 
   async function playAlbumTrack() {
+    if (!displayedAlbumSoundtrack) return;
+    const st = displayedAlbumSoundtrack;
     if (!bgmAudio.paused) bgmAudio.pause();
     if (!shelfAudio.paused) pauseShelfTrack(false);
+    userMutedBgm = false;
+    bgmUnlocked = true;
+    removeBgmUnlockListeners();
+
+    currentTrackBounds = { start: st.startSec || 0, end: st.endSec || 0 };
+    if (albumAudio.getAttribute("src") !== st.src) {
+      albumAudio.src = st.src;
+      albumAudio.load();
+      albumSeekBar.value = "0";
+      albumCurrentTime.textContent = "00:00";
+    }
+    activeAlbumAudioMeta = { src: st.src, title: st.title, artist: st.artist, start: st.startSec || 0, end: st.endSec || 0 };
+    lastActiveAudioSource = "album";
+
     const { start, end } = currentTrackBounds;
     if (albumAudio.currentTime < start || (end > 0 && albumAudio.currentTime >= end - 0.5)) {
-      albumAudio.currentTime = start;
+      try { albumAudio.currentTime = start; } catch {}
     }
-    try { await albumAudio.play(); syncAlbumPlayerUI(); } catch { showToast("音频加载中，请再点一次播放"); }
+    try {
+      await albumAudio.play();
+      syncAlbumPlayerUI();
+      syncBgmUI();
+      showToast(`正在播放 · ${st.title}（退出相册后将继续播完）`);
+    } catch {
+      showToast("音频加载中，请再点一次播放");
+    }
   }
 
   function pauseAlbumTrack(autoResumeBgm = false) {
     albumAudio.pause();
     syncAlbumPlayerUI();
+    syncBgmUI();
     if (autoResumeBgm) resumeTimelessIfAllowed();
   }
-  albumPlayBtn.addEventListener("click", () => { if (albumAudio.paused) playAlbumTrack(); else pauseAlbumTrack(true); });
+
+  albumPlayBtn.addEventListener("click", () => {
+    const isSame = isDisplayedTrackActiveOnPlayer();
+    if (!isSame || albumAudio.paused) playAlbumTrack();
+    else pauseAlbumTrack(false);
+  });
 
   albumAudio.addEventListener("loadedmetadata", () => {
+    if (!isDisplayedTrackActiveOnPlayer()) return;
     const start = currentTrackBounds.start || 0;
     const end = currentTrackBounds.end > 0 ? currentTrackBounds.end : albumAudio.duration;
     albumDurationTime.textContent = formatTime(Math.max(0, end - start));
   });
 
   albumAudio.addEventListener("timeupdate", () => {
-    const start = currentTrackBounds.start || 0;
-    const end = currentTrackBounds.end > 0 ? currentTrackBounds.end : (albumAudio.duration || 1);
+    const start = (activeAlbumAudioMeta && activeAlbumAudioMeta.start) || 0;
+    const end = (activeAlbumAudioMeta && activeAlbumAudioMeta.end > 0) ? activeAlbumAudioMeta.end : (albumAudio.duration || 1);
     const total = Math.max(1, end - start);
     if (albumAudio.currentTime >= end && end > 0) {
       albumAudio.pause();
       albumAudio.currentTime = start;
+      activeAlbumAudioMeta = null;
       syncAlbumPlayerUI();
       resumeTimelessIfAllowed();
+      syncBgmUI();
       return;
     }
+    if (!isDisplayedTrackActiveOnPlayer()) return;
     const elapsed = Math.max(0, albumAudio.currentTime - start);
     albumCurrentTime.textContent = formatTime(elapsed);
     albumSeekBar.value = String(Math.min(100, (elapsed / total) * 100));
@@ -3144,35 +4513,39 @@
   albumAudio.addEventListener("ended", () => {
     albumSeekBar.value = "0";
     albumCurrentTime.textContent = "00:00";
+    activeAlbumAudioMeta = null;
     syncAlbumPlayerUI();
     resumeTimelessIfAllowed();
+    syncBgmUI();
   });
 
   albumSeekBar.addEventListener("input", () => {
+    if (!isDisplayedTrackActiveOnPlayer()) return;
     const start = currentTrackBounds.start || 0;
     const end = currentTrackBounds.end > 0 ? currentTrackBounds.end : (albumAudio.duration || 1);
     albumAudio.currentTime = start + (Number(albumSeekBar.value) / 100) * Math.max(1, end - start);
   });
 
   // ------------------------------------------------------------------------
-  // 9. ALBUM DETAIL VIEW (Zero-Crop Photobook + Diary + Stickers + Guestbook)
+  // 9. ALBUM DETAIL VIEW (Chapter-Gated Horizontal Carousel + Diary & Guestbook)
   // ------------------------------------------------------------------------
   function getScopeKey() {
     const album = ALBUMS[activeAlbumIdx];
-    return activeSubAlbumId === "all" ? album.id : `${album.id}__${activeSubAlbumId}`;
+    return !activeSubAlbumId || activeSubAlbumId === "all" ? album.id : `${album.id}__${activeSubAlbumId}`;
   }
 
   function getScopeLabel() {
     const album = ALBUMS[activeAlbumIdx];
-    const sub = album.subAlbums && activeSubAlbumId !== "all" ? album.subAlbums.find((s) => s.id === activeSubAlbumId) : null;
+    const sub = album.subAlbums && activeSubAlbumId && activeSubAlbumId !== "all"
+      ? album.subAlbums.find((s) => s.id === activeSubAlbumId)
+      : null;
     return sub ? `${album.titleEn} · ${sub.titleEn}` : album.titleEn;
   }
 
-  function openAlbumDetail(idx, subId = "all") {
-    const wasShelfPlaying = !shelfAudio.paused;
-    pauseShelfTrack(false);
+  function openAlbumDetail(idx, subId = null) {
     activeAlbumIdx = (idx + ALBUMS.length) % ALBUMS.length;
-    activeSubAlbumId = subId;
+    activeSubAlbumId = subId && subId !== "all" ? subId : null;
+    activeCarouselIdx = 0;
     selectedPinnedId = null;
     closePopDrawers();
 
@@ -3181,21 +4554,68 @@
     setFlowerOpen(false, true);
     detailView.hidden = false;
     window.scrollTo({ top: 0, behavior: "instant" });
-    if (wasShelfPlaying) resumeTimelessIfAllowed();
   }
 
   function closeAlbumDetail() {
-    pauseAlbumTrack(true);
+    // Keep any currently playing album soundtrack playing smoothly across views until it finishes!
     closePopDrawers();
     detailView.hidden = true;
     homeView.hidden = false;
     setFlowerOpen(true, true);
+    syncBgmUI();
     window.scrollTo({ top: 0, behavior: "instant" });
+  }
+
+  function getNextChapterInfo() {
+    const album = ALBUMS[activeAlbumIdx];
+    if (!album || !album.subAlbums || !activeSubAlbumId) return null;
+    const curIdx = album.subAlbums.findIndex((s) => s.id === activeSubAlbumId);
+    if (curIdx < 0) return null;
+    if (curIdx < album.subAlbums.length - 1) {
+      return { type: "chapter", sub: album.subAlbums[curIdx + 1], idx: curIdx + 1 };
+    }
+    const nextAlbIdx = (activeAlbumIdx + 1) % ALBUMS.length;
+    return { type: "album", album: ALBUMS[nextAlbIdx], albumIdx: nextAlbIdx };
+  }
+
+  function syncNextChapterCueHighlight() {
+    const isLastPhoto = Boolean(activeSubAlbumId && currentPhotosFlat.length > 0 && activeCarouselIdx === currentPhotosFlat.length - 1);
+    const nextInfo = isLastPhoto ? getNextChapterInfo() : null;
+    const nextSubId = (nextInfo && nextInfo.type === "chapter") ? nextInfo.sub.id : null;
+
+    subalbumsGrid.querySelectorAll(".subalbum-card").forEach((card) => {
+      const shouldGlow = Boolean(nextSubId && card.dataset.subId === nextSubId);
+      card.classList.toggle("is-next-cue", shouldGlow);
+      const oldTag = card.querySelector(".subalbum-next-tag");
+      if (shouldGlow && !oldTag) {
+        const tag = document.createElement("span");
+        tag.className = "subalbum-next-tag";
+        tag.textContent = "NEXT ↗";
+        card.appendChild(tag);
+      } else if (!shouldGlow && oldTag) {
+        oldTag.remove();
+      }
+    });
+
+    if (subalbumHintBadge) {
+      if (nextInfo && nextInfo.type === "chapter") {
+        subalbumHintBadge.textContent = `本章已看完 · 点亮下一章「${nextInfo.sub.titleEn}」↗`;
+        subalbumHintBadge.style.color = "#9dc1ff";
+      } else if (activeSubAlbumId) {
+        subalbumHintBadge.textContent = `← → 左右切图 · ${String(activeCarouselIdx + 1).padStart(2, "0")} / ${String(currentPhotosFlat.length).padStart(2, "0")}`;
+        subalbumHintBadge.style.color = "";
+      } else {
+        subalbumHintBadge.textContent = "点击任意小相册展开";
+        subalbumHintBadge.style.color = "";
+      }
+    }
   }
 
   function renderAlbumDetail() {
     const album = ALBUMS[activeAlbumIdx];
-    const sub = album.subAlbums && activeSubAlbumId !== "all" ? album.subAlbums.find((s) => s.id === activeSubAlbumId) : null;
+    const sub = album.subAlbums && activeSubAlbumId && activeSubAlbumId !== "all"
+      ? album.subAlbums.find((s) => s.id === activeSubAlbumId)
+      : null;
 
     setupAlbumPlayer(album, sub);
 
@@ -3212,6 +4632,10 @@
       heroArtCol.hidden = false;
       heroArtImg.src = album.headerArt;
       heroArtImg.alt = `${album.titleEn} 主题插画`;
+      const meta = album.artMeta || {};
+      if (heroArtFig) heroArtFig.textContent = meta.fig || `FIG. ${String(activeAlbumIdx + 1).padStart(2, "0")} · ${album.location}`;
+      if (heroArtMetaLeft) heroArtMetaLeft.textContent = meta.sub || "VECTOR BLUEPRINT · ARCHIVE";
+      if (typeof syncHeroArtCodeWave === "function") syncHeroArtCodeWave(album);
       albumHeroBanner.classList.remove("no-art");
     } else {
       heroArtCol.hidden = true;
@@ -3220,11 +4644,11 @@
 
     if (album.subAlbums && album.subAlbums.length) {
       subalbumsSection.hidden = false;
-      subalbumAllBtn.classList.toggle("is-active", activeSubAlbumId === "all");
       subalbumsGrid.innerHTML = "";
       album.subAlbums.forEach((s) => {
         const card = document.createElement("button");
         card.type = "button";
+        card.dataset.subId = s.id;
         card.className = `subalbum-card ${activeSubAlbumId === s.id ? "is-active" : ""}`;
         card.innerHTML = `
           <div class="subalbum-thumb"><img src="${s.cover}" alt="${escapeHtml(s.titleCn)}" loading="lazy" /></div>
@@ -3232,6 +4656,7 @@
         `;
         card.addEventListener("click", () => {
           activeSubAlbumId = s.id;
+          activeCarouselIdx = 0;
           selectedPinnedId = null;
           renderAlbumDetail();
         });
@@ -3242,109 +4667,239 @@
     }
 
     if (sub) currentPhotosFlat = [...sub.photos];
-    else if (album.subAlbums) currentPhotosFlat = album.subAlbums.flatMap((s) => s.photos);
-    else currentPhotosFlat = [...(album.photos || [])];
+    else if (!album.subAlbums) currentPhotosFlat = [...(album.photos || [])];
+    else currentPhotosFlat = [];
+
+    activeCarouselIdx = clamp(activeCarouselIdx, 0, Math.max(0, currentPhotosFlat.length - 1));
 
     renderZeroCropPhotobook();
+    syncNextChapterCueHighlight();
     renderStickerDrawer(album);
     renderDiaryAndStickers();
     renderGuestbook();
   }
 
-  function buildPhotoRows(photoUrls) {
-    const rows = [];
-    let portraitBuf = [];
-    photoUrls.forEach((src, flatIdx) => {
-      if (LANDSCAPE_SET.has(src)) {
-        if (portraitBuf.length === 2) { rows.push({ type: "portrait-pair", items: portraitBuf }); portraitBuf = []; }
-        rows.push({ type: "landscape", items: [{ src, flatIdx }] });
-      } else {
-        portraitBuf.push({ src, flatIdx });
-        if (portraitBuf.length === 2) { rows.push({ type: "portrait-pair", items: portraitBuf }); portraitBuf = []; }
+  function stepAlbumCarousel(delta) {
+    if (!currentPhotosFlat.length) return;
+    const nextIdx = activeCarouselIdx + delta;
+    if (nextIdx >= currentPhotosFlat.length) {
+      const nextInfo = getNextChapterInfo();
+      if (nextInfo && nextInfo.type === "chapter") {
+        activeSubAlbumId = nextInfo.sub.id;
+        activeCarouselIdx = 0;
+        selectedPinnedId = null;
+        renderAlbumDetail();
+        showToast(`已切换至下一章 · ${nextInfo.sub.titleEn}`);
+      } else if (nextInfo && nextInfo.type === "album") {
+        openAlbumDetail(nextInfo.albumIdx, null);
+        showToast(`已切换至下一个相册 · ${nextInfo.album.titleEn}`);
       }
-    });
-    if (portraitBuf.length === 2) rows.push({ type: "portrait-pair", items: portraitBuf });
-    else if (portraitBuf.length === 1) rows.push({ type: "portrait-single", items: portraitBuf });
-    return rows;
+      return;
+    }
+    if (nextIdx < 0) return;
+    activeCarouselIdx = nextIdx;
+    renderZeroCropPhotobook();
+    syncNextChapterCueHighlight();
   }
 
   function renderZeroCropPhotobook() {
-    const notesStore = loadStore(PHOTO_NOTES_KEY);
+    const album = ALBUMS[activeAlbumIdx];
+    const sub = album.subAlbums && activeSubAlbumId
+      ? album.subAlbums.find((s) => s.id === activeSubAlbumId)
+      : null;
+
     photobookWall.innerHTML = "";
 
-    buildPhotoRows(currentPhotosFlat).forEach((row) => {
-      const rowEl = document.createElement("div");
-      rowEl.className = `pb-row pb-row--${row.type}`;
-
-      row.items.forEach(({ src, flatIdx }) => {
-        const fig = document.createElement("figure");
-        fig.className = "pb-card";
-        const savedNote = notesStore[src] || "";
-        const isVideo = /\.mp4$/i.test(src);
-        const posterAttr = isVideo ? `poster="${src.replace(/\.mp4$/i, ".jpg")}"` : "";
-        const mediaHtml = isVideo
-          ? `<video src="${src}" ${posterAttr} controls playsinline preload="metadata"></video><span class="video-badge-pill">LIVE VIDEO</span>`
-          : `<img src="${src}" alt="" loading="lazy" />`;
-        fig.innerHTML = `
-          <div class="pb-img-wrap">
-            ${mediaHtml}
-            <button type="button" class="photo-note-trigger">${savedNote ? "编辑备注" : "+ 添加备注"}</button>
-          </div>
-          <div class="photo-user-note" ${savedNote ? "" : "hidden"}>${escapeHtml(savedNote)}</div>
-          <div class="photo-note-editor" hidden>
-            <input type="text" value="${escapeHtml(savedNote)}" placeholder="写下这张照片的记忆（留空则隐藏）" maxlength="120" />
-            <button type="button">保存</button>
-          </div>
-        `;
-        const imgWrap = fig.querySelector(".pb-img-wrap");
-        const noteTrigger = fig.querySelector(".photo-note-trigger");
-        const noteDisplay = fig.querySelector(".photo-user-note");
-        const noteEditor = fig.querySelector(".photo-note-editor");
-        const noteInput = noteEditor.querySelector("input");
-        const noteSaveBtn = noteEditor.querySelector("button");
-
-        if (isVideo) {
-          const vidEl = fig.querySelector("video");
-          vidEl.addEventListener("play", () => {
-            if (!bgmAudio.paused) bgmAudio.pause();
-            if (!shelfAudio.paused) pauseShelfTrack(false);
-            if (!albumAudio.paused) pauseAlbumTrack(false);
-          });
-          vidEl.addEventListener("pause", () => resumeTimelessIfAllowed());
-          vidEl.addEventListener("ended", () => resumeTimelessIfAllowed());
-        } else {
-          imgWrap.addEventListener("click", (e) => { if (e.target !== noteTrigger) openPhotoLightbox(flatIdx); });
-        }
-        const openEditor = (e) => { e.stopPropagation(); noteEditor.hidden = false; noteDisplay.hidden = true; noteInput.focus(); };
-        noteTrigger.addEventListener("click", openEditor);
-        noteDisplay.addEventListener("click", openEditor);
-
-        const commitNote = () => {
-          const val = noteInput.value.trim();
-          const store = loadStore(PHOTO_NOTES_KEY);
-          if (val) store[src] = val; else delete store[src];
-          saveStore(PHOTO_NOTES_KEY, store);
-          noteDisplay.textContent = val;
-          noteDisplay.hidden = !val;
-          noteEditor.hidden = true;
-          noteTrigger.textContent = val ? "编辑备注" : "+ 添加备注";
-        };
-        noteSaveBtn.addEventListener("click", commitNote);
-        noteInput.addEventListener("keydown", (e) => {
-          if (e.key === "Enter") { e.preventDefault(); commitNote(); }
-          if (e.key === "Escape") { noteEditor.hidden = true; noteDisplay.hidden = !noteDisplay.textContent; }
+    // Chapter-First Gate: Do NOT dump all photos before the visitor selects a chapter!
+    if (album.subAlbums && album.subAlbums.length && !sub) {
+      const gate = document.createElement("div");
+      gate.className = "pb-chapter-gate";
+      gate.innerHTML = `
+        <div class="pb-gate-icon" aria-hidden="true">◎</div>
+        <h3 class="pb-gate-title">点击上方任意小相册，展开左右切图浏览</h3>
+        <p class="pb-gate-sub">${escapeHtml(album.titleEn)} · ${album.subAlbums.length} CHAPTERS · SELECT A ROLL TO BEGIN</p>
+        <div class="pb-gate-pills"></div>
+      `;
+      const pillsWrap = gate.querySelector(".pb-gate-pills");
+      album.subAlbums.forEach((s, idx) => {
+        const pill = document.createElement("button");
+        pill.type = "button";
+        pill.className = "pb-gate-pill";
+        pill.textContent = `${String(idx + 1).padStart(2, "0")} · ${s.titleEn} (${s.photos.length})`;
+        pill.addEventListener("click", () => {
+          activeSubAlbumId = s.id;
+          activeCarouselIdx = 0;
+          selectedPinnedId = null;
+          renderAlbumDetail();
         });
-        rowEl.appendChild(fig);
+        pillsWrap.appendChild(pill);
       });
-      photobookWall.appendChild(rowEl);
+      photobookWall.appendChild(gate);
+      return;
+    }
+
+    if (!currentPhotosFlat.length) return;
+
+    const idx = clamp(activeCarouselIdx, 0, currentPhotosFlat.length - 1);
+    const src = currentPhotosFlat[idx];
+    const isVideo = /\.mp4$/i.test(src);
+    const notesStore = loadStore(PHOTO_NOTES_KEY);
+    const savedNote = notesStore[src] || "";
+    const isLastPhoto = idx === currentPhotosFlat.length - 1;
+    const nextInfo = isLastPhoto ? getNextChapterInfo() : null;
+
+    const wrap = document.createElement("div");
+    wrap.className = "pb-carousel";
+
+    const posterAttr = isVideo ? `poster="${src.replace(/\.mp4$/i, ".jpg")}"` : "";
+    const mediaHtml = isVideo
+      ? `<video src="${src}" ${posterAttr} controls playsinline preload="metadata"></video><span class="video-badge-pill">LIVE VIDEO</span>`
+      : `<img src="${src}" alt="${escapeHtml(sub ? sub.titleCn : album.titleCn)}" />`;
+
+    wrap.innerHTML = `
+      <div class="pb-carousel-head">
+        <div class="pb-carousel-title">
+          <strong>${escapeHtml(sub ? sub.titleEn : album.titleEn)}</strong>
+          <span>${escapeHtml(sub ? sub.titleCn : album.titleCn)}</span>
+        </div>
+        <span class="pb-carousel-counter">${String(idx + 1).padStart(2, "0")} / ${String(currentPhotosFlat.length).padStart(2, "0")}</span>
+      </div>
+
+      <div class="pb-stage" id="pbStage">
+        <button type="button" class="pb-nav-arrow pb-nav-arrow--prev" id="pbPrevBtn" aria-label="上一张" ${idx <= 0 ? "disabled" : ""}>‹</button>
+        <div class="pb-media-frame">${mediaHtml}</div>
+        <button type="button" class="pb-nav-arrow pb-nav-arrow--next" id="pbNextBtn" aria-label="${isLastPhoto && nextInfo ? "进入下一章" : "下一张"}" ${isLastPhoto && !nextInfo ? "disabled" : ""}>›</button>
+        <button type="button" class="photo-note-trigger">${savedNote ? "编辑备注" : "+ 添加备注"}</button>
+      </div>
+
+      ${isLastPhoto && nextInfo ? `
+        <div class="pb-next-chapter-cue" id="pbNextChapterCue">
+          <span class="pb-cue-text">${nextInfo.type === "chapter"
+            ? `已浏览至本章最后一张 · 上方「${escapeHtml(nextInfo.sub.titleEn)}」已为你点亮`
+            : `本章已全部看完 · 继续前往下一个相册`}</span>
+          <button type="button" class="pb-cue-btn" id="pbCueGoBtn">${nextInfo.type === "chapter"
+            ? `下一章 · ${escapeHtml(nextInfo.sub.titleEn)} →`
+            : `下一个相册 · ${escapeHtml(nextInfo.album.titleEn)} →`}</button>
+        </div>
+      ` : ""}
+
+      <div class="pb-frame-foot">
+        <div class="photo-user-note" ${savedNote ? "" : "hidden"}>${escapeHtml(savedNote)}</div>
+        <div class="photo-note-editor" hidden>
+          <input type="text" value="${escapeHtml(savedNote)}" placeholder="写下这张照片的记忆（留空则隐藏）" maxlength="120" />
+          <button type="button">保存</button>
+        </div>
+      </div>
+
+      <div class="pb-filmstrip" id="pbFilmstrip" aria-label="本章照片缩略条"></div>
+    `;
+
+    const stage = wrap.querySelector("#pbStage");
+    const prevBtn = wrap.querySelector("#pbPrevBtn");
+    const nextBtn = wrap.querySelector("#pbNextBtn");
+    const cueGoBtn = wrap.querySelector("#pbCueGoBtn");
+    const noteTrigger = wrap.querySelector(".photo-note-trigger");
+    const noteDisplay = wrap.querySelector(".photo-user-note");
+    const noteEditor = wrap.querySelector(".photo-note-editor");
+    const noteInput = noteEditor.querySelector("input");
+    const noteSaveBtn = noteEditor.querySelector("button");
+    const filmstrip = wrap.querySelector("#pbFilmstrip");
+
+    prevBtn.addEventListener("click", (e) => { e.stopPropagation(); stepAlbumCarousel(-1); });
+    nextBtn.addEventListener("click", (e) => { e.stopPropagation(); stepAlbumCarousel(1); });
+    if (cueGoBtn && nextInfo) {
+      cueGoBtn.addEventListener("click", () => stepAlbumCarousel(1));
+    }
+
+    // Touch / pointer horizontal swipe support on the stage
+    let swipeX = null;
+    stage.addEventListener("pointerdown", (e) => {
+      if (e.target.closest("button, video")) return;
+      swipeX = e.clientX;
     });
+    stage.addEventListener("pointerup", (e) => {
+      if (swipeX === null) return;
+      const dx = e.clientX - swipeX;
+      swipeX = null;
+      if (Math.abs(dx) > 42) {
+        stepAlbumCarousel(dx < 0 ? 1 : -1);
+      }
+    });
+
+    if (isVideo) {
+      const vidEl = wrap.querySelector("video");
+      vidEl.addEventListener("play", () => {
+        if (!bgmAudio.paused) bgmAudio.pause();
+        if (!shelfAudio.paused) pauseShelfTrack(false);
+        if (!albumAudio.paused) pauseAlbumTrack(false);
+      });
+      vidEl.addEventListener("pause", () => resumeTimelessIfAllowed());
+      vidEl.addEventListener("ended", () => resumeTimelessIfAllowed());
+    } else {
+      const imgEl = wrap.querySelector(".pb-media-frame img");
+      if (imgEl) imgEl.addEventListener("click", () => openPhotoLightbox(idx));
+    }
+
+    const openEditor = (e) => {
+      e.stopPropagation();
+      if (!isOwnerMode) return;
+      noteEditor.hidden = false;
+      noteDisplay.hidden = true;
+      noteInput.focus();
+    };
+    noteTrigger.addEventListener("click", openEditor);
+    noteDisplay.addEventListener("click", openEditor);
+
+    const commitNote = () => {
+      const val = noteInput.value.trim();
+      const store = loadStore(PHOTO_NOTES_KEY);
+      if (val) store[src] = val; else delete store[src];
+      saveStore(PHOTO_NOTES_KEY, store);
+      noteDisplay.textContent = val;
+      noteDisplay.hidden = !val;
+      noteEditor.hidden = true;
+      noteTrigger.textContent = val ? "编辑备注" : "+ 添加备注";
+    };
+    noteSaveBtn.addEventListener("click", commitNote);
+    noteInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") { e.preventDefault(); commitNote(); }
+      if (e.key === "Escape") { noteEditor.hidden = true; noteDisplay.hidden = !noteDisplay.textContent; }
+    });
+
+    // Build clickable contact-sheet thumbnail rail
+    currentPhotosFlat.forEach((pSrc, pIdx) => {
+      const tb = document.createElement("button");
+      tb.type = "button";
+      tb.className = "pb-thumb-btn" + (pIdx === idx ? " is-active" : "");
+      tb.setAttribute("aria-label", `第 ${pIdx + 1} 张`);
+      const isVidThumb = /\.mp4$/i.test(pSrc);
+      tb.innerHTML = isVidThumb
+        ? `<span class="pb-thumb-vid">▶</span>`
+        : `<img src="${pSrc}" alt="" loading="lazy" />`;
+      tb.addEventListener("click", () => {
+        activeCarouselIdx = pIdx;
+        renderZeroCropPhotobook();
+        syncNextChapterCueHighlight();
+      });
+      filmstrip.appendChild(tb);
+    });
+
+    photobookWall.appendChild(wrap);
+
+    // Center active thumbnail smoothly in the contact-sheet strip
+    const activeThumb = filmstrip.querySelector(".pb-thumb-btn.is-active");
+    if (activeThumb) {
+      activeThumb.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+    }
   }
 
-  subalbumAllBtn.addEventListener("click", () => { activeSubAlbumId = "all"; selectedPinnedId = null; renderAlbumDetail(); });
+  if (subalbumAllBtn) {
+    subalbumAllBtn.addEventListener("click", () => { activeSubAlbumId = null; activeCarouselIdx = 0; selectedPinnedId = null; renderAlbumDetail(); });
+  }
   backGalleryBtn.addEventListener("click", closeAlbumDetail);
   closeProjectBtn.addEventListener("click", closeAlbumDetail);
-  detailPrevBtn.addEventListener("click", () => openAlbumDetail(activeAlbumIdx - 1, "all"));
-  detailNextBtn.addEventListener("click", () => openAlbumDetail(activeAlbumIdx + 1, "all"));
+  detailPrevBtn.addEventListener("click", () => openAlbumDetail(activeAlbumIdx - 1, null));
+  detailNextBtn.addEventListener("click", () => openAlbumDetail(activeAlbumIdx + 1, null));
 
   // ------------------------------------------------------------------------
   // 10. UNIFIED DIARY, POP-OUT STICKERS, GOOGLE BLOBS & GUESTBOOK
@@ -3730,10 +5285,28 @@
       if (e.key === "ArrowRight" && bookReaderOverlay.classList.contains("mode-read")) goToChapter(activeChapterIdx + 1);
       return;
     }
+    if(currentRoom && !document.querySelector(".modal-backdrop:not([hidden])")){
+      if(e.key==="Escape")switchRoom(sculptures.find(s=>s.room===currentRoom),false);
+      if(!e.target.closest("input,textarea")&&(e.key==="ArrowRight"||e.key==="ArrowLeft")){
+        e.preventDefault();
+        const step=e.key==="ArrowRight"?1:-1;
+        if(currentRoom===libraryRoom)positionBook(selectedBook+step);
+        else (step>0?wheelNextBtn:wheelPrevBtn).click();
+      }
+      return;
+    }
     if (!photoLightbox.hidden) {
       if (e.key === "Escape") closePhotoLightbox();
       if (e.key === "ArrowLeft") openPhotoLightbox(currentLightboxIdx - 1, -1);
       if (e.key === "ArrowRight") openPhotoLightbox(currentLightboxIdx + 1, 1);
+    } else if (!detailView.hidden) {
+      if (!e.target.closest("input, textarea, select") && activeSubAlbumId) {
+        if (e.key === "ArrowLeft") { e.preventDefault(); stepAlbumCarousel(-1); }
+        if (e.key === "ArrowRight") { e.preventDefault(); stepAlbumCarousel(1); }
+      }
+      if (e.key === "Escape") {
+        [addAlbumModal, viewAlbumModal, addBookModal, viewBookModal, profileModal, lrcModal].forEach((m) => { m.hidden = true; });
+      }
     } else if (!flowerSpotlight.hidden) {
       if (e.key === "Escape") flowerSpotlight.hidden = true;
       if (e.key === "ArrowLeft") openFlowerSpotlight(spotlightIdx - 1);
@@ -3745,6 +5318,230 @@
   });
 
   // ------------------------------------------------------------------------
+  // 11.5 Album Header Illustration — Interactive 60fps Code-Wave Tech Overlay
+  // ------------------------------------------------------------------------
+  let heroArtFxEnabled = true;
+  let heroArtConfig = {
+    accent: [138, 182, 255],
+    spark: [255, 82, 104],
+    glyphs: "01/\\[]::+·Δƒ",
+  };
+  let heroArtMouse = { x: -999, y: -999, active: false, nx: 0.5, ny: 0.5 };
+  let heroArtPulse = { x: 0.5, y: 0.5, start: -9999 };
+  let heroArtRaf = 0;
+
+  function syncHeroArtCodeWave(album) {
+    const meta = (album && album.artMeta) || {};
+    heroArtConfig = {
+      accent: Array.isArray(meta.accent) ? meta.accent : [30, 91, 255],
+      spark: Array.isArray(meta.spark) ? meta.spark : [230, 0, 35],
+      glyphs: meta.glyphs || "01/\\[]::+·Δƒ",
+    };
+    heroArtPulse = { x: 0.5, y: 0.5, start: performance.now() };
+    resizeHeroArtCanvas();
+  }
+
+  function resizeHeroArtCanvas() {
+    if (!heroArtCanvas || !heroArtStage) return;
+    const rect = heroArtStage.getBoundingClientRect();
+    if (rect.width < 10 || rect.height < 10) return;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const w = Math.round(rect.width * dpr);
+    const h = Math.round(rect.height * dpr);
+    if (heroArtCanvas.width !== w || heroArtCanvas.height !== h) {
+      heroArtCanvas.width = w;
+      heroArtCanvas.height = h;
+    }
+  }
+
+  function initHeroArtCodeWave() {
+    if (!heroArtCanvas || !heroArtStage || !heroArtCol) return;
+    const ctx = heroArtCanvas.getContext("2d");
+    if (!ctx) return;
+
+    if (heroArtFxBtn) {
+      heroArtFxBtn.addEventListener("click", () => {
+        heroArtFxEnabled = !heroArtFxEnabled;
+        heroArtFxBtn.setAttribute("aria-pressed", String(heroArtFxEnabled));
+        heroArtFxBtn.textContent = heroArtFxEnabled ? "CODE WAVE · ON" : "CODE WAVE · OFF";
+        heroArtCol.classList.toggle("fx-off", !heroArtFxEnabled);
+        if (heroArtFxEnabled) heroArtPulse = { x: 0.5, y: 0.5, start: performance.now() };
+      });
+    }
+
+    heroArtStage.addEventListener("pointerenter", () => { heroArtMouse.active = true; });
+    heroArtStage.addEventListener("pointerleave", () => {
+      heroArtMouse.active = false;
+      if (heroArtMetaRight) heroArtMetaRight.textContent = "HOVER TO MODULATE";
+    });
+    heroArtStage.addEventListener("pointermove", (e) => {
+      const rect = heroArtStage.getBoundingClientRect();
+      if (rect.width <= 0 || rect.height <= 0) return;
+      const rx = clamp(e.clientX - rect.left, 0, rect.width);
+      const ry = clamp(e.clientY - rect.top, 0, rect.height);
+      heroArtMouse.x = rx;
+      heroArtMouse.y = ry;
+      heroArtMouse.nx = rx / rect.width;
+      heroArtMouse.ny = ry / rect.height;
+      heroArtMouse.active = true;
+      if (heroArtMetaRight) {
+        heroArtMetaRight.textContent = `X:${String(Math.round(rx)).padStart(3, "0")} · Y:${String(Math.round(ry)).padStart(3, "0")}`;
+      }
+    });
+    heroArtStage.addEventListener("click", (e) => {
+      const rect = heroArtStage.getBoundingClientRect();
+      if (rect.width <= 0 || rect.height <= 0) return;
+      heroArtPulse = {
+        x: clamp((e.clientX - rect.left) / rect.width, 0, 1),
+        y: clamp((e.clientY - rect.top) / rect.height, 0, 1),
+        start: performance.now(),
+      };
+    });
+
+    if (typeof ResizeObserver !== "undefined") {
+      new ResizeObserver(resizeHeroArtCanvas).observe(heroArtStage);
+    }
+    window.addEventListener("resize", resizeHeroArtCanvas);
+
+    function drawFrame(ts) {
+      heroArtRaf = requestAnimationFrame(drawFrame);
+      if (detailView.hidden || heroArtCol.hidden || !heroArtFxEnabled) return;
+      resizeHeroArtCanvas();
+      const cw = heroArtCanvas.width;
+      const ch = heroArtCanvas.height;
+      if (cw < 20 || ch < 20) return;
+
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const w = cw / dpr;
+      const h = ch / dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, w, h);
+
+      const t = ts * 0.001;
+      const [ar, ag, ab] = heroArtConfig.accent;
+      const [sr, sg, sb] = heroArtConfig.spark;
+      const glyphs = heroArtConfig.glyphs;
+      const gLen = glyphs.length;
+
+      // 1. Subtle architectural precision corner ticks
+      ctx.strokeStyle = `rgba(${ar}, ${ag}, ${ab}, 0.22)`;
+      ctx.lineWidth = 0.85;
+      const m = 6;
+      const k = 9;
+      ctx.beginPath();
+      ctx.moveTo(m, m + k); ctx.lineTo(m, m); ctx.lineTo(m + k, m);
+      ctx.moveTo(w - m - k, m); ctx.lineTo(w - m, m); ctx.lineTo(w - m, m + k);
+      ctx.moveTo(m, h - m - k); ctx.lineTo(m, h - m); ctx.lineTo(m + k, h - m);
+      ctx.moveTo(w - m - k, h - m); ctx.lineTo(w - m, h - m); ctx.lineTo(w - m, h - m - k);
+      ctx.stroke();
+
+      // 2. Sweeping diagonal code-scan wave + mouse magnetic ripple + click pulse
+      const cellX = 15;
+      const cellY = 14;
+      const cols = Math.floor(w / cellX);
+      const rows = Math.floor(h / cellY);
+      const scanPos = ((t * 0.24) % 1.65) - 0.32;
+      const pulseAge = (ts - heroArtPulse.start) * 0.001;
+      const pulseActive = pulseAge >= 0 && pulseAge < 1.35;
+      const pulseRad = pulseAge * Math.max(w, h) * 0.95;
+
+      ctx.font = '600 9px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace';
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+
+      for (let r = 0; r < rows; r++) {
+        const y = (r + 0.5) * cellY;
+        const ny = y / h;
+        for (let c = 0; c < cols; c++) {
+          const x = (c + 0.5) * cellX;
+          const nx = x / w;
+
+          // Ambient diagonal code scan band
+          const diag = nx * 0.82 + ny * 0.36;
+          const scanDist = Math.abs(diag - scanPos);
+          let energy = scanDist < 0.13 ? (1 - scanDist / 0.13) * 0.58 : 0;
+
+          // Subtle floating wave interference near edges
+          const wave = Math.sin(nx * 9.5 - t * 1.9 + ny * 4.2) * Math.cos(ny * 7.5 + t * 1.1);
+          if (wave > 0.72) energy = Math.max(energy, (wave - 0.72) * 0.95);
+
+          let sparkMix = 0;
+
+          // Mouse-reactive magnetic code wave ripple
+          if (heroArtMouse.active) {
+            const dx = x - heroArtMouse.x;
+            const dy = y - heroArtMouse.y;
+            const dist = Math.hypot(dx, dy);
+            if (dist < 126) {
+              const falloff = 1 - dist / 126;
+              const ring = 0.5 + 0.5 * Math.sin(dist * 0.095 - t * 6.8);
+              const mouseBoost = falloff * (0.45 + 0.55 * ring);
+              if (mouseBoost > energy) energy = mouseBoost;
+              sparkMix = Math.max(sparkMix, falloff * ring * 0.75);
+            }
+          }
+
+          // Click / album-switch sonar code pulse
+          if (pulseActive) {
+            const pdx = x - heroArtPulse.x * w;
+            const pdy = y - heroArtPulse.y * h;
+            const pdist = Math.hypot(pdx, pdy);
+            const band = Math.abs(pdist - pulseRad);
+            if (band < 38) {
+              const pFade = (1 - pulseAge / 1.35) * (1 - band / 38);
+              energy = Math.max(energy, pFade * 0.95);
+              sparkMix = Math.max(sparkMix, pFade * 0.65);
+            }
+          }
+
+          if (energy < 0.08) continue;
+
+          // Sparse rhythmic mask so the fine-line blueprint underneath always stays crystal clear
+          const hash = Math.sin(c * 12.9898 + r * 78.233 + Math.floor(t * 7.5) * 0.7) * 43758.5453;
+          const frac = hash - Math.floor(hash);
+          if (!heroArtMouse.active && !pulseActive && frac > 0.56) continue;
+
+          const charIdx = Math.floor((frac * 97 + Math.floor(t * 6) + c + r) % gLen);
+          const chStr = glyphs[charIdx];
+          const cr = Math.round(ar + (sr - ar) * sparkMix);
+          const cg = Math.round(ag + (sg - ag) * sparkMix);
+          const cb = Math.round(ab + (sb - ab) * sparkMix);
+          const alpha = clamp(energy * 0.68, 0, 0.78);
+          ctx.fillStyle = `rgba(${cr}, ${cg}, ${cb}, ${alpha.toFixed(3)})`;
+          ctx.fillText(chStr, x, y);
+        }
+      }
+
+      // 3. Hair-thin scanning beam & cursor targeting reticle
+      if (scanPos > -0.15 && scanPos < 1.25) {
+        const sx = scanPos * w * 1.15;
+        const grad = ctx.createLinearGradient(sx - 28, 0, sx + 28, h * 0.35);
+        grad.addColorStop(0, `rgba(${ar}, ${ag}, ${ab}, 0)`);
+        grad.addColorStop(0.5, `rgba(${ar}, ${ag}, ${ab}, 0.09)`);
+        grad.addColorStop(1, `rgba(${ar}, ${ag}, ${ab}, 0)`);
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, w, h);
+      }
+
+      if (heroArtMouse.active) {
+        ctx.strokeStyle = `rgba(${ar}, ${ag}, ${ab}, 0.18)`;
+        ctx.lineWidth = 0.75;
+        ctx.beginPath();
+        ctx.moveTo(heroArtMouse.x, 0); ctx.lineTo(heroArtMouse.x, h);
+        ctx.moveTo(0, heroArtMouse.y); ctx.lineTo(w, heroArtMouse.y);
+        ctx.stroke();
+
+        ctx.strokeStyle = `rgba(${sr}, ${sg}, ${sb}, 0.52)`;
+        ctx.beginPath();
+        ctx.arc(heroArtMouse.x, heroArtMouse.y, 7 + Math.sin(t * 6) * 1.5, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+    }
+
+    heroArtRaf = requestAnimationFrame(drawFrame);
+  }
+
+  // ------------------------------------------------------------------------
   // 12. Boot (Auto-Start Timeless BGM + Live ASCII Camera + 3D Photo Flower!)
   // ------------------------------------------------------------------------
   applyProfile(loadProfile());
@@ -3753,7 +5550,11 @@
   loadShelfPlayerDisplay(initialAlbums[0]);
   renderAlbumWheel();
   renderBookRack();
+  primeLibrary();
+  primeSound();
+  setupObjects();
   initAsciiFilmCamera();
+  initHeroArtCodeWave();
   buildFlowerGallery();
   initEmojiDrawer();
   syncBgmUI();
