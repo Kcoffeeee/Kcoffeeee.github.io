@@ -3019,12 +3019,96 @@
       T = vec3(tag.xy/32767.,tag.z);
       gl_Position = mvp * vec4(P,1.);
     }`;
+  let sharedAsciiAtlas = null;
+  function makeAsciiAtlas() {
+    if (sharedAsciiAtlas) return sharedAsciiAtlas;
+    const rows = [
+      " .,:;-=+*rcnxkd@",
+      " .':-~+=iovuwh$%",
+      " .,;~:+*xszpqmB#",
+      " .:_/-+=jtfaek8W",
+    ];
+    const cell = 64;
+    const c = document.createElement("canvas");
+    c.width = 16 * cell;
+    c.height = 4 * cell;
+    const ctx = c.getContext("2d");
+    ctx.clearRect(0, 0, c.width, c.height);
+    ctx.fillStyle = "#ffffff";
+    ctx.font = "700 46px Consolas, 'SFMono-Regular', ui-monospace, monospace";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    for (let r = 0; r < 4; r++) {
+      for (let col = 0; col < 16; col++) {
+        const ch = rows[r][col];
+        if (ch && ch !== " ") {
+          ctx.fillText(ch, col * cell + cell * 0.5, r * cell + cell * 0.53);
+        }
+      }
+    }
+    sharedAsciiAtlas = c;
+    return c;
+  }
+
+  function bindVerticalCodeMorph(el, stateObj, isDraggingFn, onStateChange) {
+    if (!el) return;
+    let lastY = null;
+    let strokeY = 0;
+    const applyTarget = (next) => {
+      if (stateObj.codeTarget === next) return;
+      stateObj.codeTarget = next;
+      if (typeof onStateChange === "function") onStateChange(next);
+    };
+    el.addEventListener("wheel", (e) => {
+      if (Math.abs(e.deltaY) < 3) return;
+      e.preventDefault();
+      applyTarget(e.deltaY < 0 ? 1 : 0);
+    }, { passive: false });
+    el.addEventListener("pointerenter", (e) => {
+      lastY = e.clientY;
+      strokeY = 0;
+    });
+    el.addEventListener("pointerleave", () => {
+      lastY = null;
+      strokeY = 0;
+    });
+    el.addEventListener("pointerdown", () => {
+      lastY = null;
+      strokeY = 0;
+    });
+    el.addEventListener("pointermove", (e) => {
+      if (!e.isPrimary || e.buttons !== 0 || (isDraggingFn && isDraggingFn())) {
+        lastY = null;
+        strokeY = 0;
+        return;
+      }
+      if (lastY === null) {
+        lastY = e.clientY;
+        return;
+      }
+      const dy = e.clientY - lastY;
+      lastY = e.clientY;
+      if (Math.abs(dy) < 0.8) return;
+      if ((dy < 0 && strokeY > 0) || (dy > 0 && strokeY < 0)) strokeY = 0;
+      strokeY += dy;
+      if (strokeY <= -24) {
+        applyTarget(1);
+        strokeY = 0;
+      } else if (strokeY >= 24) {
+        applyTarget(0);
+        strokeY = 0;
+      }
+    });
+  }
+
   const studio = `
     precision highp float;
     varying vec3 P,N,T,R;
     uniform sampler2D sheet;
+    uniform sampler2D asciiTex;
     uniform vec3 eye;
     uniform vec4 fx;
+    uniform vec4 codeFx;
     float sq(float x){return x*x;}
     float softbox(vec3 r, vec3 dir, float power){
       return pow(max(.0,dot(r,normalize(dir))),power);
@@ -3035,6 +3119,41 @@
       float c=softbox(r,vec3(.55,-.94,.04),15.);
       float strip=exp(-sq((r.y-.68+r.x*.26)*16.));
       return vec3(.88,.94,1.)*(a+b*.86+strip*.52)+vec3(1.,.84,.69)*c*.66;
+    }
+    vec4 applyAsciiCode(vec3 col, float surfaceShade){
+      if(codeFx.x<=0.002) return vec4(col,1.);
+      float ny=gl_FragCoord.y/max(1.,codeFx.w);
+      float ripple=0.036*sin(gl_FragCoord.x*0.017+codeFx.y*3.4)+0.018*cos(gl_FragCoord.x*0.039-codeFx.y*2.3);
+      float front=codeFx.x*1.26-0.13+ripple;
+      float mask=1.-smoothstep(front-0.055,front+0.055,ny);
+      float sweeping=smoothstep(0.,0.08,codeFx.x)*smoothstep(1.,0.92,codeFx.x);
+      float edgeGlow=exp(-sq((ny-front)/0.044))*sweeping;
+      if(mask<=0.002 && edgeGlow<=0.01) return vec4(col,1.);
+
+      vec2 cell=gl_FragCoord.xy/max(4.,codeFx.z);
+      vec2 g=floor(cell);
+      vec2 f=fract(cell);
+      float lum=dot(col,vec3(.299,.587,.114));
+      float tone=clamp(mix(lum,surfaceShade,.38),0.,1.);
+      float density=clamp(1.06-smoothstep(.06,.78,tone)*.92,.14,.99);
+      float hash=fract(sin(dot(g,vec2(127.1,311.7)))*43758.5453);
+      float tick=floor(codeFx.y*(1.6+8.5*edgeGlow)+hash*23.);
+      float scramble=step(.72-.55*edgeGlow,fract(hash*9.7+tick*.13));
+      float rowIdx=mod(floor(hash*4.+tick*scramble),4.);
+      float colIdx=clamp(floor(density*14.99)+1.,1.,15.);
+      vec2 uv=vec2((colIdx+clamp(f.x,.03,.97))/16.,(rowIdx+(1.-clamp(f.y,.03,.97)))/4.);
+      float glyph=texture2D(asciiTex,uv).a;
+
+      float blueMix=smoothstep(.42,.94,hash)*.50+(1.-density)*.28+edgeGlow*.95;
+      vec3 inkCol=mix(vec3(.05,.08,.15),vec3(.118,.357,1.),clamp(blueMix,0.,1.));
+      float gAlpha=clamp(glyph*1.25,0.,1.);
+      vec4 codePx=vec4(inkCol*gAlpha,gAlpha);
+      vec4 solidPx=vec4(col,1.);
+      vec4 outPx=mix(solidPx,codePx,mask);
+      float spark=edgeGlow*(.32+.68*glyph);
+      outPx.rgb=mix(outPx.rgb,vec3(.118,.357,1.)*max(outPx.a,spark),spark*.85);
+      outPx.a=max(outPx.a,spark*.85);
+      return outPx;
     }
   `;
   const cameraFragment = studio + `
@@ -3088,15 +3207,7 @@
         vec4 ink=texture2D(sheet,uv);
         col=mix(col,ink.rgb*(.82+.22*key),ink.a);
       }
-      if(fx.w>0.){
-        vec2 cell=gl_FragCoord.xy/fx.z;
-        vec2 g=floor(cell);
-        float wave=exp(-sq((g.x-fx.x+3.*sin(g.y*.24+fx.y))/5.));
-        float i=mod(floor(g.x*1.7+g.y*4.3+fx.y*4.),8.);
-        float mark=texture2D(sheet,(vec2(8.+i*32.,2032.)+vec2(24.,-28.)*(fract(cell)-.5))/2048.).a;
-        col=mix(col,vec3(.23,.52,1.),wave*mark*fx.w);
-      }
-      gl_FragColor=vec4(col,1.);
+      gl_FragColor=applyAsciiCode(col,clamp(.18+.58*key+.28*rim,0.,1.));
     }`;
 
   function makePrintSheet() {
@@ -3206,7 +3317,7 @@
     if(!program) return null;
     gl.useProgram(program);
     const uniform=name=>gl.getUniformLocation(program,name);
-    const loc=Object.fromEntries(["mvp","rotation","bloom","eye","fx"].map(k=>[k,uniform(k)]));
+    const loc=Object.fromEntries(["mvp","rotation","bloom","eye","fx","codeFx"].map(k=>[k,uniform(k)]));
     const decode=s=>Uint8Array.fromBase64?Uint8Array.fromBase64(s):Uint8Array.from(atob(s),c=>c.charCodeAt(0));
     const vertices=new Int16Array(decode(data[0]).buffer);
     const indices=new Uint16Array(decode(data[1]).buffer);
@@ -3227,17 +3338,35 @@
     gl.uniform1f(uniform("scale"),data[2]);
     if(fragment===cameraFragment)gl.uniform3fv(uniform("colors[0]"),window.archiveMeshes.palette.flatMap(c=>c.match(/../g).map(h=>parseInt(h,16)/255)));
     gl.enable(gl.DEPTH_TEST);
-    gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());
+    const sheetLoc=uniform("sheet");
+    if(sheetLoc)gl.uniform1i(sheetLoc,0);
+    const asciiLoc=uniform("asciiTex");
+    if(asciiLoc){
+      gl.activeTexture(gl.TEXTURE1);
+      gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());
+      gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,makeAsciiAtlas());
+      gl.generateMipmap(gl.TEXTURE_2D);
+      gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);
+      gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+      gl.uniform1i(asciiLoc,1);
+    }
+    gl.activeTexture(gl.TEXTURE0);
+    const mainTex=gl.createTexture();
+    gl.bindTexture(gl.TEXTURE_2D,mainTex);
     gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array([215,222,241,255]));
     gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);
     function texture(img){
+      gl.activeTexture(gl.TEXTURE0);
+      gl.bindTexture(gl.TEXTURE_2D,mainTex);
       gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,img);
       gl.generateMipmap(gl.TEXTURE_2D);
       gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);
       const ext=gl.getExtension("EXT_texture_filter_anisotropic");
       if(ext)gl.texParameterf(gl.TEXTURE_2D,ext.TEXTURE_MAX_ANISOTROPY_EXT,Math.min(4,gl.getParameter(ext.MAX_TEXTURE_MAX_ANISOTROPY_EXT)));
     }
-    function draw(rot,eye,fov,bloom,fx){
+    function draw(rot,eye,fov,bloom,fx,codeFx=[0,0,12,600]){
       // Static product shots use a long camera distance. Keep the millimetre
       // clearances between the foil, baffle and shell in the depth buffer.
       const proj=mat4Perspective(fov,canvas.width/canvas.height,fragment===objectFragment?100:.055,600);
@@ -3248,6 +3377,7 @@
       gl.uniformMatrix4fv(loc.rotation,false,rot);
       gl.uniform3fv(loc.eye,eye);
       gl.uniform4fv(loc.fx,fx);
+      if(loc.codeFx)gl.uniform4fv(loc.codeFx,codeFx);
       gl.uniform1f(loc.bloom,bloom);
       const solid=data[3]??indices.length;
       gl.drawElements(gl.TRIANGLES,solid,gl.UNSIGNED_SHORT,0);
@@ -3357,7 +3487,7 @@
         float weave=cos(6.8*(P.y+.43*P.z))*sin(6.8*(P.z-.43*P.y));
         col=vec3(.048+.017*weave+.029*tex.b,.049+.021*weave,.057+.021*weave);
       }
-      gl_FragColor=vec4(col,1.);
+      gl_FragColor=applyAsciiCode(col,clamp(.16+.56*max(0.,k)+.36*f+.24*broad,0.,1.));
     }`;
 
   // Light strips are sampled in reflection space, keeping reflections tied
@@ -3441,9 +3571,10 @@
   const largeSound=document.getElementById("largeSound");
   const wipe=document.getElementById("roomTransition");
   let currentRoom=null, roomBusy=false;
+  const soundFxStatus=document.getElementById("soundFxStatus");
   const sculptures=[
-    {key:"sound",entry:document.getElementById("headphonesEntry"),canvas:document.getElementById("soundObject"),room:soundRoom,yaw:-.80,pitch:.19,roll:.145},
-    {key:"books",entry:document.getElementById("eyewearEntry"),canvas:document.getElementById("opticalObject"),room:libraryRoom,yaw:-.598,pitch:.263,roll:-.029}
+    {key:"sound",entry:document.getElementById("headphonesEntry"),canvas:document.getElementById("soundObject"),room:soundRoom,yaw:-.80,pitch:.19,roll:.145,codeTarget:0,codeReveal:0},
+    {key:"books",entry:document.getElementById("eyewearEntry"),canvas:document.getElementById("opticalObject"),room:libraryRoom,yaw:-.598,pitch:.263,roll:-.029,codeTarget:0,codeReveal:0}
   ];
 
   const soundBounds=[];
@@ -3511,7 +3642,16 @@
         y=(bottom+top)*.5;
       }
       y+=idle*1.9*Math.sin(t*1.34);
-      obj.model.draw(rot,[x,y,415],2*Math.atan(h/830),1,[sweep,0,0,0]);
+      let codeFx=[0,0,12,obj.canvas.height||600];
+      if(audio){
+        const target=zoom?0:(obj.codeTarget||0);
+        const step=1-Math.exp(-dt*4.8);
+        obj.codeReveal+=(target-obj.codeReveal)*step;
+        if(Math.abs(target-obj.codeReveal)<.002)obj.codeReveal=target;
+        const cellPx=clamp(obj.canvas.width/48,9,19);
+        codeFx=[obj.codeReveal,t,cellPx,obj.canvas.height];
+      }
+      obj.model.draw(rot,[x,y,415],2*Math.atan(h/830),1,[sweep,0,0,0],codeFx);
     }
   }
 
@@ -3549,6 +3689,15 @@
           e.preventDefault();obj.toYaw+=e.key==="ArrowRight" ? .37 : -.37;
         }
       });
+      if(obj.key==="sound"){
+        bindVerticalCodeMorph(entry,obj,()=>!!obj.drag,(on)=>{
+          if(soundFxStatus){
+            soundFxStatus.textContent=on?"CODE MATRIX · ON":"↑ CODE · OFF";
+            soundFxStatus.classList.toggle("is-code-on",!!on);
+          }
+          obj.dirty=true;
+        });
+      }
       room.querySelector(".leave-room").addEventListener("click",()=>switchRoom(obj,false));
     }
     const signal=soundRoom.querySelector(".signal");
@@ -3714,7 +3863,8 @@
   let flowerIsInside=false, lilyHoverTileIdx=-1, lilyLastMVP, bloomStart=-Infinity;
   let cameraMesh, lilyMesh, anchor=null, cameraVisible=true;
   let camYaw=-.41, camPitch=.27, camRoll=.092, yawGoal=camYaw, pitchGoal=camPitch;
-  let camCodeMode=0, waveX=0, pointerOver=false;
+  const camCodeState={codeTarget:0,codeReveal:0};
+  let waveX=0, pointerOver=false;
   const wrap=document.getElementById("asciiCanvasWrap");
   const smooth=t=>{t=clamp(t,0,1);return t*t*(3-2*t);};
   const orbit=(yaw,pitch)=>mat4Mul(mat4RotX(pitch),mat4RotY(yaw));
@@ -3724,14 +3874,22 @@
     if(canvas.width!==width||canvas.height!==height){canvas.width=width;canvas.height=height;}
   };
 
-  function drawCamera(t) {
+  function syncCamCodeHud(on) {
+    if (!camFxToggleBtn) return;
+    camFxToggleBtn.textContent = on ? "CODE WAVE · ON" : "CODE WAVE · OFF";
+    camFxToggleBtn.setAttribute("aria-pressed", String(!!on));
+  }
+
+  function drawCamera(t, dt = 0.016) {
     if(!cameraMesh)return;
     const idle=reducedMotion.matches?0:1;
     const rot=mat4Mul(mat4RotZ(camRoll+.01*idle*Math.sin(t*.72)),orbit(camYaw+.038*idle*Math.sin(t*.76),camPitch));
     const w=camera3dCanvas.width,h=camera3dCanvas.height;
-    const cell=w/64;
-    const scan=pointerOver?waveX*64:((t*12)%100)-18;
-    const m=cameraMesh.draw(rot,[0,-1.2*idle*Math.sin(t*1.22),210],.547,1,[scan,t,cell,camCodeMode]);
+    const step=1-Math.exp(-dt*4.8);
+    camCodeState.codeReveal+=(camCodeState.codeTarget-camCodeState.codeReveal)*step;
+    if(Math.abs(camCodeState.codeTarget-camCodeState.codeReveal)<.002)camCodeState.codeReveal=camCodeState.codeTarget;
+    const cellPx=clamp(w/52,9,19);
+    const m=cameraMesh.draw(rot,[0,-1.2*idle*Math.sin(t*1.22),210],.547,1,[0,t,cellPx,0],[camCodeState.codeReveal,t,cellPx,h]);
     anchor=rot[10]>.1?projectMat4Point([2,-4,20.6],m,1,1):null;
   }
 
@@ -3920,10 +4078,10 @@
     wrap.addEventListener("pointerenter",()=>{pointerOver=true;});
     wrap.addEventListener("pointerleave",()=>{pointerOver=false;});
     flowerStage.addEventListener("pointerleave",()=>{lilyHoverTileIdx=-1;pendingPick=null;});
+    bindVerticalCodeMorph(document.getElementById("asciiCameraTrigger") || wrap, camCodeState, () => !!drag, syncCamCodeHud);
     camFxToggleBtn.addEventListener("click",()=>{
-      camCodeMode=camCodeMode?0:.92;
-      camFxToggleBtn.textContent="CODE WAVE · "+(camCodeMode?"ON":"OFF");
-      camFxToggleBtn.setAttribute("aria-pressed",String(!!camCodeMode));
+      camCodeState.codeTarget=camCodeState.codeTarget?0:1;
+      syncCamCodeHud(camCodeState.codeTarget);
     });
     camEnterLilyBtn.addEventListener("click",triggerCameraToFlowerTransition);
     wrap.addEventListener("keydown",e=>{
@@ -3954,7 +4112,7 @@
         const ease=1-Math.exp(-dt*17);
         camYaw+=(yawGoal-camYaw)*ease;
         camPitch+=(pitchGoal-camPitch)*ease;
-        drawCamera(ts*.001);
+        drawCamera(ts*.001,dt);
       }
     }
     requestAnimationFrame(render);
