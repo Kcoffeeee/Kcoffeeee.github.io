@@ -6181,18 +6181,18 @@ body.is-korea-dark-body .lightbox-cap { color: rgba(255, 255, 255, 0.68); }
   transform:scale(1.08);
 }
 
-.listening-side.has-mv-active .listening-model {
+.listening-side.has-mv-active.is-mv-ready .listening-model {
   opacity:0;
   transform:scale(.94);
   pointer-events:none;
 }
 
-.listening-side.has-mv-active .sound-type {
+.listening-side.has-mv-active.is-mv-ready .sound-type {
   opacity:0;
   transform:scale(.96);
 }
 
-.listening-side.has-mv-active .listening-mv-stage {
+.listening-side.has-mv-active.is-mv-ready .listening-mv-stage {
   opacity:1;
   transform:scale(1);
   pointer-events:auto;

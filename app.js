@@ -2721,7 +2721,37 @@
     } catch {}
   }
 
-  const ALBUM_MVS_RELEASE_BASE = "https://github.com/jinrongthecreator111-wq/jinrongthecreator111-wq.github.io/releases/download/album-mvs-hd-v1/";
+  // Same-origin GitHub Pages media shards (direct mainland China access without VPN + same-origin live color sampling!)
+  const ALBUM_MEDIA_SHARD_ORIGIN = "https://jinrongthecreator111-wq.github.io/";
+  const ALBUM_MEDIA_SHARD_MAP = {
+    "full-midwest-casual.flac": "mv-bank-1",
+    "full-midwest-naked.flac": "mv-bank-3",
+    "mv-backward-juicy.mp4": "mv-bank-3",
+    "mv-backward-themselves.mp4": "mv-bank-2",
+    "mv-channelorange-lost.mp4": "mv-bank-2",
+    "mv-cmiygl-juggernaut.mp4": "mv-bank-1",
+    "mv-cmiygl-wharf-talk.mp4": "mv-bank-2",
+    "mv-ctrl-broken-clocks.mp4": "mv-bank-2",
+    "mv-dawnfm-out-of-time.mp4": "mv-bank-2",
+    "mv-essexhoney-mind-loaded.mp4": "mv-bank-3",
+    "mv-essexhoney-the-field.mp4": "mv-bank-3",
+    "mv-flowerboy-911.mp4": "mv-bank-3",
+    "mv-flowerboy-see-you-again.mp4": "mv-bank-1",
+    "mv-gtavi-my-only-vice.mp4": "mv-bank-3",
+    "mv-hmhas-chihiro.mp4": "mv-bank-2",
+    "mv-hmhas-wildflower-live.mp4": "mv-bank-2",
+    "mv-inrainbows-weird-fishes.mp4": "mv-bank-1",
+    "mv-lngshot-bananas.mp4": "mv-bank-3",
+    "mv-melodrama-perfect-places.mp4": "mv-bank-2",
+    "mv-midwest-casual.mp4": "mv-bank-1",
+    "mv-midwest-naked.mp4": "mv-bank-1",
+    "mv-modusvivendi-guilty-conscience.mp4": "mv-bank-1",
+    "mv-neverenough-toronto-2014.mp4": "mv-bank-2",
+    "mv-nostalgia-swim-good.mp4": "mv-bank-1",
+    "mv-petal-stay.mp4": "mv-bank-1",
+    "mv-sos-nobody-gets-me.mp4": "mv-bank-3",
+    "mv-spergy-who-knows.mp4": "mv-bank-3",
+  };
 
   function resolveAlbumMediaUrl(localSrc) {
     if (!localSrc) return "";
@@ -2729,9 +2759,10 @@
     const isLocalHost = /^(localhost|127\.0\.0\.1|0\.0\.0\.0|\[::1\])$/i.test(window.location.hostname) || window.location.protocol === "file:";
     if (isLocalHost) return localSrc;
     const clean = localSrc.split("?")[0];
-    if (clean.startsWith("assets/videos/albums/") || clean.toLowerCase().endsWith(".flac")) {
-      const base = clean.split("/").pop();
-      return ALBUM_MVS_RELEASE_BASE + encodeURIComponent(base);
+    const base = clean.split("/").pop();
+    const shard = ALBUM_MEDIA_SHARD_MAP[base];
+    if (shard) {
+      return `${ALBUM_MEDIA_SHARD_ORIGIN}${shard}/${encodeURIComponent(base)}`;
     }
     return localSrc;
   }
@@ -2823,7 +2854,6 @@
     if (listeningMvStage) listeningMvStage.setAttribute("aria-hidden", String(!showMv));
 
     if (showMv) {
-      clearCoverBlurBackdrop();
       if (listeningMvFrame) listeningMvFrame.style.setProperty("--mv-ar", mvInfo.mvAspect || "16 / 9");
       if (listeningMvTag) listeningMvTag.textContent = `● ${mvInfo.mvMeta || "OFFICIAL MV"}`;
       if (soundSigLeft) soundSigLeft.textContent = mvInfo.mvMeta || "OFFICIAL MUSIC VIDEO";
@@ -2832,13 +2862,22 @@
       const resolvedMvSrc = resolveAlbumMediaUrl(mvInfo.mvSrc);
       const srcChanged = listeningMvVideo.getAttribute("src") !== resolvedMvSrc;
       if (srcChanged) {
+        listeningSide.classList.remove("is-mv-ready");
         listeningMvVideo.src = resolvedMvSrc;
         listeningMvVideo.load();
       }
       listeningMvVideo.muted = true;
+      const mvReadyNow = !srcChanged && listeningMvVideo.readyState >= 2;
+      listeningSide.classList.toggle("is-mv-ready", mvReadyNow);
       if (inSoundRoom) {
-        if (srcChanged || !mvSampleTimer) startListeningMvSampler(al, mvInfo);
-        else sampleListeningMvAmbience();
+        if (mvReadyNow) {
+          clearCoverBlurBackdrop();
+          if (!mvSampleTimer) startListeningMvSampler(al, mvInfo);
+          else sampleListeningMvAmbience();
+        } else if (al && al.cover) {
+          // While MV buffers (or if offline), show 3D MP3 + tactile blurred cover — NEVER a blank void!
+          applyCoverBlurBackdrop(al);
+        }
       } else {
         if (mvSampleTimer) {
           clearInterval(mvSampleTimer);
@@ -2861,6 +2900,7 @@
         }
       }
     } else {
+      listeningSide.classList.remove("is-mv-ready");
       if (!listeningMvVideo.paused) listeningMvVideo.pause();
       if (inSoundRoom && al && al.cover) {
         applyCoverBlurBackdrop(al);
@@ -2884,8 +2924,27 @@
       if (listeningMvVideo.requestFullscreen) listeningMvVideo.requestFullscreen().catch(() => {});
       else if (listeningMvVideo.webkitEnterFullscreen) listeningMvVideo.webkitEnterFullscreen();
     });
-    listeningMvVideo.addEventListener("loadeddata", () => {
-      sampleListeningMvAmbience();
+    const revealMvReady = () => {
+      if (!listeningSide || !listeningSide.classList.contains("has-mv-active")) return;
+      if (listeningMvVideo.readyState < 2) return;
+      listeningSide.classList.add("is-mv-ready");
+      if (soundRoom && !soundRoom.hidden) {
+        clearCoverBlurBackdrop();
+        const al = getShelfAlbums().find((x) => x.id === activeShelfTrackId);
+        const mvInfo = resolveTrackMv(al, resolveActiveTrack(al));
+        startListeningMvSampler(al, mvInfo);
+      }
+    };
+    listeningMvVideo.addEventListener("loadeddata", revealMvReady);
+    listeningMvVideo.addEventListener("canplay", revealMvReady);
+    listeningMvVideo.addEventListener("playing", revealMvReady);
+    listeningMvVideo.addEventListener("error", () => {
+      if (!listeningSide) return;
+      listeningSide.classList.remove("is-mv-ready");
+      if (soundRoom && !soundRoom.hidden) {
+        const al = getShelfAlbums().find((x) => x.id === activeShelfTrackId);
+        if (al && al.cover) applyCoverBlurBackdrop(al);
+      }
     });
     listeningMvVideo.addEventListener("loadedmetadata", () => {
       if (listeningMvVideo.duration > 1) {
