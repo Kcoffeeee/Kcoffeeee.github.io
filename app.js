@@ -110,6 +110,7 @@
           audioSrc: "assets/music/full-midwest-casual.flac",
           mvSrc: "assets/videos/albums/mv-midwest-casual.mp4",
           mvAspect: "2 / 1",
+          mvOffsetSec: 94.44,
           mvMeta: "CASUAL · OFFICIAL MV",
           mvFallbackBg: [64, 128, 156],
           mvFallbackAccent: "#F4A6B4",
@@ -157,6 +158,7 @@
           audioSrc: "assets/music/full-melodrama-perfect-places.mp3",
           mvSrc: "assets/videos/albums/mv-melodrama-perfect-places.mp4",
           mvAspect: "16 / 9",
+          mvOffsetSec: 40.28,
           mvMeta: "PERFECT PLACES · OFFICIAL MV",
           mvFallbackBg: [188, 206, 212],
           mvFallbackAccent: "#1E607A",
@@ -199,6 +201,7 @@
           audioSrc: "assets/music/full-backward.m4a",
           mvSrc: "assets/videos/albums/mv-backward-themselves.mp4?v=2",
           mvAspect: "4 / 3",
+          mvOffsetSec: 7.48,
           mvMeta: "THEMSELVES · 16MM OFFICIAL MV",
           mvFallbackBg: [118, 62, 46],
           mvFallbackAccent: "#F2C6B0",
@@ -246,6 +249,7 @@
           audioSrc: "assets/music/full-essex-honey.m4a",
           mvSrc: "assets/videos/albums/mv-essexhoney-mind-loaded.mp4?v=2",
           mvAspect: "4 / 3",
+          mvOffsetSec: 0.53,
           mvMeta: "MIND LOADED · OFFICIAL VISUALIZER",
           mvFallbackBg: [108, 126, 94],
           mvFallbackAccent: "#3E5434",
@@ -262,6 +266,7 @@
           audioSrc: "assets/music/full-essexhoney-the-field.mp3",
           mvSrc: "assets/videos/albums/mv-essexhoney-the-field.mp4",
           mvAspect: "16 / 9",
+          mvOffsetSec: 44.26,
           mvMeta: "THE FIELD · OFFICIAL MV",
           mvFallbackBg: [34, 38, 46],
           mvFallbackAccent: "#D8B68A",
@@ -324,6 +329,7 @@
       audioSrc: "assets/music/full-neverenough-toronto-2014.mp3",
       mvSrc: "assets/videos/albums/mv-neverenough-toronto-2014.mp4",
       mvAspect: "16 / 9",
+      mvOffsetSec: 1.03,
       mvMeta: "TORONTO 2014 · OFFICIAL MV",
       mvFallbackBg: [14, 20, 44],
       mvFallbackAccent: "#7AA4FF",
@@ -369,6 +375,7 @@
           audioSrc: "assets/music/full-flowerboy-911.mp3",
           mvSrc: "assets/videos/albums/mv-flowerboy-911.mp4",
           mvAspect: "1280 / 544",
+          mvOffsetSec: 0.20,
           mvMeta: "911 / MR. LONELY · OFFICIAL MV",
           mvFallbackBg: [168, 138, 146],
           mvFallbackAccent: "#C43648",
@@ -411,6 +418,7 @@
           audioSrc: "assets/music/full-cmiygl-wharf-talk.mp3",
           mvSrc: "assets/videos/albums/mv-cmiygl-wharf-talk.mp4",
           mvAspect: "1920 / 804",
+          mvOffsetSec: 8.20,
           mvMeta: "WHARF TALK · OFFICIAL MV",
           mvFallbackBg: [106, 134, 78],
           mvFallbackAccent: "#2D739C",
@@ -447,6 +455,7 @@
       audioSrc: "assets/music/full-channel-orange.m4a",
       mvSrc: "assets/videos/albums/mv-channelorange-lost.mp4",
       mvAspect: "1224 / 452",
+      mvOffsetSec: 5.10,
       mvMeta: "LOST · OFFICIAL MV",
       mvFallbackBg: [56, 42, 22],
       mvFallbackAccent: "#F5A54A",
@@ -476,6 +485,7 @@
           audioSrc: "assets/music/full-nostalgia-swim-good.mp3",
           mvSrc: "assets/videos/albums/mv-nostalgia-swim-good.mp4",
           mvAspect: "1280 / 490",
+          mvOffsetSec: 23.25,
           mvMeta: "SWIM GOOD · OFFICIAL MV",
           mvFallbackBg: [34, 30, 28],
           mvFallbackAccent: "#FF8442",
@@ -613,6 +623,7 @@
       audioSrc: "assets/music/full-modusvivendi-guilty-conscience.mp3",
       mvSrc: "assets/videos/albums/mv-modusvivendi-guilty-conscience.mp4",
       mvAspect: "16 / 9",
+      mvOffsetSec: 10.55,
       mvMeta: "GUILTY CONSCIENCE · OFFICIAL MV",
       mvFallbackBg: [16, 30, 32],
       mvFallbackAccent: "#FF864A",
@@ -631,6 +642,7 @@
       audioSrc: "assets/music/full-lngshot-bananas.mp3",
       mvSrc: "assets/videos/albums/mv-lngshot-bananas.mp4",
       mvAspect: "16 / 9",
+      mvOffsetSec: 0.23,
       mvMeta: "BANANAS · OFFICIAL MV",
       mvFallbackBg: [176, 186, 198],
       mvFallbackAccent: "#1F9E89",
@@ -649,6 +661,7 @@
       audioSrc: "assets/music/full-dawnfm-out-of-time.mp3",
       mvSrc: "assets/videos/albums/mv-dawnfm-out-of-time.mp4",
       mvAspect: "1920 / 808",
+      mvOffsetSec: 6.28,
       mvMeta: "OUT OF TIME · OFFICIAL MV",
       mvFallbackBg: [16, 36, 62],
       mvFallbackAccent: "#56B4FF",
@@ -691,6 +704,7 @@
           audioSrc: "assets/music/full-ctrl-broken-clocks.mp3",
           mvSrc: "assets/videos/albums/mv-ctrl-broken-clocks.mp4",
           mvAspect: "16 / 9",
+          mvOffsetSec: 11.66,
           mvMeta: "BROKEN CLOCKS · OFFICIAL MV",
           mvFallbackBg: [108, 96, 78],
           mvFallbackAccent: "#F2D296",
@@ -1577,7 +1591,7 @@
 
   // Persistence Keys
   const PROFILE_KEY = "jr_black_profile_v9";
-  const SHELF_ALBUMS_KEY = "jr_shelf_albums_v17";
+  const SHELF_ALBUMS_KEY = "jr_shelf_albums_v18";
   const SHELF_BOOKS_KEY = "jr_shelf_books_v13";
   const BOOK_NOTES_KEY = "jr_book_notes_v1";
   const BOOK_CUSTOM_TXT_KEY = "jr_book_txt_v1";
@@ -2729,6 +2743,7 @@
       return {
         mvSrc: track.mvSrc,
         mvAspect: track.mvAspect || al.mvAspect || "16 / 9",
+        mvOffsetSec: Number(track.mvOffsetSec ?? al.mvOffsetSec ?? 0) || 0,
         mvMeta: track.mvMeta || al.mvMeta || "OFFICIAL MV",
         mvFallbackBg: track.mvFallbackBg || al.mvFallbackBg || null,
         mvFallbackAccent: track.mvFallbackAccent || al.mvFallbackAccent || null,
@@ -2738,12 +2753,37 @@
       return {
         mvSrc: al.mvSrc,
         mvAspect: al.mvAspect || "16 / 9",
+        mvOffsetSec: Number(al.mvOffsetSec ?? 0) || 0,
         mvMeta: al.mvMeta || "OFFICIAL MV",
         mvFallbackBg: al.mvFallbackBg || null,
         mvFallbackAccent: al.mvFallbackAccent || null,
       };
     }
     return null;
+  }
+
+  function computeMvTargetTime(mvInfo, duration) {
+    const offset = (mvInfo && Number(mvInfo.mvOffsetSec)) || 0;
+    const raw = Math.max(0, (shelfAudio.currentTime || 0) + offset);
+    return duration > 1 ? (raw % duration) : raw;
+  }
+
+  let lastMvSyncCheckMs = 0;
+  function keepListeningMvInSync() {
+    if (!listeningMvVideo || !listeningSide || !listeningSide.classList.contains("has-mv-active")) return;
+    if (shelfAudio.paused || !soundRoom || soundRoom.hidden) return;
+    if (listeningMvVideo.readyState < 2 || !(listeningMvVideo.duration > 1)) return;
+    const now = performance.now();
+    if (now - lastMvSyncCheckMs < 450) return;
+    lastMvSyncCheckMs = now;
+    const al = getShelfAlbums().find((x) => x.id === activeShelfTrackId);
+    const mvInfo = resolveTrackMv(al, resolveActiveTrack(al));
+    if (!mvInfo) return;
+    const targetT = computeMvTargetTime(mvInfo, listeningMvVideo.duration);
+    if (Math.abs(listeningMvVideo.currentTime - targetT) > 0.45) {
+      try { listeningMvVideo.currentTime = targetT; } catch {}
+    }
+    if (listeningMvVideo.paused) listeningMvVideo.play().catch(() => {});
   }
 
   function startListeningMvSampler(al, mvInfo = null) {
@@ -2808,8 +2848,8 @@
 
       if (inSoundRoom && !shelfAudio.paused) {
         if (listeningMvVideo.readyState >= 1 && listeningMvVideo.duration > 1) {
-          const targetT = shelfAudio.currentTime % listeningMvVideo.duration;
-          if (forceSeek || Math.abs(listeningMvVideo.currentTime - targetT) > 0.75) {
+          const targetT = computeMvTargetTime(mvInfo, listeningMvVideo.duration);
+          if (forceSeek || Math.abs(listeningMvVideo.currentTime - targetT) > 0.35) {
             try { listeningMvVideo.currentTime = targetT; } catch {}
           }
         }
@@ -2817,7 +2857,7 @@
       } else {
         if (!listeningMvVideo.paused) listeningMvVideo.pause();
         if (forceSeek && listeningMvVideo.readyState >= 1 && listeningMvVideo.duration > 1) {
-          try { listeningMvVideo.currentTime = shelfAudio.currentTime % listeningMvVideo.duration; } catch {}
+          try { listeningMvVideo.currentTime = computeMvTargetTime(mvInfo, listeningMvVideo.duration); } catch {}
         }
       }
     } else {
@@ -2848,9 +2888,13 @@
       sampleListeningMvAmbience();
     });
     listeningMvVideo.addEventListener("loadedmetadata", () => {
-      if (listeningMvVideo.duration > 1 && !shelfAudio.paused) {
-        try { listeningMvVideo.currentTime = shelfAudio.currentTime % listeningMvVideo.duration; } catch {}
-        listeningMvVideo.play().catch(() => {});
+      if (listeningMvVideo.duration > 1) {
+        const al = getShelfAlbums().find((x) => x.id === activeShelfTrackId);
+        const mvInfo = resolveTrackMv(al, resolveActiveTrack(al));
+        try { listeningMvVideo.currentTime = computeMvTargetTime(mvInfo, listeningMvVideo.duration); } catch {}
+        if (!shelfAudio.paused && soundRoom && !soundRoom.hidden) {
+          listeningMvVideo.play().catch(() => {});
+        }
       }
     });
   }
@@ -3052,6 +3096,7 @@
     spSeekBar.value = String(pct);
     spSeekBar.style.setProperty("--seek-pct", `${pct.toFixed(2)}%`);
     syncLyricToTime(shelfAudio.currentTime);
+    keepListeningMvInSync();
   });
 
   shelfAudio.addEventListener("loadedmetadata", () => {
