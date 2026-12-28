@@ -863,6 +863,54 @@
       location: "SEOUL · BUSAN · GOYANG",
       time: "2026.10",
       cover: "assets/albums/korea/m-live-statue.jpg",
+      heroVideo: "assets/videos/korea/korea-moth-live-hero.mp4",
+      heroLiveMode: true,
+      heroLiveTitle: "Moth To A Flame (Live)",
+      heroLiveAccent: "#FF3B4E",
+      heroLiveVideos: [
+        {
+          id: "live-moth",
+          num: "01",
+          title: "Moth To A Flame",
+          sub: "Intro Transition → Exit",
+          duration: "06:12",
+          src: "assets/videos/korea/korea-moth-live-hero.mp4",
+          remoteSrc: "https://github.com/jinrongthecreator111-wq/jinrongthecreator111-wq.github.io/releases/download/korea-live-hd-v1/korea-moth-live-hero.mp4",
+          fallbackAccent: "#FF3B4E",
+          stageCues: [
+            [0, "#FF3B4E"], [24, "#FF5828"], [62, "#FF2E54"], [118, "#FF7A24"],
+            [175, "#FF3344"], [240, "#FFA024"], [305, "#FF3B4E"], [345, "#FFB836"],
+          ],
+        },
+        {
+          id: "live-blinding",
+          num: "02",
+          title: "Blinding Lights",
+          sub: "Goyang Stadium Live",
+          duration: "04:19",
+          src: "assets/videos/korea/korea-blinding-lights-live.mp4",
+          remoteSrc: "https://github.com/jinrongthecreator111-wq/jinrongthecreator111-wq.github.io/releases/download/korea-live-hd-v1/korea-blinding-lights-live.mp4",
+          fallbackAccent: "#FFB224",
+          stageCues: [
+            [0, "#FFB224"], [38, "#FF8C1A"], [78, "#FFD147"], [126, "#B45CFF"],
+            [168, "#FFB224"], [212, "#FF5E3A"], [240, "#FFD659"],
+          ],
+        },
+        {
+          id: "live-ltz",
+          num: "03",
+          title: "Less Than Zero",
+          sub: "Goyang Stadium Live",
+          duration: "04:03",
+          src: "assets/videos/korea/korea-less-than-zero-live.mp4",
+          remoteSrc: "https://github.com/jinrongthecreator111-wq/jinrongthecreator111-wq.github.io/releases/download/korea-live-hd-v1/korea-less-than-zero-live.mp4",
+          fallbackAccent: "#38B6FF",
+          stageCues: [
+            [0, "#38B6FF"], [40, "#1E90FF"], [86, "#42D6FF"], [132, "#5B7BFF"],
+            [176, "#2BB8FF"], [215, "#7CE0FF"],
+          ],
+        },
+      ],
       headerArt: "assets/art/korea-header.jpg",
       artMeta: {
         fig: "FIG. 03 · 37.5665° N 126.9780° E",
@@ -1113,16 +1161,18 @@
   ];
 
   const DEFAULT_PROFILE = {
-    name: "JIN RONG",
+    name: "苹果气泡美式",
     bio: "VISUAL ARCHIVE · MUSIC & FILM-TONED JOURNEYS",
-    wechat: "jinrong_archive",
-    tel: "+86 138 0000 0000",
-    email: "hello@jinrong.archive",
+    email: "jinrongthecreator111@gmail.com",
+    githubLabel: "jinrongthecreator111-wq",
+    githubUrl: "https://github.com/jinrongthecreator111-wq",
+    neteaseLabel: "网易云音乐主页",
+    neteaseUrl: "https://music.163.com/#/user/home?id=8044799777",
     location: "SHANGHAI · ON THE ROAD",
   };
 
   // Persistence Keys
-  const PROFILE_KEY = "jr_black_profile_v7";
+  const PROFILE_KEY = "jr_black_profile_v9";
   const SHELF_ALBUMS_KEY = "jr_shelf_albums_v13";
   const SHELF_BOOKS_KEY = "jr_shelf_books_v13";
   const BOOK_NOTES_KEY = "jr_book_notes_v1";
@@ -1171,7 +1221,8 @@
   let viewingShelfBookId = null;
   let activeShelfTrackId = "al-popstar";
   let activeShelfTrackSubId = null;
-  let shelfTrackSwitching = false;
+  let shelfPlayRequest = 0;
+  let pendingShelfPlay = 0;
   let shelfTrackBounds = { start: 0, end: 0 };
   let currentTrackBounds = { start: 0, end: 0 };
   let diarySaveTimer = null;
@@ -1223,15 +1274,19 @@
   const spArtist = document.getElementById("spArtist");
   const spSeekBar = document.getElementById("spSeekBar");
   const spTime = document.getElementById("spTime");
+  const spDur = document.getElementById("spDur");
   const spPlayBtn = document.getElementById("spPlayBtn");
   const spPlayIcon = document.getElementById("spPlayIcon");
   const spNoteBtn = document.getElementById("spNoteBtn");
   const spTrackSwitcher = document.getElementById("spTrackSwitcher");
 
-  // Floating Synced Lyrics Dock & LRC Editor Modal DOM
+  // Multi-Line Rolling Synced Lyrics Beside Albums & LRC Editor Modal DOM
   const lyricFloatDock = document.getElementById("lyricFloatDock");
+  const lyricPrev2 = document.getElementById("lyricPrev2");
+  const lyricPrev1 = document.getElementById("lyricPrev1");
   const lyricCurrentLine = document.getElementById("lyricCurrentLine");
-  const lyricNextLine = document.getElementById("lyricNextLine");
+  const lyricNextLine = document.getElementById("lyricNext1");
+  const lyricNext2 = document.getElementById("lyricNext2");
   const openLrcModalBtn = document.getElementById("openLrcModalBtn");
   const lrcModal = document.getElementById("lrcModal");
   const lrcModalTrackLabel = document.getElementById("lrcModalTrackLabel");
@@ -1356,17 +1411,15 @@
   const camEnterLilyBtn = document.getElementById("camEnterLilyBtn");
   const irisPortal = document.getElementById("irisPortal");
   const flowerView = document.getElementById("flowerView");
-  const flowerStage = document.getElementById("flowerStage");
-  const lilyCanvas = document.getElementById("lilyCanvas");
+  const exhibitionStage = document.getElementById("exhibitionStage");
+  const exhibitionLeaderSvg = document.getElementById("exhibitionLeaderSvg");
+  const exhibitionWall = document.getElementById("exhibitionWall");
+  const filmBagStage = document.getElementById("filmBagStage");
+  const filmBagCanvas = document.getElementById("filmBagCanvas");
   const flowerBackHomeBtn = document.getElementById("flowerBackHomeBtn");
   const flowerAudioBtn = document.getElementById("flowerAudioBtn");
   const flowerAudioLabel = document.getElementById("flowerAudioLabel");
   const flowerBackTimelessBtn = document.getElementById("flowerBackTimelessBtn");
-  const flowerActiveNum = document.getElementById("flowerActiveNum");
-  const flowerActiveTitle = document.getElementById("flowerActiveTitle");
-  const flowerActiveSub = document.getElementById("flowerActiveSub");
-  const flowerStepBtn = document.getElementById("flowerStepBtn");
-  const flowerIndexList = document.getElementById("flowerIndexList");
 
   // Flower Editorial Index Spread DOM
   const flowerSpotlight = document.getElementById("flowerSpotlight");
@@ -1397,6 +1450,14 @@
   const albumHeroBanner = document.querySelector(".album-hero-banner");
   const heroBgVideo = document.getElementById("heroBgVideo");
   const heroBgImg = document.getElementById("heroBgImg");
+  const heroLiveControls = document.getElementById("heroLiveControls");
+  const heroLiveSwitcher = document.getElementById("heroLiveSwitcher");
+  const hlcPlayBtn = document.getElementById("hlcPlayBtn");
+  const hlcBadge = document.getElementById("hlcBadge");
+  const hlcSeekBar = document.getElementById("hlcSeekBar");
+  const hlcTime = document.getElementById("hlcTime");
+  const hlcMuteBtn = document.getElementById("hlcMuteBtn");
+  const hlcFullBtn = document.getElementById("hlcFullBtn");
   const detailKicker = document.getElementById("detailKicker");
   const detailTitleEn = document.getElementById("detailTitleEn");
   const detailTitleCn = document.getElementById("detailTitleCn");
@@ -1855,10 +1916,13 @@
     return out;
   }
 
-  function setLyricDisplay(curText, nextText, animate = false) {
-    lyricCurrentLine.textContent = curText;
-    lyricNextLine.textContent = nextText || "";
-    if (animate) {
+  function setLyricDisplay(curText, nextText, animate = false, ctx = null) {
+    if (lyricPrev2) lyricPrev2.textContent = (ctx && ctx.p2) || "";
+    if (lyricPrev1) lyricPrev1.textContent = (ctx && ctx.p1) || "";
+    if (lyricCurrentLine) lyricCurrentLine.textContent = curText || "";
+    if (lyricNextLine) lyricNextLine.textContent = (ctx && ctx.n1 !== undefined) ? ctx.n1 : (nextText || "");
+    if (lyricNext2) lyricNext2.textContent = (ctx && ctx.n2) || "";
+    if (animate && lyricCurrentLine) {
       lyricCurrentLine.classList.remove("is-swap");
       void lyricCurrentLine.offsetWidth;
       lyricCurrentLine.classList.add("is-swap");
@@ -1877,20 +1941,45 @@
       }
       if (idx === lastRenderedLyricIdx) return;
       lastRenderedLyricIdx = idx;
+      const lineAt = (k) => (k >= 0 && k < activeLyricLines.length) ? activeLyricLines[k].text : "";
       if (idx < 0) {
-        setLyricDisplay(al ? `${displayTrack} — ${al.artist}` : "♪", activeLyricLines[0].text, true);
+        // Preview opening 3 lines right beside "Albums" during intro or standby!
+        setLyricDisplay(
+          al ? `${displayTrack} — ${al.artist}` : "♪",
+          lineAt(0),
+          true,
+          { p2: "", p1: "", n1: lineAt(0), n2: lineAt(1) }
+        );
       } else {
-        const cur = activeLyricLines[idx].text;
-        const nxt = activeLyricLines[idx + 1] ? activeLyricLines[idx + 1].text : "✦";
-        setLyricDisplay(cur, nxt, true);
+        setLyricDisplay(
+          lineAt(idx),
+          lineAt(idx + 1) || "✦",
+          true,
+          {
+            p2: lineAt(idx - 2),
+            p1: lineAt(idx - 1),
+            n1: lineAt(idx + 1) || "✦",
+            n2: lineAt(idx + 2),
+          }
+        );
       }
-    } else if (activeLyricPlain.length && shelfAudio.duration > 1) {
-      // Smooth proportional fallback if only untimed plain lyrics exist
-      const ratio = clamp(sec / shelfAudio.duration, 0, 0.999);
+    } else if (activeLyricPlain.length) {
+      const ratio = (shelfAudio.duration > 1) ? clamp(sec / shelfAudio.duration, 0, 0.999) : 0;
       const idx = Math.floor(ratio * activeLyricPlain.length);
       if (idx === lastRenderedLyricIdx) return;
       lastRenderedLyricIdx = idx;
-      setLyricDisplay(activeLyricPlain[idx], activeLyricPlain[idx + 1] || "✦", true);
+      const plainAt = (k) => (k >= 0 && k < activeLyricPlain.length) ? activeLyricPlain[k] : "";
+      setLyricDisplay(
+        plainAt(idx),
+        plainAt(idx + 1) || "✦",
+        true,
+        {
+          p2: plainAt(idx - 2),
+          p1: plainAt(idx - 1),
+          n1: plainAt(idx + 1) || "✦",
+          n2: plainAt(idx + 2),
+        }
+      );
     }
   }
 
@@ -2034,12 +2123,8 @@
     if (ms) ms.textContent = playing ? "NOW PLAYING" : "STANDBY";
     const sr = document.getElementById("soundRoom");
     if (sr) {
-      const activeTheme = playing || shelfTrackSwitching;
-      if (activeTheme) {
-        const curAl = getShelfAlbums().find((x) => x.id === activeShelfTrackId);
-        if (curAl) sr.style.setProperty("--room-lyric-accent", resolveAlbumAccentColor(curAl));
-      }
-      sr.classList.toggle("playing", activeTheme);
+      // The selected cover already supplied the accent in loadShelfPlayerDisplay.
+      sr.classList.toggle("playing", playing || pendingShelfPlay !== 0);
     }
     shelfPlayerBar.classList.toggle("is-playing", playing);
     lyricFloatDock.classList.toggle("is-playing", playing);
@@ -2119,6 +2204,7 @@
   });
 
   function pauseShelfTrack(autoResumeBgm = false) {
+    pendingShelfPlay = 0;
     shelfAudio.pause();
     syncShelfPlayerUI();
     if (autoResumeBgm) resumeTimelessIfAllowed();
@@ -2149,7 +2235,8 @@
     if (!bgmAudio.paused) bgmAudio.pause();
     if (!albumAudio.paused) pauseAlbumTrack(false);
 
-    shelfTrackSwitching = true;
+    const request = ++shelfPlayRequest;
+    pendingShelfPlay = request;
     if (shelfAudio.getAttribute("src") !== src) {
       shelfAudio.src = src;
       shelfAudio.load();
@@ -2163,11 +2250,13 @@
     }
     try {
       await shelfAudio.play();
-      shelfTrackSwitching = false;
+      if (pendingShelfPlay !== request) return;
+      pendingShelfPlay = 0;
       syncShelfPlayerUI();
       showToast(`正在播放：${(targetTrack && (targetTrack.fullTitle || targetTrack.title)) || al.trackTitle || al.title}`);
     } catch {
-      shelfTrackSwitching = false;
+      if (pendingShelfPlay !== request) return;
+      pendingShelfPlay = 0;
       syncShelfPlayerUI();
       showToast("音频加载中，请再点一次播放");
     }
@@ -2193,9 +2282,16 @@
     const elapsed = Math.max(0, shelfAudio.currentTime - start);
     const pct = Math.min(100, (elapsed / total) * 100);
     spTime.textContent = formatTime(elapsed);
+    if (spDur) spDur.textContent = formatTime(total);
     spSeekBar.value = String(pct);
     spSeekBar.style.setProperty("--seek-pct", `${pct.toFixed(2)}%`);
     syncLyricToTime(shelfAudio.currentTime);
+  });
+
+  shelfAudio.addEventListener("loadedmetadata", () => {
+    const start = shelfTrackBounds.start || 0;
+    const end = shelfTrackBounds.end > 0 ? shelfTrackBounds.end : (shelfAudio.duration || 0);
+    if (spDur && end > start) spDur.textContent = formatTime(end - start);
   });
 
   shelfAudio.addEventListener("ended", () => {
@@ -3479,102 +3575,533 @@
     return {texture,draw,vertices,scale:data[2]};
   }
 
-  function buildFlowerGallery() {
-    flowerIndexList.innerHTML = "";
-    ALBUMS.forEach((al, alIdx) => {
-      const row = document.createElement("button");
-      row.type = "button";
-      row.className = "flower-index-row";
-      row.dataset.albumId = al.id;
-      const total = getAlbumTotalPhotos(al);
-      row.innerHTML = `
-        <span class="fi-num">${String(alIdx + 1).padStart(2, "0")}</span>
-        <span class="fi-name">${escapeHtml(al.titleEn)}</span>
-        <span class="fi-tag">${total} PHOTOS ↗</span>
-      `;
-      row.addEventListener("mouseenter", () => {
-        lilyHighlightAlbum = al.id;
-        const matchPetalIdx = FLOWER_PETALS.findIndex((p) => p.albumId === al.id);
-        if (matchPetalIdx >= 0) {
-          setFlowerReadout(matchPetalIdx);
-          const goal = Math.PI - FLOWER_PETALS[matchPetalIdx].angle * Math.PI / 180;
-          lilyTargetYaw += Math.atan2(Math.sin(goal-lilyTargetYaw),Math.cos(goal-lilyTargetYaw));
-        }
+  // ========================================================================
+  // 7A. CURATED 4-WORK ARCHIVE EXHIBITION + PRECISION SVG HAIRLINE LEADER LINES
+  //     + INTERACTIVE 3D WEBGL KRAFT PAPER FILM LAB ENVELOPE (360° ORBIT!)
+  // ========================================================================
+  let exhLeaderRaf = 0;
+  let exhActiveIdx = -1;
+  let filmBagRenderer = null;
+
+  function setExhibitionActive(idx) {
+    exhActiveIdx = idx;
+    if (!exhibitionStage) return;
+    exhibitionStage.classList.toggle("has-active-exh", idx >= 0);
+    exhibitionStage.querySelectorAll(".exh-slot").forEach((slot) => {
+      slot.classList.toggle("is-active", Number(slot.dataset.exhIdx) === idx);
+    });
+    if (exhibitionLeaderSvg) {
+      exhibitionLeaderSvg.querySelectorAll(".exh-leader-group").forEach((g) => {
+        g.classList.toggle("is-active", Number(g.dataset.exhIdx) === idx);
       });
-      row.addEventListener("mouseleave", () => { lilyHighlightAlbum = null; });
-      row.addEventListener("click", () => openAlbumDetail(alIdx, "all"));
-      flowerIndexList.appendChild(row);
+    }
+  }
+
+  function drawExhibitionLeaderLines() {
+    if (!exhibitionStage || !exhibitionLeaderSvg || !lilyOpenState) return;
+    if (window.innerWidth <= 1120) {
+      exhibitionLeaderSvg.innerHTML = "";
+      return;
+    }
+    const stageRect = exhibitionStage.getBoundingClientRect();
+    if (stageRect.width < 100 || stageRect.height < 100) return;
+
+    const ns = "http://www.w3.org/2000/svg";
+    exhibitionLeaderSvg.setAttribute("viewBox", `0 0 ${stageRect.width.toFixed(1)} ${stageRect.height.toFixed(1)}`);
+    exhibitionLeaderSvg.innerHTML = "";
+
+    const specs = [
+      // idx 0: JAPAN (label TOP -> plate BOTTOM)
+      { idx: 0, labelPos: "top", anchorFracX: 0.14, anchorFracY: 0.06, elbowDx: -16 },
+      // idx 1: JEJU (plate TOP -> label BOTTOM)
+      { idx: 1, labelPos: "bottom", anchorFracX: 0.15, anchorFracY: 0.94, elbowDx: -16 },
+      // idx 2: KOREA (label TOP -> plate BOTTOM)
+      { idx: 2, labelPos: "top", anchorFracX: 0.16, anchorFracY: 0.06, elbowDx: -16 },
+      // idx 3: FILM 35MM 3D Kraft Bag (3D bag TOP -> label BOTTOM)
+      { idx: 3, labelPos: "bottom", anchorFracX: 0.22, anchorFracY: 0.84, elbowDx: -22 },
+    ];
+
+    specs.forEach((sp) => {
+      const slot = exhibitionStage.querySelector(`.exh-slot[data-exh-idx="${sp.idx}"]`);
+      if (!slot) return;
+      const artEl = slot.querySelector(".exh-plate, .exh-bag-stage");
+      const labelEl = slot.querySelector(".exh-label");
+      if (!artEl || !labelEl) return;
+
+      const aRect = artEl.getBoundingClientRect();
+      const lRect = labelEl.getBoundingClientRect();
+      if (aRect.width < 10 || lRect.width < 10) return;
+
+      const ax = (aRect.left - stageRect.left) + aRect.width * sp.anchorFracX;
+      const ay = (aRect.top - stageRect.top) + aRect.height * sp.anchorFracY;
+
+      // Connect cleanly into the left architectural tick of the major category label
+      const tx = (lRect.left - stageRect.left) + 2;
+      const ty = sp.labelPos === "top"
+        ? (lRect.top - stageRect.top) + lRect.height * 0.62
+        : (lRect.top - stageRect.top) + lRect.height * 0.28;
+
+      const stemX = Math.min(ax, tx) + sp.elbowDx;
+      const dy = ty - ay;
+      const sgnY = dy >= 0 ? 1 : -1;
+      const ch = Math.min(10, Math.abs(dy) * 0.28, Math.abs(ax - stemX) * 0.45, Math.abs(tx - stemX) * 0.45);
+
+      const d = [
+        `M ${ax.toFixed(1)} ${ay.toFixed(1)}`,
+        `L ${(stemX + ch).toFixed(1)} ${ay.toFixed(1)}`,
+        `L ${stemX.toFixed(1)} ${(ay + sgnY * ch).toFixed(1)}`,
+        `L ${stemX.toFixed(1)} ${(ty - sgnY * ch).toFixed(1)}`,
+        `L ${(stemX + ch).toFixed(1)} ${ty.toFixed(1)}`,
+        `L ${tx.toFixed(1)} ${ty.toFixed(1)}`,
+      ].join(" ");
+
+      const g = document.createElementNS(ns, "g");
+      g.setAttribute("class", "exh-leader-group" + (exhActiveIdx === sp.idx ? " is-active" : ""));
+      g.dataset.exhIdx = String(sp.idx);
+
+      const halo = document.createElementNS(ns, "path");
+      halo.setAttribute("class", "exh-leader-halo");
+      halo.setAttribute("d", d);
+
+      const path = document.createElementNS(ns, "path");
+      path.setAttribute("class", "exh-leader-path");
+      path.setAttribute("d", d);
+
+      const ring = document.createElementNS(ns, "circle");
+      ring.setAttribute("class", "exh-leader-ring");
+      ring.setAttribute("cx", ax.toFixed(1));
+      ring.setAttribute("cy", ay.toFixed(1));
+      ring.setAttribute("r", "5.5");
+
+      const core = document.createElementNS(ns, "circle");
+      core.setAttribute("class", "exh-leader-core");
+      core.setAttribute("cx", ax.toFixed(1));
+      core.setAttribute("cy", ay.toFixed(1));
+      core.setAttribute("r", "2.3");
+
+      const endDot = document.createElementNS(ns, "circle");
+      endDot.setAttribute("class", "exh-leader-end");
+      endDot.setAttribute("cx", tx.toFixed(1));
+      endDot.setAttribute("cy", ty.toFixed(1));
+      endDot.setAttribute("r", "2.4");
+
+      g.appendChild(halo);
+      g.appendChild(path);
+      g.appendChild(ring);
+      g.appendChild(core);
+      g.appendChild(endDot);
+      exhibitionLeaderSvg.appendChild(g);
     });
   }
 
-  function setFlowerReadout(pIdx) {
-    const p = FLOWER_PETALS[pIdx] || FLOWER_PETALS[0];
-    flowerActiveNum.textContent = `( ${p.num} )`;
-    flowerActiveTitle.textContent = p.title;
-    flowerActiveSub.textContent = p.meta;
+  function scheduleExhibitionLines() {
+    cancelAnimationFrame(exhLeaderRaf);
+    exhLeaderRaf = requestAnimationFrame(() => drawExhibitionLeaderLines());
   }
 
-  // Texture coordinates are tied to the model, even as the headband orbits.
+  function openFilmAlbumDirect() {
+    const filmIdx = ALBUMS.findIndex((a) => a.id === "film");
+    if (filmIdx >= 0) {
+      flowerSpotlight.hidden = true;
+      openAlbumDetail(filmIdx, null);
+    }
+  }
+
+  // Folded C-41 sleeve. Keep the sanitised print clickable without WebGL.
+  function initFilmBag3D() {
+    if (!filmBagCanvas || !filmBagStage) return null;
+    const mesh = window.filmSleeve;
+    const gl = mesh && filmBagCanvas.getContext("webgl", { alpha: true, antialias: true });
+    const posterOnly = () => {
+      filmBagStage.querySelector(".exh-bag-hint").textContent = "CLICK TO OPEN";
+      filmBagStage.addEventListener("click", openFilmAlbumDirect);
+      filmBagStage.addEventListener("keydown", e => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          openFilmAlbumDirect();
+        }
+      });
+      return null;
+    };
+    if (!gl) return posterOnly();
+
+    const vsSrc = `
+      precision highp float;
+      attribute vec3 aPos;
+      attribute vec3 aNorm;
+      attribute vec2 aUv;
+      attribute float aFace;
+      uniform mat4 uMvp;
+      uniform mat4 uModel;
+      varying vec3 vWorldPos;
+      varying vec3 vNorm;
+      varying vec2 vUv;
+      varying float vFace;
+      void main() {
+        vec4 local = vec4(aPos / 30000.0, 1.0);
+        vec4 wp = uModel * local;
+        vWorldPos = wp.xyz;
+        vNorm = normalize(mat3(uModel) * aNorm);
+        vUv = aUv / 30000.0;
+        vFace = aFace;
+        gl_Position = uMvp * local;
+      }
+    `;
+
+    const fsSrc = `
+      precision highp float;
+      uniform sampler2D uFrontTex;
+      uniform sampler2D uBackTex;
+      uniform vec3 uEye;
+      varying vec3 vWorldPos;
+      varying vec3 vNorm;
+      varying vec2 vUv;
+      varying float vFace;
+
+      void main() {
+        vec3 n = normalize(vNorm);
+        vec3 viewDir = normalize(uEye - vWorldPos);
+        vec3 paper = vFace < 0.5 ? texture2D(uFrontTex, vUv).rgb :
+                     vFace < 1.5 ? texture2D(uBackTex, vUv).rgb :
+                     mix(vec3(.51,.36,.22),vec3(.78,.64,.47),sin(vUv.y*3.14159));
+        vec3 key = normalize(vec3(-.68,.78,.75));
+        float mainLight = max(0.0, dot(n,key));
+        float fill = max(0.0, dot(n,normalize(vec3(.75,-.12,.54))));
+        float grazing = pow(1.0-clamp(dot(n,viewDir),0.0,1.0),3.0);
+        float sheen = pow(max(0.0,dot(n,normalize(key+viewDir))),9.0);
+        vec3 diffuse = vec3(.61,.61,.62) + .06*n.y +
+          vec3(.44,.42,.40)*mainLight + vec3(.16,.17,.19)*fill;
+        gl_FragColor = vec4(paper * diffuse + .023*sheen + .072*grazing, 1.0);
+      }
+    `;
+
+    const prog = compileGLProgram(gl, vsSrc, fsSrc);
+    if (!prog) return posterOnly();
+
+    // Signed shorts: XYZ, normal, UV (all scaled by 30000), material index.
+    const decode = s => Uint8Array.fromBase64 ? Uint8Array.fromBase64(s) : Uint8Array.from(atob(s), c => c.charCodeAt(0));
+    const verts = new Int16Array(decode(mesh[0]).buffer);
+    const indices = new Uint16Array(decode(mesh[1]).buffer);
+    const vbo = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, vbo);
+    gl.bufferData(gl.ARRAY_BUFFER, verts, gl.STATIC_DRAW);
+
+    const ibo = gl.createBuffer();
+    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, ibo);
+    gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, indices, gl.STATIC_DRAW);
+
+    const aniso = gl.getExtension("EXT_texture_filter_anisotropic");
+    let loaded = 0;
+    function createKraftTexture(img) {
+      const tex = gl.createTexture();
+      gl.bindTexture(gl.TEXTURE_2D, tex);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+      img.decode().then(() => {
+        gl.bindTexture(gl.TEXTURE_2D, tex);
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img);
+        gl.generateMipmap(gl.TEXTURE_2D);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+        if (aniso) gl.texParameterf(gl.TEXTURE_2D, aniso.TEXTURE_MAX_ANISOTROPY_EXT,
+          Math.min(4, gl.getParameter(aniso.MAX_TEXTURE_MAX_ANISOTROPY_EXT)));
+        loaded++;
+      }).catch(() => {
+        filmBagStage.querySelector(".exh-bag-hint").textContent = "CLICK TO OPEN";
+      });
+      return tex;
+    }
+
+    let frontTex, backTex;
+    function loadStock(front, back) {
+      const rear = new Image();
+      rear.src = back;
+      frontTex = createKraftTexture(front);
+      backTex = createKraftTexture(rear);
+    }
+    if (location.protocol === "file:") {
+      // Chrome blocks local JPG uploads to WebGL. Only local previews need inline stock.
+      const stock = document.createElement("script");
+      stock.src = "assets/sculptures/film-sleeve-local.js";
+      stock.onload = () => {
+        const front = new Image();
+        front.src = window.filmStockLocal[0];
+        loadStock(front, window.filmStockLocal[1]);
+      };
+      stock.onerror = () => {
+        filmBagStage.querySelector(".exh-bag-hint").textContent = "CLICK TO OPEN";
+      };
+      document.head.appendChild(stock);
+    } else {
+      loadStock(filmBagStage.querySelector(".exh-bag-poster"), "assets/collages/film-bag-back.jpg?c41-v2");
+    }
+
+    const aPos = gl.getAttribLocation(prog, "aPos");
+    const aNorm = gl.getAttribLocation(prog, "aNorm");
+    const aUv = gl.getAttribLocation(prog, "aUv");
+    const aFace = gl.getAttribLocation(prog, "aFace");
+    const uMvp = gl.getUniformLocation(prog, "uMvp");
+    const uModel = gl.getUniformLocation(prog, "uModel");
+    const uEye = gl.getUniformLocation(prog, "uEye");
+    const uFrontTex = gl.getUniformLocation(prog, "uFrontTex");
+    const uBackTex = gl.getUniformLocation(prog, "uBackTex");
+
+    const state = {
+      yaw: -0.32,
+      pitch: 0.105,
+      targetYaw: -0.32,
+      targetPitch: 0.105,
+      dragging: false,
+      hovering: false,
+      firstFrame: true,
+      lastDragAt: 0,
+      drag: null,
+    };
+
+    function resizeBag() {
+      const rect = filmBagStage.getBoundingClientRect();
+      if (rect.width < 10 || rect.height < 10) return;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const w = Math.max(2, Math.round(rect.width * dpr));
+      const h = Math.max(2, Math.round(rect.height * dpr));
+      if (filmBagCanvas.width !== w || filmBagCanvas.height !== h) {
+        filmBagCanvas.width = w;
+        filmBagCanvas.height = h;
+      }
+    }
+
+    filmBagStage.addEventListener("pointerenter", () => {
+      state.hovering = true;
+      setExhibitionActive(3);
+    });
+    filmBagStage.addEventListener("pointerleave", () => {
+      state.hovering = false;
+      if (!state.dragging) setExhibitionActive(-1);
+    });
+    filmBagStage.addEventListener("pointerdown", (e) => {
+      if (!e.isPrimary || e.button !== 0) return;
+      state.dragging = true;
+      state.drag = { id: e.pointerId, x: e.clientX, y: e.clientY, total: 0 };
+      filmBagStage.setPointerCapture(e.pointerId);
+      filmBagStage.classList.add("is-dragging");
+    });
+    filmBagStage.addEventListener("pointermove", (e) => {
+      if (!state.dragging || !state.drag || e.pointerId !== state.drag.id) return;
+      const dx = e.clientX - state.drag.x;
+      const dy = e.clientY - state.drag.y;
+      state.drag.total += Math.abs(dx) + Math.abs(dy);
+      state.drag.x = e.clientX;
+      state.drag.y = e.clientY;
+      state.targetYaw += dx * 0.0135;
+      state.targetPitch = clamp(state.targetPitch + dy * 0.0085, -0.78, 0.78);
+    });
+    const endBagDrag = (e, isCancel = false) => {
+      if (!state.drag || (e && e.pointerId !== state.drag.id)) return;
+      const wasTap = !isCancel && state.drag.total < 7;
+      state.dragging = false;
+      state.drag = null;
+      state.lastDragAt = performance.now();
+      filmBagStage.classList.remove("is-dragging");
+      if (wasTap) openFilmAlbumDirect();
+    };
+    filmBagStage.addEventListener("pointerup", (e) => endBagDrag(e, false));
+    filmBagStage.addEventListener("lostpointercapture", () => endBagDrag(null, true));
+    filmBagStage.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        openFilmAlbumDirect();
+      } else if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+        e.preventDefault();
+        state.lastDragAt = performance.now();
+        state.targetYaw += e.key === "ArrowRight" ? 0.55 : -0.55;
+      }
+    });
+
+    function draw(ts, dt) {
+      if (loaded !== 2) return;
+      if (state.firstFrame) {
+        resizeBag();
+        state.firstFrame = false;
+        state.lastDragAt = ts;
+        filmBagStage.classList.add("is-ready");
+      }
+      const w = filmBagCanvas.width;
+      const h = filmBagCanvas.height;
+      const t = ts * 0.001;
+      if (!state.dragging && !state.hovering && !reducedMotion.matches && ts - state.lastDragAt > 3600) {
+        state.targetYaw += dt * 0.32;
+      }
+      const ease = 1 - Math.exp(-dt * (state.dragging ? 20 : 8.5));
+      state.yaw += (state.targetYaw - state.yaw) * ease;
+      state.pitch += (state.targetPitch - state.pitch) * ease;
+
+      const floatY = reducedMotion.matches ? 0 : Math.sin(t * 1.45) * 0.042;
+      const rollZ = -0.055 + (reducedMotion.matches ? 0 : Math.cos(t * 1.1) * 0.014);
+
+      const mRotY = mat4RotY(state.yaw);
+      const mRotX = mat4RotX(state.pitch);
+      const mRotZ = mat4RotZ(rollZ);
+      const mTrans = mat4Translate(0, floatY, 0);
+      const model = mat4Mul(mTrans, mat4Mul(mRotZ, mat4Mul(mRotX, mRotY)));
+
+      const aspect = w / h;
+      const clearance = .24 * Math.sin(state.yaw) ** 2 + .31 * Math.abs(state.pitch);
+      const camZ = Math.max(3.55 + clearance, 2.43 / aspect);
+      const proj = mat4Perspective(0.68, aspect, 0.1, 30.0);
+      const view = mat4Translate(0, 0, -camZ);
+      const mvp = mat4Mul(proj, mat4Mul(view, model));
+
+      gl.viewport(0, 0, w, h);
+      gl.clearColor(0, 0, 0, 0);
+      gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+      gl.enable(gl.DEPTH_TEST);
+      gl.enable(gl.CULL_FACE);
+      gl.cullFace(gl.BACK);
+
+      gl.useProgram(prog);
+      gl.bindBuffer(gl.ARRAY_BUFFER, vbo);
+      gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, ibo);
+
+      const stride = 9 * 2;
+      gl.enableVertexAttribArray(aPos);
+      gl.vertexAttribPointer(aPos, 3, gl.SHORT, false, stride, 0);
+      gl.enableVertexAttribArray(aNorm);
+      gl.vertexAttribPointer(aNorm, 3, gl.SHORT, false, stride, 3 * 2);
+      gl.enableVertexAttribArray(aUv);
+      gl.vertexAttribPointer(aUv, 2, gl.SHORT, false, stride, 6 * 2);
+      gl.enableVertexAttribArray(aFace);
+      gl.vertexAttribPointer(aFace, 1, gl.SHORT, false, stride, 8 * 2);
+
+      gl.uniformMatrix4fv(uMvp, false, mvp);
+      gl.uniformMatrix4fv(uModel, false, model);
+      gl.uniform3f(uEye, 0, 0, camZ);
+
+      gl.activeTexture(gl.TEXTURE0);
+      gl.bindTexture(gl.TEXTURE_2D, frontTex);
+      gl.uniform1i(uFrontTex, 0);
+
+      gl.activeTexture(gl.TEXTURE1);
+      gl.bindTexture(gl.TEXTURE_2D, backTex);
+      gl.uniform1i(uBackTex, 1);
+
+      gl.drawElements(gl.TRIANGLES, indices.length, gl.UNSIGNED_SHORT, 0);
+    }
+
+    return { draw, resize: resizeBag };
+  }
+
+  function buildFlowerGallery() {
+    if (!exhibitionStage) return;
+
+    exhibitionStage.querySelectorAll(".exh-slot").forEach((slot) => {
+      const idx = Number(slot.dataset.exhIdx);
+      slot.addEventListener("mouseenter", () => setExhibitionActive(idx));
+      slot.addEventListener("mouseleave", () => setExhibitionActive(-1));
+    });
+
+    exhibitionStage.querySelectorAll("[data-exh-trigger]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const idx = Number(btn.dataset.exhTrigger);
+        openFlowerSpotlight(idx);
+      });
+    });
+
+    exhibitionStage.querySelectorAll("[data-exh-direct]").forEach((btn) => {
+      btn.addEventListener("click", () => openFilmAlbumDirect());
+    });
+
+    exhibitionStage.querySelectorAll("img").forEach((img) => {
+      img.addEventListener("load", scheduleExhibitionLines);
+    });
+
+    if (typeof ResizeObserver !== "undefined") {
+      new ResizeObserver(() => {
+        if (filmBagRenderer) filmBagRenderer.resize();
+        scheduleExhibitionLines();
+      }).observe(exhibitionStage);
+    }
+    window.addEventListener("resize", scheduleExhibitionLines);
+
+    filmBagRenderer = initFilmBag3D();
+    scheduleExhibitionLines();
+  }
+
+  function setFlowerReadout() {}
+
+  // Lighting in camera space, wear in the player's own millimetre coordinates.
   const objectFragment = studio + `
-    uniform mat4 rotation;
     void main(){
       float m=floor(T.z+.5);
-      vec3 n=normalize(N), v=normalize(eye-R);
+      vec3 n=normalize(N),v=normalize(eye-R);
       if(dot(n,v)<0.)n=-n;
-      vec3 local=n*mat3(rotation);
-      vec3 w=local*local;
-      w=w*w;
-      w/=w.x+w.y+w.z;
-      vec3 p=P*(m==9.?.044:.082);
-      vec4 a=texture2D(sheet,p.yz)-.5;
-      vec4 b=texture2D(sheet,p.zx)-.5;
-      vec4 c=texture2D(sheet,p.xy)-.5;
-      vec4 tex=w.x*a+w.y*b+w.z*c;
-      vec3 bump=w.x*vec3(0.,a.xy)+w.y*vec3(b.y,0.,b.x)+w.z*vec3(c.xy,0.);
-      n=normalize(n+mat3(rotation)*bump*(m==9.?.68:.078));
       vec3 r=reflect(-v,n);
-      float f=pow(1.-clamp(dot(n,v),0.,1.),3.);
-      float k=dot(n,normalize(vec3(-.52,.78,.53)));
-      float broad=softbox(r,vec3(-.72,.71,.53),3.6);
-      float rim=softbox(r,vec3(.88,.42,-.29),6.);
-      float panel=exp(-sq((r.y-.46+.29*r.x)*3.6));
-      vec3 cold=vec3(.83,.91,1.);
-      vec3 warm=vec3(1.,.88,.75);
-      float grain=.065*tex.a+.036*tex.b;
-      vec3 body=vec3(.115,.117,.127)*(.85+.43*k+.21*n.y);
-      body+=cold*(.068*broad+.071*rim+.18*f)+warm*.024*max(0.,-r.y);
-      vec3 col=body+grain;
-      if(m==11.)col=body*.91+.033*panel+.035*broad+grain+.046*smoothstep(-.6,.86,n.y+.48*n.x);
-      if(m==12.)col=body*.84+.042*panel+grain*.8;
-      if(m==1.)col=body*.24;
-      if(m==2.)col=body*.92+.13*light(r)+.03*panel;
-      if(m==7.||m==16.){
-        float flash=exp(-sq(9.*(r.x+.35*r.y+.021*P.z+.64+fx.x*1.5)));
-        float band=.5+.5*sin(6.*r.y+1.6*r.x+.23*P.z+fx.x*4.);
-        col=mix(vec3(.74,.46,.21),vec3(1.,.85,.54),.29+.52*band+.15*k);
-        col+=vec3(.19,.23,.37)*flash+.12*light(r)+.16*f;
-        if(m==7.)col*=.86;
+      float edge=pow(1.-clamp(dot(n,v),0.,1.),3.);
+      float k=dot(n,normalize(vec3(-.48,.78,.61)));
+      vec2 b=P.xy-vec2(-11.,4.);
+      vec2 q=mat2(.91712,-.39861,.39861,.91712)*b;
+      vec2 d=q+vec2(0.,17.1);
+      vec2 uv=vec2(.5+q.x/29.,.5-q.y/58.);
+      if(m<2.)uv+=vec2(P.z*.03,P.z*.005);
+      vec3 marks=texture2D(sheet,uv).rgb;
+      float grain=marks.g-.5;
+      float dust=marks.r;
+      float aged=marks.b;
+      float rim=exp(-sq((r.x+r.y*.42+.78)*14.));
+      float soft=exp(-sq((r.y-.42+.38*r.x)*4.));
+      float br=.55+.27*k+.15*n.y;
+      vec3 env=light(r)+vec3(.68,.78,.93)*(.42*rim+.23*soft);
+      vec3 silver=vec3(.94,.96,1.)*(.25+.34*br+.20*r.y+.14*r.x+.13*soft+.16*edge)+env*.24;
+      silver+=.10*grain+.10*dust;
+      vec3 col=vec3(.16,.16,.174)*br+env*.14+.14*edge+.081*grain+.04*dust+.039*aged;
+      if(m==0.){
+        col+=.068*exp(-sq((r.y-.17+r.x*.21+q.y*.018)*4.));
+        col+=.076*dust;
+      }else if(m==1.){
+        col=silver*.71+.06*grain+.13*edge;
+      }else if(m==2.){
+        col*=.32;
+      }else if(m==3.){
+        // Unlit face, with a moving window reflection and scuffed top coat.
+        float a=r.x+.4*r.y+q.x*.041+q.y*.003+fx.x*.4;
+        float stripe=smoothstep(-.51,-.47,a)*(1.-smoothstep(-.22,.01,a));
+        float box=exp(-sq(4.*(r.y+.43*r.x+q.y*.024-.22)));
+        float worn=smoothstep(12.,26.,q.y)+.45*smoothstep(6.,10.,abs(q.x));
+        col=vec3(.041,.043,.054)+vec3(.12,.158,.162)*stripe+vec3(.119,.136,.157)*box;
+        col+=.39*env+.24*edge+.029*aged+.018*grain;
+        col+=(.135+.21*worn+.17*box)*dust+.059*worn*grain;
+        col+=.19*exp(-sq((a+.49)*95.));
+      }else if(m==4.){
+        col=silver*(.81+.53*sin(9.*r.y+3.*r.x))+.54*env;
+      }else if(m==5.||m==17.){
+        float len=length(d);
+        float radial=dot(normalize(d),normalize(vec2(r.x+.44,r.y+.24)));
+        col=silver*.86+.12*sq(radial)+.037*sin(32.*len)+.11*grain+.05*aged;
+        col*=.77+.23*smoothstep(4.5,5.4,len);
+        if(m==17.)col*=.57+.55*smoothstep(.68,1.81,len);
+      }else if(m==6.){
+        col=mix(vec3(.088,.095,.12),vec3(.77,.77,.76),smoothstep(.15,.46,aged+.53*grain-.22*dust));
+      }else if(m==7.){
+        col=vec3(.16,.156,.155)+.32*aged+.17*grain;
+        if(P.x>6.)col=vec3(.33,.34,.37);
+      }else if(m==8.){
+        col=vec3(.066,.121,.095)*(.6+br);
+      }else if(m==9.){
+        col=vec3(.89,.734,.473)*(.47+.48*br+.046*sin(13.*q.x))+.16*env+.095*grain+.14*dust;
+      }else if(m==13.||m==14.){
+        col=vec3(.17+.34*aged+.12*grain)+.08*env;
+        if(m==14.)col+=.21;
+      }else if(m==15.){
+        col=.90*silver+.215+.16*env;
+      }else if(m==16.){
+        col=vec3(.14+.048*sin(17.*P.x)*cos(18.*P.y));
+      }else{
+        float diffuse=.75+.20*k+.09*n.y;
+        col=vec3(.968,.978,1.)*diffuse+.13*env-.12*edge;
+        if(m==11.)col=col*.83+.023;
+        if(m==12.)col=col*.96+.022*sin(17.*(P.x+P.y))*.8;
+        if(P.z<1.)col*=.83+.17*smoothstep(8.,18.,abs(q.x));
       }
-      if(m==8.)col=vec3(.18,.48,1.);
-      if(m==9.){
-        float line=exp(-sq((r.y-.51+.26*r.x)*9.));
-        float gleam=softbox(r,vec3(-.75,.30,.7),12.);
-        col=vec3(.087,.085,.091)*(.94+.49*k+.24*n.y);
-        col+=cold*(.068*broad+.11*rim+.068*line+.078*gleam+.16*f);
-        col+=.086*tex.b+.043*tex.a;
-        if(P.y<25.){
-          float radius=length(vec2((P.y+46.)/50.,P.z/40.));
-          col*=.55+.45*smoothstep(.49,.79,radius);
-          col*=1.-.33*smoothstep(58.,65.,abs(P.x)-.155*(P.y+46.));
-        }
-      }
-      if(m==10.){
-        float weave=cos(6.8*(P.y+.43*P.z))*sin(6.8*(P.z-.43*P.y));
-        col=vec3(.048+.017*weave+.029*tex.b,.049+.021*weave,.057+.021*weave);
-      }
-      gl_FragColor=applyAsciiCode(col,clamp(.16+.56*max(0.,k)+.36*f+.24*broad,0.,1.));
+      gl_FragColor=applyAsciiCode(col,clamp(.21+.55*max(0.,k)+.36*edge+.13*soft,0.,1.));
     }`;
-
   // Light strips are sampled in reflection space, keeping reflections tied
   // to the actual normals on the rolled wire, facets and plano lenses.
   const opticalFragment = studio + `
@@ -3618,36 +4145,34 @@
       gl_FragColor=vec4(silver,1.);
     }`;
 
-  // Tileable grain. RG stores the slope of the leather cells, B the relief,
-  // and A the fine pores. Mipmaps filter both layers on the smaller home view.
-  function surfaceGrain(){
-    const size=256, cells=22, heights=new Float32Array(size*size);
-    const img=new ImageData(size,size);
-    let seed=4271;
-    const random=()=>((seed=Math.imul(1664525,seed)+1013904223>>>0)/4294967296);
-    const centers=Float32Array.from({length:cells*cells*2},()=>.08+.84*random());
-    for(let y=0;y<size;y++)for(let x=0;x<size;x++){
-      const u=x/size*cells+.1*Math.sin(y*Math.PI/8);
-      const v=y/size*cells+.14*Math.cos(x*Math.PI/16);
-      const cx=Math.floor(u),cy=Math.floor(v);
-      let first=9,next=9;
-      for(let j=cy-1;j<=cy+1;j++)for(let i=cx-1;i<=cx+1;i++){
-        const off=((j+cells)%cells*cells+(i+cells)%cells)*2;
-        const dist=(u-i-centers[off])**2+(v-j-centers[off+1])**2;
-        if(dist<first){next=first;first=dist;}
-        else next=Math.min(next,dist);
-      }
-      heights[y*size+x]=.78*(1-Math.exp(-6*(Math.sqrt(next)-Math.sqrt(first))))+.22*random();
+  // Red carries hairline scratches, green fine pitting, blue rubbed-off ink.
+  function playerWear(){
+    const canvas=document.createElement("canvas");
+    canvas.width=512;canvas.height=1024;
+    const c=canvas.getContext("2d");
+    let state=4073;
+    const rand=()=>((state=Math.imul(state,1664525)+1013904223>>>0)/4294967296);
+    c.fillStyle="#008075";c.fillRect(0,0,512,1024);
+    for(let i=0;i<3100;i++){
+      const x=rand()*512,y=rand()*1024;
+      c.fillStyle=rand()>.52?"#0080ce":"#008009";
+      c.beginPath();c.ellipse(x,y,rand()*12+1,rand()*8+1,rand()*3,0,Math.PI*2);c.fill();
     }
-    const h=(x,y)=>heights[(y&255)*size+(x&255)];
-    for(let y=0;y<size;y++)for(let x=0;x<size;x++){
-      const off=(y*size+x)*4;
-      img.data[off]=128+149*(h(x-1,y)-h(x+1,y));
-      img.data[off+1]=128+149*(h(x,y-1)-h(x,y+1));
-      img.data[off+2]=255*(h(x,y)-.1);
-      img.data[off+3]=255*random();
+    const pixels=c.getImageData(0,0,512,1024);
+    for(let i=0;i<pixels.data.length;i+=4){
+      pixels.data[i+1]=rand()*255;
+      pixels.data[i+2]+=(rand()-.5)*78;
     }
-    return img;
+    c.putImageData(pixels,0,0);
+    c.globalCompositeOperation="lighter";
+    for(let i=0;i<11500;i++){
+      const x=rand()*512,y=rand()*1024;
+      const a=rand()*Math.PI,len=1+rand()**4*34;
+      c.strokeStyle="rgba(255,0,0,"+(.09+rand()*.67)+")";
+      c.lineWidth=.36+rand()*.88;c.beginPath();c.moveTo(x,y);
+      c.lineTo(x+len*Math.cos(a),y+len*Math.sin(a));c.stroke();
+    }
+    return canvas;
   }
 
   const soundRoom=document.getElementById("soundRoom");
@@ -3658,31 +4183,18 @@
   let currentRoom=null, roomBusy=false;
   const soundFxStatus=document.getElementById("soundFxStatus");
   const sculptures=[
-    {key:"sound",entry:document.getElementById("headphonesEntry"),canvas:document.getElementById("soundObject"),room:soundRoom,yaw:-.80,pitch:.19,roll:.145,codeTarget:0,codeReveal:0},
+    {key:"sound",entry:document.getElementById("headphonesEntry"),canvas:document.getElementById("soundObject"),room:soundRoom,yaw:-.24,pitch:.125,roll:.005,codeTarget:0,codeReveal:0},
     {key:"books",entry:document.getElementById("eyewearEntry"),canvas:document.getElementById("opticalObject"),room:libraryRoom,yaw:-.598,pitch:.263,roll:-.029,codeTarget:0,codeReveal:0}
   ];
 
   const soundBounds=[];
-  for(let i=0;i<24;i++){
-    const t=i*Math.PI/12;
-    for(const sign of [-1,1]){
-      if(i<=12)soundBounds.push([96*Math.cos(t),9+96*Math.sin(t),sign*14]);
-      for(const [depth,radius] of [[42,.88],[76,1.045],[97,.82]]){
-        const y=50*radius*Math.sin(t);
-        soundBounds.push([sign*(depth+.155*y),y-46-.155*(depth-71),40*radius*Math.cos(t)+.068*y]);
-      }
-    }
-  }
 
   function fitObject(obj){
     const canvas=obj.canvas;
     const w=canvas.clientWidth,h=canvas.clientHeight;
     if(!w||!h)return;
     if(obj.key==="sound"){
-      // Reuse one square drawing buffer across both layouts. Only its CSS
-      // size changes on a click, avoiding a full WebGL framebuffer allocation.
-      const side=Math.round(clamp(Math.min(innerWidth*.48,innerHeight*.68)*1.8,640,1120));
-      frameFit(canvas,side,side,side*side);
+      frameFit(canvas,w,h,1550000,2);
     }else frameFit(canvas,w,h,970000,2);
     obj.dirty=true;
   }
@@ -3704,12 +4216,13 @@
       const rot=mat4Mul(mat4RotZ(roll),orbit(yaw,obj.pitch));
       const aspect=obj.canvas.width/obj.canvas.height;
       const sweep=idle*.20*Math.sin(t*.85);
-      let h=Math.max(zoom?239:247,229/aspect),x=2,y=-1;
+      let h=0,x=2,y=-1;
       if(audio){
+        h=zoom?99:101;x=0;y=0;
         for(const point of soundBounds){
           const v=projectMat4Point(point,rot,2,2);
           const bound=Math.max(Math.abs(v.x-1-x)/aspect,Math.abs(1-v.y-y));
-          h=Math.max(h,2.10*bound*415/(415-v.z));
+          h=Math.max(h,2.089*bound*415/(415-v.z));
         }
       }else{
         // Frame the long wire temples even when the user looks down from above.
@@ -3737,6 +4250,7 @@
         codeFx=[obj.codeReveal,t,cellPx,obj.canvas.height];
       }
       obj.model.draw(rot,[x,y,415],2*Math.atan(h/830),1,[sweep,0,0,0],codeFx);
+      if(audio&&obj.canvas.classList.contains("use-still"))obj.canvas.classList.remove("use-still");
     }
   }
 
@@ -3745,7 +4259,12 @@
       const {entry,canvas,room}=obj;
       obj.model=mountMesh(canvas,window.studioObjects?.[obj.key],obj.key==="books"?opticalFragment:objectFragment);
       if(!obj.model)canvas.classList.add("use-still");
-      else if(obj.key==="sound")obj.model.texture(surfaceGrain());
+      else if(obj.key==="sound"){
+        obj.model.texture(playerWear());
+        const {vertices,scale}=obj.model;
+        for(let j=0;j<vertices.length;j+=7*14)
+          soundBounds.push([vertices[j]/scale,vertices[j+1]/scale,vertices[j+2]/scale]);
+      }
       obj.toYaw=obj.yaw;obj.toPitch=obj.pitch;obj.visible=true;
       new ResizeObserver(()=>fitObject(obj)).observe(canvas);
       new IntersectionObserver(([item])=>{obj.visible=item.isIntersecting;obj.dirty=true;}).observe(canvas);
@@ -3926,7 +4445,7 @@
       fitObject(obj);
       if(!enter)wheelDragging=false;
       if(enter){
-        obj.toYaw=-.86;obj.toPitch=.18;
+        obj.toYaw=-.32+Math.round((obj.yaw+.32)/(Math.PI*2))*Math.PI*2;obj.toPitch=.13;
         applyWheelResponsiveLayout();
         wheelHovering=false;
       }
@@ -3978,21 +4497,7 @@
     anchor=rot[10]>.1?projectMat4Point([2,-4,20.6],m,1,1):null;
   }
 
-  function drawFlower(ts) {
-    if(!lilyMesh)return;
-    const elapsed=ts-bloomStart;
-    const fly=smooth(elapsed/1130);
-    const bloom=clamp((elapsed-60)/920,0,1);
-    const aspect=lilyCanvas.width/lilyCanvas.height;
-    const inside=smooth((4.85-lilyCamDist)/2.23);
-    const pitch=lilyPitch+(.52*(1-fly));
-    const rot=orbit(lilyYaw-1.24*(1-fly),pitch);
-    const fit=Math.max(1,(aspect < .9 ? .96 : 1.09)/aspect);
-    const distance=lilyCamDist*(fit*1.105*(1-inside)+inside)+1.6*(1-fly);
-    const eye=[(aspect > 1.38 ? .34 : 0)*(1-inside)*(fly),-.03+1.37*inside,distance];
-    const focus=FLOWER_PETALS.map((p,i)=>p.albumId===lilyHighlightAlbum?i:-1).filter(i=>i>=0);
-    lilyLastMVP=lilyMesh.draw(rot,eye,.817,bloom,[lilyHoverTileIdx,focus[0]??-1,focus[1]??-1,0]);
-  }
+  function drawFlower() {}
 
   // Project the exported mesh for picking. Cache shared vertices for each
   // pointer sample and interpolate UVs with perspective correction.
@@ -4083,22 +4588,7 @@
     });
   }
 
-  function setInside(value){
-    flowerIsInside=value;
-    flowerView.classList.toggle("is-inside",value);
-    flowerStepBtn.textContent=value?"STEP OUT ↙":"STEP INSIDE ↗";
-  }
-  flowerStage.addEventListener("wheel",e=>{
-    e.preventDefault();
-    lilyTargetDist=clamp(lilyTargetDist+e.deltaY*.004,2.08,8.6);
-    setInside(lilyTargetDist<3.9);
-  },{passive:false});
-  flowerStepBtn.addEventListener("click",()=>{
-    setInside(!flowerIsInside);
-    lilyTargetDist=flowerIsInside?2.08:6.2;
-    lilyTargetPitch=flowerIsInside?1.24:.79;
-    if(flowerIsInside)lilyTargetYaw=Math.round(lilyTargetYaw/(Math.PI/3))*(Math.PI/3);
-  });
+  function setInside(){}
 
   // Rasterise the engraved scale once. Animating a large SVG text path
   // otherwise incurs a new raster pass at each composited scale.
@@ -4130,7 +4620,7 @@
       c.fillRect(-.34,major?-199:-185,major?1:.68,major?17:6);
       c.rotate(tau/180);
     }
-    const text="CANON PRIMA MINI   •   32mm  1:3.5   /   35MM   •   PHOTO ARCHIVE   /   01 JAPAN   •   02 KOREA   •   03 JEJU   •   04 FILM   /   ";
+    const text="CANON PRIMA MINI   •   32mm  1:3.5   /   35MM   •   PHOTO ARCHIVE   /   01 JAPAN   •   02 JEJU   •   03 KOREA   •   04 FILM   /   ";
     c.font="7.5px monospace";c.textAlign="center";
     for(const char of text){c.fillText(char,0,-166);c.rotate(tau/text.length);}
   }
@@ -4140,29 +4630,20 @@
     flowerView.inert=true;
     flowerView.classList.add("is-primed");
     cameraMesh=mountMesh(camera3dCanvas,window.archiveMeshes?.camera,cameraFragment);
-    lilyMesh=mountMesh(lilyCanvas,window.archiveMeshes?.lily,lilyFragment);
     if(cameraMesh) cameraMesh.texture(makePrintSheet());
     else {wrap.classList.add("no-model");camFxToggleBtn.hidden=true;}
-    if(!lilyMesh)flowerView.classList.add("no-model");
     const resize=()=>{
       frameFit(camera3dCanvas,wrap.clientWidth,wrap.clientHeight,1150000);
-      frameFit(lilyCanvas,innerWidth,innerHeight,2200000);
+      if(filmBagRenderer) filmBagRenderer.resize();
+      if(lilyOpenState) scheduleExhibitionLines();
     };
     resize();
     new ResizeObserver(resize).observe(wrap);
     window.addEventListener("resize",resize);
     new IntersectionObserver(([entry])=>{cameraVisible=entry.isIntersecting;}).observe(wrap);
-    const atlas=new Image();
-    atlas.onload=()=>{
-      lilyMesh?.texture(atlas);
-      if(!lilyOpenState)drawFlower(performance.now());
-    };
-    atlas.src=window.LILY_ATLAS_DATAURL;
     bindOrbit(wrap,false);
-    bindOrbit(flowerStage,true);
     wrap.addEventListener("pointerenter",()=>{pointerOver=true;});
     wrap.addEventListener("pointerleave",()=>{pointerOver=false;});
-    flowerStage.addEventListener("pointerleave",()=>{lilyHoverTileIdx=-1;pendingPick=null;});
     bindVerticalCodeMorph(document.getElementById("asciiCameraTrigger") || wrap, camCodeState, () => !!drag, syncCamCodeHud);
     camFxToggleBtn.addEventListener("click",()=>{
       camCodeState.codeTarget=camCodeState.codeTarget?0:1;
@@ -4180,19 +4661,7 @@
       prev=ts;
       drawObjects(ts,dt);
       if(lilyOpenState&&flowerSpotlight.hidden){
-        if(!drag&&!flowerIsInside&&!lilyHighlightAlbum&&lilyHoverTileIdx<0&&!reducedMotion.matches)lilyTargetYaw+=dt*.104;
-        const ease=1-Math.exp(-dt*(drag?19:6.8));
-        lilyPitch+=(lilyTargetPitch-lilyPitch)*ease;
-        lilyYaw+=(lilyTargetYaw-lilyYaw)*ease;
-        lilyCamDist+=(lilyTargetDist-lilyCamDist)*ease;
-        if(ts>=bloomStart)drawFlower(ts);
-        if(pendingPick&&!drag){
-          const hit=hitTestLilyTiles(...pendingPick);
-          pendingPick=null;
-          if(hit&&lilyHoverTileIdx!==hit.flatIdx)setFlowerReadout(hit.pIdx);
-          lilyHoverTileIdx=hit?.flatIdx??-1;
-          flowerStage.style.cursor=hit?"pointer":"grab";
-        }
+        if(filmBagRenderer) filmBagRenderer.draw(ts,dt);
       }else if(!currentRoom&&!lilyOpenState&&!homeView.hidden&&cameraVisible){
         const ease=1-Math.exp(-dt*17);
         camYaw+=(yawGoal-camYaw)*ease;
@@ -4212,8 +4681,16 @@
     flowerView.setAttribute("aria-hidden",String(!open));
     flowerView.classList.toggle("is-open",open);
     flowerView.classList.toggle("is-closing",!open&&!instant);
-    if(open)drawFlower(performance.now());
-    else if(!instant){
+    if(open){
+      setExhibitionActive(-1);
+      if(filmBagRenderer){
+        filmBagRenderer.resize();
+        filmBagRenderer.draw(performance.now(),0.016);
+      }
+      scheduleExhibitionLines();
+      setTimeout(scheduleExhibitionLines,120);
+      setTimeout(scheduleExhibitionLines,420);
+    }else if(!instant){
       setTimeout(()=>flowerView.classList.remove("is-closing"),360);
       wrap.focus({preventScroll:true});
     }
@@ -4289,43 +4766,63 @@
     window.scrollTo({top:archiveScrollY,behavior:"instant"});
   });
 
-  // 7C. Editorial Cutout Index Spread View (Center Collage + Flanking Source Originals + SVG Precision Index Lines)
-  const PETAL_PLATE_ART = [
-    "assets/petals/petal-01.jpg",
-    "assets/petals/petal-02.jpg",
-    "assets/petals/petal-03.jpg",
-    "assets/petals/petal-04.jpg",
-    "assets/petals/petal-05.jpg",
-    "assets/petals/petal-06.jpg",
+  // 7C. Editorial Chapter Index Spread Overlay (Center: User Collage | Left & Right: Sub-Album Chapters + SVG Precision Index Lines)
+  const EXHIBITION_SPOTLIGHTS = [
+    {
+      num: "01",
+      albumId: "japan",
+      title: "JAPAN",
+      meta: "2025.07 · OSAKA · KYOTO · FUJI · KAMAKURA · TOKYO",
+      plateSrc: "assets/collages/japan-collage.jpg",
+      landscape: true,
+      anchors: [
+        { subId: "osaka",       side: "left",  ax: 0.16, ay: 0.36 },
+        { subId: "kyoto-nara",  side: "left",  ax: 0.35, ay: 0.25 },
+        { subId: "fuji",        side: "left",  ax: 0.45, ay: 0.62 },
+        { subId: "kamakura",    side: "right", ax: 0.74, ay: 0.21 },
+        { subId: "tokyo",       side: "right", ax: 0.71, ay: 0.62 },
+        { subId: "food-life",   side: "right", ax: 0.56, ay: 0.84 },
+      ],
+    },
+    {
+      num: "02",
+      albumId: "jeju",
+      title: "JEJU ISLAND",
+      meta: "2026.04 · RAINY JEJU · AEWOL · HYEOPJAE · SINCHANG · SAKURA · CCD",
+      plateSrc: "assets/collages/jeju-collage.jpg",
+      landscape: false,
+      anchors: [
+        { subId: "rainy-arrival", side: "left",  ax: 0.34, ay: 0.45 },
+        { subId: "aewol",         side: "left",  ax: 0.28, ay: 0.63 },
+        { subId: "hyeopjae",      side: "left",  ax: 0.24, ay: 0.85 },
+        { subId: "sakura",        side: "right", ax: 0.70, ay: 0.22 },
+        { subId: "sinchang",      side: "right", ax: 0.66, ay: 0.55 },
+        { subId: "ccd-gwakji",    side: "right", ax: 0.82, ay: 0.81 },
+      ],
+    },
+    {
+      num: "03",
+      albumId: "korea",
+      title: "KOREA",
+      meta: "2026.10 · THE WEEKND GOYANG LIVE · SEOUL · BUSAN",
+      plateSrc: "assets/collages/korea-collage.jpg",
+      landscape: false,
+      anchors: [
+        { subId: "concert", side: "left",  ax: 0.44, ay: 0.57 },
+        { subId: "seoul",   side: "left",  ax: 0.21, ay: 0.82 },
+        { subId: "busan",   side: "right", ax: 0.67, ay: 0.22 },
+      ],
+    },
   ];
 
   let activeSpotlightEntries = [];
   let spotlightLeaderRaf = 0;
 
-  function openAlbumToPhoto(albumId, fallbackSubId, photoSrc) {
+  function openAlbumToChapter(albumId, subId) {
     const albIdx = ALBUMS.findIndex((a) => a.id === albumId);
     if (albIdx < 0) return;
-    const alb = ALBUMS[albIdx];
-    let matchedSub = fallbackSubId || null;
-    let matchedPhotoIdx = 0;
-
-    if (alb.subAlbums && photoSrc) {
-      for (const s of alb.subAlbums) {
-        const pIdx = s.photos.indexOf(photoSrc);
-        if (pIdx >= 0) {
-          matchedSub = s.id;
-          matchedPhotoIdx = pIdx;
-          break;
-        }
-      }
-    }
     flowerSpotlight.hidden = true;
-    openAlbumDetail(albIdx, matchedSub);
-    if (matchedPhotoIdx > 0 && currentPhotosFlat.length > matchedPhotoIdx) {
-      activeCarouselIdx = matchedPhotoIdx;
-      renderZeroCropPhotobook();
-      syncNextChapterCueHighlight();
-    }
+    openAlbumDetail(albIdx, subId || null);
   }
 
   function setSpotlightActiveLink(linkIdx) {
@@ -4357,7 +4854,6 @@
     const plateRight = imgRect.right - stageRect.left;
     const plateTop = imgRect.top - stageRect.top;
 
-    // Separate left/right entries so gutter channels stagger cleanly without ever crossing
     let leftRank = 0;
     let rightRank = 0;
 
@@ -4373,15 +4869,13 @@
       const tx = isLeft ? (cardRect.right - stageRect.left) : (cardRect.left - stageRect.left);
       const ty = (cardRect.top + cardRect.height * 0.5) - stageRect.top;
 
-      // Dedicated staggered bus channel inside the gutter between center collage and flanking card
       const gutter = isLeft ? (plateLeft - tx) : (tx - plateRight);
       const rank = isLeft ? leftRank++ : rightRank++;
-      const frac = 0.30 + rank * 0.22;
+      const frac = 0.28 + rank * 0.22;
       const busX = isLeft
         ? (plateLeft - clamp(gutter * frac, 18, Math.max(22, gutter - 14)))
         : (plateRight + clamp(gutter * frac, 18, Math.max(22, gutter - 14)));
 
-      // Architectural precision path: anchor -> horizontal exit to busX -> vertical segment to card midline -> horizontal into card edge
       const dy = ty - ay;
       const chamfer = Math.min(12, Math.abs(dy) * 0.4, Math.abs(busX - ax) * 0.4, Math.abs(tx - busX) * 0.4);
       const sgnY = dy >= 0 ? 1 : -1;
@@ -4447,38 +4941,61 @@
   if (spotlightMainImg) {
     spotlightMainImg.addEventListener("load", scheduleSpotlightLines);
   }
+  if (spotlightPlateWrap) {
+    spotlightPlateWrap.addEventListener("click", (e) => {
+      if (e.target.closest(".spotlight-anchor-hit")) return;
+      const spec = EXHIBITION_SPOTLIGHTS[spotlightIdx];
+      if (spec) openAlbumToChapter(spec.albumId, null);
+    });
+  }
   if (typeof ResizeObserver !== "undefined" && spotlightIndexStage) {
     const spotlightRO = new ResizeObserver(() => scheduleSpotlightLines());
     spotlightRO.observe(spotlightIndexStage);
   }
   window.addEventListener("resize", scheduleSpotlightLines);
 
-  function openFlowerSpotlight(petalIdx) {
-    const n = FLOWER_PETALS.length;
+  function openFlowerSpotlight(idx) {
+    const n = EXHIBITION_SPOTLIGHTS.length;
     if (!n) return;
-    spotlightIdx = ((petalIdx % n) + n) % n;
-    const petal = FLOWER_PETALS[spotlightIdx];
-    const plateSrc = PETAL_PLATE_ART[spotlightIdx] || petal.photos[0];
-    const sources = Array.isArray(petal.sources) && petal.sources.length
-      ? petal.sources
-      : petal.photos.map((src, i) => ({
-          src,
-          ax: i % 2 === 0 ? 0.3 : 0.7,
-          ay: 0.22 + (i % 3) * 0.28,
-          side: i % 2 === 0 ? "left" : "right",
-          tag: `${String(i + 1).padStart(2, "0")} · FIG`,
-          label: `原片 ${i + 1}`,
-        }));
+    spotlightIdx = ((idx % n) + n) % n;
+    const spec = EXHIBITION_SPOTLIGHTS[spotlightIdx];
+    const album = ALBUMS.find((a) => a.id === spec.albumId);
+    if (!album) return;
 
-    setFlowerReadout(spotlightIdx);
-    spotlightCounter.textContent = `PLATE ${petal.num} / ${String(n).padStart(2, "0")}`;
-    spotlightMainImg.src = plateSrc;
-    spotlightMainImg.alt = `${petal.title} 实拍拼贴展开图`;
-    spotlightKicker.textContent = `${petal.num} · ${petal.albumId.toUpperCase()}`;
-    spotlightTitle.textContent = petal.title;
-    spotlightMetaLine.textContent = petal.meta;
+    const chapters = Array.isArray(album.subAlbums) ? album.subAlbums : [];
+    const anchorMap = new Map((spec.anchors || []).map((a) => [a.subId, a]));
+
+    const items = chapters.map((sub, i) => {
+      const a = anchorMap.get(sub.id) || {
+        side: i < Math.ceil(chapters.length / 2) ? "left" : "right",
+        ax: i < Math.ceil(chapters.length / 2) ? 0.28 : 0.72,
+        ay: 0.24 + (i % 3) * 0.26,
+      };
+      return {
+        subId: sub.id,
+        src: sub.cover,
+        ax: a.ax,
+        ay: a.ay,
+        side: a.side,
+        tag: `${String(i + 1).padStart(2, "0")} · ${sub.titleEn}`,
+        label: sub.titleCn.split("·")[0].trim() || sub.titleCn,
+        count: (sub.photos && sub.photos.length) || 0,
+      };
+    });
+
+    spotlightCounter.textContent = `COLLECTION ${spec.num} / ${String(n).padStart(2, "0")}`;
+    spotlightMainImg.src = spec.plateSrc;
+    spotlightMainImg.alt = `${spec.title} 拼贴封面`;
+    if (spotlightPlateWrap) {
+      spotlightPlateWrap.classList.toggle("is-landscape", Boolean(spec.landscape));
+    }
+    spotlightKicker.textContent = `${spec.num} · ${album.titleEn}`;
+    spotlightTitle.classList.remove("xerox-word");
+    spotlightTitle.classList.add("stamp-word");
+    spotlightTitle.textContent = spec.title;
+    spotlightMetaLine.textContent = spec.meta;
     if (spotlightMetaSub) {
-      spotlightMetaSub.textContent = `INDEXED ARCHIVE · ${sources.length} SOURCE ORIGINALS · 点击两侧原图直达对应相册`;
+      spotlightMetaSub.textContent = `CHAPTER INDEX · ${items.length} SUB-ALBUMS · 点击两侧小相册直达详细相册`;
     }
 
     if (spotlightLeftCol) spotlightLeftCol.innerHTML = "";
@@ -4489,28 +5006,30 @@
     activeSpotlightEntries = [];
 
     // Sort left and right columns strictly top-to-bottom by ay so index leader lines NEVER cross!
-    const leftSources = sources.filter((s) => s.side === "left").sort((a, b) => a.ay - b.ay);
-    const rightSources = sources.filter((s) => s.side !== "left").sort((a, b) => a.ay - b.ay);
-    const ordered = [...leftSources, ...rightSources];
+    const leftItems = items.filter((s) => s.side === "left").sort((a, b) => a.ay - b.ay);
+    const rightItems = items.filter((s) => s.side !== "left").sort((a, b) => a.ay - b.ay);
+    if (spotlightLeftCol) spotlightLeftCol.classList.toggle("is-compact-flank", leftItems.length >= 3);
+    if (spotlightRightCol) spotlightRightCol.classList.toggle("is-compact-flank", rightItems.length >= 3);
 
-    ordered.forEach((item, idx) => {
-      const isLand = LANDSCAPE_SET.has(item.src);
+    const ordered = [...leftItems, ...rightItems];
+
+    ordered.forEach((item, i) => {
       const card = document.createElement("button");
       card.type = "button";
       card.className = "spotlight-source-card";
-      card.style.setProperty("--src-ar", isLand ? "4 / 3" : "5 / 4");
-      card.title = `点击查看《${item.label}》所在相册原片`;
+      card.style.setProperty("--src-ar", leftItems.length >= 3 ? "16 / 9" : "4 / 3");
+      card.title = `点击进入小相册《${item.tag}》`;
       card.innerHTML = `
         <div class="spotlight-source-head">
           <span class="spotlight-source-tag">${escapeHtml(item.tag)}</span>
-          <span class="spotlight-source-go">OPEN ↗</span>
+          <span class="spotlight-source-go">${item.count}P ↗</span>
         </div>
         <div class="spotlight-source-thumb">
           <img src="${item.src}" alt="${escapeHtml(item.label)}" loading="eager" />
         </div>
         <div class="spotlight-source-caption">
           <span>${escapeHtml(item.label)}</span>
-          <span class="spotlight-source-hint">ORIGINAL</span>
+          <span class="spotlight-source-hint">ENTER</span>
         </div>
       `;
 
@@ -4519,12 +5038,12 @@
       dot.className = "spotlight-anchor-hit";
       dot.style.left = `${(item.ax * 100).toFixed(2)}%`;
       dot.style.top = `${(item.ay * 100).toFixed(2)}%`;
-      dot.title = `${item.tag} · ${item.label}（点击跳转相册）`;
-      dot.setAttribute("aria-label", `${item.label} 索引锚点`);
+      dot.title = `${item.tag}（点击直达该小相册）`;
+      dot.setAttribute("aria-label", `${item.label} 小相册索引锚点`);
 
-      const onEnter = () => setSpotlightActiveLink(idx);
+      const onEnter = () => setSpotlightActiveLink(i);
       const onLeave = () => setSpotlightActiveLink(-1);
-      const onJump = () => openAlbumToPhoto(petal.albumId, petal.subId, item.src);
+      const onJump = () => openAlbumToChapter(spec.albumId, item.subId);
 
       card.addEventListener("mouseenter", onEnter);
       card.addEventListener("mouseleave", onLeave);
@@ -4552,15 +5071,16 @@
     setTimeout(scheduleSpotlightLines, 260);
   }
 
-  spotlightBackBtn.addEventListener("click", () => { flowerSpotlight.hidden = true; });
+  spotlightBackBtn.addEventListener("click", () => {
+    flowerSpotlight.hidden = true;
+    scheduleExhibitionLines();
+  });
   spotlightPrevBtn.addEventListener("click", () => openFlowerSpotlight(spotlightIdx - 1));
   spotlightNextBtn.addEventListener("click", () => openFlowerSpotlight(spotlightIdx + 1));
   spotlightOpenAlbumBtn.addEventListener("click", () => {
-    const petal = FLOWER_PETALS[spotlightIdx];
-    if (!petal) return;
-    flowerSpotlight.hidden = true;
-    const alIdx = ALBUMS.findIndex((a) => a.id === petal.albumId);
-    openAlbumDetail(alIdx >= 0 ? alIdx : 0, petal.subId);
+    const spec = EXHIBITION_SPOTLIGHTS[spotlightIdx];
+    if (!spec) return;
+    openAlbumToChapter(spec.albumId, null);
   });
 
   // ------------------------------------------------------------------------
@@ -4578,6 +5098,7 @@
     bgmAudio.volume = clamp(masterVol * 0.64, 0, 1);
     albumAudio.volume = clamp(masterVol * 0.92, 0, 1);
     shelfAudio.volume = clamp(masterVol * 0.92, 0, 1);
+    if (heroBgVideo && !heroBgVideo.muted) heroBgVideo.volume = clamp(masterVol * 0.94, 0, 1);
     const pct = Math.round(masterVol * 100);
     if (bgmVolumeSlider) {
       bgmVolumeSlider.value = String(pct);
@@ -4607,7 +5128,25 @@
     return (tr && (tr.title || tr.fullTitle)) || al.trackTitle || al.title;
   }
 
+  function isLiveHeroActive() {
+    const al = ALBUMS[activeAlbumIdx];
+    return Boolean(!detailView.hidden && al && al.heroLiveMode && heroBgVideo && !heroBgVideo.hidden);
+  }
+
+  function getActiveLiveVideo(album) {
+    if (!album || !Array.isArray(album.heroLiveVideos) || !album.heroLiveVideos.length) {
+      return album && album.heroVideo ? { id: "live-default", title: album.heroLiveTitle || "Live", src: album.heroVideo, fallbackAccent: album.heroLiveAccent || "#FF3B4E" } : null;
+    }
+    const idx = clamp(activeLiveVideoIdxByAlbum[album.id] || 0, 0, album.heroLiveVideos.length - 1);
+    return album.heroLiveVideos[idx];
+  }
+
   function getGlobalAudioState() {
+    if (isLiveHeroActive() && !heroBgVideo.paused && !heroBgVideo.muted) {
+      const al = ALBUMS[activeAlbumIdx];
+      const lv = getActiveLiveVideo(al);
+      return { playing: true, source: "live", title: (lv && `${lv.title} (Live)`) || al.heroLiveTitle || "现场原声", isCustom: true };
+    }
     if (!albumAudio.paused) {
       const name = (activeAlbumAudioMeta && activeAlbumAudioMeta.title) || albumTrackTitle.textContent || "相册配乐";
       return { playing: true, source: "album", title: name, isCustom: true };
@@ -4617,6 +5156,11 @@
     }
     if (!bgmAudio.paused) {
       return { playing: true, source: "bgm", title: "Timeless", isCustom: false };
+    }
+    if (isLiveHeroActive() && lastActiveAudioSource === "live") {
+      const al = ALBUMS[activeAlbumIdx];
+      const lv = getActiveLiveVideo(al);
+      return { playing: false, source: "live", title: (lv && `${lv.title} (Live)`) || al.heroLiveTitle || "现场原声", isCustom: true };
     }
     if (lastActiveAudioSource === "album" && activeAlbumAudioMeta && albumAudio.currentTime > 0 && !albumAudio.ended) {
       return { playing: false, source: "album", title: activeAlbumAudioMeta.title, isCustom: true };
@@ -4727,6 +5271,10 @@
     activeAlbumAudioMeta = null;
     if (!shelfAudio.paused) pauseShelfTrack(false);
     if (!albumAudio.paused) pauseAlbumTrack(false);
+    if (heroBgVideo && !heroBgVideo.muted) {
+      heroBgVideo.muted = true;
+      syncHeroLiveControlsUI();
+    }
     lastActiveAudioSource = "bgm";
     try {
       await bgmAudio.play();
@@ -4740,7 +5288,12 @@
   async function toggleBgm() {
     const st = getGlobalAudioState();
     if (st.playing) {
-      if (st.source === "album") {
+      if (st.source === "live" && heroBgVideo) {
+        lastActiveAudioSource = "live";
+        heroBgVideo.pause();
+        syncHeroLiveControlsUI();
+        showToast(`已暂停现场 · ${st.title}`);
+      } else if (st.source === "album") {
         lastActiveAudioSource = "album";
         pauseAlbumTrack(false);
         showToast(`已暂停 · ${st.title}`);
@@ -4760,6 +5313,11 @@
     userMutedBgm = false;
     bgmUnlocked = true;
     removeBgmUnlockListeners();
+
+    if (st.source === "live" && isLiveHeroActive()) {
+      startHeroLivePlayback();
+      return;
+    }
 
     if (st.source === "album" && activeAlbumAudioMeta) {
       try {
@@ -4816,20 +5374,184 @@
   }
 
   let albumTrackIndexByAlbum = {};
+  let activeLiveVideoIdxByAlbum = {};
   let activeAlbumTrackList = [];
   let activeAlbumLyrics = { mode: "none", synced: [], plain: [] };
   let heroColorTimer = 0;
+  let stageGlowTimer = 0;
+  let stageGlowRgb = [255, 69, 88];
   let heroSampleCanvas = null;
   let heroSampleCtx = null;
   let lastCarouselDir = 1;
 
-  function stopHeroVideoColorSampler() {
+  function stopHeroVideoColorSampler(pauseVideo = true) {
     if (heroColorTimer) {
       clearInterval(heroColorTimer);
       heroColorTimer = 0;
     }
-    if (heroBgVideo && !heroBgVideo.paused) {
+    if (stageGlowTimer) {
+      clearInterval(stageGlowTimer);
+      stageGlowTimer = 0;
+    }
+    if (pauseVideo && heroBgVideo && !heroBgVideo.paused) {
       try { heroBgVideo.pause(); } catch {}
+    }
+  }
+
+  function applyLiveStageNeonRgb(r, g, b) {
+    if (!detailView) return;
+    const ri = Math.round(clamp(r, 40, 255));
+    const gi = Math.round(clamp(g, 40, 255));
+    const bi = Math.round(clamp(b, 40, 255));
+    const col = `rgb(${ri}, ${gi}, ${bi})`;
+    detailView.style.setProperty("--blue-pen", col);
+    detailView.style.setProperty("--stage-neon", col);
+    detailView.style.setProperty("--stage-glow", `rgba(${ri}, ${gi}, ${bi}, 0.78)`);
+    detailView.style.setProperty("--stage-glow-far", `rgba(${ri}, ${gi}, ${bi}, 0.36)`);
+    detailView.style.setProperty("--stage-soft", `rgba(${ri}, ${gi}, ${bi}, 0.14)`);
+    detailView.style.setProperty("--album-theme-soft", `rgba(${ri}, ${gi}, ${bi}, 0.12)`);
+    detailView.style.setProperty("--album-theme-border", `rgba(${ri}, ${gi}, ${bi}, 0.68)`);
+    detailView.style.setProperty("--album-theme-glow", `rgba(${ri}, ${gi}, ${bi}, 0.44)`);
+    detailView.style.setProperty("--album-theme-glow-strong", `rgba(${ri}, ${gi}, ${bi}, 0.72)`);
+    detailView.style.setProperty("--album-theme-cue-bg", `rgba(${ri}, ${gi}, ${bi}, 0.12)`);
+  }
+
+  function resolveLiveVideoSrc(vid, fallbackSrc) {
+    const isLocalHost = /^(localhost|127\.0\.0\.1|0\.0\.0\.0|\[::1\])$/i.test(window.location.hostname) || window.location.protocol === "file:";
+    if (!isLocalHost && vid && vid.remoteSrc) return vid.remoteSrc;
+    return (vid && vid.src) || fallbackSrc || "";
+  }
+
+  function sampleStageCueFallback(vid, sec) {
+    const cues = vid && Array.isArray(vid.stageCues) && vid.stageCues.length ? vid.stageCues : null;
+    if (!cues) return;
+    let prev = cues[0], next = cues[cues.length - 1];
+    for (let i = 0; i < cues.length; i++) {
+      if (cues[i][0] <= sec) {
+        prev = cues[i];
+        next = cues[Math.min(i + 1, cues.length - 1)];
+      } else break;
+    }
+    const span = Math.max(1, next[0] - prev[0]);
+    const frac = clamp((sec - prev[0]) / span, 0, 1);
+    const parseHex = (h) => [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)];
+    const a = parseHex(prev[1]);
+    const b = parseHex(next[1]);
+    const tr = a[0] + (b[0] - a[0]) * frac;
+    const tg = a[1] + (b[1] - a[1]) * frac;
+    const tb = a[2] + (b[2] - a[2]) * frac;
+    stageGlowRgb[0] += (tr - stageGlowRgb[0]) * 0.16;
+    stageGlowRgb[1] += (tg - stageGlowRgb[1]) * 0.16;
+    stageGlowRgb[2] += (tb - stageGlowRgb[2]) * 0.16;
+    applyLiveStageNeonRgb(stageGlowRgb[0], stageGlowRgb[1], stageGlowRgb[2]);
+  }
+
+  function sampleLiveStageGlowFromVideo() {
+    if (!isLiveHeroActive() || heroBgVideo.readyState < 2) return;
+    if (!heroSampleCanvas) {
+      heroSampleCanvas = document.createElement("canvas");
+      heroSampleCanvas.width = 32;
+      heroSampleCanvas.height = 18;
+      heroSampleCtx = heroSampleCanvas.getContext("2d", { willReadFrequently: true });
+    }
+    try {
+      heroSampleCtx.drawImage(heroBgVideo, 0, 0, 32, 18);
+      // Sample upper 76% (stage lights, lasers, fireworks, screen) — ignore dark crowd at bottom!
+      const d = heroSampleCtx.getImageData(0, 0, 32, 14).data;
+      let wr = 0, wg = 0, wb = 0, wSum = 0;
+      for (let i = 0; i < d.length; i += 4) {
+        const r = d[i], g = d[i + 1], b = d[i + 2];
+        const maxC = Math.max(r, g, b);
+        const minC = Math.min(r, g, b);
+        if (maxC < 42) continue; // skip pitch-black night sky
+        const sat = (maxC - minC) / (maxC + 1);
+        const lum = maxC / 255;
+        // Strongly prioritize vivid stage lighting / pyro / lasers over dim haze!
+        const weight = Math.pow(sat, 1.55) * Math.pow(lum, 1.2) + 0.04 * lum;
+        wr += r * weight;
+        wg += g * weight;
+        wb += b * weight;
+        wSum += weight;
+      }
+      if (wSum > 0.02) {
+        let tr = wr / wSum, tg = wg / wSum, tb = wb / wSum;
+        // Boost into luminous concert-stage neon so small text sparkles vividly on pure black!
+        const peak = Math.max(tr, tg, tb, 1);
+        const lift = 255 / peak;
+        tr *= lift; tg *= lift; tb *= lift;
+        const mean = (tr + tg + tb) / 3;
+        // Enhance saturation cleanly so colors pop like real DMX stage lighting
+        tr = clamp(mean + (tr - mean) * 1.28, 72, 255);
+        tg = clamp(mean + (tg - mean) * 1.28, 72, 255);
+        tb = clamp(mean + (tb - mean) * 1.28, 72, 255);
+        stageGlowRgb[0] += (tr - stageGlowRgb[0]) * 0.20;
+        stageGlowRgb[1] += (tg - stageGlowRgb[1]) * 0.20;
+        stageGlowRgb[2] += (tb - stageGlowRgb[2]) * 0.20;
+        applyLiveStageNeonRgb(stageGlowRgb[0], stageGlowRgb[1], stageGlowRgb[2]);
+      }
+    } catch {
+      const album = ALBUMS[activeAlbumIdx];
+      const lv = getActiveLiveVideo(album);
+      sampleStageCueFallback(lv, heroBgVideo.currentTime || 0);
+    }
+  }
+
+  function startLiveStageGlowSampler(fallbackHex) {
+    if (stageGlowTimer) clearInterval(stageGlowTimer);
+    if (fallbackHex && /^#[0-9a-fA-F]{6}$/.test(fallbackHex)) {
+      stageGlowRgb = [
+        parseInt(fallbackHex.slice(1, 3), 16),
+        parseInt(fallbackHex.slice(3, 5), 16),
+        parseInt(fallbackHex.slice(5, 7), 16),
+      ];
+      applyLiveStageNeonRgb(...stageGlowRgb);
+    }
+    sampleLiveStageGlowFromVideo();
+    stageGlowTimer = setInterval(sampleLiveStageGlowFromVideo, 115);
+  }
+
+  function renderHeroLiveSwitcher(album) {
+    if (!heroLiveSwitcher) return;
+    const list = (album && album.heroLiveMode && Array.isArray(album.heroLiveVideos)) ? album.heroLiveVideos : [];
+    if (!list.length) {
+      heroLiveSwitcher.hidden = true;
+      heroLiveSwitcher.innerHTML = "";
+      return;
+    }
+    heroLiveSwitcher.hidden = false;
+    heroLiveSwitcher.innerHTML = `<div class="hlv-heading">LIVE SETLIST · 切换高阳现场舞台</div>`;
+    const curIdx = clamp(activeLiveVideoIdxByAlbum[album.id] || 0, 0, list.length - 1);
+    list.forEach((vid, i) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "hlv-chip" + (i === curIdx ? " is-active" : "");
+      btn.innerHTML = `
+        <span class="hlv-chip-left">
+          <span class="hlv-dot" aria-hidden="true"></span>
+          <span class="hlv-num">${escapeHtml(vid.num || `0${i + 1}`)}</span>
+          <span class="hlv-title">${escapeHtml(vid.title)}</span>
+        </span>
+        <span class="hlv-dur">${escapeHtml(vid.duration || "LIVE")}</span>
+      `;
+      btn.addEventListener("click", () => switchHeroLiveVideo(album, i));
+      heroLiveSwitcher.appendChild(btn);
+    });
+  }
+
+  function switchHeroLiveVideo(album, idx) {
+    if (!album || !Array.isArray(album.heroLiveVideos) || !album.heroLiveVideos.length) return;
+    const nextIdx = ((idx % album.heroLiveVideos.length) + album.heroLiveVideos.length) % album.heroLiveVideos.length;
+    activeLiveVideoIdxByAlbum[album.id] = nextIdx;
+    const vid = album.heroLiveVideos[nextIdx];
+    renderHeroLiveSwitcher(album);
+    if (heroBgVideo && vid) {
+      const targetUrl = resolveLiveVideoSrc(vid, album.heroVideo);
+      if (heroBgVideo.getAttribute("src") !== targetUrl) {
+        heroBgVideo.src = targetUrl;
+        heroBgVideo.load();
+      }
+      startLiveStageGlowSampler(vid.fallbackAccent || "#FF3B4E");
+      startHeroLivePlayback();
     }
   }
 
@@ -4925,9 +5647,113 @@
     applyAdaptiveHeroColorsFromSource(heroBgVideo);
   }
 
+  function syncHeroLiveControlsUI() {
+    if (!heroLiveControls || !heroBgVideo) return;
+    const playing = !heroBgVideo.paused;
+    const muted = heroBgVideo.muted;
+    if (hlcPlayBtn) hlcPlayBtn.textContent = playing ? "❚❚" : "▶";
+    if (hlcMuteBtn) hlcMuteBtn.textContent = muted ? "🔇" : "🔊";
+    if (hlcBadge) {
+      hlcBadge.textContent = playing ? (muted ? "● LIVE · MUTED" : "● LIVE AUDIO") : "○ LIVE · PAUSED";
+    }
+    const cur = heroBgVideo.currentTime || 0;
+    const dur = Number.isFinite(heroBgVideo.duration) && heroBgVideo.duration > 0 ? heroBgVideo.duration : 372;
+    if (hlcTime) hlcTime.textContent = `${formatTime(cur)} / ${formatTime(dur)}`;
+    if (hlcSeekBar) hlcSeekBar.value = String(clamp((cur / dur) * 100, 0, 100));
+  }
+
+  async function startHeroLivePlayback() {
+    if (!heroBgVideo || heroBgVideo.hidden) return;
+    if (!bgmAudio.paused) bgmAudio.pause();
+    if (!albumAudio.paused) pauseAlbumTrack(false);
+    if (!shelfAudio.paused) pauseShelfTrack(false);
+    userMutedBgm = false;
+    bgmUnlocked = true;
+    removeBgmUnlockListeners();
+    heroBgVideo.muted = false;
+    heroBgVideo.volume = clamp(masterVol * 0.94, 0, 1);
+    lastActiveAudioSource = "live";
+    try {
+      await heroBgVideo.play();
+    } catch {
+      // If browser blocked unmuted autoplay (e.g. cold page reload), start visual playback muted and invite one tap
+      heroBgVideo.muted = true;
+      heroBgVideo.play().catch(() => {});
+      showToast("轻点画面或右下角 🔊 开启现场原声");
+    }
+    syncHeroLiveControlsUI();
+    syncBgmUI();
+  }
+
+  if (heroBgVideo) {
+    heroBgVideo.addEventListener("timeupdate", () => {
+      if (isLiveHeroActive()) syncHeroLiveControlsUI();
+    });
+    heroBgVideo.addEventListener("loadedmetadata", () => {
+      if (isLiveHeroActive()) syncHeroLiveControlsUI();
+    });
+    heroBgVideo.addEventListener("play", () => {
+      if (isLiveHeroActive()) { syncHeroLiveControlsUI(); syncBgmUI(); }
+    });
+    heroBgVideo.addEventListener("pause", () => {
+      if (isLiveHeroActive()) { syncHeroLiveControlsUI(); syncBgmUI(); }
+    });
+    heroBgVideo.addEventListener("click", () => {
+      if (!isLiveHeroActive()) return;
+      if (heroBgVideo.muted) {
+        startHeroLivePlayback();
+      } else if (heroBgVideo.paused) {
+        startHeroLivePlayback();
+      } else {
+        heroBgVideo.pause();
+        syncHeroLiveControlsUI();
+        syncBgmUI();
+      }
+    });
+  }
+  if (hlcPlayBtn) {
+    hlcPlayBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      if (!isLiveHeroActive()) return;
+      if (heroBgVideo.paused) startHeroLivePlayback();
+      else { heroBgVideo.pause(); syncHeroLiveControlsUI(); syncBgmUI(); }
+    });
+  }
+  if (hlcMuteBtn) {
+    hlcMuteBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      if (!isLiveHeroActive()) return;
+      if (heroBgVideo.muted) {
+        startHeroLivePlayback();
+      } else {
+        heroBgVideo.muted = true;
+        syncHeroLiveControlsUI();
+        syncBgmUI();
+      }
+    });
+  }
+  if (hlcSeekBar) {
+    hlcSeekBar.addEventListener("input", (e) => {
+      e.stopPropagation();
+      if (!isLiveHeroActive()) return;
+      const dur = Number.isFinite(heroBgVideo.duration) && heroBgVideo.duration > 0 ? heroBgVideo.duration : 372;
+      heroBgVideo.currentTime = (Number(hlcSeekBar.value) / 100) * dur;
+      syncHeroLiveControlsUI();
+    });
+  }
+  if (hlcFullBtn) {
+    hlcFullBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      if (!heroBgVideo) return;
+      if (heroBgVideo.requestFullscreen) heroBgVideo.requestFullscreen().catch(() => {});
+      else if (heroBgVideo.webkitEnterFullscreen) heroBgVideo.webkitEnterFullscreen();
+    });
+  }
+
   function startHeroVideoColorSampler() {
     stopHeroVideoColorSampler();
     if (!heroBgVideo || heroBgVideo.hidden) return;
+    heroBgVideo.muted = true;
     heroBgVideo.play().catch(() => {});
     applyAdaptiveHeroColorsFromVideo();
     heroColorTimer = setInterval(applyAdaptiveHeroColorsFromVideo, 140);
@@ -5250,16 +6076,22 @@
       if (!alreadyPlayingSame) {
         playAlbumTrack();
       }
+    } else if (targetAlbum && targetAlbum.heroLiveMode) {
+      startHeroLivePlayback();
     }
   }
 
   function closeAlbumDetail() {
     // Keep any currently playing album soundtrack playing smoothly across views until it finishes!
+    const wasLive = Boolean(ALBUMS[activeAlbumIdx] && ALBUMS[activeAlbumIdx].heroLiveMode);
     stopHeroVideoColorSampler();
+    if (heroBgVideo) heroBgVideo.muted = true;
     closePopDrawers();
+    document.body.classList.remove("is-korea-dark-body");
     detailView.hidden = true;
     homeView.hidden = false;
     setFlowerOpen(true, true);
+    if (wasLive) resumeTimelessIfAllowed();
     syncBgmUI();
     window.scrollTo({ top: 0, behavior: "instant" });
   }
@@ -5327,14 +6159,36 @@
     detailArchiveMeta.textContent = album.subAlbums ? `${total} PHOTOS · ${album.subAlbums.length} CHAPTERS` : `${total} PHOTOS`;
 
     detailView.dataset.albumId = album.id;
+    detailView.classList.toggle("is-korea-dark", Boolean(album.heroLiveMode));
+    document.body.classList.toggle("is-korea-dark-body", Boolean(album.heroLiveMode));
     detailView.classList.toggle("is-split-vertical", Boolean(album.heroVideo && album.heroVideoOrientation === "vertical"));
+    albumHeroBanner.classList.toggle("is-live-cinema", Boolean(album.heroLiveMode));
+    if (heroLiveControls) heroLiveControls.hidden = !album.heroLiveMode;
+    if (albumPlayerCard) albumPlayerCard.hidden = Boolean(album.heroLiveMode);
+    renderHeroLiveSwitcher(album);
 
-    if (album.heroVideo && heroBgVideo) {
+    if (album.heroLiveMode && heroBgVideo) {
+      stopHeroVideoColorSampler(false);
       albumHeroBanner.classList.add("has-hero-video");
       albumHeroBanner.classList.remove("no-art");
       heroArtCol.hidden = true;
       if (heroBgImg) heroBgImg.hidden = true;
       heroBgVideo.hidden = false;
+      const lv = getActiveLiveVideo(album);
+      const srcUrl = resolveLiveVideoSrc(lv, album.heroVideo);
+      if (heroBgVideo.getAttribute("src") !== srcUrl) {
+        heroBgVideo.src = srcUrl;
+        heroBgVideo.load();
+      }
+      startLiveStageGlowSampler((lv && lv.fallbackAccent) || album.heroLiveAccent || "#FF3B4E");
+      syncHeroLiveControlsUI();
+    } else if (album.heroVideo && heroBgVideo) {
+      albumHeroBanner.classList.add("has-hero-video");
+      albumHeroBanner.classList.remove("no-art");
+      heroArtCol.hidden = true;
+      if (heroBgImg) heroBgImg.hidden = true;
+      heroBgVideo.hidden = false;
+      heroBgVideo.muted = true;
       if (heroBgVideo.getAttribute("src") !== album.heroVideo) {
         heroBgVideo.src = album.heroVideo;
         heroBgVideo.load();
@@ -6057,7 +6911,11 @@
       const k = el.dataset.editable;
       if (profile[k] !== undefined) el.textContent = profile[k];
     });
-    document.title = `${profile.name} — Personal Archive`;
+    document.querySelectorAll("[data-editable-link]").forEach((el) => {
+      const k = el.dataset.editableLink;
+      if (profile[k]) el.setAttribute("href", profile[k]);
+    });
+    document.title = profile.name || "苹果气泡美式";
   }
 
   openProfileBtn.addEventListener("click", () => {

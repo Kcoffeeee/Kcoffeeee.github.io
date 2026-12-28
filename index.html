@@ -3,11 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>JIN RONG — Personal Archive</title>
+  <title>苹果气泡美式</title>
+  <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon-apple-64.png" />
+  <link rel="icon" type="image/png" sizes="256x256" href="assets/favicon-apple.png" />
+  <link rel="apple-touch-icon" href="assets/favicon-apple.png" />
   <meta name="description" content="纯白极简个人空间：3D 旋转音乐专辑墙、实时同步歌词、极简书架与胶片相机 / 3D 百合花摄影档案。" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Inter:wght@300;400;500;600&family=Long+Cang&family=Noto+Sans+SC:wght@300;400;500&family=Noto+Serif+SC:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Inter:wght@300;400;500;600&family=Long+Cang&family=Noto+Sans+SC:wght@300;400;500&family=Noto+Serif+SC:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@600;700;800&family=Unbounded:wght@600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -28,7 +31,7 @@
       <aside class="col-identity" aria-label="个人信息">
         <div class="identity-sticky">
           <div class="identity-top">
-            <h1 class="wordmark" data-editable="name">JIN RONG</h1>
+            <h1 class="wordmark" data-editable="name">苹果气泡美式</h1>
             <p class="identity-sub" data-editable="bio">
               VISUAL ARCHIVE · MUSIC &amp; FILM-TONED JOURNEYS
             </p>
@@ -36,19 +39,27 @@
 
           <dl class="identity-contacts">
             <div class="contact-row">
-              <dt>WECHAT</dt>
-              <dd data-editable="wechat">jinrong_archive</dd>
-            </div>
-            <div class="contact-row">
-              <dt>TEL</dt>
-              <dd data-editable="tel">+86 138 0000 0000</dd>
-            </div>
-            <div class="contact-row">
               <dt>MAIL</dt>
               <dd>
                 <button type="button" class="identity-mail-btn" id="copyEmailBtn" data-editable="email">
-                  hello@jinrong.archive
+                  jinrongthecreator111@gmail.com
                 </button>
+              </dd>
+            </div>
+            <div class="contact-row">
+              <dt>GITHUB</dt>
+              <dd>
+                <a class="identity-ext-link" id="githubProfileLink" href="https://github.com/jinrongthecreator111-wq" target="_blank" rel="noopener noreferrer" data-editable-link="githubUrl">
+                  <span data-editable="githubLabel">jinrongthecreator111-wq</span><i aria-hidden="true">↗</i>
+                </a>
+              </dd>
+            </div>
+            <div class="contact-row">
+              <dt>NETEASE CLOUD</dt>
+              <dd>
+                <a class="identity-ext-link" id="neteaseProfileLink" href="https://music.163.com/#/user/home?id=8044799777" target="_blank" rel="noopener noreferrer" data-editable-link="neteaseUrl">
+                  <span data-editable="neteaseLabel">网易云音乐主页</span><i aria-hidden="true">↗</i>
+                </a>
               </dd>
             </div>
             <div class="contact-row">
@@ -92,9 +103,9 @@
 
       <div class="col-triad" aria-label="个人收藏">
         <div class="triad-left">
-          <button type="button" class="object-entry headphones-entry" id="headphonesEntry" aria-label="拖动旋转索尼 WH-1000XM4，向上滑动切换代码特效，点击进入音乐室">
-            <span class="object-caption"><span><b>02</b>　SONY WH-1000XM4</span><span id="soundFxStatus" class="sound-fx-status">↑ CODE · OFF</span></span>
-            <span class="object-space" id="smallSound"><canvas id="soundObject" aria-hidden="true"></canvas></span>
+          <button type="button" class="object-entry headphones-entry" id="headphonesEntry" aria-label="拖动旋转飞利浦 MP3 和白色 AKG 有线耳机，向上滑动切换代码特效，点击进入音乐室">
+            <span class="object-caption"><span><b>02</b>　PHILIPS MP3</span><span id="soundFxStatus" class="sound-fx-status">↑ CODE · OFF</span></span>
+            <span class="object-space" id="smallSound"><canvas id="soundObject" class="use-still" aria-hidden="true"></canvas></span>
             <span class="object-caption"><span id="albumTotal"></span><b>LISTEN ↗</b></span>
           </button>
           <button type="button" class="object-entry frames-entry" id="eyewearEntry" aria-label="拖动旋转 Gentle Monster Eden 02 银色眼镜，点击进入书架">
@@ -111,7 +122,7 @@
               <span><b>04</b> &nbsp; CANON PRIMA MINI</span>
               <button type="button" class="cam-fx-toggle" id="camFxToggleBtn" aria-pressed="false">CODE WAVE · OFF</button>
             </div>
-            <div class="ascii-canvas-wrap" id="asciiCanvasWrap" role="button" tabindex="0" aria-label="拖动或用方向键旋转相机，点击或按回车进入百合花相册">
+            <div class="ascii-canvas-wrap" id="asciiCanvasWrap" role="button" tabindex="0" aria-label="拖动或用方向键旋转相机，点击或按回车进入摄影档案展廊">
               <canvas id="camera3dCanvas" width="760" height="600" aria-hidden="true"></canvas>
               <span class="cam-callout cam-callout--tl">[01] &nbsp; DRAG 360°</span>
               <span class="cam-callout cam-callout--tr">[02] &nbsp; AiAF</span>
@@ -119,8 +130,8 @@
               <span class="cam-callout cam-callout--br">[04] &nbsp; 32mm ƒ/3.5</span>
             </div>
             <div class="cam-hud-bottom">
-              <span>JAPAN &nbsp; KOREA &nbsp; JEJU &nbsp; FILM</span>
-              <button type="button" class="cam-enter-pill" id="camEnterLilyBtn">CLICK TO BLOOM ↗</button>
+              <span>JAPAN &nbsp; JEJU &nbsp; KOREA &nbsp; FILM</span>
+              <button type="button" class="cam-enter-pill" id="camEnterLilyBtn">OPEN ARCHIVE ↗</button>
             </div>
           </div>
         </section>
@@ -136,15 +147,31 @@
     <div class="sound-layout">
       <div class="listening-side">
         <div class="sound-type" aria-hidden="true">Sound</div>
-        <div class="listening-model" id="largeSound" role="group" aria-label="拖动旋转耳机特写"></div>
-        <div class="sound-signature"><span>SONY　/　WH-1000XM4</span><span>360°　ORBIT</span></div>
+        <div class="listening-model" id="largeSound" role="group" aria-label="拖动旋转飞利浦 MP3 和 AKG 耳机特写"></div>
+        <div class="sound-signature"><span>PHILIPS MP3　/　AKG 3.5 MM</span><span>360°　ORBIT</span></div>
       </div>
           <section class="shelf-module shelf-module--album" id="albumWallSection" aria-label="3D 旋转专辑墙">
-            <div class="shelf-head">
+            <div class="shelf-head shelf-head--listening">
               <div class="shelf-title-group">
                 <h2 class="shelf-title">Albums</h2>
-                <span class="shelf-kicker" id="albumCountBadge">18 ALBUMS · DRAG OR SCROLL · CLICK COVER TO PLAY</span>
+                <span class="shelf-kicker" id="albumCountBadge">19 ALBUMS · DRAG OR SCROLL · CLICK COVER TO PLAY</span>
               </div>
+
+              <!-- Multi-Line Rolling Synced Lyrics Beside Albums (Color-Synced to Active Cover!) -->
+              <div class="lyric-float-dock lyric-float-dock--beside" id="lyricFloatDock" aria-live="polite">
+                <div class="lyric-dock-head">
+                  <span class="lyric-live-tag"><span class="lyric-accent-dot" aria-hidden="true"></span>LYRICS</span>
+                  <button type="button" class="lyric-edit-btn owner-only" id="openLrcModalBtn" title="自定义或粘贴该曲目的 LRC 歌词">LRC</button>
+                </div>
+                <div class="lyric-lines-stream" id="lyricLinesStream">
+                  <div class="lyric-line lyric-line--far" id="lyricPrev2"></div>
+                  <div class="lyric-line lyric-line--near" id="lyricPrev1"></div>
+                  <div class="lyric-line lyric-line--current" id="lyricCurrentLine">CLICK ANY COVER · SYNCED LYRICS</div>
+                  <div class="lyric-line lyric-line--near" id="lyricNext1">实时同步歌词 · 配色随专辑封面自动切换</div>
+                  <div class="lyric-line lyric-line--far" id="lyricNext2"></div>
+                </div>
+              </div>
+
               <div class="shelf-head-actions">
                 <div class="wheel-nav-group">
                   <button type="button" class="wheel-ctrl-btn" id="wheelPrevBtn" aria-label="上一张专辑">‹</button>
@@ -162,33 +189,25 @@
               </div>
             </div>
 
-            <!-- Borderless Floating Synced Lyrics + Ultra-Minimalist Floating Player -->
+            <!-- Sculpted Luxury Floating Player Console (Color-Synced to Active Album Cover) -->
             <div class="album-floating-console">
-              <div class="lyric-float-dock" id="lyricFloatDock" aria-live="polite">
-                <div class="lyric-dock-inner">
-                  <div class="lyric-lines-stack">
-                    <div class="lyric-active-row">
-                      <span class="lyric-accent-dot" aria-hidden="true"></span>
-                      <div class="lyric-line-current" id="lyricCurrentLine">CLICK ANY COVER · SYNCED LYRICS</div>
-                      <button type="button" class="lyric-edit-btn owner-only" id="openLrcModalBtn" title="自定义或粘贴该曲目的 LRC 歌词">LRC</button>
-                    </div>
-                    <div class="lyric-line-next" id="lyricNextLine">实时同步歌词 · 配色随专辑封面自动切换</div>
-                  </div>
-                </div>
-              </div>
-
               <div class="shelf-player-bar" id="shelfPlayerBar">
-                <div class="sp-thumb" id="spThumb"></div>
+                <div class="sp-sleeve-wrap" aria-hidden="true">
+                  <div class="sp-vinyl-peek"><span></span></div>
+                  <div class="sp-thumb" id="spThumb"></div>
+                </div>
                 <div class="sp-meta">
                   <div class="sp-title-row">
-                    <strong id="spTrackTitle">I'll Take Care of You</strong>
-                    <span class="sp-sep" aria-hidden="true">·</span>
-                    <span class="sp-artist" id="spArtist">Tyler, The Creator · DON'T TAP THE GLASS</span>
+                    <div class="sp-title-stack">
+                      <strong id="spTrackTitle">I'll Take Care of You</strong>
+                      <span class="sp-artist" id="spArtist">Tyler, The Creator · DON'T TAP THE GLASS</span>
+                    </div>
                     <span class="sp-state-pill" id="spStatePill">STANDBY</span>
                   </div>
                   <div class="sp-progress-row">
-                    <input type="range" id="spSeekBar" class="sp-seek" min="0" max="100" value="0" step="0.1" aria-label="专辑歌曲进度" />
                     <span class="sp-time" id="spTime">00:00</span>
+                    <input type="range" id="spSeekBar" class="sp-seek" min="0" max="100" value="0" step="0.1" aria-label="专辑歌曲进度" />
+                    <span class="sp-time sp-dur" id="spDur">00:00</span>
                   </div>
                 </div>
                 <div class="sp-actions">
@@ -251,15 +270,15 @@
   </div>
 
   <!-- ======================================================================
-       VIEW 1.5: WEBGL 3D SCULPTURAL PORCELAIN LILY GALLERY (Pre-Warmed for Zero Lag)
+       VIEW 1.5: CURATED 4-WORK ARCHIVE EXHIBITION (3 User Collages + 3D Rotatable Kraft Film Bag + Precision Index Lines)
        ====================================================================== -->
-  <section class="flower-view" id="flowerView" aria-label="3D 绽放百合花相册" aria-hidden="true">
+  <section class="flower-view" id="flowerView" aria-label="摄影档案展廊" aria-hidden="true">
     <header class="flower-topbar">
       <div class="flower-topbar-left">
-        <span class="flower-index-tag">( 02 ) PHOTO ARCHIVE</span>
+        <span class="flower-index-tag">( 04 ) PHOTO ARCHIVE</span>
         <button type="button" class="flower-back-btn" id="flowerBackHomeBtn">← BACK TO CAMERA</button>
       </div>
-      <div class="flower-topbar-center">SELECTED WORK · 04 ROLLS</div>
+      <div class="flower-topbar-center">CURATED ARCHIVE · 04 COLLECTIONS</div>
       <div class="flower-topbar-right">
         <div class="topbar-audio-group">
           <button type="button" class="minimal-pill-btn minimal-pill-btn--sm" id="flowerAudioBtn" aria-pressed="false" title="播放或暂停当前音乐">
@@ -271,44 +290,117 @@
       </div>
     </header>
 
-    <!-- Monumental Translucent Background Typography (Echoing Reference Video) -->
-    <div class="flower-bg-word" aria-hidden="true">Selected</div>
-    <div class="flower-stage" id="flowerStage">
-      <canvas id="lilyCanvas" aria-label="3D 绽放百合花相册画布"></canvas>
+    <!-- Subtle Gallery Wall Watermark -->
+    <div class="flower-bg-word" aria-hidden="true">Archive</div>
+
+    <!-- Vintage Linen-Paper Rubber-Stamp Ink Bleed SVG Filter (Echoing "ARCHIVES") -->
+    <svg class="xerox-svg-defs" width="0" height="0" aria-hidden="true">
+      <defs>
+        <filter id="stampInk" x="-12%" y="-24%" width="124%" height="148%" color-interpolation-filters="sRGB">
+          <!-- Soft ink-bleed rounding into cotton paper -->
+          <feGaussianBlur in="SourceAlpha" stdDeviation="0.85" result="soft" />
+          <feComponentTransfer in="soft" result="blotted">
+            <feFuncA type="linear" slope="2.6" intercept="-0.72" />
+          </feComponentTransfer>
+          <!-- Fine organic rubber-stamp micro-grain & uneven ink absorption -->
+          <feTurbulence type="fractalNoise" baseFrequency="0.16 0.28" numOctaves="3" seed="11" result="grain" />
+          <feDisplacementMap in="blotted" in2="grain" scale="1.6" xChannelSelector="R" yChannelSelector="G" result="stampedAlpha" />
+          <!-- Subtle patchy ink density variation (like real rubber stamp lift on C / E / S) -->
+          <feTurbulence type="fractalNoise" baseFrequency="0.045 0.09" numOctaves="2" seed="7" result="patch" />
+          <feColorMatrix in="patch" type="matrix"
+            values="0 0 0 0 0.08
+                    0 0 0 0 0.08
+                    0 0 0 0 0.09
+                    0 0 0 0.42 0.72" result="inkShade" />
+          <feComposite in="inkShade" in2="stampedAlpha" operator="in" result="stampedInk" />
+          <!-- Tiny paper-bleed outer softness -->
+          <feGaussianBlur in="stampedInk" stdDeviation="0.38" result="finalSoft" />
+          <feMerge>
+            <feMergeNode in="finalSoft" />
+            <feMergeNode in="stampedInk" />
+          </feMerge>
+        </filter>
+      </defs>
+    </svg>
+
+    <!-- Curated 4-Work Editorial Wall Spread + Precision SVG Hairline Leader Lines -->
+    <div class="exhibition-stage" id="exhibitionStage">
+      <svg class="exhibition-leader-svg" id="exhibitionLeaderSvg" aria-hidden="true"></svg>
+
+      <div class="exhibition-wall" id="exhibitionWall">
+        <!-- 01 · JAPAN (4:3 Landscape) -->
+        <article class="exh-slot exh-slot--japan" data-exh-idx="0" data-album-id="japan">
+          <button type="button" class="exh-label exh-label--top" data-exh-trigger="0">
+            <span class="exh-kicker"><span class="exh-num">01</span> / ARCHIVE · 2025.07</span>
+            <h2 class="exh-title stamp-word">JAPAN</h2>
+            <span class="exh-sub">日本纪行 · 6 CHAPTERS <i aria-hidden="true">↗</i></span>
+          </button>
+          <button type="button" class="exh-plate exh-plate--landscape" data-exh-trigger="0" aria-label="展开日本拼贴索引与小相册">
+            <img src="assets/collages/japan-collage.jpg" alt="日本旅行拼贴封面" loading="eager" />
+          </button>
+        </article>
+
+        <!-- 02 · JEJU (3:4 Portrait) -->
+        <article class="exh-slot exh-slot--jeju" data-exh-idx="1" data-album-id="jeju">
+          <button type="button" class="exh-plate exh-plate--portrait" data-exh-trigger="1" aria-label="展开济州岛拼贴索引与小相册">
+            <img src="assets/collages/jeju-collage.jpg" alt="济州岛旅行拼贴封面" loading="eager" />
+          </button>
+          <button type="button" class="exh-label exh-label--bottom" data-exh-trigger="1">
+            <span class="exh-kicker"><span class="exh-num">02</span> / ARCHIVE · 2026.04</span>
+            <h2 class="exh-title stamp-word">JEJU</h2>
+            <span class="exh-sub">济州岛 · 6 CHAPTERS <i aria-hidden="true">↗</i></span>
+          </button>
+        </article>
+
+        <!-- 03 · KOREA (3:4 Portrait) -->
+        <article class="exh-slot exh-slot--korea" data-exh-idx="2" data-album-id="korea">
+          <button type="button" class="exh-label exh-label--top" data-exh-trigger="2">
+            <span class="exh-kicker"><span class="exh-num">03</span> / ARCHIVE · 2026.10</span>
+            <h2 class="exh-title stamp-word">KOREA</h2>
+            <span class="exh-sub">韩国 · 高阳现场 · 3 CHAPTERS <i aria-hidden="true">↗</i></span>
+          </button>
+          <button type="button" class="exh-plate exh-plate--portrait" data-exh-trigger="2" aria-label="展开韩国拼贴索引与小相册">
+            <img src="assets/collages/korea-collage.jpg" alt="韩国演唱会与旅行拼贴封面" loading="eager" />
+          </button>
+        </article>
+
+        <!-- 04 · FILM 35MM (Interactive 3D Rotatable Kraft Paper Developing Envelope -> Direct Jump to Film Album) -->
+        <article class="exh-slot exh-slot--film" data-exh-idx="3" data-album-id="film">
+          <div class="exh-bag-stage" id="filmBagStage" role="button" tabindex="0" aria-label="拖动 360 度旋转 35mm 胶卷牛皮纸冲洗袋，点击直接进入胶卷相册">
+            <img class="exh-bag-poster" src="assets/collages/film-bag-front.jpg?c41-v2" alt="" />
+            <canvas id="filmBagCanvas" width="620" height="860" aria-hidden="true"></canvas>
+            <span class="exh-bag-hint" aria-hidden="true">DRAG 360° · CLICK TO OPEN</span>
+          </div>
+          <button type="button" class="exh-label exh-label--bottom" data-exh-direct="film">
+            <span class="exh-kicker"><span class="exh-num">04</span> / 3D OBJECT · C-41</span>
+            <h2 class="exh-title stamp-word">FILM 35MM</h2>
+            <span class="exh-sub">胶卷冲洗袋 · 2 ROLLS <i aria-hidden="true">→</i></span>
+          </button>
+        </article>
+      </div>
+
+      <footer class="exhibition-foot">
+        <span>CLICK COLLAGE TO INSPECT CHAPTERS</span>
+        <span>04 COLLECTIONS · 2025 — 2026</span>
+        <span>DRAG 3D KRAFT BAG 360° · CLICK TO ENTER FILM</span>
+      </footer>
     </div>
 
-    <!-- Bottom-Left Live Petal Readout -->
-    <div class="flower-meta-bl" id="flowerMetaBl">
-      <span class="flower-meta-num" id="flowerActiveNum">( 01 )</span>
-      <strong class="flower-meta-title" id="flowerActiveTitle">JAPAN · MT. FUJI &amp; KYOTO</strong>
-      <span class="flower-meta-sub" id="flowerActiveSub">DRAG TO ORBIT · CLICK ANY PHOTO OR STEP INSIDE</span>
-    </div>
-
-    <!-- Bottom-Center STEP INSIDE / STEP OUT Pill (Exact Reference Video Detail!) -->
-    <div class="flower-step-wrap">
-      <button type="button" class="flower-step-btn" id="flowerStepBtn">STEP INSIDE ↗</button>
-    </div>
-
-    <!-- Bottom-Right Minimal Chapter Index Table (Exact Reference Video Detail!) -->
-    <aside class="flower-index-panel" aria-label="相册章节目录">
-      <div class="flower-index-list" id="flowerIndexList"></div>
-    </aside>
-
-    <!-- Editorial Cutout Index Spread Overlay (Center: Collage Plate | Left & Right: Source Originals + SVG Precision Index Lines) -->
+    <!-- Editorial Cutout Index Spread Overlay (Center: Collage Plate | Left & Right: Chapters + SVG Precision Index Lines) -->
     <div class="flower-spotlight" id="flowerSpotlight" hidden>
       <header class="spotlight-topbar">
         <div class="spotlight-top-left">
-          <span class="flower-index-tag" id="spotlightCounter">PLATE 01 / 06</span>
+          <span class="flower-index-tag" id="spotlightCounter">COLLECTION 01 / 03</span>
           <div class="spotlight-plate-nav">
-            <button type="button" class="spotlight-plate-btn" id="spotlightPrevBtn" aria-label="上一瓣花瓣">‹ PREV</button>
+            <button type="button" class="spotlight-plate-btn" id="spotlightPrevBtn" aria-label="上一个相册">‹ PREV</button>
             <span class="spotlight-plate-sep">/</span>
-            <button type="button" class="spotlight-plate-btn" id="spotlightNextBtn" aria-label="下一瓣花瓣">NEXT ›</button>
+            <button type="button" class="spotlight-plate-btn" id="spotlightNextBtn" aria-label="下一个相册">NEXT ›</button>
           </div>
         </div>
-        <div class="spotlight-top-center" id="spotlightMetaSub">INDEXED ARCHIVE · 点击两侧原图直达对应相册</div>
+        <div class="spotlight-top-center" id="spotlightMetaSub">CHAPTER INDEX · 点击两侧小相册直达详细相册</div>
         <div class="spotlight-top-actions">
           <button type="button" class="spotlight-open-album-btn" id="spotlightOpenAlbumBtn">OPEN FULL ALBUM →</button>
-          <button type="button" class="flower-back-btn" id="spotlightBackBtn">BACK TO THE FLOWER ×</button>
+          <button type="button" class="flower-back-btn" id="spotlightBackBtn">BACK TO ARCHIVE ×</button>
         </div>
       </header>
 
@@ -316,10 +408,10 @@
         <!-- Precision Architectural Index Leader Lines SVG -->
         <svg class="spotlight-leader-svg" id="spotlightLeaderSvg" aria-hidden="true"></svg>
 
-        <!-- LEFT FLANK: Source Original Photos -->
-        <aside class="spotlight-flank spotlight-flank--left" id="spotlightLeftCol" aria-label="左侧取材原图"></aside>
+        <!-- LEFT FLANK: Chapters -->
+        <aside class="spotlight-flank spotlight-flank--left" id="spotlightLeftCol" aria-label="左侧分类小相册"></aside>
 
-        <!-- CENTER: Real-Photo Cutout Collage Plate + Interactive Anchor Nodes -->
+        <!-- CENTER: User Collage Plate + Interactive Anchor Nodes -->
         <figure class="spotlight-center-col">
           <div class="spotlight-plate-wrap" id="spotlightPlateWrap">
             <img id="spotlightMainImg" src="" alt="" />
@@ -327,13 +419,13 @@
           </div>
           <figcaption class="spotlight-plate-meta">
             <span class="spotlight-kicker" id="spotlightKicker">01 · JAPAN</span>
-            <h3 class="spotlight-title" id="spotlightTitle">MT. FUJI &amp; KYOTO</h3>
+            <h3 class="spotlight-title" id="spotlightTitle">JAPAN</h3>
             <span class="spotlight-meta-line" id="spotlightMetaLine">2025.07 · OSAKA · KYOTO · FUJI · TOKYO</span>
           </figcaption>
         </figure>
 
-        <!-- RIGHT FLANK: Source Original Photos -->
-        <aside class="spotlight-flank spotlight-flank--right" id="spotlightRightCol" aria-label="右侧取材原图"></aside>
+        <!-- RIGHT FLANK: Chapters -->
+        <aside class="spotlight-flank spotlight-flank--right" id="spotlightRightCol" aria-label="右侧分类小相册"></aside>
       </div>
     </div>
   </section>
@@ -347,7 +439,7 @@
   <section class="detail-view" id="detailView" aria-label="相册详情" hidden>
     <header class="detail-topbar">
       <div class="detail-topbar-inner">
-        <button type="button" class="back-btn" id="backGalleryBtn">← BACK TO FLOWER</button>
+        <button type="button" class="back-btn" id="backGalleryBtn">← BACK TO ARCHIVE</button>
         <div class="detail-topbar-center" id="detailTopCounter">ALBUM 01 / 04</div>
         <div class="detail-topbar-right">
           <div class="topbar-audio-group">
@@ -367,11 +459,22 @@
     </header>
 
     <div class="detail-shell">
-      <!-- TOP HERO BANNER (Supports Dynamic Looping Video OR Full-Bleed Photo Backdrop + Adaptive-Color Typography) -->
+      <!-- TOP HERO BANNER (Supports Dynamic Looping Video, Photo Backdrop, OR Korea Borderless Live Cinema Stage) -->
       <header class="album-hero-banner" id="albumHeroBanner">
-        <video id="heroBgVideo" class="hero-bg-video" autoplay muted loop playsinline preload="auto" hidden></video>
-        <img id="heroBgImg" class="hero-bg-video hero-bg-img" src="" alt="" hidden />
-        <div class="hero-video-veil" aria-hidden="true"></div>
+        <div class="hero-media-layer" id="heroMediaLayer">
+          <video id="heroBgVideo" class="hero-bg-video" autoplay muted loop playsinline preload="auto" hidden></video>
+          <img id="heroBgImg" class="hero-bg-video hero-bg-img" src="" alt="" hidden />
+          <div class="hero-video-veil" aria-hidden="true"></div>
+          <!-- Minimal Live Concert Cinema Controls (Docked Over Dark Crowd Band Only — Never Blocks Stage/Fireworks!) -->
+          <div class="hero-live-controls" id="heroLiveControls" hidden aria-label="现场视频原声控制">
+            <button type="button" class="hlc-btn" id="hlcPlayBtn" title="播放或暂停现场视频">❚❚</button>
+            <span class="hlc-badge" id="hlcBadge">● LIVE AUDIO</span>
+            <input type="range" id="hlcSeekBar" class="hlc-seek" min="0" max="100" value="0" step="0.1" aria-label="现场视频进度" />
+            <span class="hlc-time" id="hlcTime">00:00 / 06:12</span>
+            <button type="button" class="hlc-btn" id="hlcMuteBtn" title="静音或开启现场原声">🔊</button>
+            <button type="button" class="hlc-btn" id="hlcFullBtn" title="全屏观看现场">⛶</button>
+          </div>
+        </div>
 
         <div class="hero-left-col">
           <div class="detail-kicker" id="detailKicker">ARCHIVE 01 / 04 · 2025.07</div>
@@ -392,6 +495,9 @@
               <span class="meta-val" id="detailArchiveMeta">182 PHOTOS · 6 CHAPTERS</span>
             </div>
           </div>
+
+          <!-- 3-Track Live Concert Stage Video Switcher (Shown in Korea Dark Cinema Mode) -->
+          <div class="hero-live-switcher" id="heroLiveSwitcher" hidden aria-label="切换现场演出视频"></div>
         </div>
 
         <div class="hero-art-col" id="heroArtCol" aria-label="相册专属插画与代码扫描特效">
@@ -592,9 +698,9 @@
       <form id="profileForm" class="modal-form">
         <label><span>署名 / Name</span><input type="text" name="name" /></label>
         <label><span>简介 / Bio</span><textarea name="bio" rows="2"></textarea></label>
-        <label><span>WECHAT</span><input type="text" name="wechat" /></label>
-        <label><span>TEL</span><input type="text" name="tel" /></label>
         <label><span>MAIL</span><input type="email" name="email" /></label>
+        <label><span>GITHUB 主页链接</span><input type="text" name="githubUrl" placeholder="https://github.com/..." /></label>
+        <label><span>网易云主页链接</span><input type="text" name="neteaseUrl" placeholder="https://music.163.com/#/user/home?id=..." /></label>
         <label><span>BASE / 坐标</span><input type="text" name="location" /></label>
         <div class="editor-actions">
           <button type="button" class="outline-btn" id="resetProfileBtn">恢复默认</button>
@@ -790,6 +896,7 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
+  <script src="assets/sculptures/film-sleeve.js"></script>
   <script src="assets/sculptures/objects.js"></script>
   <script src="assets/sculptures/meshes.js"></script>
   <script src="assets/flower-thumbs/lily-atlas.js"></script>
