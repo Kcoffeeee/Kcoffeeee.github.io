@@ -444,6 +444,7 @@
   // ------------------------------------------------------------------------
   const JP_DATA = window.JAPAN_CURATED_DATA || null;
   const JEJU_DATA = window.JEJU_CURATED_DATA || null;
+  const KF_LYRICS = window.KOREA_FILM_LYRICS || {};
 
   const FLOWER_PETALS = [
     {
@@ -673,7 +674,7 @@
         src: "assets/music/jp-youya-broken-heart.m4a",
         coverType: "img",
         coverSrc: "assets/covers/jp-youya-broken-heart.jpg",
-        accent: "#1E5BFF",
+        accent: "#2A7FA8",
         lyricKey: "jp-youya-broken-heart",
         startSec: 0,
         endSec: 0,
@@ -687,7 +688,7 @@
           src: "assets/music/jp-youya-broken-heart.m4a",
           coverType: "img",
           coverSrc: "assets/covers/jp-youya-broken-heart.jpg",
-          accent: "#1E5BFF",
+          accent: "#2A7FA8",
           lyricKey: "jp-youya-broken-heart",
           startSec: 0,
           endSec: 0,
@@ -700,7 +701,7 @@
           src: "assets/music/jp-utada-one-last-kiss.m4a",
           coverType: "img",
           coverSrc: "assets/covers/jp-utada-one-last-kiss.jpg",
-          accent: "#D95B43",
+          accent: "#D9586E",
           lyricKey: "jp-utada-one-last-kiss",
           startSec: 0,
           endSec: 0,
@@ -713,7 +714,7 @@
           src: "assets/music/jp-suda-sayonara-elegy.m4a",
           coverType: "img",
           coverSrc: "assets/covers/jp-suda-sayonara-elegy.jpg",
-          accent: "#C83228",
+          accent: "#C82D26",
           lyricKey: "jp-suda-sayonara-elegy",
           startSec: 0,
           endSec: 0,
@@ -796,7 +797,7 @@
           src: "assets/music/jeju-goodbye-henry.m4a",
           coverType: "img",
           coverSrc: "assets/covers/goodbye-henry.jpg",
-          accent: "#6B8CFF",
+          accent: "#8E1D34",
           lyricKey: "jeju-goodbye-henry",
           startSec: 0,
           endSec: 0,
@@ -871,14 +872,59 @@
         glyphs: "03|/\\[]::+·XO",
       },
       soundtrack: {
+        id: "korea-id-rather-be-alone",
         title: "I'd Rather Be Alone",
         artist: "Tinashe · Popstar",
+        shortLabel: "01 Tinashe",
         src: "assets/music/full-popstar.m4a",
         coverType: "img",
         coverSrc: "assets/covers/popstar.jpg",
+        accent: "#C94A78",
+        lyricKey: "korea-id-rather-be-alone",
         startSec: 0,
         endSec: 0,
       },
+      soundtracks: [
+        {
+          id: "korea-id-rather-be-alone",
+          title: "I'd Rather Be Alone",
+          artist: "Tinashe · Popstar",
+          shortLabel: "01 Tinashe",
+          src: "assets/music/full-popstar.m4a",
+          coverType: "img",
+          coverSrc: "assets/covers/popstar.jpg",
+          accent: "#C94A78",
+          lyricKey: "korea-id-rather-be-alone",
+          startSec: 0,
+          endSec: 0,
+        },
+        {
+          id: "korea-moth-to-a-flame",
+          title: "Moth To A Flame",
+          artist: "Swedish House Mafia & The Weeknd · Dawn FM",
+          shortLabel: "02 Moth To A Flame",
+          src: "assets/music/korea-moth-to-a-flame-hq.m4a",
+          coverType: "img",
+          coverSrc: "assets/covers/moth-to-a-flame.jpg",
+          accent: "#2F6E82",
+          lyricKey: "korea-moth-to-a-flame",
+          startSec: 0,
+          endSec: 0,
+        },
+        {
+          id: "korea-over-now",
+          title: "Over Now",
+          artist: "Calvin Harris & The Weeknd · Over Now",
+          shortLabel: "03 Over Now",
+          src: "assets/music/korea-over-now.m4a",
+          coverType: "img",
+          coverSrc: "assets/covers/over-now.jpg",
+          accent: "#D93B8E",
+          lyricKey: "korea-over-now",
+          startSec: 0,
+          endSec: 0,
+        },
+      ],
       defaultNote: "2026 年秋天的韩国之行：高阳体育场盆栽（The Weeknd）赤红与翡翠激光之夜、南山万家灯火与汉江日落，以及晴朗蔚蓝的釜山广安里海滩。",
       subAlbums: [
         {
@@ -886,15 +932,6 @@
           titleEn: "CONCERT · LIVE",
           titleCn: "盆栽演唱会 · 高阳体育场（原片 + 3段现场视频）",
           cover: "assets/albums/korea/m-live-redsilh.jpg",
-          soundtrack: {
-            title: "Moth to a Flame",
-            artist: "Swedish House Mafia & The Weeknd",
-            src: "assets/music/korea-moth-to-a-flame.mp4",
-            coverType: "img",
-            coverSrc: "assets/albums/korea/m-live-redsilh.jpg",
-            startSec: 0,
-            endSec: 0,
-          },
           defaultNote: "「我怎么一直在天上飞……」——高阳体育场 The Weeknd 全部高清原片与 3 段可直接点开播放的现场视频。",
           photos: [
             "assets/videos/korea/weeknd-green-live.mp4",
@@ -971,6 +1008,8 @@
       location: "JEJU 35MM · FUJI C200",
       time: "2026.04 — 11",
       cover: "assets/albums/film/j1-09-windmills1.jpg",
+      heroImage: "assets/albums/film/film-hero-bg.jpg",
+      autoPlayTrackId: "film-fell-again",
       headerArt: "assets/art/film-header.jpg",
       artMeta: {
         fig: "FIG. 04 · 35MM · ISO 200 C-41",
@@ -980,14 +1019,59 @@
         glyphs: "04[]::+·ƒ35mm",
       },
       soundtrack: {
+        id: "film-fell-again",
         title: "Fell Again",
-        artist: "Cikho · Fell Again / Stranger What's Your Name?",
+        artist: "Cikho · Fell Again",
+        shortLabel: "01 Fell Again",
         src: "assets/music/film-fell-again.m4a",
         coverType: "img",
         coverSrc: "assets/covers/fell-again.jpg",
+        accent: "#0E86E5",
+        lyricKey: "film-fell-again",
         startSec: 0,
         endSec: 0,
       },
+      soundtracks: [
+        {
+          id: "film-fell-again",
+          title: "Fell Again",
+          artist: "Cikho · Fell Again",
+          shortLabel: "01 Fell Again",
+          src: "assets/music/film-fell-again.m4a",
+          coverType: "img",
+          coverSrc: "assets/covers/fell-again.jpg",
+          accent: "#0E86E5",
+          lyricKey: "film-fell-again",
+          startSec: 0,
+          endSec: 0,
+        },
+        {
+          id: "film-drive",
+          title: "Drive",
+          artist: "The Weeknd · Hurry Up Tomorrow",
+          shortLabel: "02 Drive",
+          src: "assets/music/film-drive.m4a",
+          coverType: "img",
+          coverSrc: "assets/covers/weeknd-drive.jpg",
+          accent: "#9A5B25",
+          lyricKey: "film-drive",
+          startSec: 0,
+          endSec: 0,
+        },
+        {
+          id: "film-slide",
+          title: "Slide",
+          artist: "Calvin Harris (feat. Frank Ocean & Migos) · Slide",
+          shortLabel: "03 Slide",
+          src: "assets/music/film-slide.m4a",
+          coverType: "img",
+          coverSrc: "assets/covers/calvin-slide.jpg",
+          accent: "#1E7A4E",
+          lyricKey: "film-slide",
+          startSec: 0,
+          endSec: 0,
+        },
+      ],
       defaultNote: "完整收录两卷未拼贴的 35mm 胶卷原片：第一卷济州海与风车落日（「第一卷大成功！」）与第二卷富士 C200 釜山首尔夜樱与演唱会（「🎞️2.0」）。",
       subAlbums: [
         {
@@ -1312,6 +1396,7 @@
 
   const albumHeroBanner = document.querySelector(".album-hero-banner");
   const heroBgVideo = document.getElementById("heroBgVideo");
+  const heroBgImg = document.getElementById("heroBgImg");
   const detailKicker = document.getElementById("detailKicker");
   const detailTitleEn = document.getElementById("detailTitleEn");
   const detailTitleCn = document.getElementById("detailTitleCn");
@@ -4759,9 +4844,24 @@
     return { r, g, b, lum: 0.299 * r + 0.587 * g + 0.114 * b, warmth: (r - b) / 255 };
   }
 
-  function applyAdaptiveHeroColorsFromVideo() {
-    if (!heroBgVideo || heroBgVideo.hidden || !albumHeroBanner || detailView.hidden) return;
-    if (heroBgVideo.readyState < 2) return;
+  function applyDetailTrackTheme(accentHex) {
+    if (!detailView) return;
+    const hex = (accentHex && /^#[0-9a-fA-F]{6}$/.test(accentHex.trim())) ? accentHex.trim() : "#1E5BFF";
+    const r = parseInt(hex.slice(1, 3), 16);
+    const g = parseInt(hex.slice(3, 5), 16);
+    const b = parseInt(hex.slice(5, 7), 16);
+    detailView.style.setProperty("--blue-pen", hex);
+    detailView.style.setProperty("--album-theme-soft", `rgba(${r}, ${g}, ${b}, 0.08)`);
+    detailView.style.setProperty("--album-theme-border", `rgba(${r}, ${g}, ${b}, 0.46)`);
+    detailView.style.setProperty("--album-theme-glow", `rgba(${r}, ${g}, ${b}, 0.24)`);
+    detailView.style.setProperty("--album-theme-glow-strong", `rgba(${r}, ${g}, ${b}, 0.38)`);
+    detailView.style.setProperty("--album-theme-cue-bg", `rgba(${r}, ${g}, ${b}, 0.05)`);
+  }
+
+  function applyAdaptiveHeroColorsFromSource(mediaEl) {
+    if (!mediaEl || mediaEl.hidden || !albumHeroBanner) return;
+    if (mediaEl.tagName === "VIDEO" && (detailView.hidden || mediaEl.readyState < 2)) return;
+    if (mediaEl.tagName === "IMG" && (!mediaEl.complete || !mediaEl.naturalWidth)) return;
     if (!heroSampleCanvas) {
       heroSampleCanvas = document.createElement("canvas");
       heroSampleCanvas.width = 24;
@@ -4769,18 +4869,17 @@
       heroSampleCtx = heroSampleCanvas.getContext("2d", { willReadFrequently: true });
     }
     try {
-      heroSampleCtx.drawImage(heroBgVideo, 0, 0, 24, 24);
+      heroSampleCtx.drawImage(mediaEl, 0, 0, 24, 24);
       const isVertical = detailView.classList.contains("is-split-vertical");
-      // Sample title region & glass player region independently for optimal legibility
       const titleStats = isVertical
-        ? sampleRegionRgb(heroSampleCtx, 0, 0, 24, 10)   // Top 42% behind title in vertical split
-        : sampleRegionRgb(heroSampleCtx, 0, 0, 14, 24);  // Left 58% behind title in horizontal banner
+        ? sampleRegionRgb(heroSampleCtx, 0, 0, 24, 10)
+        : sampleRegionRgb(heroSampleCtx, 0, 0, 14, 24);
       const playerStats = isVertical
-        ? sampleRegionRgb(heroSampleCtx, 0, 14, 24, 10)  // Bottom 42% behind glass player in vertical split
-        : sampleRegionRgb(heroSampleCtx, 14, 0, 10, 24); // Right 42% behind glass player in horizontal banner
+        ? sampleRegionRgb(heroSampleCtx, 0, 14, 24, 10)
+        : sampleRegionRgb(heroSampleCtx, 14, 0, 10, 24);
 
-      // 1) Adaptive Hero Typography
-      if (titleStats.lum > 148) {
+      // 1) Adaptive Hero Typography (Big Title & Kicker)
+      if (titleStats.lum > 158) {
         const inkR = Math.round(clamp(14 + (titleStats.warmth > 0.08 ? 38 : 0), 8, 56));
         const inkG = Math.round(clamp(20 + (titleStats.warmth < -0.05 ? 10 : 6), 12, 46));
         const inkB = Math.round(clamp(34 + (titleStats.warmth < -0.05 ? 46 : 8), 20, 88));
@@ -4790,7 +4889,7 @@
         albumHeroBanner.style.setProperty("--hero-meta", `rgba(${inkR}, ${inkG}, ${inkB}, 0.58)`);
         albumHeroBanner.style.setProperty("--hero-accent", accColor);
         albumHeroBanner.style.setProperty("--hero-shadow", "0 1px 18px rgba(255, 255, 255, 0.54)");
-        albumHeroBanner.style.setProperty("--hero-veil-a", "rgba(255, 255, 255, 0.34)");
+        albumHeroBanner.style.setProperty("--hero-veil-a", "rgba(255, 255, 255, 0.32)");
       } else {
         const creamR = Math.round(clamp(248 + titleStats.warmth * 20, 238, 255));
         const creamG = Math.round(clamp(244 + titleStats.warmth * 8, 234, 252));
@@ -4804,39 +4903,26 @@
         albumHeroBanner.style.setProperty("--hero-veil-a", "rgba(10, 14, 24, 0.40)");
       }
 
-      // 2) Ultra-Sheer High-Transparency Glass Console Tokens (Adapts seamlessly to sky OR dusk!)
-      if (playerStats.lum > 152) {
-        const acc = playerStats.warmth > 0.06 ? "#b84316" : "#1246d6";
-        albumHeroBanner.style.setProperty("--hero-veil-b", "rgba(255, 255, 255, 0.08)");
-        albumHeroBanner.style.setProperty("--player-glass-bg", "rgba(255, 255, 255, 0.28)");
-        albumHeroBanner.style.setProperty("--player-glass-border", "rgba(255, 255, 255, 0.56)");
-        albumHeroBanner.style.setProperty("--player-ink", "#0e1526");
-        albumHeroBanner.style.setProperty("--player-sub", "rgba(14, 21, 38, 0.66)");
-        albumHeroBanner.style.setProperty("--player-divider", "rgba(14, 21, 38, 0.12)");
-        albumHeroBanner.style.setProperty("--player-chip-bg", "rgba(255, 255, 255, 0.28)");
-        albumHeroBanner.style.setProperty("--player-chip-active-bg", "rgba(14, 21, 38, 0.86)");
-        albumHeroBanner.style.setProperty("--player-chip-active-ink", "#ffffff");
-        albumHeroBanner.style.setProperty("--player-btn-bg", "rgba(14, 21, 38, 0.84)");
-        albumHeroBanner.style.setProperty("--player-btn-ink", "#ffffff");
-        albumHeroBanner.style.setProperty("--player-track-bg", "rgba(14, 21, 38, 0.18)");
-        albumHeroBanner.style.setProperty("--player-lyric-curr", acc);
-      } else {
-        const acc = playerStats.warmth > 0.05 ? "#ffdf9e" : "#c7e0ff";
-        albumHeroBanner.style.setProperty("--hero-veil-b", "rgba(10, 14, 24, 0.28)");
-        albumHeroBanner.style.setProperty("--player-glass-bg", "rgba(14, 18, 28, 0.22)");
-        albumHeroBanner.style.setProperty("--player-glass-border", "rgba(255, 255, 255, 0.24)");
-        albumHeroBanner.style.setProperty("--player-ink", "rgba(255, 255, 255, 0.96)");
-        albumHeroBanner.style.setProperty("--player-sub", "rgba(255, 255, 255, 0.68)");
-        albumHeroBanner.style.setProperty("--player-divider", "rgba(255, 255, 255, 0.15)");
-        albumHeroBanner.style.setProperty("--player-chip-bg", "rgba(255, 255, 255, 0.10)");
-        albumHeroBanner.style.setProperty("--player-chip-active-bg", "rgba(255, 255, 255, 0.90)");
-        albumHeroBanner.style.setProperty("--player-chip-active-ink", "#0e1320");
-        albumHeroBanner.style.setProperty("--player-btn-bg", "rgba(255, 255, 255, 0.18)");
-        albumHeroBanner.style.setProperty("--player-btn-ink", "#ffffff");
-        albumHeroBanner.style.setProperty("--player-track-bg", "rgba(255, 255, 255, 0.24)");
-        albumHeroBanner.style.setProperty("--player-lyric-curr", acc);
-      }
+      // 2) Ultra-Sheer Smoky Crystal Glass Console (Keeps Lyrics Crisp White Across ALL Bright/Dark Frames!)
+      const glassOpacity = playerStats.lum > 152 ? 0.30 : 0.22;
+      albumHeroBanner.style.setProperty("--hero-veil-b", playerStats.lum > 152 ? "rgba(10, 14, 24, 0.14)" : "rgba(10, 14, 24, 0.26)");
+      albumHeroBanner.style.setProperty("--player-glass-bg", `rgba(14, 18, 28, ${glassOpacity})`);
+      albumHeroBanner.style.setProperty("--player-glass-border", "rgba(255, 255, 255, 0.28)");
+      albumHeroBanner.style.setProperty("--player-ink", "rgba(255, 255, 255, 0.96)");
+      albumHeroBanner.style.setProperty("--player-sub", "rgba(255, 255, 255, 0.72)");
+      albumHeroBanner.style.setProperty("--player-divider", "rgba(255, 255, 255, 0.16)");
+      albumHeroBanner.style.setProperty("--player-chip-bg", "rgba(255, 255, 255, 0.10)");
+      albumHeroBanner.style.setProperty("--player-chip-active-bg", "rgba(255, 255, 255, 0.92)");
+      albumHeroBanner.style.setProperty("--player-chip-active-ink", "#0e1320");
+      albumHeroBanner.style.setProperty("--player-btn-bg", "rgba(255, 255, 255, 0.20)");
+      albumHeroBanner.style.setProperty("--player-btn-ink", "#ffffff");
+      albumHeroBanner.style.setProperty("--player-track-bg", "rgba(255, 255, 255, 0.26)");
+      albumHeroBanner.style.setProperty("--player-lyric-curr", "#ffffff");
     } catch {}
+  }
+
+  function applyAdaptiveHeroColorsFromVideo() {
+    applyAdaptiveHeroColorsFromSource(heroBgVideo);
   }
 
   function startHeroVideoColorSampler() {
@@ -4854,6 +4940,7 @@
     const raw = key
       ? ((JP_DATA && JP_DATA.lyrics && JP_DATA.lyrics[key]) ||
          (JEJU_DATA && JEJU_DATA.lyrics && JEJU_DATA.lyrics[key]) ||
+         (KF_LYRICS && KF_LYRICS[key]) ||
          null)
       : null;
     if (!raw || (!raw.synced && !raw.plain)) {
@@ -4964,6 +5051,7 @@
     displayedAlbumSoundtrack = st;
     albumTrackTitle.textContent = st.title;
     albumTrackArtist.textContent = st.artist;
+    applyDetailTrackTheme(st.accent || "#1E5BFF");
     if (albumPlayerCard) {
       albumPlayerCard.style.setProperty("--album-lyric-accent", st.accent || "#1E5BFF");
     }
@@ -5245,16 +5333,31 @@
       albumHeroBanner.classList.add("has-hero-video");
       albumHeroBanner.classList.remove("no-art");
       heroArtCol.hidden = true;
+      if (heroBgImg) heroBgImg.hidden = true;
       heroBgVideo.hidden = false;
       if (heroBgVideo.getAttribute("src") !== album.heroVideo) {
         heroBgVideo.src = album.heroVideo;
         heroBgVideo.load();
       }
       startHeroVideoColorSampler();
+    } else if (album.heroImage && heroBgImg) {
+      stopHeroVideoColorSampler();
+      albumHeroBanner.classList.add("has-hero-video");
+      albumHeroBanner.classList.remove("no-art");
+      heroArtCol.hidden = true;
+      if (heroBgVideo) heroBgVideo.hidden = true;
+      heroBgImg.hidden = false;
+      heroBgImg.onload = () => applyAdaptiveHeroColorsFromSource(heroBgImg);
+      if (heroBgImg.getAttribute("src") !== album.heroImage) {
+        heroBgImg.src = album.heroImage;
+      } else {
+        applyAdaptiveHeroColorsFromSource(heroBgImg);
+      }
     } else {
       stopHeroVideoColorSampler();
       albumHeroBanner.classList.remove("has-hero-video");
       if (heroBgVideo) heroBgVideo.hidden = true;
+      if (heroBgImg) heroBgImg.hidden = true;
       if (album.headerArt) {
         heroArtCol.hidden = false;
         heroArtImg.src = album.headerArt;

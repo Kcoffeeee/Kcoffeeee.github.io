@@ -2188,33 +2188,15 @@ button, input, textarea, select {
   --ink-3: #8c919e;
   --line: rgba(10, 10, 14, 0.10);
   --line-strong: rgba(10, 10, 14, 0.24);
-  --album-theme-soft: rgba(30, 91, 255, 0.06);
-  --album-theme-border: rgba(30, 91, 255, 0.42);
-  --album-theme-glow: rgba(30, 91, 255, 0.22);
-  --album-theme-glow-strong: rgba(30, 91, 255, 0.36);
-  --album-theme-cue-bg: #f5f8ff;
+  --album-theme-soft: rgba(30, 91, 255, 0.07);
+  --album-theme-border: rgba(30, 91, 255, 0.44);
+  --album-theme-glow: rgba(30, 91, 255, 0.24);
+  --album-theme-glow-strong: rgba(30, 91, 255, 0.38);
+  --album-theme-cue-bg: rgba(30, 91, 255, 0.05);
   min-height: 100vh;
   background: #ffffff;
   color: #0a0a0d;
   overflow-x: hidden;
-}
-
-.detail-view[data-album-id="japan"] {
-  --blue-pen: #2D9CDB;
-  --album-theme-soft: rgba(45, 156, 219, 0.08);
-  --album-theme-border: rgba(45, 156, 219, 0.46);
-  --album-theme-glow: rgba(45, 156, 219, 0.24);
-  --album-theme-glow-strong: rgba(45, 156, 219, 0.38);
-  --album-theme-cue-bg: #f2f9fd;
-}
-
-.detail-view[data-album-id="jeju"] {
-  --blue-pen: #EB6B1E;
-  --album-theme-soft: rgba(235, 107, 30, 0.08);
-  --album-theme-border: rgba(235, 107, 30, 0.46);
-  --album-theme-glow: rgba(235, 107, 30, 0.24);
-  --album-theme-glow-strong: rgba(235, 107, 30, 0.38);
-  --album-theme-cue-bg: #fff6f0;
 }
 
 .detail-topbar {
@@ -2255,6 +2237,7 @@ button, input, textarea, select {
   border-color: rgba(10, 10, 14, 0.18);
   color: #0a0a0d;
   background: rgba(10, 10, 14, 0.02);
+  transition: color 0.45s ease, border-color 0.45s ease, background-color 0.45s ease;
 }
 .detail-view .minimal-pill-btn:hover {
   border-color: #0a0a0d;
@@ -2500,22 +2483,74 @@ button, input, textarea, select {
   opacity: 0;
 }
 
-/* Minimalist Pure-White (or Ultra-Sheer Luxury Glass over Hero Video) Vinyl Soundtrack Console */
+/* Minimalist Sleek Translucent Vinyl Soundtrack Console (Light Frosted on Pure-White Hero, Ultra-Sheer Glass over Hero Media) */
 .album-player-card {
-  padding: 18px 20px;
-  background: #f9fafc;
+  padding: 16px 18px 15px;
+  background: rgba(248, 249, 252, 0.72);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
   border: 1px solid rgba(10, 10, 14, 0.09);
+  border-radius: 16px;
+  box-shadow: 0 14px 36px rgba(10, 14, 28, 0.06);
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  --album-lyric-accent: #1E5BFF;
-  transition: background 0.65s ease, border-color 0.65s ease, color 0.65s ease;
+  gap: 11px;
+  --album-lyric-accent: var(--blue-pen, #1E5BFF);
+  transition: background 0.65s ease, border-color 0.65s ease, color 0.45s ease;
 }
 
 .player-header-main {
   display: flex;
-  flex-direction: column;
-  gap: 12px;
+  flex-direction: row;
+  align-items: center;
+  gap: 14px;
+}
+
+.album-player-card .player-sleeve-stage {
+  position: relative;
+  width: 82px;
+  height: 62px;
+  flex-shrink: 0;
+  justify-content: flex-start;
+}
+
+.album-player-card .album-sleeve {
+  width: 60px;
+  height: 60px;
+  border-radius: 8px;
+  transform: none;
+  box-shadow: 0 10px 22px rgba(12, 18, 36, 0.16);
+}
+
+.album-player-card .vinyl-disc {
+  width: 54px;
+  height: 54px;
+  left: 20px;
+  transform: translateX(0);
+}
+
+.album-player-card .vinyl-label {
+  width: 17px;
+  height: 17px;
+  border-width: 2.5px;
+}
+
+.album-player-card.is-playing .vinyl-disc {
+  transform: translateX(7px);
+  animation: spinVinylGlass 6.5s linear infinite;
+}
+
+.album-player-card .player-track-info {
+  flex: 1;
+  min-width: 0;
+  gap: 3px;
+}
+
+.album-player-card .player-track-info strong,
+.album-player-card .player-track-info span {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 /* Ultra-Sheer High-Transparency Floating Glass Soundtrack Console (Japan & Jeju Hero Videos!) */
@@ -2673,13 +2708,14 @@ button, input, textarea, select {
 .album-hero-banner.has-hero-video .album-lyric-curr {
   font-size: 12px;
   font-weight: 600;
-  color: var(--player-lyric-curr);
-  text-shadow: 0 1px 12px rgba(0, 0, 0, 0.16);
+  color: rgba(255, 255, 255, 0.96);
+  text-shadow: 0 1px 14px rgba(0, 0, 0, 0.28);
 }
 
 .album-hero-banner.has-hero-video .album-lyric-next {
   font-size: 10.5px;
-  color: var(--player-sub);
+  color: rgba(255, 255, 255, 0.68);
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.22);
 }
 
 .album-hero-banner.has-hero-video .player-play-btn {
@@ -3038,6 +3074,7 @@ button, input, textarea, select {
   letter-spacing: 0.16em;
   color: var(--blue-pen);
   font-weight: 600;
+  transition: color 0.45s ease;
 }
 
 .subalbum-all-btn {
@@ -3246,6 +3283,7 @@ button, input, textarea, select {
   font-weight: 600;
   letter-spacing: 0.16em;
   color: var(--blue-pen);
+  transition: color 0.45s ease;
 }
 
 /* Weightless Airy Floating 3D-Perspective Photo Stage (Echoing Homepage 3D Sculptures!) */
