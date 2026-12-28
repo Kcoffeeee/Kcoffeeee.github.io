@@ -1678,7 +1678,7 @@ button, input, textarea, select {
   z-index:59;
   color:rgba(12,16,28,.82);
 }
-.no-model.ascii-canvas-wrap { background:center / contain no-repeat url("assets/sculptures/prima.webp"); }
+.no-model.ascii-canvas-wrap { background:center / contain no-repeat url("assets/sculptures/prima.webp?v=20261228b"); }
 .no-model .flower-stage { background:center / contain no-repeat url("assets/sculptures/lilium.webp"); }
 .no-model .flower-step-wrap,.no-model .cam-callout--tl { display:none; }
 .viewing-lily { overflow:hidden; }
@@ -6100,21 +6100,21 @@ body.is-korea-dark-body .lightbox-cap { color: rgba(255, 255, 255, 0.68); }
 .listening-mv-frame {
   position:relative;
   width:100%;
-  max-width:min(100%, 740px);
-  max-height:min(68vh, 620px);
+  max-width:min(100%, 780px);
+  max-height:min(72vh, 660px);
   aspect-ratio:var(--mv-ar, 16 / 9);
   border-radius:0;
   overflow:hidden;
   background:transparent;
   box-shadow:none;
-  /* 4-Sided Feathered Alpha Melt -> ZERO Rectangular Border, Seamless Fusion With Page Background! */
+  /* 4-Sided Feathered Alpha Melt -> ZERO Rectangular Border, Generous Full Picture Area! */
   -webkit-mask-image:
-    linear-gradient(90deg, transparent 0%, #000 13%, #000 87%, transparent 100%),
-    linear-gradient(180deg, transparent 0%, #000 14%, #000 86%, transparent 100%);
+    linear-gradient(90deg, transparent 0%, #000 8%, #000 92%, transparent 100%),
+    linear-gradient(180deg, transparent 0%, #000 9%, #000 91%, transparent 100%);
   -webkit-mask-composite:source-in;
   mask-image:
-    linear-gradient(90deg, transparent 0%, #000 13%, #000 87%, transparent 100%),
-    linear-gradient(180deg, transparent 0%, #000 14%, #000 86%, transparent 100%);
+    linear-gradient(90deg, transparent 0%, #000 8%, #000 92%, transparent 100%),
+    linear-gradient(180deg, transparent 0%, #000 9%, #000 91%, transparent 100%);
   mask-composite:intersect;
 }
 

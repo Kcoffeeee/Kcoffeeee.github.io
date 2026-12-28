@@ -109,7 +109,7 @@
           duration: "03:52",
           audioSrc: "assets/music/full-midwest-casual.flac",
           mvSrc: "assets/videos/albums/mv-midwest-casual.mp4",
-          mvAspect: "2 / 1",
+          mvAspect: "16 / 9",
           mvOffsetSec: 94.44,
           mvMeta: "CASUAL · OFFICIAL MV",
           mvFallbackBg: [64, 128, 156],
@@ -374,7 +374,7 @@
           duration: "04:15",
           audioSrc: "assets/music/full-flowerboy-911.mp3",
           mvSrc: "assets/videos/albums/mv-flowerboy-911.mp4",
-          mvAspect: "1280 / 544",
+          mvAspect: "16 / 9",
           mvOffsetSec: 0.20,
           mvMeta: "911 / MR. LONELY · OFFICIAL MV",
           mvFallbackBg: [168, 138, 146],
@@ -417,7 +417,7 @@
           duration: "03:24",
           audioSrc: "assets/music/full-cmiygl-wharf-talk.mp3",
           mvSrc: "assets/videos/albums/mv-cmiygl-wharf-talk.mp4",
-          mvAspect: "1920 / 804",
+          mvAspect: "16 / 9",
           mvOffsetSec: 8.20,
           mvMeta: "WHARF TALK · OFFICIAL MV",
           mvFallbackBg: [106, 134, 78],
@@ -454,7 +454,7 @@
       trackTitle: "Lost",
       audioSrc: "assets/music/full-channel-orange.m4a",
       mvSrc: "assets/videos/albums/mv-channelorange-lost.mp4",
-      mvAspect: "1224 / 452",
+      mvAspect: "16 / 9",
       mvOffsetSec: 5.10,
       mvMeta: "LOST · OFFICIAL MV",
       mvFallbackBg: [56, 42, 22],
@@ -484,7 +484,7 @@
           duration: "04:17",
           audioSrc: "assets/music/full-nostalgia-swim-good.mp3",
           mvSrc: "assets/videos/albums/mv-nostalgia-swim-good.mp4",
-          mvAspect: "1280 / 490",
+          mvAspect: "16 / 9",
           mvOffsetSec: 23.25,
           mvMeta: "SWIM GOOD · OFFICIAL MV",
           mvFallbackBg: [34, 30, 28],
@@ -660,7 +660,7 @@
       trackTitle: "Out of Time",
       audioSrc: "assets/music/full-dawnfm-out-of-time.mp3",
       mvSrc: "assets/videos/albums/mv-dawnfm-out-of-time.mp4",
-      mvAspect: "1920 / 808",
+      mvAspect: "16 / 9",
       mvOffsetSec: 6.28,
       mvMeta: "OUT OF TIME · OFFICIAL MV",
       mvFallbackBg: [16, 36, 62],
@@ -1591,7 +1591,7 @@
 
   // Persistence Keys
   const PROFILE_KEY = "jr_black_profile_v9";
-  const SHELF_ALBUMS_KEY = "jr_shelf_albums_v18";
+  const SHELF_ALBUMS_KEY = "jr_shelf_albums_v19";
   const SHELF_BOOKS_KEY = "jr_shelf_books_v13";
   const BOOK_NOTES_KEY = "jr_book_notes_v1";
   const BOOK_CUSTOM_TXT_KEY = "jr_book_txt_v1";
