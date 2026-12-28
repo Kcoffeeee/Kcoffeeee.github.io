@@ -2854,6 +2854,7 @@
     if (listeningMvStage) listeningMvStage.setAttribute("aria-hidden", String(!showMv));
 
     if (showMv) {
+      clearCoverBlurBackdrop();
       if (listeningMvFrame) listeningMvFrame.style.setProperty("--mv-ar", mvInfo.mvAspect || "16 / 9");
       if (listeningMvTag) listeningMvTag.textContent = `● ${mvInfo.mvMeta || "OFFICIAL MV"}`;
       if (soundSigLeft) soundSigLeft.textContent = mvInfo.mvMeta || "OFFICIAL MUSIC VIDEO";
@@ -2870,14 +2871,8 @@
       const mvReadyNow = !srcChanged && listeningMvVideo.readyState >= 2;
       listeningSide.classList.toggle("is-mv-ready", mvReadyNow);
       if (inSoundRoom) {
-        if (mvReadyNow) {
-          clearCoverBlurBackdrop();
-          if (!mvSampleTimer) startListeningMvSampler(al, mvInfo);
-          else sampleListeningMvAmbience();
-        } else if (al && al.cover) {
-          // While MV buffers (or if offline), show 3D MP3 + tactile blurred cover — NEVER a blank void!
-          applyCoverBlurBackdrop(al);
-        }
+        if (srcChanged || !mvSampleTimer) startListeningMvSampler(al, mvInfo);
+        else sampleListeningMvAmbience();
       } else {
         if (mvSampleTimer) {
           clearInterval(mvSampleTimer);
@@ -2929,23 +2924,12 @@
       if (listeningMvVideo.readyState < 2) return;
       listeningSide.classList.add("is-mv-ready");
       if (soundRoom && !soundRoom.hidden) {
-        clearCoverBlurBackdrop();
-        const al = getShelfAlbums().find((x) => x.id === activeShelfTrackId);
-        const mvInfo = resolveTrackMv(al, resolveActiveTrack(al));
-        startListeningMvSampler(al, mvInfo);
+        sampleListeningMvAmbience();
       }
     };
     listeningMvVideo.addEventListener("loadeddata", revealMvReady);
     listeningMvVideo.addEventListener("canplay", revealMvReady);
     listeningMvVideo.addEventListener("playing", revealMvReady);
-    listeningMvVideo.addEventListener("error", () => {
-      if (!listeningSide) return;
-      listeningSide.classList.remove("is-mv-ready");
-      if (soundRoom && !soundRoom.hidden) {
-        const al = getShelfAlbums().find((x) => x.id === activeShelfTrackId);
-        if (al && al.cover) applyCoverBlurBackdrop(al);
-      }
-    });
     listeningMvVideo.addEventListener("loadedmetadata", () => {
       if (listeningMvVideo.duration > 1) {
         const al = getShelfAlbums().find((x) => x.id === activeShelfTrackId);
