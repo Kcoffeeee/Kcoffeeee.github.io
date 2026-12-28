@@ -48,6 +48,11 @@
           feat: "feat. The Weeknd",
           duration: "04:59",
           audioSrc: "assets/music/full-gtavi-my-only-vice.m4a",
+          mvSrc: "assets/videos/albums/mv-gtavi-my-only-vice.mp4",
+          mvAspect: "16 / 9",
+          mvMeta: "MY ONLY VICE · THE GAME AWARDS LIVE",
+          mvFallbackBg: [16, 24, 30],
+          mvFallbackAccent: "#E267C8",
           startSec: 0,
           endSec: 0,
         },
@@ -74,22 +79,14 @@
       cover: "assets/covers/petal.jpg",
       trackTitle: "stay",
       audioSrc: "assets/music/full-petal.m4a",
+      mvSrc: "assets/videos/albums/mv-petal-stay.mp4",
+      mvAspect: "16 / 9",
+      mvMeta: "STAY · OFFICIAL VISUALIZER",
+      mvFallbackBg: [12, 12, 14],
+      mvFallbackAccent: "#ECEEF4",
       startSec: 0,
       endSec: 0,
-      note: "Ariana Grande《petal》—— 无损完整版《stay》。",
-    },
-    {
-      id: "al-dttg",
-      title: "DON'T TAP THE GLASS",
-      artist: "Tyler, The Creator",
-      year: "2025",
-      color: "#A82424",
-      cover: "assets/covers/dont-tap-the-glass.jpg",
-      trackTitle: "I'll Take Care of You (feat. Yebba)",
-      audioSrc: "assets/music/full-dont-tap-the-glass.m4a",
-      startSec: 0,
-      endSec: 0,
-      note: "Tyler, The Creator《DON'T TAP THE GLASS》—— 无损完整版《I'll Take Care of You》，日本盛夏记忆曲。",
+      note: "Ariana Grande《petal》—— 无损完整版《stay》，配暗调黑白雏菊官方 Visualizer。",
     },
     {
       id: "al-midwest",
@@ -98,11 +95,45 @@
       year: "2023",
       color: "#7C3B28",
       cover: "assets/covers/midwest-princess.jpg",
-      trackTitle: "Femininomenon",
-      audioSrc: "assets/music/album-midwest-princess.m4a",
+      trackTitle: "Casual",
+      audioSrc: "assets/music/full-midwest-casual.flac",
       startSec: 0,
       endSec: 0,
-      note: "Chappell Roan《The Rise and Fall of a Midwest Princess》—— 复古华丽的《Femininomenon》。",
+      tracks: [
+        {
+          id: "tr-casual",
+          num: "01",
+          title: "Casual",
+          fullTitle: "Casual",
+          feat: "",
+          duration: "03:52",
+          audioSrc: "assets/music/full-midwest-casual.flac",
+          mvSrc: "assets/videos/albums/mv-midwest-casual.mp4",
+          mvAspect: "2 / 1",
+          mvMeta: "CASUAL · OFFICIAL MV",
+          mvFallbackBg: [64, 128, 156],
+          mvFallbackAccent: "#F4A6B4",
+          startSec: 0,
+          endSec: 0,
+        },
+        {
+          id: "tr-naked",
+          num: "02",
+          title: "Naked In Manhattan",
+          fullTitle: "Naked In Manhattan",
+          feat: "",
+          duration: "03:31",
+          audioSrc: "assets/music/full-midwest-naked.flac",
+          mvSrc: "assets/videos/albums/mv-midwest-naked.mp4",
+          mvAspect: "4 / 3",
+          mvMeta: "NAKED IN MANHATTAN · OFFICIAL MV",
+          mvFallbackBg: [58, 54, 48],
+          mvFallbackAccent: "#F04452",
+          startSec: 0,
+          endSec: 0,
+        },
+      ],
+      note: "Chappell Roan《The Rise and Fall of a Midwest Princess》—— 无损 24-bit FLAC 收录《Casual》与《Naked In Manhattan》，双曲均配高清官方 MV。",
     },
     {
       id: "al-melodrama",
@@ -111,11 +142,40 @@
       year: "2017",
       color: "#1B3B8C",
       cover: "assets/covers/melodrama.jpg",
-      trackTitle: "Sober",
-      audioSrc: "assets/music/full-melodrama.m4a",
+      trackTitle: "Perfect Places",
+      audioSrc: "assets/music/full-melodrama-perfect-places.mp3",
       startSec: 0,
       endSec: 0,
-      note: "Lorde《Melodrama》—— 无损完整版《Sober》，午夜霓虹蓝紫油画里的微醺与清醒。",
+      tracks: [
+        {
+          id: "tr-perfect-places",
+          num: "01",
+          title: "Perfect Places",
+          fullTitle: "Perfect Places",
+          feat: "",
+          duration: "03:42",
+          audioSrc: "assets/music/full-melodrama-perfect-places.mp3",
+          mvSrc: "assets/videos/albums/mv-melodrama-perfect-places.mp4",
+          mvAspect: "16 / 9",
+          mvMeta: "PERFECT PLACES · OFFICIAL MV",
+          mvFallbackBg: [188, 206, 212],
+          mvFallbackAccent: "#1E607A",
+          startSec: 0,
+          endSec: 0,
+        },
+        {
+          id: "tr-sober",
+          num: "02",
+          title: "Sober",
+          fullTitle: "Sober",
+          feat: "",
+          duration: "03:17",
+          audioSrc: "assets/music/full-melodrama.m4a",
+          startSec: 0,
+          endSec: 0,
+        },
+      ],
+      note: "Lorde《Melodrama》—— 收录《Perfect Places》（配 1080p 官方 MV）与无损完整版《Sober》，午夜霓虹蓝紫油画里的微醺与清醒。",
     },
     {
       id: "al-backward",
@@ -128,7 +188,41 @@
       audioSrc: "assets/music/full-backward.m4a",
       startSec: 0,
       endSec: 0,
-      note: "Jordan Ward《BACKWARD》—— 无损完整版《THEMSELVES》。",
+      tracks: [
+        {
+          id: "tr-themselves",
+          num: "01",
+          title: "THEMSELVES",
+          fullTitle: "THEMSELVES",
+          feat: "",
+          duration: "02:59",
+          audioSrc: "assets/music/full-backward.m4a",
+          mvSrc: "assets/videos/albums/mv-backward-themselves.mp4?v=2",
+          mvAspect: "4 / 3",
+          mvMeta: "THEMSELVES · 16MM OFFICIAL MV",
+          mvFallbackBg: [118, 62, 46],
+          mvFallbackAccent: "#F2C6B0",
+          startSec: 0,
+          endSec: 0,
+        },
+        {
+          id: "tr-juicy",
+          num: "02",
+          title: "JUICY",
+          fullTitle: "JUICY",
+          feat: "",
+          duration: "03:12",
+          audioSrc: "assets/music/full-backward-juicy.mp3",
+          mvSrc: "assets/videos/albums/mv-backward-juicy.mp4",
+          mvAspect: "16 / 9",
+          mvMeta: "JUICY · OFFICIAL MV",
+          mvFallbackBg: [76, 114, 110],
+          mvFallbackAccent: "#9AE0D8",
+          startSec: 0,
+          endSec: 0,
+        },
+      ],
+      note: "Jordan Ward《BACKWARD》—— 收录《THEMSELVES》与《JUICY》，双曲均配无水印官方高清 MV。",
     },
     {
       id: "al-essexhoney",
@@ -141,7 +235,41 @@
       audioSrc: "assets/music/full-essex-honey.m4a",
       startSec: 0,
       endSec: 0,
-      note: "Blood Orange《Essex Honey》—— 无损完整版《Mind Loaded》。",
+      tracks: [
+        {
+          id: "tr-mind-loaded",
+          num: "01",
+          title: "Mind Loaded",
+          fullTitle: "Mind Loaded (feat. Caroline Polachek, Lorde & Mustafa)",
+          feat: "feat. Caroline Polachek, Lorde & Mustafa",
+          duration: "03:39",
+          audioSrc: "assets/music/full-essex-honey.m4a",
+          mvSrc: "assets/videos/albums/mv-essexhoney-mind-loaded.mp4?v=2",
+          mvAspect: "4 / 3",
+          mvMeta: "MIND LOADED · OFFICIAL VISUALIZER",
+          mvFallbackBg: [108, 126, 94],
+          mvFallbackAccent: "#3E5434",
+          startSec: 0,
+          endSec: 0,
+        },
+        {
+          id: "tr-the-field",
+          num: "02",
+          title: "The Field",
+          fullTitle: "The Field (feat. The Durutti Column, Tariq Al-Sabir, Caroline Polachek & Daniel Caesar)",
+          feat: "feat. Caroline Polachek & Daniel Caesar",
+          duration: "03:19",
+          audioSrc: "assets/music/full-essexhoney-the-field.mp3",
+          mvSrc: "assets/videos/albums/mv-essexhoney-the-field.mp4",
+          mvAspect: "16 / 9",
+          mvMeta: "THE FIELD · OFFICIAL MV",
+          mvFallbackBg: [34, 38, 46],
+          mvFallbackAccent: "#D8B68A",
+          startSec: 0,
+          endSec: 0,
+        },
+      ],
+      note: "Blood Orange《Essex Honey》—— 收录《Mind Loaded》与《The Field》，双曲均配 1080p 官方影像。",
     },
     {
       id: "al-spergy",
@@ -150,11 +278,58 @@
       year: "2025",
       color: "#6E1D1B",
       cover: "assets/covers/son-of-spergy.jpg",
-      trackTitle: "Touching God (feat. Yebba & Blood Orange)",
-      audioSrc: "assets/music/full-son-of-spergy.m4a",
+      trackTitle: "Who Knows",
+      audioSrc: "assets/music/full-spergy-who-knows.mp3",
       startSec: 0,
       endSec: 0,
-      note: "Daniel Caesar《Son Of Spergy》—— 无损完整版《Touching God》。",
+      tracks: [
+        {
+          id: "tr-who-knows",
+          num: "01",
+          title: "Who Knows",
+          fullTitle: "Who Knows",
+          feat: "",
+          duration: "03:46",
+          audioSrc: "assets/music/full-spergy-who-knows.mp3",
+          mvSrc: "assets/videos/albums/mv-spergy-who-knows.mp4",
+          mvAspect: "16 / 9",
+          mvMeta: "WHO KNOWS · OFFICIAL LYRIC VIDEO",
+          mvFallbackBg: [46, 22, 22],
+          mvFallbackAccent: "#F08C86",
+          startSec: 0,
+          endSec: 0,
+        },
+        {
+          id: "tr-touching-god",
+          num: "02",
+          title: "Touching God",
+          fullTitle: "Touching God (feat. Yebba & Blood Orange)",
+          feat: "feat. Yebba & Blood Orange",
+          duration: "04:10",
+          audioSrc: "assets/music/full-son-of-spergy.m4a",
+          startSec: 0,
+          endSec: 0,
+        },
+      ],
+      note: "Daniel Caesar《Son Of Spergy》—— 收录《Who Knows》（配 1080p 官方影像）与无损完整版《Touching God》。",
+    },
+    {
+      id: "al-neverenough",
+      title: "NEVER ENOUGH",
+      artist: "Daniel Caesar",
+      year: "2023",
+      color: "#1B34D6",
+      cover: "assets/covers/never-enough.jpg",
+      trackTitle: "Toronto 2014 (feat. Mustafa)",
+      audioSrc: "assets/music/full-neverenough-toronto-2014.mp3",
+      mvSrc: "assets/videos/albums/mv-neverenough-toronto-2014.mp4",
+      mvAspect: "16 / 9",
+      mvMeta: "TORONTO 2014 · OFFICIAL MV",
+      mvFallbackBg: [14, 20, 44],
+      mvFallbackAccent: "#7AA4FF",
+      startSec: 0,
+      endSec: 0,
+      note: "Daniel Caesar《NEVER ENOUGH》——《Toronto 2014 (feat. Mustafa)》，配蓝夜多伦多街头 1080p 官方 MV。",
     },
     {
       id: "al-flowerboy",
@@ -163,11 +338,103 @@
       year: "2017",
       color: "#C47D1A",
       cover: "assets/covers/flower-boy.jpg",
-      trackTitle: "Boredom (feat. Rex Orange County & Anna of the North)",
-      audioSrc: "assets/music/full-flower-boy.m4a",
+      trackTitle: "See You Again (feat. Kali Uchis)",
+      audioSrc: "assets/music/full-flowerboy-see-you-again.mp3",
       startSec: 0,
       endSec: 0,
-      note: "Tyler, The Creator《Flower Boy》—— 无损完整版《Boredom》。",
+      tracks: [
+        {
+          id: "tr-see-you-again",
+          num: "01",
+          title: "See You Again",
+          fullTitle: "See You Again (feat. Kali Uchis)",
+          feat: "feat. Kali Uchis",
+          duration: "03:00",
+          audioSrc: "assets/music/full-flowerboy-see-you-again.mp3",
+          mvSrc: "assets/videos/albums/mv-flowerboy-see-you-again.mp4",
+          mvAspect: "16 / 9",
+          mvMeta: "SEE YOU AGAIN · OFFICIAL MV",
+          mvFallbackBg: [128, 134, 140],
+          mvFallbackAccent: "#C97A00",
+          startSec: 0,
+          endSec: 0,
+        },
+        {
+          id: "tr-911",
+          num: "02",
+          title: "911 / Mr. Lonely",
+          fullTitle: "911 / Mr. Lonely (feat. Frank Ocean & Steve Lacy)",
+          feat: "feat. Frank Ocean & Steve Lacy",
+          duration: "04:15",
+          audioSrc: "assets/music/full-flowerboy-911.mp3",
+          mvSrc: "assets/videos/albums/mv-flowerboy-911.mp4",
+          mvAspect: "1280 / 544",
+          mvMeta: "911 / MR. LONELY · OFFICIAL MV",
+          mvFallbackBg: [168, 138, 146],
+          mvFallbackAccent: "#C43648",
+          startSec: 0,
+          endSec: 0,
+        },
+        {
+          id: "tr-boredom",
+          num: "03",
+          title: "Boredom",
+          fullTitle: "Boredom (feat. Rex Orange County & Anna of the North)",
+          feat: "feat. Rex Orange County & Anna of the North",
+          duration: "05:20",
+          audioSrc: "assets/music/full-flower-boy.m4a",
+          startSec: 0,
+          endSec: 0,
+        },
+      ],
+      note: "Tyler, The Creator《Flower Boy》—— 收录《See You Again》《911 / Mr. Lonely》（均配官方 MV）与无损《Boredom》。",
+    },
+    {
+      id: "al-cmiygl",
+      title: "CALL ME IF YOU GET LOST: The Estate Sale",
+      artist: "Tyler, The Creator",
+      year: "2023",
+      color: "#2B88B8",
+      cover: "assets/covers/cmiygl-estate-sale.jpg",
+      trackTitle: "WHARF TALK (feat. A$AP Rocky)",
+      audioSrc: "assets/music/full-cmiygl-wharf-talk.mp3",
+      startSec: 0,
+      endSec: 0,
+      tracks: [
+        {
+          id: "tr-wharf-talk",
+          num: "01",
+          title: "WHARF TALK",
+          fullTitle: "WHARF TALK (feat. A$AP Rocky)",
+          feat: "feat. A$AP Rocky",
+          duration: "03:24",
+          audioSrc: "assets/music/full-cmiygl-wharf-talk.mp3",
+          mvSrc: "assets/videos/albums/mv-cmiygl-wharf-talk.mp4",
+          mvAspect: "1920 / 804",
+          mvMeta: "WHARF TALK · OFFICIAL MV",
+          mvFallbackBg: [106, 134, 78],
+          mvFallbackAccent: "#2D739C",
+          startSec: 0,
+          endSec: 0,
+        },
+        {
+          id: "tr-juggernaut",
+          num: "02",
+          title: "JUGGERNAUT",
+          fullTitle: "JUGGERNAUT (feat. Lil Uzi Vert & Pharrell Williams)",
+          feat: "feat. Lil Uzi Vert & Pharrell Williams",
+          duration: "02:26",
+          audioSrc: "assets/music/full-cmiygl-juggernaut.mp3",
+          mvSrc: "assets/videos/albums/mv-cmiygl-juggernaut.mp4",
+          mvAspect: "16 / 9",
+          mvMeta: "JUGGERNAUT · OFFICIAL MV",
+          mvFallbackBg: [148, 174, 186],
+          mvFallbackAccent: "#2B6E52",
+          startSec: 0,
+          endSec: 0,
+        },
+      ],
+      note: "Tyler, The Creator《CALL ME IF YOU GET LOST: The Estate Sale》—— 收录《WHARF TALK》与《JUGGERNAUT》，双曲均配 1080p 官方 MV。",
     },
     {
       id: "al-channelorange",
@@ -178,9 +445,14 @@
       cover: "assets/covers/channel-orange.jpg",
       trackTitle: "Lost",
       audioSrc: "assets/music/full-channel-orange.m4a",
+      mvSrc: "assets/videos/albums/mv-channelorange-lost.mp4",
+      mvAspect: "1224 / 452",
+      mvMeta: "LOST · OFFICIAL MV",
+      mvFallbackBg: [56, 42, 22],
+      mvFallbackAccent: "#F5A54A",
       startSec: 0,
       endSec: 0,
-      note: "Frank Ocean《channel ORANGE》—— 无损完整版《Lost》。",
+      note: "Frank Ocean《channel ORANGE》—— 无损完整版《Lost》，配复古分屏胶片官方 MV。",
     },
     {
       id: "al-nostalgia",
@@ -189,14 +461,30 @@
       year: "2011",
       color: "#D95610",
       cover: "assets/covers/nostalgia-ultra.jpg",
-      trackTitle: "Strawberry Swing (feat. Chris Martin)",
-      audioSrc: "assets/music/fo-strawberry-swing.m4a",
+      trackTitle: "Swim Good",
+      audioSrc: "assets/music/full-nostalgia-swim-good.mp3",
       startSec: 0,
       endSec: 0,
       tracks: [
         {
-          id: "tr-strawberry",
+          id: "tr-swimgood",
           num: "01",
+          title: "Swim Good",
+          fullTitle: "Swim Good",
+          feat: "",
+          duration: "04:17",
+          audioSrc: "assets/music/full-nostalgia-swim-good.mp3",
+          mvSrc: "assets/videos/albums/mv-nostalgia-swim-good.mp4",
+          mvAspect: "1280 / 490",
+          mvMeta: "SWIM GOOD · OFFICIAL MV",
+          mvFallbackBg: [34, 30, 28],
+          mvFallbackAccent: "#FF8442",
+          startSec: 0,
+          endSec: 0,
+        },
+        {
+          id: "tr-strawberry",
+          num: "02",
           title: "Strawberry Swing",
           fullTitle: "Strawberry Swing (feat. Chris Martin)",
           feat: "feat. Chris Martin",
@@ -207,7 +495,7 @@
         },
         {
           id: "tr-wedding",
-          num: "02",
+          num: "03",
           title: "American Wedding",
           fullTitle: "American Wedding",
           feat: "",
@@ -217,7 +505,7 @@
           endSec: 0,
         },
       ],
-      note: "Frank Ocean《nostalgia, ULTRA.》—— 收录《Strawberry Swing (feat. Chris Martin)》与《American Wedding》，橘色宝马 E30 与旧日胶片质感。",
+      note: "Frank Ocean《nostalgia, ULTRA.》—— 收录《Swim Good》（配宽银幕官方 MV）、《Strawberry Swing》与《American Wedding》。",
     },
     {
       id: "al-lonnybreaux",
@@ -274,11 +562,81 @@
       year: "2024",
       color: "#152D40",
       cover: "assets/covers/hmhas.jpg",
-      trackTitle: "WILDFLOWER",
-      audioSrc: "assets/music/full-hmhas.m4a",
+      trackTitle: "WILDFLOWER (Live)",
+      audioSrc: "assets/music/full-hmhas-wildflower-live.m4a",
       startSec: 0,
       endSec: 0,
-      note: "Billie Eilish《HIT ME HARD AND SOFT》—— 无损完整版《WILDFLOWER》。",
+      tracks: [
+        {
+          id: "tr-wildflower-live",
+          num: "01",
+          title: "WILDFLOWER (Live)",
+          fullTitle: "WILDFLOWER (Live from Amazon Music's Songline)",
+          feat: "Live Performance",
+          duration: "04:47",
+          audioSrc: "assets/music/full-hmhas-wildflower-live.m4a",
+          mvSrc: "assets/videos/albums/mv-hmhas-wildflower-live.mp4",
+          mvAspect: "16 / 9",
+          mvMeta: "WILDFLOWER · SONGLINE LIVE",
+          mvFallbackBg: [34, 24, 20],
+          mvFallbackAccent: "#E2A678",
+          startSec: 0,
+          endSec: 0,
+        },
+        {
+          id: "tr-chihiro",
+          num: "02",
+          title: "CHIHIRO",
+          fullTitle: "CHIHIRO",
+          feat: "",
+          duration: "05:03",
+          audioSrc: "assets/music/full-hmhas-chihiro.mp3",
+          mvSrc: "assets/videos/albums/mv-hmhas-chihiro.mp4",
+          mvAspect: "16 / 9",
+          mvMeta: "CHIHIRO · OFFICIAL MV",
+          mvFallbackBg: [18, 22, 24],
+          mvFallbackAccent: "#E2683A",
+          startSec: 0,
+          endSec: 0,
+        },
+      ],
+      note: "Billie Eilish《HIT ME HARD AND SOFT》—— 收录 Amazon Music Songline 1080p 原声现场版《WILDFLOWER (Live)》与《CHIHIRO》（双曲均配 1080p 官方影像）。",
+    },
+    {
+      id: "al-modusvivendi",
+      title: "Modus Vivendi",
+      artist: "070 Shake",
+      year: "2020",
+      color: "#E8561A",
+      cover: "assets/covers/modus-vivendi.jpg",
+      trackTitle: "Guilty Conscience",
+      audioSrc: "assets/music/full-modusvivendi-guilty-conscience.mp3",
+      mvSrc: "assets/videos/albums/mv-modusvivendi-guilty-conscience.mp4",
+      mvAspect: "16 / 9",
+      mvMeta: "GUILTY CONSCIENCE · OFFICIAL MV",
+      mvFallbackBg: [16, 30, 32],
+      mvFallbackAccent: "#FF864A",
+      startSec: 0,
+      endSec: 0,
+      note: "070 Shake《Modus Vivendi》——《Guilty Conscience》，复古 80s 合成器新浪潮，配 1080p 胶片感官方 MV。",
+    },
+    {
+      id: "al-lngshot",
+      title: "S.W.I.S.H.",
+      artist: "LNGSHOT",
+      year: "2026",
+      color: "#C42530",
+      cover: "assets/covers/lngshot-swish.jpg",
+      trackTitle: "Bananas",
+      audioSrc: "assets/music/full-lngshot-bananas.mp3",
+      mvSrc: "assets/videos/albums/mv-lngshot-bananas.mp4",
+      mvAspect: "16 / 9",
+      mvMeta: "BANANAS · OFFICIAL MV",
+      mvFallbackBg: [176, 186, 198],
+      mvFallbackAccent: "#1F9E89",
+      startSec: 0,
+      endSec: 0,
+      note: "LNGSHOT《S.W.I.S.H.》——《Bananas》，冷银金属感高能节奏，配 1080p 官方 MV。",
     },
     {
       id: "al-dawnfm",
@@ -287,11 +645,16 @@
       year: "2022",
       color: "#12212E",
       cover: "assets/covers/dawn-fm.jpg",
-      trackTitle: "Less Than Zero",
-      audioSrc: "assets/music/full-dawn-fm.m4a",
+      trackTitle: "Out of Time",
+      audioSrc: "assets/music/full-dawnfm-out-of-time.mp3",
+      mvSrc: "assets/videos/albums/mv-dawnfm-out-of-time.mp4",
+      mvAspect: "1920 / 808",
+      mvMeta: "OUT OF TIME · OFFICIAL MV",
+      mvFallbackBg: [16, 36, 62],
+      mvFallbackAccent: "#56B4FF",
       startSec: 0,
       endSec: 0,
-      note: "The Weeknd《Dawn FM》—— 无损完整版《Less Than Zero》。",
+      note: "The Weeknd《Dawn FM》——《Out of Time》，配东京午夜卡拉 OK 宽银幕官方 MV。",
     },
     {
       id: "al-blonde",
@@ -313,11 +676,40 @@
       year: "2017",
       color: "#284A34",
       cover: "assets/covers/ctrl.jpg",
-      trackTitle: "Prom",
-      audioSrc: "assets/music/full-ctrl.m4a",
+      trackTitle: "Broken Clocks",
+      audioSrc: "assets/music/full-ctrl-broken-clocks.mp3",
       startSec: 0,
       endSec: 0,
-      note: "SZA《Ctrl》—— 无损完整版《Prom》。",
+      tracks: [
+        {
+          id: "tr-broken-clocks",
+          num: "01",
+          title: "Broken Clocks",
+          fullTitle: "Broken Clocks",
+          feat: "",
+          duration: "03:51",
+          audioSrc: "assets/music/full-ctrl-broken-clocks.mp3",
+          mvSrc: "assets/videos/albums/mv-ctrl-broken-clocks.mp4",
+          mvAspect: "16 / 9",
+          mvMeta: "BROKEN CLOCKS · OFFICIAL MV",
+          mvFallbackBg: [108, 96, 78],
+          mvFallbackAccent: "#F2D296",
+          startSec: 0,
+          endSec: 0,
+        },
+        {
+          id: "tr-prom",
+          num: "02",
+          title: "Prom",
+          fullTitle: "Prom",
+          feat: "",
+          duration: "03:16",
+          audioSrc: "assets/music/full-ctrl.m4a",
+          startSec: 0,
+          endSec: 0,
+        },
+      ],
+      note: "SZA《Ctrl》—— 收录《Broken Clocks》（配 1080p 官方 MV）与无损完整版《Prom》。",
     },
     {
       id: "al-sos",
@@ -328,9 +720,14 @@
       cover: "assets/covers/sos.jpg",
       trackTitle: "Nobody Gets Me",
       audioSrc: "assets/music/full-sos.m4a",
+      mvSrc: "assets/videos/albums/mv-sos-nobody-gets-me.mp4",
+      mvAspect: "1562 / 1080",
+      mvMeta: "NOBODY GETS ME · 35MM B&W MV",
+      mvFallbackBg: [16, 17, 21],
+      mvFallbackAccent: "#E2E8F4",
       startSec: 0,
       endSec: 0,
-      note: "SZA《SOS》—— 无损完整版《Nobody Gets Me》。",
+      note: "SZA《SOS》—— 无损完整版《Nobody Gets Me》，配纽约天台黑白 35mm 官方 MV。",
     },
     {
       id: "al-inrainbows",
@@ -341,9 +738,14 @@
       cover: "assets/covers/in-rainbows.jpg",
       trackTitle: "Weird Fishes / Arpeggi",
       audioSrc: "assets/music/full-in-rainbows.m4a",
+      mvSrc: "assets/videos/albums/mv-inrainbows-weird-fishes.mp4",
+      mvAspect: "16 / 9",
+      mvMeta: "WEIRD FISHES · STOP-MOTION MV",
+      mvFallbackBg: [232, 238, 244],
+      mvFallbackAccent: "#C45B2A",
       startSec: 0,
       endSec: 0,
-      note: "Radiohead《In Rainbows》—— 无损完整版《Weird Fishes / Arpeggi》。",
+      note: "Radiohead《In Rainbows》—— 无损完整版《Weird Fishes / Arpeggi》，配官方定格动画 MV。",
     },
   ];
 
@@ -670,7 +1072,7 @@
         id: "jp-youya-broken-heart",
         title: "Mr. \"Broken Heart\"",
         artist: "YOUYA · foolish foolish",
-        shortLabel: "01 YOUYA",
+        shortLabel: "01 Mr. \"Broken Heart\"",
         src: "assets/music/jp-youya-broken-heart.m4a",
         coverType: "img",
         coverSrc: "assets/covers/jp-youya-broken-heart.jpg",
@@ -684,7 +1086,7 @@
           id: "jp-youya-broken-heart",
           title: "Mr. \"Broken Heart\"",
           artist: "YOUYA · foolish foolish",
-          shortLabel: "01 YOUYA",
+          shortLabel: "01 Mr. \"Broken Heart\"",
           src: "assets/music/jp-youya-broken-heart.m4a",
           coverType: "img",
           coverSrc: "assets/covers/jp-youya-broken-heart.jpg",
@@ -697,7 +1099,7 @@
           id: "jp-utada-one-last-kiss",
           title: "One Last Kiss",
           artist: "宇多田光 (Hikaru Utada) · One Last Kiss",
-          shortLabel: "02 宇多田光",
+          shortLabel: "02 One Last Kiss",
           src: "assets/music/jp-utada-one-last-kiss.m4a",
           coverType: "img",
           coverSrc: "assets/covers/jp-utada-one-last-kiss.jpg",
@@ -707,15 +1109,17 @@
           endSec: 0,
         },
         {
-          id: "jp-suda-sayonara-elegy",
-          title: "さよならエレジー",
-          artist: "菅田将晖 (Masaki Suda) · Sayonara Elegy",
-          shortLabel: "03 菅田将晖",
-          src: "assets/music/jp-suda-sayonara-elegy.m4a",
+          id: "jp-utada-automatic",
+          title: "Automatic",
+          artist: "宇多田ヒカル (Hikaru Utada) · First Love",
+          shortLabel: "03 Automatic",
+          src: "assets/music/jp-utada-automatic.mp3",
           coverType: "img",
-          coverSrc: "assets/covers/jp-suda-sayonara-elegy.jpg",
-          accent: "#C82D26",
-          lyricKey: "jp-suda-sayonara-elegy",
+          coverSrc: "assets/covers/jp-utada-automatic.jpg",
+          accent: "#4E6E9E",
+          lyricKey: "jp-utada-automatic",
+          lyricArtist: "宇多田ヒカル",
+          lyricTrack: "Automatic",
           startSec: 0,
           endSec: 0,
         },
@@ -767,7 +1171,7 @@
           id: "jeju-west-coast-love",
           title: "West Coast Love",
           artist: "Emotional Oranges · The Juice: Vol. II",
-          shortLabel: "01 West Coast",
+          shortLabel: "01 West Coast Love",
           src: "assets/music/jeju-west-coast-love.m4a",
           coverType: "img",
           coverSrc: "assets/covers/west-coast-love.jpg",
@@ -923,7 +1327,7 @@
         id: "korea-id-rather-be-alone",
         title: "I'd Rather Be Alone",
         artist: "Tinashe · Popstar",
-        shortLabel: "01 Tinashe",
+        shortLabel: "01 I'd Rather Be Alone",
         src: "assets/music/full-popstar.m4a",
         coverType: "img",
         coverSrc: "assets/covers/popstar.jpg",
@@ -937,7 +1341,7 @@
           id: "korea-id-rather-be-alone",
           title: "I'd Rather Be Alone",
           artist: "Tinashe · Popstar",
-          shortLabel: "01 Tinashe",
+          shortLabel: "01 I'd Rather Be Alone",
           src: "assets/music/full-popstar.m4a",
           coverType: "img",
           coverSrc: "assets/covers/popstar.jpg",
@@ -1173,7 +1577,7 @@
 
   // Persistence Keys
   const PROFILE_KEY = "jr_black_profile_v9";
-  const SHELF_ALBUMS_KEY = "jr_shelf_albums_v13";
+  const SHELF_ALBUMS_KEY = "jr_shelf_albums_v17";
   const SHELF_BOOKS_KEY = "jr_shelf_books_v13";
   const BOOK_NOTES_KEY = "jr_book_notes_v1";
   const BOOK_CUSTOM_TXT_KEY = "jr_book_txt_v1";
@@ -1197,11 +1601,15 @@
     "al-backward":      "#234BB8", // Jordan Ward BACKWARD deep cobalt
     "al-essexhoney":    "#9E6324", // Blood Orange Essex Honey rich amber-ochre
     "al-spergy":        "#A82424", // Daniel Caesar Son Of Spergy velvet crimson
+    "al-neverenough":   "#3864FF", // Daniel Caesar NEVER ENOUGH electric cobalt
     "al-flowerboy":     "#C97A00", // Tyler Flower Boy deep sunflower honey
+    "al-cmiygl":        "#2B88B8", // Tyler CALL ME IF YOU GET LOST: The Estate Sale sky blue
     "al-channelorange": "#E65C00", // Frank Ocean channel ORANGE signature orange
     "al-nostalgia":     "#D95610", // Frank Ocean nostalgia, ULTRA. burnt BMW E30 orange
     "al-lonnybreaux":   "#0B8F56", // Frank Ocean The Lonny Breaux Collection signature emerald green
     "al-hmhas":         "#16689E", // Billie Eilish HIT ME HARD AND SOFT ocean abyss blue
+    "al-modusvivendi":  "#E8561A", // 070 Shake Modus Vivendi cybernetic chrome-orange
+    "al-lngshot":       "#C42530", // LNGSHOT S.W.I.S.H. chrome-crimson
     "al-dawnfm":        "#1D64A8", // The Weeknd Dawn FM synth slate-blue
     "al-blonde":        "#1B7A54", // Frank Ocean Blonde deep sage-emerald
     "al-ctrl":          "#1E7A45", // SZA Ctrl lush forest green
@@ -1219,7 +1627,7 @@
   let selectedPinnedId = null;
   let viewingShelfAlbumId = null;
   let viewingShelfBookId = null;
-  let activeShelfTrackId = "al-popstar";
+  let activeShelfTrackId = "al-modusvivendi";
   let activeShelfTrackSubId = null;
   let shelfPlayRequest = 0;
   let pendingShelfPlay = 0;
@@ -1279,6 +1687,24 @@
   const spPlayIcon = document.getElementById("spPlayIcon");
   const spNoteBtn = document.getElementById("spNoteBtn");
   const spTrackSwitcher = document.getElementById("spTrackSwitcher");
+
+  // Left-Side Listening Room Dynamic MV Stage DOM
+  const listeningSide = document.getElementById("listeningSide");
+  const listeningMvStage = document.getElementById("listeningMvStage");
+  const listeningMvFrame = document.getElementById("listeningMvFrame");
+  const listeningMvVideo = document.getElementById("listeningMvVideo");
+  const listeningMvTag = document.getElementById("listeningMvTag");
+  const listeningMvFsBtn = document.getElementById("listeningMvFsBtn");
+  const soundSigLeft = document.getElementById("soundSigLeft");
+  const soundSigRight = document.getElementById("soundSigRight");
+  const soundMvToggleBtn = document.getElementById("soundMvToggleBtn");
+  let userPrefer3dInSoundRoom = false;
+  let mvSampleCanvas = null;
+  let mvSampleCtx = null;
+  let mvSampleTimer = null;
+  let mvBgRgb = [255, 255, 255];
+  let mvAccentRgb = [30, 91, 255];
+  let mvIsDarkMode = false;
 
   // Multi-Line Rolling Synced Lyrics Beside Albums & LRC Editor Modal DOM
   const lyricFloatDock = document.getElementById("lyricFloatDock");
@@ -1652,6 +2078,14 @@
         next.endSec = def.endSec;
         changed = true;
       }
+      if (def.mvSrc && (next.mvSrc !== def.mvSrc || !next.mvFallbackBg)) {
+        next.mvSrc = def.mvSrc;
+        next.mvAspect = def.mvAspect || "16 / 9";
+        next.mvMeta = def.mvMeta || "";
+        next.mvFallbackBg = def.mvFallbackBg || null;
+        next.mvFallbackAccent = def.mvFallbackAccent || null;
+        changed = true;
+      }
       return next;
     });
     if (changed) saveStore(SHELF_ALBUMS_KEY, merged);
@@ -1842,7 +2276,7 @@
     const tracks = getAlbumTracks(al);
     if (!tracks.length) return null;
     const subId = preferredSubId || activeShelfTrackSubId;
-    return tracks.find((t) => t.id === subId) || tracks[0];
+    return tracks.find((t) => t.id === subId) || tracks.find((t) => Boolean(t.mvSrc)) || tracks[0];
   }
 
   function applyLyricAccentColor(hex) {
@@ -2027,7 +2461,10 @@
 
     // 3. Live fetch synced LRC from LRCLIB (CORS-enabled free API)
     setLyricDisplay(`${trackLabel} · ${al.artist}`, "正在匹配实时同步歌词...", false);
-    const cleanTrack = String((trackObj && trackObj.title) || trackLabel).replace(/\s*\(feat\.[^)]*\)/gi, "").trim();
+    const cleanTrack = String((trackObj && trackObj.title) || trackLabel)
+      .replace(/\s*\(feat\.[^)]*\)/gi, "")
+      .replace(/\s*\(live[^)]*\)/gi, "")
+      .trim();
     const cleanArtist = String(al.artist || "").trim();
 
     try {
@@ -2097,15 +2534,340 @@
     spTrackSwitcher.hidden = false;
   }
 
+  function applyListeningMvThemeRgb(bgRgb, accRgb) {
+    const sr = document.getElementById("soundRoom");
+    if (!sr) return;
+    const br = Math.round(clamp(bgRgb[0], 4, 252));
+    const bg = Math.round(clamp(bgRgb[1], 4, 252));
+    const bb = Math.round(clamp(bgRgb[2], 4, 252));
+    const lum = (0.299 * br + 0.587 * bg + 0.114 * bb) / 255;
+    if (!mvIsDarkMode && lum < 0.44) mvIsDarkMode = true;
+    else if (mvIsDarkMode && lum > 0.52) mvIsDarkMode = false;
+
+    let ar = accRgb[0], ag = accRgb[1], ab = accRgb[2];
+    const aPeak = Math.max(ar, ag, ab, 1);
+    const aMin = Math.min(ar, ag, ab);
+    const aSat = (aPeak - aMin) / aPeak;
+
+    if (mvIsDarkMode) {
+      if (aSat < 0.14) {
+        ar = 236; ag = 240; ab = 248;
+      } else {
+        const boost = 245 / aPeak;
+        ar = clamp(ar * boost, 115, 255);
+        ag = clamp(ag * boost, 115, 255);
+        ab = clamp(ab * boost, 115, 255);
+      }
+    } else {
+      const aLum = (0.299 * ar + 0.587 * ag + 0.114 * ab) / 255;
+      if (aSat < 0.12) {
+        ar = 24; ag = 28; ab = 38;
+      } else if (aLum > 0.48) {
+        const s = 0.42 / aLum;
+        ar = clamp(ar * s, 14, 210);
+        ag = clamp(ag * s, 14, 210);
+        ab = clamp(ab * s, 14, 210);
+      }
+    }
+
+    const bgHex = `rgb(${br}, ${bg}, ${bb})`;
+    const glowRgba = `rgba(${clamp(br + (mvIsDarkMode ? 24 : 16), 0, 255)}, ${clamp(bg + (mvIsDarkMode ? 24 : 16), 0, 255)}, ${clamp(bb + (mvIsDarkMode ? 28 : 18), 0, 255)}, ${mvIsDarkMode ? 0.55 : 0.42})`;
+    const accHex = `rgb(${Math.round(ar)}, ${Math.round(ag)}, ${Math.round(ab)})`;
+    const accGlow = `rgba(${Math.round(ar)}, ${Math.round(ag)}, ${Math.round(ab)}, 0.28)`;
+
+    sr.classList.add("has-mv-ambient");
+    sr.classList.toggle("is-mv-dark", mvIsDarkMode);
+    sr.style.setProperty("--mv-bg", bgHex);
+    sr.style.setProperty("--mv-bg-glow", glowRgba);
+    sr.style.setProperty("--mv-accent", accHex);
+    if (lyricFloatDock) {
+      lyricFloatDock.style.setProperty("--lyric-accent", accHex);
+      lyricFloatDock.style.setProperty("--lyric-glow", accGlow);
+    }
+    if (shelfPlayerBar) shelfPlayerBar.style.setProperty("--lyric-accent", accHex);
+    if (spTrackSwitcher) spTrackSwitcher.style.setProperty("--lyric-accent", accHex);
+  }
+
+  const soundCoverBackdrop = document.getElementById("soundCoverBackdrop");
+  const soundCoverBlur = document.getElementById("soundCoverBlur");
+
+  function brightenAccentForDarkBackdrop(hex) {
+    const clean = String(hex || "").replace("#", "");
+    if (!/^[0-9a-fA-F]{6}$/.test(clean)) return "#F5F6FA";
+    let r = parseInt(clean.slice(0, 2), 16);
+    let g = parseInt(clean.slice(2, 4), 16);
+    let b = parseInt(clean.slice(4, 6), 16);
+    const mx = Math.max(r, g, b, 1);
+    const mn = Math.min(r, g, b);
+    const sat = (mx - mn) / mx;
+    if (sat < 0.14) return "#ECEFF6";
+    const boost = 246 / mx;
+    r = Math.round(clamp(r * boost + 24, 118, 255));
+    g = Math.round(clamp(g * boost + 24, 118, 255));
+    b = Math.round(clamp(b * boost + 24, 118, 255));
+    return `rgb(${r}, ${g}, ${b})`;
+  }
+
+  function applyCoverBlurBackdrop(al) {
+    const sr = document.getElementById("soundRoom");
+    if (!sr) return;
+    clearListeningMvTheme();
+    const hasCover = Boolean(al && al.cover);
+    if (!hasCover) {
+      sr.classList.remove("has-cover-backdrop");
+      return;
+    }
+    if (soundCoverBlur) {
+      const targetBg = `url("${al.cover}")`;
+      if (soundCoverBlur.style.backgroundImage !== targetBg) {
+        soundCoverBlur.style.backgroundImage = targetBg;
+      }
+    }
+    const baseHex = resolveAlbumAccentColor(al) || "#1E5BFF";
+    const vivid = brightenAccentForDarkBackdrop(baseHex);
+    sr.classList.add("has-cover-backdrop");
+    sr.style.setProperty("--mv-accent", vivid);
+    sr.style.setProperty("--room-lyric-accent", vivid);
+    if (lyricFloatDock) {
+      lyricFloatDock.style.setProperty("--lyric-accent", vivid);
+      lyricFloatDock.style.setProperty("--lyric-glow", hexToRgba(baseHex, 0.36));
+    }
+    if (shelfPlayerBar) shelfPlayerBar.style.setProperty("--lyric-accent", vivid);
+    if (spTrackSwitcher) spTrackSwitcher.style.setProperty("--lyric-accent", vivid);
+  }
+
+  function clearCoverBlurBackdrop() {
+    const sr = document.getElementById("soundRoom");
+    if (sr) sr.classList.remove("has-cover-backdrop");
+  }
+
+  function clearListeningMvTheme() {
+    if (mvSampleTimer) {
+      clearInterval(mvSampleTimer);
+      mvSampleTimer = null;
+    }
+    const sr = document.getElementById("soundRoom");
+    if (sr) {
+      sr.classList.remove("has-mv-ambient", "is-mv-dark");
+      sr.style.removeProperty("--mv-bg");
+      sr.style.removeProperty("--mv-bg-glow");
+      sr.style.removeProperty("--mv-accent");
+    }
+    mvIsDarkMode = false;
+    const al = getShelfAlbums().find((x) => x.id === activeShelfTrackId);
+    if (al) applyLyricAccentColor(resolveAlbumAccentColor(al));
+  }
+
+  function sampleListeningMvAmbience() {
+    if (!listeningMvVideo || !listeningSide || !listeningSide.classList.contains("has-mv-active")) return;
+    if (listeningMvVideo.readyState < 2) return;
+    if (!mvSampleCanvas) {
+      mvSampleCanvas = document.createElement("canvas");
+      mvSampleCanvas.width = 24;
+      mvSampleCanvas.height = 16;
+      mvSampleCtx = mvSampleCanvas.getContext("2d", { willReadFrequently: true });
+    }
+    try {
+      const W = 24, H = 16;
+      mvSampleCtx.drawImage(listeningMvVideo, 0, 0, W, H);
+      const d = mvSampleCtx.getImageData(0, 0, W, H).data;
+
+      let er = 0, eg = 0, eb = 0, eW = 0;
+      let vr = 0, vg = 0, vb = 0, vW = 0;
+
+      for (let y = 0; y < H; y++) {
+        for (let x = 0; x < W; x++) {
+          const i = (y * W + x) * 4;
+          const r = d[i], g = d[i + 1], b = d[i + 2];
+          const isBorder = (x <= 2 || x >= W - 3 || y <= 2 || y >= H - 3);
+          const bw = isBorder ? 3.2 : 0.45;
+          er += r * bw; eg += g * bw; eb += b * bw; eW += bw;
+
+          const mx = Math.max(r, g, b), mn = Math.min(r, g, b);
+          const sat = mx > 10 ? (mx - mn) / mx : 0;
+          const lum = mx / 255;
+          const sw = Math.pow(sat, 1.45) * (0.25 + lum * 0.75) + 0.015;
+          vr += r * sw; vg += g * sw; vb += b * sw; vW += sw;
+        }
+      }
+
+      if (eW > 0) {
+        const tr = er / eW, tg = eg / eW, tb = eb / eW;
+        const ar = vW > 0 ? vr / vW : tr;
+        const ag = vW > 0 ? vg / vW : tg;
+        const ab = vW > 0 ? vb / vW : tb;
+        mvBgRgb[0] += (tr - mvBgRgb[0]) * 0.18;
+        mvBgRgb[1] += (tg - mvBgRgb[1]) * 0.18;
+        mvBgRgb[2] += (tb - mvBgRgb[2]) * 0.18;
+        mvAccentRgb[0] += (ar - mvAccentRgb[0]) * 0.20;
+        mvAccentRgb[1] += (ag - mvAccentRgb[1]) * 0.20;
+        mvAccentRgb[2] += (ab - mvAccentRgb[2]) * 0.20;
+        applyListeningMvThemeRgb(mvBgRgb, mvAccentRgb);
+      }
+    } catch {}
+  }
+
+  const ALBUM_MVS_RELEASE_BASE = "https://github.com/jinrongthecreator111-wq/jinrongthecreator111-wq.github.io/releases/download/album-mvs-hd-v1/";
+
+  function resolveAlbumMediaUrl(localSrc) {
+    if (!localSrc) return "";
+    if (/^https?:\/\//i.test(localSrc) || /^data:/i.test(localSrc) || /^blob:/i.test(localSrc)) return localSrc;
+    const isLocalHost = /^(localhost|127\.0\.0\.1|0\.0\.0\.0|\[::1\])$/i.test(window.location.hostname) || window.location.protocol === "file:";
+    if (isLocalHost) return localSrc;
+    const clean = localSrc.split("?")[0];
+    if (clean.startsWith("assets/videos/albums/") || clean.toLowerCase().endsWith(".flac")) {
+      const base = clean.split("/").pop();
+      return ALBUM_MVS_RELEASE_BASE + encodeURIComponent(base);
+    }
+    return localSrc;
+  }
+
+  function resolveTrackMv(al, tr = null) {
+    if (!al) return null;
+    const track = tr || resolveActiveTrack(al);
+    if (track && track.mvSrc) {
+      return {
+        mvSrc: track.mvSrc,
+        mvAspect: track.mvAspect || al.mvAspect || "16 / 9",
+        mvMeta: track.mvMeta || al.mvMeta || "OFFICIAL MV",
+        mvFallbackBg: track.mvFallbackBg || al.mvFallbackBg || null,
+        mvFallbackAccent: track.mvFallbackAccent || al.mvFallbackAccent || null,
+      };
+    }
+    if (al.mvSrc) {
+      return {
+        mvSrc: al.mvSrc,
+        mvAspect: al.mvAspect || "16 / 9",
+        mvMeta: al.mvMeta || "OFFICIAL MV",
+        mvFallbackBg: al.mvFallbackBg || null,
+        mvFallbackAccent: al.mvFallbackAccent || null,
+      };
+    }
+    return null;
+  }
+
+  function startListeningMvSampler(al, mvInfo = null) {
+    const info = mvInfo || resolveTrackMv(al);
+    if (info && Array.isArray(info.mvFallbackBg) && info.mvFallbackBg.length === 3) {
+      mvBgRgb = [...info.mvFallbackBg];
+    }
+    const hex = (info && info.mvFallbackAccent) || resolveAlbumAccentColor(al) || "#1E5BFF";
+    if (/^#[0-9a-fA-F]{6}$/.test(hex)) {
+      mvAccentRgb = [parseInt(hex.slice(1, 3), 16), parseInt(hex.slice(3, 5), 16), parseInt(hex.slice(5, 7), 16)];
+    }
+    applyListeningMvThemeRgb(mvBgRgb, mvAccentRgb);
+    if (!mvSampleTimer) {
+      mvSampleTimer = setInterval(sampleListeningMvAmbience, 140);
+    }
+    sampleListeningMvAmbience();
+  }
+
+  function syncListeningMvStage(forceSeek = false) {
+    if (!listeningSide || !listeningMvVideo) return;
+    const al = getShelfAlbums().find((x) => x.id === activeShelfTrackId);
+    const activeTr = resolveActiveTrack(al);
+    const mvInfo = resolveTrackMv(al, activeTr);
+    const hasMv = Boolean(mvInfo && mvInfo.mvSrc);
+    const inSoundRoom = Boolean(soundRoom && !soundRoom.hidden);
+    const playing = !shelfAudio.paused || pendingShelfPlay !== 0;
+
+    if (soundMvToggleBtn) {
+      soundMvToggleBtn.hidden = !hasMv;
+      if (hasMv) {
+        soundMvToggleBtn.textContent = userPrefer3dInSoundRoom ? "WATCH MV ▶" : "3D MODEL ↺";
+      }
+    }
+
+    const showMv = hasMv && !userPrefer3dInSoundRoom && (playing || al.id === activeShelfTrackId);
+    listeningSide.classList.toggle("has-mv-active", showMv);
+    if (listeningMvStage) listeningMvStage.setAttribute("aria-hidden", String(!showMv));
+
+    if (showMv) {
+      clearCoverBlurBackdrop();
+      if (listeningMvFrame) listeningMvFrame.style.setProperty("--mv-ar", mvInfo.mvAspect || "16 / 9");
+      if (listeningMvTag) listeningMvTag.textContent = `● ${mvInfo.mvMeta || "OFFICIAL MV"}`;
+      if (soundSigLeft) soundSigLeft.textContent = mvInfo.mvMeta || "OFFICIAL MUSIC VIDEO";
+      if (soundSigRight) soundSigRight.hidden = true;
+
+      const resolvedMvSrc = resolveAlbumMediaUrl(mvInfo.mvSrc);
+      const srcChanged = listeningMvVideo.getAttribute("src") !== resolvedMvSrc;
+      if (srcChanged) {
+        listeningMvVideo.src = resolvedMvSrc;
+        listeningMvVideo.load();
+      }
+      listeningMvVideo.muted = true;
+      if (inSoundRoom) {
+        if (srcChanged || !mvSampleTimer) startListeningMvSampler(al, mvInfo);
+        else sampleListeningMvAmbience();
+      } else {
+        if (mvSampleTimer) {
+          clearInterval(mvSampleTimer);
+          mvSampleTimer = null;
+        }
+      }
+
+      if (inSoundRoom && !shelfAudio.paused) {
+        if (listeningMvVideo.readyState >= 1 && listeningMvVideo.duration > 1) {
+          const targetT = shelfAudio.currentTime % listeningMvVideo.duration;
+          if (forceSeek || Math.abs(listeningMvVideo.currentTime - targetT) > 0.75) {
+            try { listeningMvVideo.currentTime = targetT; } catch {}
+          }
+        }
+        listeningMvVideo.play().catch(() => {});
+      } else {
+        if (!listeningMvVideo.paused) listeningMvVideo.pause();
+        if (forceSeek && listeningMvVideo.readyState >= 1 && listeningMvVideo.duration > 1) {
+          try { listeningMvVideo.currentTime = shelfAudio.currentTime % listeningMvVideo.duration; } catch {}
+        }
+      }
+    } else {
+      if (!listeningMvVideo.paused) listeningMvVideo.pause();
+      if (inSoundRoom && al && al.cover) {
+        applyCoverBlurBackdrop(al);
+      } else {
+        clearListeningMvTheme();
+        clearCoverBlurBackdrop();
+      }
+      if (soundSigLeft) soundSigLeft.textContent = "PHILIPS MP3　/　AKG 3.5 MM";
+      if (soundSigRight) soundSigRight.hidden = false;
+    }
+  }
+
+  if (soundMvToggleBtn) {
+    soundMvToggleBtn.addEventListener("click", () => {
+      userPrefer3dInSoundRoom = !userPrefer3dInSoundRoom;
+      syncListeningMvStage(true);
+    });
+  }
+  if (listeningMvFsBtn && listeningMvVideo) {
+    listeningMvFsBtn.addEventListener("click", () => {
+      if (listeningMvVideo.requestFullscreen) listeningMvVideo.requestFullscreen().catch(() => {});
+      else if (listeningMvVideo.webkitEnterFullscreen) listeningMvVideo.webkitEnterFullscreen();
+    });
+    listeningMvVideo.addEventListener("loadeddata", () => {
+      sampleListeningMvAmbience();
+    });
+    listeningMvVideo.addEventListener("loadedmetadata", () => {
+      if (listeningMvVideo.duration > 1 && !shelfAudio.paused) {
+        try { listeningMvVideo.currentTime = shelfAudio.currentTime % listeningMvVideo.duration; } catch {}
+        listeningMvVideo.play().catch(() => {});
+      }
+    });
+  }
+
   function loadShelfPlayerDisplay(al, preferredSubId = null) {
     if (!al) return;
+    const switchedAlbum = activeShelfTrackId !== al.id;
     const tracks = getAlbumTracks(al);
+    const defaultPreferred = tracks.find((t) => Boolean(t.mvSrc)) || tracks[0];
     const trackObj = preferredSubId
-      ? (tracks.find((t) => t.id === preferredSubId) || tracks[0])
-      : (activeShelfTrackId === al.id ? resolveActiveTrack(al) : tracks[0]);
+      ? (tracks.find((t) => t.id === preferredSubId) || defaultPreferred)
+      : (activeShelfTrackId === al.id ? resolveActiveTrack(al) : defaultPreferred);
+    const switchedTrack = (trackObj ? trackObj.id : null) !== activeShelfTrackSubId;
 
     activeShelfTrackId = al.id;
     activeShelfTrackSubId = trackObj ? trackObj.id : null;
+    if (switchedAlbum || switchedTrack) userPrefer3dInSoundRoom = false;
     shelfTrackBounds = { start: (trackObj && trackObj.startSec) || 0, end: (trackObj && trackObj.endSec) || 0 };
     spTrackTitle.textContent = (trackObj && (trackObj.fullTitle || trackObj.title)) || al.trackTitle || al.title;
     spArtist.textContent = `${al.artist} · ${al.title}`;
@@ -2115,6 +2877,7 @@
     applyLyricAccentColor(resolveAlbumAccentColor(al));
     renderTrackSwitcher(al);
     loadLyricsForAlbum(al, trackObj);
+    syncListeningMvStage(true);
   }
 
   function syncShelfPlayerUI() {
@@ -2145,6 +2908,7 @@
         chip.classList.toggle("is-playing", isCurrent && playing);
       });
     }
+    syncListeningMvStage(false);
   }
 
   // Custom LRC Editor Modal Handlers
@@ -2213,9 +2977,10 @@
   async function playShelfAlbum(al, preferredSubId = null) {
     if (!al) return;
     const tracks = getAlbumTracks(al);
+    const defaultPreferred = tracks.find((t) => Boolean(t.mvSrc)) || tracks[0];
     const targetTrack = preferredSubId
-      ? (tracks.find((t) => t.id === preferredSubId) || tracks[0])
-      : (activeShelfTrackId === al.id ? resolveActiveTrack(al) : tracks[0]);
+      ? (tracks.find((t) => t.id === preferredSubId) || defaultPreferred)
+      : (activeShelfTrackId === al.id ? resolveActiveTrack(al) : defaultPreferred);
 
     const isSameAlbum = activeShelfTrackId === al.id;
     const isSameTrack = isSameAlbum && (!targetTrack || activeShelfTrackSubId === targetTrack.id);
@@ -2225,7 +2990,8 @@
     }
 
     loadShelfPlayerDisplay(al, targetTrack ? targetTrack.id : null);
-    const src = (targetTrack && targetTrack.audioSrc) || al.audioSrc;
+    const rawSrc = (targetTrack && targetTrack.audioSrc) || al.audioSrc;
+    const src = resolveAlbumMediaUrl(rawSrc);
     if (!src) {
       syncShelfPlayerUI();
       showToast(`《${al.title}》尚未绑定音频，可点击添加时上传歌曲`);
@@ -2321,6 +3087,7 @@
     spSeekBar.style.setProperty("--seek-pct", `${pct.toFixed(2)}%`);
     shelfAudio.currentTime = start + (pct / 100) * Math.max(1, end - start);
     syncLyricToTime(shelfAudio.currentTime);
+    syncListeningMvStage(true);
   });
 
   function openShelfAlbumModal(al) {
@@ -3338,106 +4105,186 @@
     }
   `;
   const cameraFragment = studio + `
-    uniform vec3 colors[18];
+    float fleck(vec3 p){
+      p=fract(p*vec3(.1031,.1030,.0973));
+      p+=dot(p,p.yxz+33.33);
+      return fract((p.x+p.y)*p.z);
+    }
+    // Studio sources reflected in the curved ABS, smoked glass and flash cover.
+    vec3 lamps(vec3 r, float width){
+      float a=r.y+.23*r.x;
+      float strip=exp(-sq((a-.46)/width))*(.25+.75*smoothstep(-.45,.54,-r.x));
+      float box=exp(-sq((r.x-.64-r.y*.12)/(width*1.3)))*(1.-smoothstep(.22,.52,abs(r.y-.12)));
+      float kicker=exp(-sq((r.x+.83)/(width*.66)))*smoothstep(-.6,.4,r.y);
+      float low=exp(-sq((a+.59)/(width*1.16)));
+      return vec3(.76,.87,1.)*(strip*.66+box*.56+kicker*.7)+vec3(1.,.86,.74)*low*.2;
+    }
     void main(){
-      vec3 v=normalize(eye-R),n=normalize(N);
+      vec3 v=normalize(eye-R), n=normalize(N);
+      if(dot(n,v)<0.) n=-n;
       vec3 r=reflect(-v,n);
       int id=int(T.z+.5);
-      vec3 base=colors[0];
-      for(int i=1;i<18;i++) if(i==id)base=colors[i];
-      float key=max(0.,dot(n,normalize(vec3(-.58,.87,.56))));
-      float rim=pow(1.-abs(dot(n,v)),3.);
-      float shine=id==3?.85:(id==4||id==5?.37:(id==2||id==11?.28:.18));
-      float grain=fract(52.982*fract(dot(gl_FragCoord.xy,vec2(.06711,.00584))))-.5;
-      vec3 col=base*(.64+.66*key+.22*n.y)+light(r)*shine+vec3(.32,.38,.48)*rim;
-      col+=grain*.022;
-      vec2 q=P.xy-vec2(2.,-4.);
-      if(id==0||id==4||id==9){
-        col+=vec3(.088,.097,.11)*exp(-sq((P.y+.12*P.x-11.)/19.))*(id==4?.23:1.);
-        col+=.035*exp(-sq((P.x-.2*P.y-34.)/26.));
-        col*=.64+.36*smoothstep(15.,19.,length(q-vec2(1.,-.9)));
-        col+=.048*exp(-sq((P.x+27.+.32*P.y)/16.))*(.5+.5*n.y);
+      float key=dot(n,normalize(vec3(-.53,.84,.64)));
+      float edge=pow(1.-clamp(dot(n,v),0.,1.),3.);
+      vec3 broad=light(r)*.57+lamps(r,.235)*.62;
+      vec3 glint=lamps(r,.066)+light(r)*.23;
+      float grain=fleck(floor(P*11.5))-.5;
+      float mottled=fleck(floor(P*2.85))-.5;
+      vec2 q=P.xy-vec2(5.4,-3.4);
+      float radius=length(q);
+      vec3 col=vec3(.07,.08,.097)*(.94+.34*key+.13*n.y)+broad*.124+glint*.06+.014*grain+.011*mottled;
+      col+=vec3(.24,.29,.34)*edge;
+      if(id==0 || id==9 || id==22 || id==18 || id==23){
+        float grip=exp(-sq((P.x+40.+P.y*.16)*.116));
+        float used=grip*.42+.22*exp(-sq((P.x-43.)*.128));
+        col+=.038*used*(.72+mottled)+.019*grain;
+        float sweep=r.y-.31*r.x+.009*P.x-.18;
+        col+=vec3(.09,.108,.129)*exp(-sq(sweep*4.2))*(.7+.32*key);
+        if(id==0){
+          col+=vec3(.078,.099,.123)*exp(-sq((r.y+.24*r.x+P.y*.014-.34)*3.2));
+          col+=vec3(.078,.094,.127)*grip*exp(-sq(3.7*(r.x+.2*r.y-.06)));
+          col+=.046*exp(-sq((P.y-14.)*4.))*smoothstep(-15.,-10.,P.x)*(1.-smoothstep(48.,52.,P.x));
+          col*=.58+.42*smoothstep(15.,17.5,length(q-vec2(.5,-.55)));
+        }
+        if(id==9){
+          vec2 p=P.xy+vec2(10.,2.);
+          float wear=exp(-sq(p.x*.33))*(.6*exp(-sq((p.y-5.)*.69))+.45*exp(-sq((p.y+2.)*.48))+.52*exp(-sq((p.y+9.)*.48)));
+          col*=1.-wear*(.36+.6*mottled+.36*grain);
+          col+=.052*exp(-sq((r.x-.51+r.y*.73+P.x*.012)*4.3));
+        }
+        if(id==22) col+=.072*broad+.02*grain+.12*exp(-sq((r.x+.19+r.z*.32+P.x*.009)*5.));
+      }else if(id==1 || id==21){
+        col=vec3(.023,.026,.036)+.038*broad+.085*edge;
+        if(id==21)col+=.025+.042*key+.052*glint;
+      }else if(id==2 || id==3 || id==11){
+        col=vec3(.148,.166,.187)*(.75+.38*key+.32*n.y)+broad*.28+glint*.19+.22*edge+.02*grain;
+        if(id==11){
+          col=vec3(.108,.126,.145)+broad*.14+glint*.11+.015*grain+.007*cos(radius*26.);
+          col*=.67+.33*smoothstep(10.95,11.7,radius);
+        }
+        if(id==3)col=vec3(.57,.64,.71)*(.58+.32*r.y+.2*r.x)+glint*.63+broad*.34;
+      }else if(id==4 || id==19){
+        col=vec3(.018,.023,.039)+broad*.061+glint*.35+edge*.24+grain*.015;
+        float streak=exp(-sq((r.y+.22*r.x+.012*P.x-.11)*11.));
+        col+=vec3(.14,.19,.245)*streak*(.54+mottled*.16);
+        if(id==19) col+=vec3(.056,.079,.115)*exp(-sq((P.y-15.)/3.8))+.11*exp(-sq((r.x+.56+P.x*.028)*7.));
+      }else if(id==5 || id==16){
+        col=vec3(.08,.107,.135)+.19*broad+.33*glint+.15*edge;
+        vec2 p=(P.xy-vec2(2.2,P.z<0.?23.54:22.36))*(P.z<0.?.54:1.);
+        if(id==5){
+          if(P.y<18.)p=P.xy-vec2(2.2,16.36);
+          vec2 d=abs(p+r.xy*.5);
+          col+=vec3(.59,.64,.69)*(P.y<18.?.53:1.)*(1.-smoothstep(.51,.89,P.y<18.?length(d):max(d.x,d.y*1.32)));
+          col+=.21*exp(-sq((d.y-1.45)*6.));
+        }
+      }else if(id==6 || id==13 || id==20){
+        vec2 p=P.xy-vec2(33.65,22.26);
+        float facets=sin(4.1*p.y+.21*cos(p.x*.8))*.108+cos(p.x*10.2)*.014;
+        float ribs=exp(-sq((abs(p.x)-4.15)*.78))+.6*exp(-sq((abs(p.x)-9.2)*1.65));
+        float lamp=smoothstep(.75,1.35,-p.y)*(1.-smoothstep(3.66,4.81,-p.y))*(1.-smoothstep(6.6,9.3,abs(p.x)));
+        col=vec3(.62,.697,.76)*(.56+facets+.44*ribs+.78*lamp+.105*key)+glint*.47+broad*.135;
+        col+=.22*exp(-sq((p.y-3.86)*5.))+.17*exp(-sq((p.y+.67)*6.));
+        if(id==13)col=vec3(.167,.226,.278)+glint*.43+.13*edge+.045*grain;
+        if(id==20){
+          vec2 l=P.xy-vec2(50.34,21.58);
+          col=vec3(.55,.61,.66)*(.72+.12*cos(l.x*4.)+.11*sin(l.y*6.)+.19*key)+glint*.69+broad*.23;
+          col+=vec3(.19,-.076,-.084)*exp(-dot(l,l)*.72);
+        }
+      }else if(id==7){
+        col=vec3(.84,.55,.45)*(.79+.28*key)+broad*.21+.08*edge;
+      }else if(id==8){
+        col=vec3(.24,.39,.16)*(.72+.28*key)+.22*glint+.068*edge;
+      }else if(id==10){
+        col=vec3(.139,.156,.178)*(.72+.36*key)+.096*broad+.029*grain+.105*edge;
+      }else if(id==12){
+        // The front coating and the recessed pupil reflect different parts of the room.
+        vec2 p=q/6.63, u=p+r.xy*.134;
+        float d=length(u), ring=length(p-r.xy*.21);
+        col=vec3(.05,.066,.104)+vec3(.12,.14,.161)*smoothstep(.58,.66,d);
+        col+=vec3(.032,.15,.32)*exp(-sq((ring-.815)*18.))*smoothstep(.1,.82,-p.y);
+        col+=vec3(.077,.093,.137)*exp(-sq((d-.565)*17.));
+        col+=vec3(.076,.094,.124)*exp(-sq((p.y+.32*p.x-.18)*2.18));
+        vec2 gleam=u-vec2(.2,.33);
+        gleam.y-=gleam.x*.16;
+        col+=vec3(.28,.25,.88)*exp(-sq(gleam.x*6.)-sq(gleam.y*20.));
+        col+=vec3(.195,.53,.92)*exp(-sq(gleam.x*8.)-sq((gleam.y+.155)*26.));
+        col+=vec3(.12,.35,.67)*exp(-sq((p.y+.32*p.x+.64)*24.))*exp(-sq((p.x+.32)*4.1));
+        col+=vec3(.24,.36,.66)*exp(-sq((ring-.835)*39.))*exp(-sq((p.x+.27)*4.7))*step(p.y,0.);
+        col+=vec3(.28,.31,.54)*exp(-sq((gleam.x-.032)*37.)-sq(gleam.y*52.));
+        col+=.21*glint+.05*broad;
+        col*=1.-.74*exp(-sq((d-.716)*19.));
+        col*=1.-.76*smoothstep(.77,1.,length(p));
+      }else if(id==14){
+        col=vec3(.94,.66,.14)*(.85+.15*key)+glint*.15;
+        col*=.67+.33*smoothstep(0.,.85,2.3-abs(P.x+29.));
+        col+=.17*exp(-sq((P.x+29.8+r.x)*4.));
+      }else if(id==15){
+        float u=T.x*320., a=T.y*6.283185;
+        float plait=mix(sin(u*4.7+4.*a),sin(u*4.7-4.*a),smoothstep(-.12,.12,sin(a*4.)));
+        col=vec3(.098,.112,.139)*(.77+.45*key+.38*plait)+.076*broad+.047*grain+.072*edge;
       }
-      if(id==3||id==5||id==12||id==11){
-        col+=vec3(.78,.86,1.)*softbox(r,vec3(.45,.25,.9),100.)*.64;
-        col+=.055*sin(12.*r.y);
+      if(id==0 || id==4 || id==11 || id==14 || id==16 || id==18 || id==22 || id==23){
+        vec4 ink=texture2D(sheet,T.xy);
+        col=mix(col,ink.rgb*(.86+.17*key+.038*grain)+.038*glint,ink.a);
       }
-      if(id==12 && P.y<10.){
-        vec2 p=q/7.9;
-        float d=length(p);
-        vec2 b=p+r.xy*.26;
-        col=vec3(.028,.028,.068)+vec3(.17,.12,.41)*exp(-sq((length(b)-.67)*4.));
-        col+=vec3(.035,.16,.32)*exp(-sq((length(p-.26*r.xy)-.69)*8.));
-        col+=vec3(.8,.43,.16)*exp(-sq((length(b)-.82)*14.))*max(0.,-p.y);
-        col+=.18*light(r)+vec3(.08,.19,.44)*exp(-sq((d-.88)*40.));
-        col*=.36+.64*smoothstep(.12,.48,d);
-        col+=vec3(.58,.77,1.)*exp(-sq(length(b+vec2(.27,-.32))*8.));
-        col+=.76*exp(-sq(length(b-vec2(.27,.2))*17.));
-      }
-      if(id==6){
-        col=vec3(.9,.92,.96)*(.91+.08*cos(7.*P.x)+.08*cos(4.*P.y));
-        col+=.16*exp(-sq(P.y-21.))-.25*smoothstep(2.8,4.2,abs(P.y-21.));
-      }
-      if(id==8&&P.y>31.){
-        vec2 lcd=vec2(P.x-9.,P.z)/128.+vec2(.5,.958);
-        col=mix(vec3(.51,.56,.51),vec3(.064,.092,.06),texture2D(sheet,lcd).a);
-      }
-      vec2 uv=(vec2(P.x,-P.y)+vec2(64.,32.))/vec2(128.,128.);
-      if(P.z<0.)uv=vec2(1.-uv.x,uv.y+.5);
-      if((P.z>16.5&&(id==0||id==11))||(P.z< -18.2&&(id==9||id==10))){
-        vec4 ink=texture2D(sheet,uv);
-        col=mix(col,ink.rgb*(.82+.22*key),ink.a);
-      }
-      gl_FragColor=applyAsciiCode(col,clamp(.18+.58*key+.28*rim,0.,1.));
+      gl_FragColor=applyAsciiCode(col,clamp(.22+.54*key+.31*edge,0.,1.));
     }`;
 
+  // Registration on a 128 mm square atlas matches the Blender UVs.
   function makePrintSheet() {
     const sheet = document.createElement("canvas");
     sheet.width = sheet.height = 2048;
     const c = sheet.getContext("2d");
-    c.translate(1024,512);
     c.scale(16,16);
-    c.textAlign="center";
-    c.textBaseline="middle";
-    function print(s,x,y,size,font="Arial",color="#f3f4f5",w=1){
-      c.save();
-      c.translate(x,-y);
-      c.scale(w,1);
-      c.fillStyle=color;
-      c.font="bold "+size+"px "+font;
-      c.fillText(s,0,0);
-      c.restore();
+    const silver="#d6d4cb", grey="#a4a8ae";
+    function text(s,x,y,size,width,color=silver,angle=0,font="Arial",weight=400){
+      c.save();c.translate(x,y);c.rotate(angle);c.fillStyle=color;
+      c.textAlign="center";c.textBaseline="middle";c.font=weight+" "+size+"px "+font;
+      c.scale(width/c.measureText(s).width,1);c.fillText(s,0,0);c.restore();
     }
-    print("Canon",-41,18.2,6.7,"Georgia","#f4f4f6",.92);
-    print("PRIMA",31,4.8,3.4,"Arial","#ebeced",1.23);
-    print("MINI",31,-.15,6,"Arial","#ebeced",.82);
-    print("AiAF",1,-24,3.1);
-    print("RED EYE REDUCTION",21,-24,1.98);
-    print("•",42,-24,4,"Arial","#f94a35");
+    function stroke(path,w,col){
+      c.strokeStyle=col;c.lineWidth=w;c.stroke(new Path2D(path));
+    }
+    // Draw the wedge terminals and counterforms of the badges as pad print.
+    c.save();c.translate(20.9,6.9);c.scale(.244,.249);
+    c.fillStyle="#eae6d9";
+    c.fill(new Path2D("M21 3L15.5 9C15.3 3 12 1 8.8 4C4 9 7 19 15 18C18 18 20 16 21 14C20 20 15.6 23 10.6 23C-4 23 -3 0 11.5 0C16 0 19 1.5 21 3Z"));
+    c.fill(new Path2D("M22 11L25 6Q38 3 38 12L38 22H32V20Q25 26 21.6 20Q17 11 32 11Q32 6 22 11ZM32 13C25 12 26 21 32 18Z"),"evenodd");
+    for(const x of [39.5,72.5]){
+      c.save();c.translate(x,0);
+      c.fill(new Path2D("M0 6H6V8Q16 1 16 11V22H10V11Q10 8 6 11V22H0Z"));c.restore();
+    }
+    c.beginPath();c.ellipse(64.1,14.1,8.25,8.4,0,0,2*Math.PI);c.ellipse(64.1,14.1,2.48,6.62,-.32,0,2*Math.PI);c.fill("evenodd");c.restore();
+    text("PRIMA",92.5,23.55,3.9,10.35);
+    text("M I N I",99.35,28.08,5.06,12.62);
+    text("RED EYE REDUCTION",82.8,55.8,2.03,27.3,"#b0afad");
+    text("AiAF",102.3,55.6,3.22,7.7,"#e44930",0,"Arial",600);
     for(const [s,sign] of [["CANON LENS",1],["32mm  1:3.5",-1]]){
       [...s].forEach((ch,i)=>{
-        c.save();
-        c.translate(2,4);
-        c.rotate(sign*(i-(s.length-1)/2)*.145);
-        print(ch,0,sign*13.2,1.97,"Arial","#fff");
-        c.restore();
+        const a=sign*(i-(s.length-1)/2)*.166;
+        text(ch,69.4+sign*12.95*Math.sin(a),35.4-sign*12.95*Math.cos(a),2.36,1.53,grey,a,"Arial",600);
       });
     }
-    c.translate(0,64);
-    c.fillStyle="#185d47";
-    c.fillRect(27.5,-5,9,18);
-    c.fillStyle="#e9ba38";
-    c.fillRect(27.5,6.3,9,4);
-    print("FUJI",32,1,2);
-    print("200",32,-3,3.8);
-    print("36 EXP",32,-8.3,1.66,"Arial","#201c16");
-    print("CANON INC.    MADE IN JAPAN",-1,-11,1.78,"monospace","#a6a7ac");
-    print("PRIMA MINI   •   35mm",-1,-7.7,1.6,"monospace","#9b9fa7");
-    print("24  ▰",0,-26.62,4.65,"monospace");
-    c.resetTransform();
-    c.font="bold 23px monospace";
-    c.fillStyle="#fff";
-    [..."01><+/:*"].forEach((ch,i)=>c.fillText(ch,10+32*i,2032));
+    // Shallow scuffs concentrated to the right of the objective and on the grip.
+    let seed=108;
+    const rnd=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296);
+    for(let i=0;i<114;i++){
+      const x=(i<55?84:i<88?21:33)+rnd()*8, y=(i<55?35:i<88?17:11)+rnd()*13;
+      const w=.38+rnd()**3*5.3;
+      c.beginPath();c.moveTo(x,y);c.quadraticCurveTo(x+w*.45,y+rnd()*.64,x+w,y-.5+rnd()*1.68);
+      c.lineWidth=.038+.103*rnd();c.strokeStyle="rgba(192,199,218,"+(.045+.2*rnd())+")";c.stroke();
+    }
+    text("PRIMA",49.9,80.2,3.52,9.7);text("M I N I",62.4,80.2,4.16,12.4);
+    text("ON / OFF",84.2,87.26,1.98,12.1);
+    stroke("M78.2 74.25 A1.56 1.56 0 1 0 80 74.25 M79.1 73.6V75.54",.29,silver);
+    text("8",39,81,3.8,2.29,"#e8ebdf");
+    text("OPEN ›",116,90.6,2.15,7,"#767e8a",Math.PI/2);
+    stroke("M114 101L112.7 102.5H114L113 104.2 M116.8 101L115 104.2 M117.5 101.2H120V104H117.5Z",.42,silver);
+    c.fillStyle=silver;c.fillRect(118.25,102.18,.92,.92);
+    text("400 • 36",11,109.25,2.25,11.7,"#54371e",Math.PI/2);
+    stroke("M9.4 102V117",.34,"#b04e19");
+    text("CANON INC.    MADE IN JAPAN",62,113.4,1.88,23.29,"#6f747a");
+    text("PRIMA MINI   3V",82,110.2,1.82,14.68,grey,0,"Consolas",600);
     return sheet;
   }
 
@@ -3512,12 +4359,12 @@
       const a=gl.getAttribLocation(program,name);
       if(a<0)return;
       gl.enableVertexAttribArray(a);
-      // Static meshes alias the two shape inputs. Only tag.z (material) is used.
-      if(data.length===4)gl.vertexAttribPointer(a,3,gl.SHORT,false,14,[0,6,0,6,8][i]);
+      // The camera carries print UVs. Static meshes alias the two shape inputs.
+      if(data[4]===18)gl.vertexAttribPointer(a,3,gl.SHORT,false,18,[0,6,0,6,12][i]);
+      else if(data.length===4)gl.vertexAttribPointer(a,3,gl.SHORT,false,14,[0,6,0,6,8][i]);
       else gl.vertexAttribPointer(a,3,gl.SHORT,false,30,i*6);
     });
     gl.uniform1f(uniform("scale"),data[2]);
-    if(fragment===cameraFragment)gl.uniform3fv(uniform("colors[0]"),window.archiveMeshes.palette.flatMap(c=>c.match(/../g).map(h=>parseInt(h,16)/255)));
     gl.enable(gl.DEPTH_TEST);
     const sheetLoc=uniform("sheet");
     if(sheetLoc)gl.uniform1i(sheetLoc,0);
@@ -3550,7 +4397,7 @@
     function draw(rot,eye,fov,bloom,fx,codeFx=[0,0,12,600]){
       // Static product shots use a long camera distance. Keep the millimetre
       // clearances between the foil, baffle and shell in the depth buffer.
-      const proj=mat4Perspective(fov,canvas.width/canvas.height,fragment===objectFragment?100:.055,600);
+      const proj=mat4Perspective(fov,canvas.width/canvas.height,fragment===objectFragment||fragment===cameraFragment?100:.055,600);
       const mvp=mat4Mul(proj,mat4Mul(mat4Translate(...eye.map(x=>-x)),rot));
       gl.viewport(0,0,canvas.width,canvas.height);
       gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
@@ -4443,11 +5290,16 @@
       room.hidden=!enter;
       (enter?largeSound:smallSound).append(canvas);
       fitObject(obj);
+      syncListeningMvStage(enter);
       if(!enter)wheelDragging=false;
       if(enter){
         obj.toYaw=-.32+Math.round((obj.yaw+.32)/(Math.PI*2))*Math.PI*2;obj.toPitch=.13;
         applyWheelResponsiveLayout();
         wheelHovering=false;
+        if (shelfAudio.paused && !shelfAudio.currentTime && activeShelfTrackId === "al-modusvivendi") {
+          const defaultAl = getShelfAlbums().find((x) => x.id === "al-modusvivendi");
+          if (defaultAl) playShelfAlbum(defaultAl);
+        }
       }
       if(enter&&motion){
         wheelViewport.animate([{opacity:.18,transform:"translateX(16%) scale(.74)"},{opacity:1,transform:"none"}],
@@ -4466,7 +5318,7 @@
   let lilyTargetDist=6.2, lilyCamDist=6.2, lilyHighlightAlbum=null;
   let flowerIsInside=false, lilyHoverTileIdx=-1, lilyLastMVP, bloomStart=-Infinity;
   let cameraMesh, lilyMesh, anchor=null, cameraVisible=true;
-  let camYaw=-.41, camPitch=.27, camRoll=.092, yawGoal=camYaw, pitchGoal=camPitch;
+  let camYaw=.265, camPitch=.23, camRoll=.112, yawGoal=camYaw, pitchGoal=camPitch;
   const camCodeState={codeTarget:0,codeReveal:0};
   let waveX=0, pointerOver=false;
   const wrap=document.getElementById("asciiCanvasWrap");
@@ -4484,6 +5336,22 @@
     camFxToggleBtn.setAttribute("aria-pressed", String(!!on));
   }
 
+  // Bound the projected silhouette, including the free loop of the wrist cord.
+  // Sample the static vertex buffer with a small margin for the idle motion.
+  function primaDistance(rot, aspect, x, y) {
+    const {vertices, scale}=cameraMesh;
+    const halfHeight=Math.tan(.27);
+    let distance=Math.max(226,285/aspect);
+    for(let i=0;i<vertices.length;i+=9*11){
+      const a=vertices[i]/scale, b=vertices[i+1]/scale, c=vertices[i+2]/scale;
+      const dx=rot[0]*a+rot[4]*b+rot[8]*c-x;
+      const dy=rot[1]*a+rot[5]*b+rot[9]*c-y;
+      const z=rot[2]*a+rot[6]*b+rot[10]*c;
+      distance=Math.max(distance,z+Math.max(Math.abs(dx)/(.93*aspect),(Math.abs(dy)+1.2)/.825)/halfHeight);
+    }
+    return distance;
+  }
+
   function drawCamera(t, dt = 0.016) {
     if(!cameraMesh)return;
     const idle=reducedMotion.matches?0:1;
@@ -4493,8 +5361,10 @@
     camCodeState.codeReveal+=(camCodeState.codeTarget-camCodeState.codeReveal)*step;
     if(Math.abs(camCodeState.codeTarget-camCodeState.codeReveal)<.002)camCodeState.codeReveal=camCodeState.codeTarget;
     const cellPx=clamp(w/52,9,19);
-    const m=cameraMesh.draw(rot,[0,-1.2*idle*Math.sin(t*1.22),210],.547,1,[0,t,cellPx,0],[camCodeState.codeReveal,t,cellPx,h]);
-    anchor=rot[10]>.1?projectMat4Point([2,-4,20.6],m,1,1):null;
+    const x=-3.5*rot[0], y=-4*rot[5];
+    const distance=primaDistance(rot,w/h,x,y);
+    const m=cameraMesh.draw(rot,[x,y-1.2*idle*Math.sin(t*1.22),distance],.54,1,[0,t,cellPx,0],[camCodeState.codeReveal,t,cellPx,h]);
+    anchor=rot[10]>.1?projectMat4Point([5.4,-3.4,16.94],m,1,1):null;
   }
 
   function drawFlower() {}
@@ -5759,16 +6629,10 @@
     heroColorTimer = setInterval(applyAdaptiveHeroColorsFromVideo, 140);
   }
 
-  function loadAlbumFloatingLyrics(st) {
-    activeAlbumLyrics = { mode: "none", synced: [], plain: [] };
+  let albumLyricFetchSeq = 0;
+
+  function applyAlbumFloatingLyricsData(raw) {
     if (!albumLyricsFloat || !albumLyricCurr || !albumLyricNext) return;
-    const key = st && st.lyricKey;
-    const raw = key
-      ? ((JP_DATA && JP_DATA.lyrics && JP_DATA.lyrics[key]) ||
-         (JEJU_DATA && JEJU_DATA.lyrics && JEJU_DATA.lyrics[key]) ||
-         (KF_LYRICS && KF_LYRICS[key]) ||
-         null)
-      : null;
     if (!raw || (!raw.synced && !raw.plain)) {
       albumLyricsFloat.hidden = true;
       return;
@@ -5780,6 +6644,7 @@
         activeAlbumLyrics = { mode: "synced", synced: parsed, plain: [] };
         albumLyricCurr.textContent = parsed[0].text;
         albumLyricNext.textContent = parsed[1] ? parsed[1].text : "";
+        updateAlbumFloatingLyrics();
         return;
       }
     }
@@ -5791,6 +6656,56 @@
     } else {
       albumLyricsFloat.hidden = true;
     }
+  }
+
+  function loadAlbumFloatingLyrics(st) {
+    activeAlbumLyrics = { mode: "none", synced: [], plain: [] };
+    if (!albumLyricsFloat || !albumLyricCurr || !albumLyricNext) return;
+    const key = st && st.lyricKey;
+    const seq = ++albumLyricFetchSeq;
+    const raw = key
+      ? ((JP_DATA && JP_DATA.lyrics && JP_DATA.lyrics[key]) ||
+         (JEJU_DATA && JEJU_DATA.lyrics && JEJU_DATA.lyrics[key]) ||
+         (KF_LYRICS && KF_LYRICS[key]) ||
+         (loadStore(LRC_CACHE_KEY) || {})[`album:${key}`] ||
+         null)
+      : null;
+    if (raw && (raw.synced || raw.plain)) {
+      applyAlbumFloatingLyricsData(raw);
+      return;
+    }
+    albumLyricsFloat.hidden = true;
+    if (!st || !key) return;
+
+    const qTrack = (st.lyricTrack || st.title || "").trim();
+    const qArtist = (st.lyricArtist || (st.artist || "").split("·")[0] || "").trim();
+    if (!qTrack) return;
+
+    (async () => {
+      try {
+        let hit = null;
+        const r1 = await fetch(`https://lrclib.net/api/get?artist_name=${encodeURIComponent(qArtist)}&track_name=${encodeURIComponent(qTrack)}`);
+        if (r1.ok) {
+          const d1 = await r1.json();
+          if (d1 && (d1.syncedLyrics || d1.plainLyrics)) hit = d1;
+        }
+        if (!hit) {
+          const r2 = await fetch(`https://lrclib.net/api/search?q=${encodeURIComponent(`${qArtist} ${qTrack}`)}`);
+          if (r2.ok) {
+            const arr = await r2.json();
+            if (Array.isArray(arr) && arr.length) {
+              hit = arr.find((x) => x.syncedLyrics) || arr.find((x) => x.plainLyrics) || null;
+            }
+          }
+        }
+        if (seq !== albumLyricFetchSeq || !hit) return;
+        const entry = { synced: hit.syncedLyrics || "", plain: hit.plainLyrics || "" };
+        const cache = loadStore(LRC_CACHE_KEY);
+        cache[`album:${key}`] = entry;
+        saveStore(LRC_CACHE_KEY, cache);
+        applyAlbumFloatingLyricsData(entry);
+      } catch {}
+    })();
   }
 
   function updateAlbumFloatingLyrics() {
@@ -7226,7 +8141,14 @@
   applyProfile(loadProfile());
   applyOwnerMode(false);
   const initialAlbums = getShelfAlbums();
-  loadShelfPlayerDisplay(initialAlbums[0]);
+  const startIdx = Math.max(0, initialAlbums.findIndex((x) => x.id === "al-modusvivendi"));
+  const startAlbum = initialAlbums[startIdx] || initialAlbums[0];
+  if (initialAlbums.length) {
+    const startAngle = -((360 / initialAlbums.length) * startIdx);
+    wheelRotY = startAngle;
+    targetRotY = startAngle;
+  }
+  loadShelfPlayerDisplay(startAlbum);
   renderAlbumWheel();
   renderBookRack();
   primeLibrary();

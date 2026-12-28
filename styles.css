@@ -6046,6 +6046,7 @@ body.is-korea-dark-body .lightbox-cap { color: rgba(255, 255, 255, 0.68); }
   position:fixed;inset:0;z-index:70;background:#fff;display:grid;
   grid-template-rows:auto minmax(0,1fr) auto;
   overflow:auto;overscroll-behavior:contain; color:var(--ink);
+  transition:background-color .85s cubic-bezier(.22,1,.36,1), color .55s ease;
 }
 .room-head,.room-foot {
   display:grid;grid-template-columns:1fr auto 1fr; align-items:center;
@@ -6073,10 +6074,417 @@ body.is-korea-dark-body .lightbox-cap { color: rgba(255, 255, 255, 0.68); }
   padding:.14em .68em .14em .18em;
   margin:-.14em 0 0 -.18em;
   pointer-events:none;
+  transition:color .55s cubic-bezier(.22,1,.36,1), opacity .55s ease, transform .65s cubic-bezier(.22,1,.36,1);
 }
-.listening-model {height:min(69vh,46vw,850px);}
+.listening-model {
+  height:min(69vh,46vw,850px);
+  transition:opacity .48s cubic-bezier(.22,1,.36,1), transform .58s cubic-bezier(.22,1,.36,1);
+}
 .listening-model::before {inset:90% 4% -1%;}
-.sound-signature {display:flex;justify-content:space-between;color:var(--ink-3);margin-top:16px;}
+
+/* Left-Side Borderless Feathered MV Cinema Stage (Melts Invisibly Into Live MV-Synced Page Color!) */
+.listening-mv-stage {
+  position:absolute;
+  inset:-4% -5% 34px -5%;
+  z-index:4;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:0;
+  opacity:0;
+  transform:scale(.96);
+  pointer-events:none;
+  transition:opacity .62s cubic-bezier(.22,1,.36,1), transform .72s cubic-bezier(.22,1,.36,1);
+}
+
+.listening-mv-frame {
+  position:relative;
+  width:100%;
+  max-width:min(100%, 740px);
+  max-height:min(68vh, 620px);
+  aspect-ratio:var(--mv-ar, 16 / 9);
+  border-radius:0;
+  overflow:hidden;
+  background:transparent;
+  box-shadow:none;
+  /* 4-Sided Feathered Alpha Melt -> ZERO Rectangular Border, Seamless Fusion With Page Background! */
+  -webkit-mask-image:
+    linear-gradient(90deg, transparent 0%, #000 13%, #000 87%, transparent 100%),
+    linear-gradient(180deg, transparent 0%, #000 14%, #000 86%, transparent 100%);
+  -webkit-mask-composite:source-in;
+  mask-image:
+    linear-gradient(90deg, transparent 0%, #000 13%, #000 87%, transparent 100%),
+    linear-gradient(180deg, transparent 0%, #000 14%, #000 86%, transparent 100%);
+  mask-composite:intersect;
+}
+
+.listening-mv-video {
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+  background:transparent;
+}
+
+.listening-mv-chrome {
+  position:absolute;
+  inset:12% 10% auto 10%;
+  padding:0;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  background:transparent;
+  opacity:0;
+  transition:opacity .26s ease;
+  pointer-events:none;
+}
+
+.listening-mv-stage:hover .listening-mv-chrome {
+  opacity:1;
+}
+
+.lmv-tag {
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  padding:4px 11px;
+  border-radius:999px;
+  background:rgba(10, 12, 18, 0.44);
+  backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px);
+  color:rgba(255, 255, 255, 0.92);
+  font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size:8.5px;
+  font-weight:600;
+  letter-spacing:.16em;
+}
+
+.lmv-fs-btn {
+  pointer-events:auto;
+  width:30px;
+  height:30px;
+  border:0;
+  border-radius:50%;
+  background:rgba(10, 12, 18, 0.44);
+  backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px);
+  color:#ffffff;
+  font-size:12px;
+  cursor:pointer;
+  display:grid;
+  place-items:center;
+  transition:background .2s ease, transform .2s ease;
+}
+
+.lmv-fs-btn:hover {
+  background:var(--blue-pen);
+  transform:scale(1.08);
+}
+
+.listening-side.has-mv-active .listening-model {
+  opacity:0;
+  transform:scale(.94);
+  pointer-events:none;
+}
+
+.listening-side.has-mv-active .sound-type {
+  opacity:0;
+  transform:scale(.96);
+}
+
+.listening-side.has-mv-active .listening-mv-stage {
+  opacity:1;
+  transform:scale(1);
+  pointer-events:auto;
+}
+
+/* Full-Page Lush Blurred Album Cover Backdrop (For Non-MV Tracks & 3D Model View!) */
+#soundRoom {
+  isolation:isolate;
+}
+#soundRoom > .room-head,
+#soundRoom > .sound-layout,
+#soundRoom > .room-foot {
+  position:relative;
+  z-index:1;
+}
+.sound-cover-backdrop {
+  position:absolute;
+  inset:0;
+  z-index:0;
+  overflow:hidden;
+  pointer-events:none;
+  opacity:0;
+  background:#0a0b10;
+  transition:opacity .95s cubic-bezier(.22, 1, .36, 1);
+}
+#soundRoom.has-cover-backdrop .sound-cover-backdrop {
+  opacity:1;
+}
+.sound-cover-blur {
+  position:absolute;
+  inset:-8%;
+  background-size:cover;
+  background-position:center;
+  background-repeat:no-repeat;
+  /* Optical f/1.2 lens bokeh: recognizable artwork form & luminous color instead of muddy soup */
+  filter:blur(22px) saturate(1.28) brightness(0.64) contrast(1.08);
+  transform:scale(1.08);
+  transition:background-image .75s ease;
+  will-change:transform;
+  animation:soundCoverDrift 26s ease-in-out infinite alternate;
+}
+@keyframes soundCoverDrift {
+  0%   { transform:scale(1.08) translate3d(-1.2%, -0.8%, 0); }
+  50%  { transform:scale(1.13) translate3d(1.2%, 1.0%, 0); }
+  100% { transform:scale(1.09) translate3d(-0.6%, 1.2%, 0); }
+}
+.sound-cover-glow {
+  position:absolute;
+  inset:0;
+  /* Soft studio key-light behind the 3D Philips MP3 & AKG headphones + subtle architectural glass sheen */
+  background:
+    radial-gradient(circle 42% at 24% 50%, color-mix(in srgb, var(--mv-accent, #ffffff) 20%, rgba(255, 255, 255, 0.08)) 0%, transparent 72%),
+    linear-gradient(125deg, rgba(255, 255, 255, 0.08) 0%, transparent 38%, transparent 64%, rgba(255, 255, 255, 0.04) 100%);
+  mix-blend-mode:screen;
+}
+.sound-cover-veil {
+  position:absolute;
+  inset:0;
+  /* Directional editorial scrim: airy translucent left behind 3D hardware, calm dark right for crisp typography & lyrics */
+  background:
+    linear-gradient(90deg, rgba(8, 10, 14, 0.16) 0%, rgba(8, 10, 14, 0.28) 42%, rgba(8, 10, 14, 0.56) 100%),
+    radial-gradient(ellipse 88% 82% at 32% 50%, transparent 32%, rgba(5, 7, 11, 0.54) 100%);
+}
+.sound-cover-grain {
+  position:absolute;
+  inset:0;
+  opacity:.075;
+  mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23g)' opacity='1'/%3E%3C/svg%3E");
+  background-size:180px 180px;
+}
+#soundRoom.has-cover-backdrop {
+  background-color:#0b0c11;
+  --blue-pen:var(--mv-accent, var(--room-lyric-accent, #f5f6fa));
+  --room-lyric-accent:var(--mv-accent, #f5f6fa);
+}
+#soundRoom.has-cover-backdrop .listening-model {
+  filter:drop-shadow(0 28px 46px rgba(0, 0, 0, 0.48));
+}
+#soundRoom.has-cover-backdrop .wheel-viewport::after {
+  opacity:.20;
+}
+
+/* Full-Page Live MV-Synced Ambient Theme on #soundRoom (Both Light & Dark MV Polarities!) */
+#soundRoom.has-mv-ambient {
+  background-color:var(--mv-bg, #ffffff);
+  background-image:radial-gradient(ellipse 68% 72% at 28% 50%, var(--mv-bg-glow, transparent), transparent 74%);
+  --blue-pen:var(--mv-accent, var(--room-lyric-accent, #1E5BFF));
+  --room-lyric-accent:var(--mv-accent, #1E5BFF);
+}
+
+#soundRoom.has-mv-ambient .shelf-player-bar {
+  background:rgba(255, 255, 255, 0.36);
+  backdrop-filter:blur(22px) saturate(145%);
+  -webkit-backdrop-filter:blur(22px) saturate(145%);
+  box-shadow:0 18px 46px -18px rgba(10, 14, 28, 0.14);
+}
+
+#soundRoom.has-mv-ambient .wheel-viewport::after {
+  opacity:.35;
+}
+
+/* Automatic Dark Polarity When MV Frame Is Moody / Monochrome / Nocturnal OR Blurred Album Cover Backdrop Is Active */
+#soundRoom.has-mv-ambient.is-mv-dark,
+#soundRoom.has-cover-backdrop {
+  --ink:#f5f6fa;
+  --ink-2:rgba(255, 255, 255, 0.70);
+  --ink-3:rgba(255, 255, 255, 0.46);
+  color:#f5f6fa;
+}
+
+#soundRoom.has-mv-ambient.is-mv-dark .room-head,
+#soundRoom.has-mv-ambient.is-mv-dark .room-foot,
+#soundRoom.has-mv-ambient.is-mv-dark .sound-signature,
+#soundRoom.has-cover-backdrop .room-head,
+#soundRoom.has-cover-backdrop .room-foot,
+#soundRoom.has-cover-backdrop .sound-signature {
+  color:rgba(255, 255, 255, 0.58);
+}
+
+#soundRoom.has-mv-ambient.is-mv-dark .leave-room,
+#soundRoom.has-mv-ambient.is-mv-dark .shelf-title,
+#soundRoom.has-mv-ambient.is-mv-dark .wheel-ctrl-btn,
+#soundRoom.has-cover-backdrop .leave-room,
+#soundRoom.has-cover-backdrop .shelf-title,
+#soundRoom.has-cover-backdrop .wheel-ctrl-btn {
+  color:#f5f6fa;
+}
+
+#soundRoom.has-mv-ambient.is-mv-dark .shelf-kicker,
+#soundRoom.has-cover-backdrop .shelf-kicker {
+  color:rgba(255, 255, 255, 0.50);
+}
+
+#soundRoom.has-mv-ambient.is-mv-dark .lyric-float-dock--beside,
+#soundRoom.has-cover-backdrop .lyric-float-dock--beside {
+  border-left-color:color-mix(in srgb, var(--mv-accent, #ffffff) 38%, rgba(255, 255, 255, 0.16));
+}
+
+#soundRoom.has-mv-ambient.is-mv-dark .lyric-live-tag,
+#soundRoom.has-cover-backdrop .lyric-live-tag {
+  color:color-mix(in srgb, var(--mv-accent, #ffffff) 82%, rgba(255, 255, 255, 0.55));
+}
+
+#soundRoom.has-mv-ambient.is-mv-dark .lyric-line--far,
+#soundRoom.has-cover-backdrop .lyric-line--far {
+  color:rgba(255, 255, 255, 0.25);
+}
+
+#soundRoom.has-mv-ambient.is-mv-dark .lyric-line--near,
+#soundRoom.has-cover-backdrop .lyric-line--near {
+  color:rgba(255, 255, 255, 0.56);
+}
+
+#soundRoom.has-mv-ambient.is-mv-dark .lyric-line--current,
+#soundRoom.has-cover-backdrop .lyric-line--current {
+  color:var(--mv-accent, #ffffff);
+  text-shadow:0 0 20px color-mix(in srgb, var(--mv-accent, #ffffff) 52%, transparent);
+}
+
+#soundRoom.has-mv-ambient.is-mv-dark .shelf-player-bar,
+#soundRoom.has-cover-backdrop .shelf-player-bar {
+  background:rgba(255, 255, 255, 0.08);
+  backdrop-filter:blur(26px) saturate(150%);
+  -webkit-backdrop-filter:blur(26px) saturate(150%);
+  box-shadow:0 24px 54px -18px rgba(0, 0, 0, 0.52);
+}
+
+#soundRoom.has-mv-ambient.is-mv-dark .sp-title-stack strong,
+#soundRoom.has-cover-backdrop .sp-title-stack strong {
+  color:#ffffff;
+}
+
+#soundRoom.has-mv-ambient.is-mv-dark .sp-artist,
+#soundRoom.has-mv-ambient.is-mv-dark .sp-time,
+#soundRoom.has-cover-backdrop .sp-artist,
+#soundRoom.has-cover-backdrop .sp-time {
+  color:rgba(255, 255, 255, 0.62);
+}
+
+#soundRoom.has-mv-ambient.is-mv-dark .sp-state-pill,
+#soundRoom.has-mv-ambient.is-mv-dark .sp-note-btn,
+#soundRoom.has-cover-backdrop .sp-state-pill,
+#soundRoom.has-cover-backdrop .sp-note-btn {
+  background:rgba(255, 255, 255, 0.10);
+  color:rgba(255, 255, 255, 0.82);
+}
+
+#soundRoom.has-mv-ambient.is-mv-dark .shelf-player-bar.is-playing .sp-state-pill,
+#soundRoom.has-cover-backdrop .shelf-player-bar.is-playing .sp-state-pill {
+  color:var(--mv-accent, #ffffff);
+  background:color-mix(in srgb, var(--mv-accent, #ffffff) 18%, rgba(255, 255, 255, 0.07));
+}
+
+#soundRoom.has-mv-ambient.is-mv-dark .sp-seek,
+#soundRoom.has-cover-backdrop .sp-seek {
+  background:linear-gradient(
+    90deg,
+    var(--mv-accent, #ffffff) 0%,
+    var(--mv-accent, #ffffff) var(--seek-pct),
+    rgba(255, 255, 255, 0.20) var(--seek-pct),
+    rgba(255, 255, 255, 0.20) 100%
+  );
+}
+
+#soundRoom.has-mv-ambient.is-mv-dark .sp-seek::-webkit-slider-thumb,
+#soundRoom.has-cover-backdrop .sp-seek::-webkit-slider-thumb {
+  background:var(--mv-accent, #ffffff);
+  border-color:rgba(10, 12, 18, 0.9);
+}
+
+#soundRoom.has-mv-ambient.is-mv-dark .sp-play-btn,
+#soundRoom.has-cover-backdrop .sp-play-btn {
+  background:rgba(255, 255, 255, 0.14);
+  color:#ffffff;
+}
+
+#soundRoom.has-mv-ambient.is-mv-dark .sp-play-btn:hover,
+#soundRoom.has-mv-ambient.is-mv-dark .shelf-player-bar.is-playing .sp-play-btn,
+#soundRoom.has-cover-backdrop .sp-play-btn:hover,
+#soundRoom.has-cover-backdrop .shelf-player-bar.is-playing .sp-play-btn {
+  background:var(--mv-accent, #ffffff);
+  color:#0a0b0f;
+}
+
+#soundRoom.has-mv-ambient.is-mv-dark .sp-track-chip,
+#soundRoom.has-cover-backdrop .sp-track-chip {
+  background:rgba(255, 255, 255, 0.08);
+  color:rgba(255, 255, 255, 0.74);
+  backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px);
+}
+
+#soundRoom.has-mv-ambient.is-mv-dark .sp-track-chip:hover,
+#soundRoom.has-cover-backdrop .sp-track-chip:hover {
+  background:rgba(255, 255, 255, 0.15);
+  color:#ffffff;
+}
+
+#soundRoom.has-mv-ambient.is-mv-dark .sp-track-chip.is-active,
+#soundRoom.has-cover-backdrop .sp-track-chip.is-active {
+  background:color-mix(in srgb, var(--mv-accent, #ffffff) 18%, rgba(255, 255, 255, 0.10));
+  color:var(--mv-accent, #ffffff);
+  box-shadow:0 8px 22px -8px color-mix(in srgb, var(--mv-accent, #ffffff) 48%, rgba(0, 0, 0, 0.6));
+}
+
+#soundRoom.has-mv-ambient.is-mv-dark .sound-mode-toggle,
+#soundRoom.has-cover-backdrop .sound-mode-toggle {
+  background:rgba(255, 255, 255, 0.12);
+  color:rgba(255, 255, 255, 0.92);
+}
+
+#soundRoom.has-mv-ambient.is-mv-dark .sound-mode-toggle:hover,
+#soundRoom.has-cover-backdrop .sound-mode-toggle:hover {
+  background:#ffffff;
+  color:#0a0b0f;
+}
+
+#soundRoom.has-mv-ambient.is-mv-dark .wheel-card,
+#soundRoom.has-cover-backdrop .wheel-card {
+  box-shadow:0 22px 44px -10px rgba(0, 0, 0, 0.58);
+}
+
+#soundRoom.has-mv-ambient.is-mv-dark .wheel-card.is-playing,
+#soundRoom.has-cover-backdrop .wheel-card.is-playing {
+  box-shadow:0 0 0 1.5px rgba(255, 255, 255, 0.78), 0 26px 50px -8px rgba(0, 0, 0, 0.72);
+}
+
+.sound-signature {display:flex;align-items:center;justify-content:space-between;gap:12px;color:var(--ink-3);margin-top:16px;}
+.listening-side.has-mv-active #soundSigLeft {
+  color:var(--blue-pen);
+  font-weight:600;
+  transition:color .5s ease;
+}
+.sound-sig-right {display:inline-flex;align-items:center;gap:12px;}
+.sound-mode-toggle {
+  padding:4px 10px;
+  border:0;
+  border-radius:999px;
+  background:color-mix(in srgb, var(--room-lyric-accent, #1E5BFF) 10%, rgba(10, 12, 20, 0.04));
+  color:var(--blue-pen);
+  font:600 9px/1.2 ui-monospace, Consolas, monospace;
+  letter-spacing:.14em;
+  cursor:pointer;
+  transition:background .25s ease, color .25s ease, transform .2s ease;
+}
+.sound-mode-toggle:hover {
+  background:var(--blue-pen);
+  color:#ffffff;
+  transform:translateY(-1px);
+}
+.sound-mode-toggle[hidden] {display:none !important;}
 .collection-room .shelf-title {
   font:italic 400 clamp(48px,5.9vw,104px)/1 "Times New Roman",serif;
   letter-spacing:-.065em;

@@ -15,7 +15,7 @@
 </head>
 <body>
   <!-- Global BGM, Shelf Album Player & Opened-Album Soundtrack Elements -->
-  <audio id="bgmAudio" src="assets/bgm-timeless-weeknd-inst.mp4" autoplay loop preload="auto"></audio>
+  <audio id="bgmAudio" src="assets/bgm-timeless-lv-extended.m4a" autoplay loop preload="auto"></audio>
   <audio id="shelfAudio" preload="metadata"></audio>
   <audio id="albumAudio" preload="metadata"></audio>
 
@@ -95,7 +95,7 @@
 
           <div class="identity-foot-note">
             <span id="ownerGateTrigger" title="站长管理入口（双击或 Ctrl+Shift+E）">ARCHIVE 2025 — 2026</span>
-            <span>04 ROLLS · 18 ALBUMS · 29 BOOKS</span>
+            <span>04 ROLLS · 22 ALBUMS · 29 BOOKS</span>
             <button type="button" class="owner-exit-pill owner-only" id="ownerExitBtn">● OWNER EDITING · 点击退出</button>
           </div>
         </div>
@@ -140,21 +140,41 @@
   </div>
 
   <section class="collection-room" id="soundRoom" aria-label="音乐室" hidden>
+    <div class="sound-cover-backdrop" id="soundCoverBackdrop" aria-hidden="true">
+      <div class="sound-cover-blur" id="soundCoverBlur"></div>
+      <div class="sound-cover-glow"></div>
+      <div class="sound-cover-veil"></div>
+      <div class="sound-cover-grain"></div>
+    </div>
     <header class="room-head">
       <button class="leave-room" type="button">←　ARCHIVE</button>
       <span>02　/　LISTENING ROOM</span><span>STEREO　 L + R</span>
     </header>
     <div class="sound-layout">
-      <div class="listening-side">
-        <div class="sound-type" aria-hidden="true">Sound</div>
+      <div class="listening-side" id="listeningSide">
         <div class="listening-model" id="largeSound" role="group" aria-label="拖动旋转飞利浦 MP3 和 AKG 耳机特写"></div>
-        <div class="sound-signature"><span>PHILIPS MP3　/　AKG 3.5 MM</span><span>360°　ORBIT</span></div>
+        <div class="listening-mv-stage" id="listeningMvStage" aria-hidden="true">
+          <div class="listening-mv-frame" id="listeningMvFrame">
+            <video id="listeningMvVideo" class="listening-mv-video" muted loop playsinline preload="metadata"></video>
+            <div class="listening-mv-chrome">
+              <span class="lmv-tag" id="listeningMvTag">● OFFICIAL MV</span>
+              <button type="button" class="lmv-fs-btn" id="listeningMvFsBtn" title="全屏观看 MV">⛶</button>
+            </div>
+          </div>
+        </div>
+        <div class="sound-signature">
+          <span id="soundSigLeft">PHILIPS MP3　/　AKG 3.5 MM</span>
+          <div class="sound-sig-right">
+            <button type="button" class="sound-mode-toggle" id="soundMvToggleBtn" hidden>3D MODEL ↺</button>
+            <span id="soundSigRight">360°　ORBIT</span>
+          </div>
+        </div>
       </div>
           <section class="shelf-module shelf-module--album" id="albumWallSection" aria-label="3D 旋转专辑墙">
             <div class="shelf-head shelf-head--listening">
               <div class="shelf-title-group">
                 <h2 class="shelf-title">Albums</h2>
-                <span class="shelf-kicker" id="albumCountBadge">19 ALBUMS · DRAG OR SCROLL · CLICK COVER TO PLAY</span>
+                <span class="shelf-kicker" id="albumCountBadge">22 ALBUMS · DRAG OR SCROLL · CLICK COVER TO PLAY</span>
               </div>
 
               <!-- Multi-Line Rolling Synced Lyrics Beside Albums (Color-Synced to Active Cover!) -->
@@ -199,8 +219,8 @@
                 <div class="sp-meta">
                   <div class="sp-title-row">
                     <div class="sp-title-stack">
-                      <strong id="spTrackTitle">I'll Take Care of You</strong>
-                      <span class="sp-artist" id="spArtist">Tyler, The Creator · DON'T TAP THE GLASS</span>
+                      <strong id="spTrackTitle">Guilty Conscience</strong>
+                      <span class="sp-artist" id="spArtist">070 Shake · Modus Vivendi</span>
                     </div>
                     <span class="sp-state-pill" id="spStatePill">STANDBY</span>
                   </div>
