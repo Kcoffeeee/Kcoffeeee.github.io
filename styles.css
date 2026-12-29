@@ -7852,12 +7852,12 @@ body.is-korea-dark-body .lightbox-cap { color: rgba(255, 255, 255, 0.68); }
   justify-content: center;
 }
 
-/* Crumpled Torn School-Notebook Classmate Note Slip (Urumqi End-of-Chapter Cue) */
+/* Pure Frameless Floating Handwritten Cue (Zero Box / Pure Ink Only!) */
 .detail-view.is-urumqi-handwritten .pb-next-chapter-cue.pb-next-chapter-cue--paper-note {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 10px 0 4px;
+  padding: 12px 0 6px;
   border: 0;
   background: transparent;
   box-shadow: none;
@@ -7868,37 +7868,43 @@ body.is-korea-dark-body .lightbox-cap { color: rgba(255, 255, 255, 0.68); }
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 244px;
-  height: 92px;
-  padding: 0 22px;
+  width: auto;
+  height: auto;
+  padding: 8px 18px;
   border: 0;
-  background: url("assets/handwriting/crumpled-note-slip.png?v=1") center / 100% 100% no-repeat;
-  color: #1f2431;
+  background: transparent;
+  color: rgba(16, 20, 28, 0.88);
   cursor: pointer;
-  transform: rotate(-1.5deg);
-  filter: drop-shadow(0 6px 13px rgba(10, 14, 18, 0.28)) drop-shadow(0 1px 3px rgba(10, 14, 18, 0.16));
-  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), filter 0.28s ease;
+  transform: none;
+  filter: none;
+  opacity: 0.88;
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease, filter 0.22s ease;
+}
+
+.detail-view.is-urumqi-handwritten.is-dark-ambient .pb-paper-note-btn {
+  color: rgba(255, 255, 255, 0.94);
 }
 
 .detail-view.is-urumqi-handwritten .pb-paper-note-btn:hover {
-  transform: translateY(-3px) rotate(-0.2deg) scale(1.035);
-  filter: drop-shadow(0 12px 22px rgba(10, 14, 18, 0.34)) drop-shadow(0 2px 5px rgba(10, 14, 18, 0.20));
+  transform: translateY(-2px) scale(1.05);
+  opacity: 1;
+  filter: drop-shadow(0 0 12px color-mix(in srgb, currentColor 34%, transparent));
 }
 
 .detail-view.is-urumqi-handwritten .pb-paper-note-btn:active {
-  transform: translateY(0) rotate(-1.0deg) scale(0.99);
+  transform: translateY(0) scale(0.98);
 }
 
 .detail-view.is-urumqi-handwritten .hw-ink--paper-note-ch {
   height: 44px;
-  opacity: 0.90;
-  transform: rotate(-0.8deg);
+  opacity: 1;
+  transform: none;
 }
 
 .detail-view.is-urumqi-handwritten .hw-ink--paper-note-al {
-  height: 39px;
-  opacity: 0.90;
-  transform: rotate(0.6deg);
+  height: 40px;
+  opacity: 1;
+  transform: none;
 }
 
 /* ==========================================================================

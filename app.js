@@ -4946,7 +4946,10 @@
   function initFilmBag3D() {
     if (!filmBagCanvas || !filmBagStage) return null;
     const mesh = window.filmSleeve;
-    const gl = mesh && filmBagCanvas.getContext("webgl", { alpha: true, antialias: true });
+    const gl = mesh && (
+      filmBagCanvas.getContext("webgl", { alpha: true, antialias: true })
+      || filmBagCanvas.getContext("experimental-webgl", { alpha: true, antialias: true })
+    );
     const posterOnly = () => {
       filmBagStage.querySelector(".exh-bag-hint").textContent = "CLICK TO OPEN";
       filmBagStage.addEventListener("click", openFilmAlbumDirect);
@@ -5027,47 +5030,84 @@
 
     const aniso = gl.getExtension("EXT_texture_filter_anisotropic");
     let loaded = 0;
-    function createKraftTexture(img) {
+    let loadFailed = false;
+    function uploadKraftImage(tex, img) {
+      try {
+        gl.bindTexture(gl.TEXTURE_2D, tex);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img);
+        try {
+          gl.generateMipmap(gl.TEXTURE_2D);
+          gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+          if (aniso) {
+            gl.texParameterf(
+              gl.TEXTURE_2D,
+              aniso.TEXTURE_MAX_ANISOTROPY_EXT,
+              Math.min(4, gl.getParameter(aniso.MAX_TEXTURE_MAX_ANISOTROPY_EXT))
+            );
+          }
+        } catch {}
+        loaded++;
+        if (loaded === 2) {
+          const hintEl = filmBagStage.querySelector(".exh-bag-hint");
+          if (hintEl) hintEl.textContent = "DRAG 360° · CLICK TO OPEN";
+          requestAnimationFrame(() => {
+            resizeBag();
+            draw(performance.now(), 0.016);
+          });
+        }
+      } catch {
+        if (!loadFailed) {
+          loadFailed = true;
+          const hintEl = filmBagStage.querySelector(".exh-bag-hint");
+          if (hintEl) hintEl.textContent = "CLICK TO OPEN";
+        }
+      }
+    }
+    function createKraftTexture(src) {
       const tex = gl.createTexture();
       gl.bindTexture(gl.TEXTURE_2D, tex);
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-      img.decode().then(() => {
-        gl.bindTexture(gl.TEXTURE_2D, tex);
-        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img);
-        gl.generateMipmap(gl.TEXTURE_2D);
-        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
-        if (aniso) gl.texParameterf(gl.TEXTURE_2D, aniso.TEXTURE_MAX_ANISOTROPY_EXT,
-          Math.min(4, gl.getParameter(aniso.MAX_TEXTURE_MAX_ANISOTROPY_EXT)));
-        loaded++;
-      }).catch(() => {
-        filmBagStage.querySelector(".exh-bag-hint").textContent = "CLICK TO OPEN";
-      });
+      const img = new Image();
+      img.decoding = "async";
+      img.onload = () => uploadKraftImage(tex, img);
+      img.onerror = () => {
+        if (!loadFailed) {
+          loadFailed = true;
+          const hintEl = filmBagStage.querySelector(".exh-bag-hint");
+          if (hintEl) hintEl.textContent = "CLICK TO OPEN";
+        }
+      };
+      img.src = src;
+      if (img.complete && img.naturalWidth > 0) {
+        img.onload = null;
+        uploadKraftImage(tex, img);
+      }
       return tex;
     }
 
     let frontTex, backTex;
-    function loadStock(front, back) {
-      const rear = new Image();
-      rear.src = back;
-      frontTex = createKraftTexture(front);
-      backTex = createKraftTexture(rear);
+    function loadStock(frontSrc, backSrc) {
+      frontTex = createKraftTexture(frontSrc);
+      backTex = createKraftTexture(backSrc);
     }
     if (location.protocol === "file:") {
       // Chrome blocks local JPG uploads to WebGL. Only local previews need inline stock.
       const stock = document.createElement("script");
       stock.src = "assets/sculptures/film-sleeve-local.js";
       stock.onload = () => {
-        const front = new Image();
-        front.src = window.filmStockLocal[0];
-        loadStock(front, window.filmStockLocal[1]);
+        loadStock(window.filmStockLocal[0], window.filmStockLocal[1]);
       };
       stock.onerror = () => {
         filmBagStage.querySelector(".exh-bag-hint").textContent = "CLICK TO OPEN";
       };
       document.head.appendChild(stock);
     } else {
-      loadStock(filmBagStage.querySelector(".exh-bag-poster"), "assets/collages/film-bag-back.jpg?c41-v2");
+      loadStock("assets/collages/film-bag-front.jpg?c41-v2", "assets/collages/film-bag-back.jpg?c41-v2");
     }
 
     const aPos = gl.getAttribLocation(prog, "aPos");
@@ -5114,9 +5154,10 @@
     });
     filmBagStage.addEventListener("pointerdown", (e) => {
       if (!e.isPrimary || e.button !== 0) return;
+      e.stopPropagation();
       state.dragging = true;
       state.drag = { id: e.pointerId, x: e.clientX, y: e.clientY, total: 0 };
-      filmBagStage.setPointerCapture(e.pointerId);
+      try { filmBagStage.setPointerCapture(e.pointerId); } catch {}
       filmBagStage.classList.add("is-dragging");
     });
     filmBagStage.addEventListener("pointermove", (e) => {
@@ -5705,6 +5746,7 @@
       scheduleAtlasLeaderLines();
     });
 
+    setFlowerArchiveMode("map");
     filmBagRenderer = initFilmBag3D();
     const urumqiIdx = ALBUMS.findIndex((a) => a.id === "urumqi");
     const urumqiAl = urumqiIdx >= 0 ? ALBUMS[urumqiIdx] : null;
@@ -5724,7 +5766,6 @@
         if (urumqiIdx >= 0) openAlbumDetail(urumqiIdx, subId || null);
       },
     });
-    setFlowerArchiveMode("map");
     scheduleAtlasLeaderLines();
     scheduleExhibitionLines();
   }
