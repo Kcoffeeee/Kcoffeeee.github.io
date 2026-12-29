@@ -109,14 +109,25 @@ window.initT9Viewer = function ({mountMesh, studio, mat4Mul: mul, mat4RotX: rx,
     canvas.height=Math.round(canvas.clientHeight*dpr);
     schedule();
   }
+  function fallback(){
+    mesh=null;
+    orbit.classList.remove("has-mesh");
+    orbit.style.backgroundImage='url("assets/sculptures/t9-orbit.webp")';
+    orbit.style.backgroundSize="600% 600%";
+    paint();
+  }
   function init(){
     if(!window.urumqiT9)return;
     const image=new Image();
     image.onload=()=>{
       mesh=mountMesh(canvas,window.urumqiT9.mesh,fragment);
-      if(!mesh)return;
-      mesh.texture(image);orbit.classList.add("has-mesh");resize();
+      if(!mesh)return fallback();
+      mesh.texture(image);
+      orbit.style.backgroundImage="";
+      orbit.classList.add("has-mesh");
+      resize();
     };
+    image.onerror=fallback;
     image.src=window.urumqiT9.texture;
   }
   let loading=false;
@@ -125,7 +136,7 @@ window.initT9Viewer = function ({mountMesh, studio, mat4Mul: mul, mat4RotX: rx,
     const file=document.createElement("script");
     file.src="assets/sculptures/dsc-t9.js";
     file.onload=init;
-    file.onerror=()=>{loading=false};
+    file.onerror=()=>{loading=false;fallback()};
     document.head.appendChild(file);
   }
   function activate(){
@@ -140,7 +151,7 @@ window.initT9Viewer = function ({mountMesh, studio, mat4Mul: mul, mat4RotX: rx,
   observer.observe(document.getElementById("flowerView"),{attributes:true,attributeFilter:["class"]});
   observer.observe(document.getElementById("atlasMapStage"),{attributes:true,attributeFilter:["hidden"]});
   new ResizeObserver(resize).observe(orbit);
-  canvas.addEventListener("webglcontextlost",e=>{e.preventDefault();mesh=null;orbit.classList.remove("has-mesh");paint()});
+  canvas.addEventListener("webglcontextlost",e=>{e.preventDefault();fallback()});
   canvas.addEventListener("webglcontextrestored",init);
   activate();
 
