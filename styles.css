@@ -7282,23 +7282,176 @@ body.is-korea-dark-body .lightbox-cap { color: rgba(255, 255, 255, 0.68); }
   margin: auto;
   padding: 0;
   border: none;
-  width: min(90vw, 100vh, 900px);
+  width: min(92vw, 106vh, 960px);
   background: none;
   color: white;
   font: 12px/1.5 Consolas, monospace;
   letter-spacing: .09em;
+  overflow: visible;
 }
-#t9Viewer::backdrop { background: rgb(6 10 17 / .88); }
+#t9Viewer.is-entering {
+  animation: t9ModalZoomIn 0.68s cubic-bezier(0.18, 0.88, 0.24, 1) both;
+}
+@keyframes t9ModalZoomIn {
+  from { opacity: 0; transform: scale(0.66) translateY(22px); }
+  to   { opacity: 1; transform: scale(1) translateY(0); }
+}
+#t9Viewer::backdrop {
+  background: radial-gradient(circle at 50% 48%, rgba(16, 24, 38, 0.84) 0%, rgba(5, 8, 14, 0.94) 100%);
+  backdrop-filter: blur(8px);
+}
 #t9Viewer header, #t9Viewer footer {
   display: flex;
   align-items: center;
   justify-content: space-between;
 }
+.t9-head-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.t9-chapter-badge {
+  padding: 3px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(164, 232, 255, 0.34);
+  background: rgba(164, 232, 255, 0.10);
+  color: #cff6ff;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+}
+.t9-guide-hint {
+  margin: 4px 0 6px;
+  text-align: center;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  color: rgba(235, 246, 255, 0.86);
+}
+.t9-guide-hint b {
+  color: #9bf0ff;
+  font-weight: 700;
+}
+.t9-guide-step {
+  display: inline-block;
+  margin-right: 7px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: rgba(124, 234, 255, 0.18);
+  border: 1px solid rgba(124, 234, 255, 0.55);
+  color: #a9f4ff;
+  font-size: 10px;
+  vertical-align: 1px;
+}
+.t9-guide-step.is-ready {
+  background: rgba(255, 218, 118, 0.22);
+  border-color: rgba(255, 222, 130, 0.72);
+  color: #ffe9a3;
+}
 #t9Viewer button { color: inherit; border: none; background: none; cursor: pointer; }
 #t9Viewer [data-close] { font-size: 28px; padding: 0 8px; }
 #t9Viewer footer button { padding: 10px 0; font-size: 13px; }
 #t9Viewer button:hover { color: #a4cfff; }
-.t9-stage { position: relative; aspect-ratio: 1.38; max-height: 65vh; }
+.t9-stage { position: relative; aspect-ratio: 1.42; max-height: 68vh; }
+
+/* Exact 3D-Projected Glowing D-Pad Buttons on Rear of Sony DSC-T9 */
+.t9-dpad-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 4;
+}
+.t9-dpad-layer[hidden] { display: none !important; }
+
+.t9-hw-btn {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  pointer-events: auto;
+  cursor: pointer;
+  border-radius: 999px;
+  transition: transform 0.16s ease;
+}
+.t9-hw-btn:active {
+  transform: translate(-50%, -50%) scale(0.91);
+}
+.t9-hw-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  border: 1.5px solid rgba(164, 240, 255, 0.35);
+  background: radial-gradient(circle, rgba(164, 242, 255, 0.16) 0%, rgba(164, 242, 255, 0) 72%);
+  transition: all 0.22s ease;
+}
+
+/* STEP 1: Pulsing cyan LED guidance glow on ◀ and ▶ arrows */
+.t9-hw-btn.is-guide .t9-hw-ring {
+  border-color: rgba(138, 242, 255, 0.96);
+  background: radial-gradient(circle, rgba(138, 244, 255, 0.42) 0%, rgba(138, 244, 255, 0.08) 65%, transparent 100%);
+  box-shadow: 0 0 14px rgba(102, 232, 255, 0.85), 0 0 28px rgba(72, 210, 255, 0.48), inset 0 0 8px rgba(255, 255, 255, 0.55);
+  animation: t9GuidePulse 1.5s ease-in-out infinite;
+}
+
+/* STEP 2: Warm radiant gold-white guidance glow on center round button ● */
+.t9-hw-btn--enter.is-enter-guide .t9-hw-ring {
+  inset: -4px;
+  border-width: 2px;
+  border-color: rgba(255, 234, 152, 0.98);
+  background: radial-gradient(circle, rgba(255, 244, 194, 0.52) 0%, rgba(255, 212, 108, 0.16) 62%, transparent 100%);
+  box-shadow: 0 0 18px rgba(255, 224, 118, 0.95), 0 0 36px rgba(255, 198, 76, 0.58), inset 0 0 10px rgba(255, 255, 255, 0.78);
+  animation: t9EnterPulse 1.35s ease-in-out infinite;
+}
+
+.t9-hw-btn.is-soft-lit .t9-hw-ring {
+  border-color: rgba(185, 242, 255, 0.55);
+  box-shadow: 0 0 10px rgba(128, 228, 255, 0.34);
+}
+.t9-hw-btn:hover .t9-hw-ring {
+  border-color: #ffffff !important;
+  box-shadow: 0 0 20px rgba(255, 255, 255, 0.92), 0 0 36px rgba(132, 236, 255, 0.72) !important;
+}
+.t9-hw-btn.is-flash .t9-hw-ring {
+  animation: t9BtnFlash 0.36s ease-out both !important;
+}
+
+@keyframes t9GuidePulse {
+  0%, 100% { transform: scale(1); opacity: 0.84; }
+  50%      { transform: scale(1.16); opacity: 1; }
+}
+@keyframes t9EnterPulse {
+  0%, 100% { transform: scale(1); opacity: 0.88; }
+  50%      { transform: scale(1.22); opacity: 1; }
+}
+@keyframes t9BtnFlash {
+  0%   { transform: scale(1.38); background: rgba(255, 255, 255, 0.92); box-shadow: 0 0 34px #ffffff, 0 0 56px #8cf2ff; }
+  100% { transform: scale(1); }
+}
+
+/* Fallback LCD overlay only if raw file:/// blocks WebGL texImage2D */
+.t9-lcd-fallback {
+  position: absolute;
+  overflow: hidden;
+  border-radius: 3px;
+  pointer-events: none;
+  box-shadow: inset 0 0 12px rgba(0, 0, 0, 0.45);
+}
+.t9-lcd-fallback-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.t9-lcd-fallback-osd {
+  position: absolute;
+  left: 8px;
+  bottom: 6px;
+  padding: 2px 7px;
+  background: rgba(6, 16, 28, 0.68);
+  color: #d6fbff;
+  font-size: 11px;
+  border-radius: 4px;
+}
 @media (max-width: 760px) {
   .afc-plate.t9-slot { width: clamp(116px, 27vw, 164px); }
   .t9-zoom { font-size: 9px; }

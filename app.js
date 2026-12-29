@@ -5677,9 +5677,23 @@
     });
 
     filmBagRenderer = initFilmBag3D();
+    const urumqiIdx = ALBUMS.findIndex((a) => a.id === "urumqi");
+    const urumqiAl = urumqiIdx >= 0 ? ALBUMS[urumqiIdx] : null;
+    const t9Chapters = (urumqiAl && Array.isArray(urumqiAl.subAlbums))
+      ? urumqiAl.subAlbums.map((s) => ({
+          id: s.id,
+          titleEn: s.titleEn,
+          titleCn: s.titleCn,
+          cover: s.cover,
+          count: Array.isArray(s.photos) ? s.photos.length : 0,
+        }))
+      : [];
     window.initT9Viewer?.({
       mountMesh, studio, mat4Mul, mat4RotX, mat4RotY, mat4RotZ, reducedMotion,
-      enter: () => openFlowerSpotlight(Number(document.querySelector('[data-atlas-card="urumqi"]').dataset.spotlightIdx)),
+      chapters: t9Chapters,
+      enter: (subId) => {
+        if (urumqiIdx >= 0) openAlbumDetail(urumqiIdx, subId || null);
+      },
     });
     setFlowerArchiveMode("map");
     scheduleAtlasLeaderLines();
