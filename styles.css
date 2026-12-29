@@ -3579,12 +3579,22 @@ body.is-korea-dark-body .lightbox-cap { color: rgba(255, 255, 255, 0.68); }
   font-size: clamp(18px, 4.65cqi, 23px);
 }
 
-/* Real Extracted Friend Handwriting Plates (教室&自习 & 校园&学校路上) */
+/* Real Extracted Friend Handwriting Plates (教室&自习, 校园&学校路上, 晚霞) */
 .hero-left-col.has-handwritten-plate .detail-kicker,
 .hero-left-col.has-handwritten-plate .detail-title,
 .hero-left-col.has-handwritten-plate .detail-subtitle-cn,
 .hero-left-col.has-handwritten-plate .detail-meta-inline {
   display: none;
+}
+
+.hero-left-col.has-handwritten-plate.keep-hw-meta .detail-meta-inline {
+  display: flex;
+  margin-top: 20px;
+}
+
+.hero-left-col.has-handwritten-plate.keep-hw-meta .hero-handwritten-plate {
+  width: min(100%, 540px);
+  max-height: 215px;
 }
 
 .hero-handwritten-plate {
@@ -7235,6 +7245,65 @@ body.is-korea-dark-body .lightbox-cap { color: rgba(255, 255, 255, 0.68); }
 .afc-plate--land { width: clamp(148px, 14.2vw, 198px); }
 .afc-plate--port { width: clamp(102px, 9.4vw, 132px); }
 
+.afc-plate.t9-slot {
+  width: clamp(170px, 17vw, 270px);
+  aspect-ratio: 1.38;
+  filter: drop-shadow(0 12px 12px #0d14244d);
+}
+.t9-orbit {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: transparent;
+  padding: 0;
+  border: none;
+  touch-action: none;
+  user-select: none;
+  cursor: grab;
+}
+.t9-orbit:active { cursor: grabbing; }
+#t9Canvas { display: block; width: 100%; height: 100%; pointer-events: none; }
+.t9-zoom {
+  align-self: flex-start;
+  padding: 4px 7px;
+  margin: -6px 0 -7px;
+  font: 600 10px/1.2 Consolas, monospace;
+  letter-spacing: .09em;
+  border: none;
+  color: var(--atlas-ink);
+  background: transparent;
+  cursor: zoom-in;
+}
+.t9-zoom span { font-size: 15px; }
+.t9-zoom:hover { color: var(--atlas-origin, #ff2414); }
+#t9Viewer {
+  margin: auto;
+  padding: 0;
+  border: none;
+  width: min(90vw, 100vh, 900px);
+  background: none;
+  color: white;
+  font: 12px/1.5 Consolas, monospace;
+  letter-spacing: .09em;
+}
+#t9Viewer::backdrop { background: rgb(6 10 17 / .88); }
+#t9Viewer header, #t9Viewer footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+#t9Viewer button { color: inherit; border: none; background: none; cursor: pointer; }
+#t9Viewer [data-close] { font-size: 28px; padding: 0 8px; }
+#t9Viewer footer button { padding: 10px 0; font-size: 13px; }
+#t9Viewer button:hover { color: #a4cfff; }
+.t9-stage { position: relative; aspect-ratio: 1.38; max-height: 65vh; }
+@media (max-width: 760px) {
+  .afc-plate.t9-slot { width: clamp(116px, 27vw, 164px); }
+  .t9-zoom { font-size: 9px; }
+}
+
 /* Editorial Typography Matching Previous Exhibition Wall (.exh-label / .stamp-word) */
 .afc-label,
 .atlas-film-label {
@@ -7337,6 +7406,22 @@ body.is-korea-dark-body .lightbox-cap { color: rgba(255, 255, 255, 0.68); }
   .atlas-film-dock { left: 42%; bottom: 1%; gap: 8px; }
   .atlas-film-slot { width: 104px; height: 132px; }
   .atlas-pin-micro { display: none; }
+}
+@media (max-width: 789px) and (orientation: portrait) {
+  .atlas-film-dock { flex-direction: column; gap: 2px; }
+  .atlas-film-slot .exh-bag-hint { display: none; }
+  .atlas-bjt-cartouche { top: 54px; left: 7px; }
+  .atlas-float-card .afc-label .exh-kicker, .atlas-film-label .exh-kicker {
+    font-size: 7.5px;
+    letter-spacing: .07em;
+  }
+  .flower-view.is-map-mode .flower-topbar { padding: 7px 10px; }
+  .flower-view.is-map-mode .flower-back-btn { font-size: 8px; }
+  .flower-view.is-map-mode .fms-btn { font-size: 8px; letter-spacing: .06em; }
+  .flower-view.is-map-mode .flower-topbar-right { max-width: 26vw; }
+  .afc-plate.t9-slot { width: min(42vw, 205px); }
+  .atlas-map-canvas .afc-plate--port { width: clamp(58px, 9vh, 98px); }
+  .t9-zoom { background: var(--atlas-glass); }
 }
 
 /* ==========================================================================

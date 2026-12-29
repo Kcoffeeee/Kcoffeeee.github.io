@@ -1673,6 +1673,8 @@
           titleEn: "晚霞",
           titleCn: "22:00 SUNSET · 属于乌鲁木齐时差的落日橘金",
           handwrittenHero: "sunset",
+          heroHandwrittenPlate: "assets/handwriting/hero-sunset-dusk.png?v=20261229-hw2",
+          heroHandwrittenKeepMeta: true,
           cover: (UMQ_DATA && UMQ_DATA.covers && UMQ_DATA.covers["sunset-dusk"]) || "assets/albums/urumqi-hs/dusk-night-05.jpg",
           defaultNote: "属于乌鲁木齐时差的 22 点晚霞、楼缝间的落日橘金与粉蓝余晖。",
           photos: (UMQ_DATA && UMQ_DATA.chapters && UMQ_DATA.chapters["sunset-dusk"]) || [],
@@ -4734,7 +4736,8 @@
     function draw(rot,eye,fov,bloom,fx,codeFx=[0,0,12,600]){
       // Static product shots use a long camera distance. Keep the millimetre
       // clearances between the foil, baffle and shell in the depth buffer.
-      const proj=mat4Perspective(fov,canvas.width/canvas.height,fragment===objectFragment||fragment===cameraFragment?100:.055,600);
+      const near = data[4] === 18 || fragment === objectFragment || fragment === cameraFragment ? 100 : .055;
+      const proj=mat4Perspective(fov,canvas.width/canvas.height,near,600);
       const mvp=mat4Mul(proj,mat4Mul(mat4Translate(...eye.map(x=>-x)),rot));
       gl.viewport(0,0,canvas.width,canvas.height);
       gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
@@ -5414,13 +5417,19 @@
 
     const topSafe = 74;
     const botSafe = 46;
+    // On a portrait crop the original west/east anchors fall outside the map.
+    const portrait = rect.width < 790 && rect.height > rect.width;
+    const rows = { urumqi: 0, korea: 0, japan: .5, jeju: 1 };
     canvas.querySelectorAll(".atlas-float-card[data-atlas-card]").forEach((card) => {
       const a = ATLAS_CITY_ANCHORS[card.dataset.atlasCard];
       if (!a) return;
       const cw = card.offsetWidth || 160;
       const ch = card.offsetHeight || 200;
-      const sx = clamp(toScreenX(a.cardX), 18, Math.max(18, rect.width - cw - 20));
-      const sy = clamp(toScreenY(a.cardY), topSafe, Math.max(topSafe, rect.height - ch - botSafe));
+      const id = card.dataset.atlasCard;
+      const sx = portrait ? (id === "urumqi" ? 7 : rect.width - cw - 7)
+        : clamp(toScreenX(a.cardX), 18, Math.max(18, rect.width - cw - 20));
+      const sy = portrait ? 92 + rows[id] * (rect.height - ch - 134)
+        : clamp(toScreenY(a.cardY), topSafe, Math.max(topSafe, rect.height - ch - botSafe));
       card.style.left = `${sx.toFixed(1)}px`;
       card.style.top  = `${sy.toFixed(1)}px`;
     });
@@ -5429,8 +5438,8 @@
     if (filmDock) {
       const fw = filmDock.offsetWidth || 260;
       const fh = filmDock.offsetHeight || 210;
-      const fx = clamp(toScreenX(ATLAS_FILM_ANCHOR.x) - fw * 0.45, 18, Math.max(18, rect.width - fw - 18));
-      const fy = clamp(toScreenY(ATLAS_FILM_ANCHOR.y), topSafe + 80, Math.max(topSafe + 80, rect.height - fh - botSafe));
+      const fx = portrait ? 8 : clamp(toScreenX(ATLAS_FILM_ANCHOR.x) - fw * 0.45, 18, Math.max(18, rect.width - fw - 18));
+      const fy = portrait ? rect.height - fh - botSafe : clamp(toScreenY(ATLAS_FILM_ANCHOR.y), topSafe + 80, Math.max(topSafe + 80, rect.height - fh - botSafe));
       filmDock.style.left = `${fx.toFixed(1)}px`;
       filmDock.style.top  = `${fy.toFixed(1)}px`;
     }
@@ -5649,6 +5658,10 @@
     });
 
     filmBagRenderer = initFilmBag3D();
+    window.initT9Viewer?.({
+      mountMesh, studio, mat4Mul, mat4RotX, mat4RotY, mat4RotZ, reducedMotion,
+      enter: () => openFlowerSpotlight(Number(document.querySelector('[data-atlas-card="urumqi"]').dataset.spotlightIdx)),
+    });
     setFlowerArchiveMode("map");
     scheduleAtlasLeaderLines();
     scheduleExhibitionLines();
@@ -8044,10 +8057,11 @@
         hwPlateEl.alt = `${album.titleEn} / ${sub.titleEn} · ${sub.titleCn}`;
         hwPlateEl.hidden = false;
         heroLeftCol.classList.add("has-handwritten-plate");
+        heroLeftCol.classList.toggle("keep-hw-meta", Boolean(sub.heroHandwrittenKeepMeta));
       } else {
         hwPlateEl.hidden = true;
         hwPlateEl.removeAttribute("src");
-        heroLeftCol.classList.remove("has-handwritten-plate");
+        heroLeftCol.classList.remove("has-handwritten-plate", "keep-hw-meta");
       }
     }
 
@@ -8852,6 +8866,7 @@
   });
 
   document.addEventListener("keydown", (e) => {
+    if (document.getElementById("t9Viewer")?.open) return;
     if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === "e") {
       e.preventDefault();
       promptOwnerUnlock();

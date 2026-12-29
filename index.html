@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Inter:wght@300;400;500;600&family=Long+Cang&family=Noto+Sans+SC:wght@300;400;500&family=Noto+Serif+SC:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@600;700;800&family=Unbounded:wght@600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20261229-hw" />
+  <link rel="stylesheet" href="styles.css?v=20261229-t9-hw2" />
 </head>
 <body>
   <!-- Global BGM, Shelf Album Player & Opened-Album Soundtrack Elements -->
@@ -406,12 +406,14 @@
 
         <!-- Floating Hand-Painted Gouache/Printmaker City Collage Insets Directly Beside Each City! -->
         <div class="atlas-cards-layer" id="atlasCardsLayer">
-          <!-- ORIGIN · URUMQI (Hand-Printed Darkroom Contact Sheet beside Urumqi) -->
+          <!-- ORIGIN · URUMQI / DSC-T9 -->
           <article class="atlas-float-card atlas-float-card--urumqi atlas-float-card--origin" data-atlas-card="urumqi" data-spotlight-idx="3">
-            <button type="button" class="afc-plate afc-plate--land" data-spotlight-idx="3" aria-label="展开乌鲁木齐高中档案暗房接触印相">
-              <img src="assets/atlas/riso-urumqi.jpg?v=20261229h" alt="乌鲁木齐高中暗房接触印相" loading="eager" />
-              <span class="afc-reg-pip" aria-hidden="true"></span>
-            </button>
+            <div class="afc-plate t9-slot">
+              <button type="button" class="t9-orbit" aria-label="索尼 DSC-T9，拖动或按方向键旋转，点击进入乌鲁木齐相册">
+                <canvas id="t9Canvas" aria-hidden="true"></canvas>
+              </button>
+            </div>
+            <button class="t9-zoom" type="button" aria-haspopup="dialog" aria-label="放大查看相机和背面照片">DSC-T9 · 360° <span>⤢</span></button>
             <button type="button" class="exh-label afc-label" data-spotlight-idx="3">
               <span class="exh-kicker"><span class="exh-num">ORIGIN</span> / HIGH SCHOOL · CCD</span>
               <h2 class="exh-title stamp-word">URUMQI</h2>
@@ -473,7 +475,7 @@
       <footer class="exhibition-foot atlas-foot">
         <span><i class="af-dot af-dot--origin"></i> ORIGIN · URUMQI HIGH SCHOOL</span>
         <span><i class="af-dot af-dot--travel"></i> CLICK ANY COLLAGE OR BEACON TO OPEN ARCHIVE</span>
-        <span>DRAG 3D KRAFT BAG 360° · CLICK TO ENTER FILM</span>
+        <span>DRAG CAMERA &amp; FILM BAG 360° · CLICK TO OPEN</span>
       </footer>
     </div>
 
@@ -635,6 +637,8 @@
           <h2 class="detail-title" id="detailTitleEn">JAPAN</h2>
           <p class="detail-subtitle-cn" id="detailTitleCn">日本 · 大阪 / 奈良京都 / 富士山 / 镰仓 / 东京</p>
 
+          <img class="hero-handwritten-plate" id="heroHandwrittenPlate" src="" alt="" hidden draggable="false" />
+
           <div class="detail-meta-inline">
             <div>
               <span class="meta-key">LOCATION</span>
@@ -649,8 +653,6 @@
               <span class="meta-val" id="detailArchiveMeta">182 PHOTOS · 6 CHAPTERS</span>
             </div>
           </div>
-
-          <img class="hero-handwritten-plate" id="heroHandwrittenPlate" src="" alt="" hidden draggable="false" />
 
           <!-- 3-Track Live Concert Stage Video Switcher (Shown in Korea Dark Cinema Mode) -->
           <div class="hero-live-switcher" id="heroLiveSwitcher" hidden aria-label="切换现场演出视频"></div>
@@ -1050,6 +1052,14 @@
     </div>
   </section>
 
+  <dialog id="t9Viewer" aria-label="乌鲁木齐 · Sony Cyber-shot DSC-T9">
+    <header><span>URUMQI &nbsp; / &nbsp; SONY DSC-T9</span><button type="button" data-close aria-label="关闭放大查看">×</button></header>
+    <div class="t9-stage"></div>
+    <footer>
+      <button type="button" data-flip>翻到背面</button>
+      <button type="button" data-enter>进入乌鲁木齐相册 ↗</button>
+    </footer>
+  </dialog>
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
   <script src="assets/sculptures/film-sleeve.js"></script>
@@ -1062,6 +1072,7 @@
   <script src="assets/east-asia-atlas.js?v=20261229h"></script>
   <script src="assets/urumqi-curated-data.js?v=20261229i"></script>
   <script src="assets/hero-color-timelines.js?v=20261229k"></script>
-  <script src="app.js?v=20261229-hw"></script>
+  <script src="assets/sculptures/t9-viewer.js?v=1"></script>
+  <script src="app.js?v=20261229-t9-hw2"></script>
 </body>
 </html>
