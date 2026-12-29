@@ -2923,9 +2923,7 @@
       if (!listeningSide || !listeningSide.classList.contains("has-mv-active")) return;
       if (listeningMvVideo.readyState < 2) return;
       listeningSide.classList.add("is-mv-ready");
-      if (soundRoom && !soundRoom.hidden) {
-        sampleListeningMvAmbience();
-      }
+      sampleListeningMvAmbience();
     };
     listeningMvVideo.addEventListener("loadeddata", revealMvReady);
     listeningMvVideo.addEventListener("canplay", revealMvReady);
