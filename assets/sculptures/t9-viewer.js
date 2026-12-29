@@ -151,19 +151,14 @@ window.initT9Viewer = function ({
   function updateGuideUI() {
     const ch = chapterList[activeChIdx] || chapterList[0];
     if (chapterPill && ch) {
-      chapterPill.textContent = `${String(activeChIdx + 1).padStart(2, "0")} / ${String(chapterList.length).padStart(2, "0")}  ·  ${ch.titleEn}`;
+      chapterPill.textContent = `${String(activeChIdx + 1).padStart(2, "0")} / ${String(chapterList.length).padStart(2, "0")}`;
     }
-    if (enterBtn && ch) {
-      enterBtn.textContent = `进入「${ch.titleEn}」↗`;
+    if (enterBtn) {
+      enterBtn.textContent = "OPEN ↗";
     }
-    if (guideEl && ch) {
-      if (!rear()) {
-        guideEl.textContent = "拖动旋转机身 · 点击「翻到背面」操作屏幕选图";
-      } else if (!hasSwitchedOnce) {
-        guideEl.innerHTML = `<span class="t9-guide-step">STEP 1</span> 按右侧发光的 <b>◀ ▶</b> 十字键切换 6 个小相册封面 · 按中间 <b>●</b> 直接进入`;
-      } else {
-        guideEl.innerHTML = `<span class="t9-guide-step is-ready">STEP 2</span> 按发光的中间圆点 <b>●</b> 进入「${ch.titleEn}」 · 也可继续按 ◀ ▶ 切图`;
-      }
+    if (guideEl) {
+      guideEl.hidden = true;
+      guideEl.textContent = "";
     }
     btnLeft.classList.toggle("is-guide", !hasSwitchedOnce);
     btnRight.classList.toggle("is-guide", !hasSwitchedOnce);
@@ -180,7 +175,7 @@ window.initT9Viewer = function ({
     if (lcdFallbackImg && ch) {
       lcdFallbackImg.src = ch.cover;
       if (lcdFallbackOsd) {
-        lcdFallbackOsd.textContent = `${activeChIdx + 1}/${chapterList.length} · ${ch.titleEn}`;
+        lcdFallbackOsd.textContent = `${activeChIdx + 1}/${chapterList.length}`;
       }
     }
 
@@ -222,24 +217,24 @@ window.initT9Viewer = function ({
       g.drawImage(covImg, sx, sy, sw, sh, lx, ly, lw, lh);
     }
 
-    // Subtle dark gradient bars top & bottom so Sony DSC-T9 playback OSD reads super crisp!
-    const topGrad = g.createLinearGradient(lx, ly, lx, ly + lh * 0.28);
-    topGrad.addColorStop(0, "rgba(4, 12, 24, 0.62)");
+    // Subtle dark gradient bars top & bottom for authentic Sony DSC-T9 numeric OSD legibility
+    const topGrad = g.createLinearGradient(lx, ly, lx, ly + lh * 0.22);
+    topGrad.addColorStop(0, "rgba(4, 12, 24, 0.42)");
     topGrad.addColorStop(1, "rgba(4, 12, 24, 0)");
     g.fillStyle = topGrad;
-    g.fillRect(lx, ly, lw, lh * 0.28);
+    g.fillRect(lx, ly, lw, lh * 0.22);
 
-    const botGrad = g.createLinearGradient(lx, ly + lh * 0.68, lx, ly + lh);
+    const botGrad = g.createLinearGradient(lx, ly + lh * 0.80, lx, ly + lh);
     botGrad.addColorStop(0, "rgba(4, 12, 24, 0)");
-    botGrad.addColorStop(1, "rgba(4, 12, 24, 0.78)");
+    botGrad.addColorStop(1, "rgba(4, 12, 24, 0.44)");
     g.fillStyle = botGrad;
-    g.fillRect(lx, ly + lh * 0.68, lw, lh * 0.32);
+    g.fillRect(lx, ly + lh * 0.80, lw, lh * 0.20);
 
-    // Authentic Sony DSC-T9 640x480 playback HUD coordinate system
+    // Authentic minimal Sony DSC-T9 640x480 numeric OSD (zero Chinese, zero instruction clutter!)
     g.translate(lx, ly);
     g.scale(lw / 640, lh / 480);
-    g.shadowColor = "rgba(2, 28, 60, 0.92)";
-    g.shadowBlur = 4;
+    g.shadowColor = "rgba(2, 28, 60, 0.88)";
+    g.shadowBlur = 3;
     g.shadowOffsetX = 1;
     g.shadowOffsetY = 1;
 
@@ -252,7 +247,7 @@ window.initT9Viewer = function ({
     g.fillStyle = "#c8fff9";
     g.fillRect(33, 35, 38, 10);
 
-    // Top status text
+    // Top status
     g.fillStyle = "#e8ffff";
     g.textBaseline = "middle";
     g.textAlign = "left";
@@ -265,20 +260,13 @@ window.initT9Viewer = function ({
     g.fillStyle = "#aef6ff";
     g.fillText("6M  PLAY", 610, 72);
 
-    // Bottom chapter title & hint inside the real 3D LCD!
-    if (ch) {
-      g.textAlign = "left";
-      g.fillStyle = "#ffffff";
-      g.font = '700 32px "Microsoft YaHei", "PingFang SC", sans-serif';
-      g.fillText(ch.titleEn, 28, 396);
-      g.fillStyle = "#baf4ff";
-      g.font = "600 18px Consolas, monospace";
-      g.fillText(`URUMQI · ${String(ch.count || 0).padStart(2, "0")} PHOTOS`, 28, 434);
-    }
+    // Clean Sony file index at bottom corners only
+    g.textAlign = "left";
+    g.fillStyle = "#e2fbff";
+    g.font = "600 20px Consolas, monospace";
+    g.fillText(`101-000${activeChIdx + 1}`, 28, 438);
     g.textAlign = "right";
-    g.fillStyle = hasSwitchedOnce ? "#ffe699" : "#c8faff";
-    g.font = '600 19px Consolas, "Microsoft YaHei", monospace';
-    g.fillText(hasSwitchedOnce ? "● 按中间圆点进入" : "◀ ▶ 切换封面", 612, 434);
+    g.fillText("URUMQI", 610, 438);
 
     if (flash) {
       g.fillStyle = "rgba(225, 248, 255, 0.34)";
@@ -391,7 +379,7 @@ window.initT9Viewer = function ({
       orbit.style.backgroundPosition = (index % 6) * 20 + "% " + Math.floor(index / 6) * 20 + "%";
     }
     syncDpadHotspots(mvp);
-    flip.textContent = rear() ? "翻到正面" : "翻到背面";
+    flip.textContent = rear() ? "FRONT" : "BACK";
   }
 
   function tick(now) {
