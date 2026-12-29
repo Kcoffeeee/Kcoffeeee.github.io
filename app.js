@@ -7514,6 +7514,14 @@
     heroBgVideo.addEventListener("pause", () => {
       if (isLiveHeroActive()) { syncHeroLiveControlsUI(); syncBgmUI(); }
     });
+    heroBgVideo.addEventListener("ended", () => {
+      if (!isLiveHeroActive()) return;
+      const al = ALBUMS[activeAlbumIdx];
+      if (al && Array.isArray(al.heroLiveVideos) && al.heroLiveVideos.length > 1) {
+        const curIdx = activeLiveVideoIdxByAlbum[al.id] || 0;
+        switchHeroLiveVideo(al, curIdx + 1);
+      }
+    });
     heroBgVideo.addEventListener("click", () => {
       if (!isLiveHeroActive()) return;
       if (heroBgVideo.muted) {
@@ -7819,7 +7827,16 @@
       albumSeekBar.value = "0";
       albumCurrentTime.textContent = "00:00";
     }
-    activeAlbumAudioMeta = { src: st.src, title: st.title, artist: st.artist, start: st.startSec || 0, end: st.endSec || 0 };
+    const curAl = ALBUMS[activeAlbumIdx];
+    activeAlbumAudioMeta = {
+      src: st.src,
+      title: st.title,
+      artist: st.artist,
+      start: st.startSec || 0,
+      end: st.endSec || 0,
+      albumId: (curAl && curAl.id) || null,
+      trackId: st.id || null,
+    };
     lastActiveAudioSource = "album";
 
     const { start, end } = currentTrackBounds;
@@ -7830,7 +7847,7 @@
       await albumAudio.play();
       syncAlbumPlayerUI();
       syncBgmUI();
-      showToast(`正在播放 · ${st.title}（退出相册后将继续播完）`);
+      showToast(`正在播放 · ${st.title}`);
     } catch {
       showToast("音频加载中，请再点一次播放");
     }
@@ -7856,17 +7873,86 @@
     albumDurationTime.textContent = formatTime(Math.max(0, end - start));
   });
 
+  let isAdvancingAlbumTrack = false;
+  async function advanceAlbumPlaylistTrack() {
+    if (isAdvancingAlbumTrack) return;
+    isAdvancingAlbumTrack = true;
+    try {
+      const meta = activeAlbumAudioMeta;
+      let playingAlbum = (meta && meta.albumId)
+        ? ALBUMS.find((a) => a.id === meta.albumId)
+        : null;
+      if (!playingAlbum && meta && meta.src) {
+        playingAlbum = ALBUMS.find((a) =>
+          (Array.isArray(a.soundtracks) && a.soundtracks.some((t) => t.src === meta.src)) ||
+          (a.soundtrack && a.soundtrack.src === meta.src)
+        );
+      }
+      if (!playingAlbum) playingAlbum = ALBUMS[activeAlbumIdx];
+
+      const list = (playingAlbum && Array.isArray(playingAlbum.soundtracks) && playingAlbum.soundtracks.length)
+        ? playingAlbum.soundtracks
+        : (playingAlbum && playingAlbum.soundtrack ? [playingAlbum.soundtrack] : []);
+
+      if (!playingAlbum || !list.length) {
+        albumSeekBar.value = "0";
+        albumCurrentTime.textContent = "00:00";
+        activeAlbumAudioMeta = null;
+        syncAlbumPlayerUI();
+        syncBgmUI();
+        return;
+      }
+
+      let curIdx = albumTrackIndexByAlbum[playingAlbum.id] || 0;
+      if (meta && meta.src) {
+        const found = list.findIndex((t) => t.src === meta.src);
+        if (found >= 0) curIdx = found;
+      }
+      const nextIdx = (curIdx + 1) % list.length;
+      const nextTrack = list[nextIdx];
+      albumTrackIndexByAlbum[playingAlbum.id] = nextIdx;
+
+      // If user is currently viewing this album, update full player UI, theme accent & synced lyrics
+      if (!detailView.hidden && ALBUMS[activeAlbumIdx] && ALBUMS[activeAlbumIdx].id === playingAlbum.id) {
+        switchAlbumSoundtrack(playingAlbum, nextIdx, true);
+        return;
+      }
+
+      // Even outside the album (map / homepage), seamlessly play the next album track without falling back to Timeless!
+      if (!bgmAudio.paused) bgmAudio.pause();
+      currentTrackBounds = { start: nextTrack.startSec || 0, end: nextTrack.endSec || 0 };
+      if (albumAudio.getAttribute("src") !== nextTrack.src) {
+        albumAudio.src = nextTrack.src;
+        albumAudio.load();
+      }
+      activeAlbumAudioMeta = {
+        src: nextTrack.src,
+        title: nextTrack.title,
+        artist: nextTrack.artist,
+        start: nextTrack.startSec || 0,
+        end: nextTrack.endSec || 0,
+        albumId: playingAlbum.id,
+        trackId: nextTrack.id || null,
+      };
+      lastActiveAudioSource = "album";
+      try { albumAudio.currentTime = nextTrack.startSec || 0; } catch {}
+      try {
+        await albumAudio.play();
+      } catch {}
+      syncAlbumPlayerUI();
+      syncBgmUI();
+    } finally {
+      isAdvancingAlbumTrack = false;
+    }
+  }
+
   albumAudio.addEventListener("timeupdate", () => {
     const start = (activeAlbumAudioMeta && activeAlbumAudioMeta.start) || 0;
     const end = (activeAlbumAudioMeta && activeAlbumAudioMeta.end > 0) ? activeAlbumAudioMeta.end : (albumAudio.duration || 1);
     const total = Math.max(1, end - start);
-    if (albumAudio.currentTime >= end && end > 0) {
+    if (albumAudio.currentTime >= end && end > 0 && activeAlbumAudioMeta && activeAlbumAudioMeta.end > 0) {
       albumAudio.pause();
-      albumAudio.currentTime = start;
-      activeAlbumAudioMeta = null;
-      syncAlbumPlayerUI();
-      resumeTimelessIfAllowed();
-      syncBgmUI();
+      advanceAlbumPlaylistTrack();
       return;
     }
     if (!isDisplayedTrackActiveOnPlayer()) return;
@@ -7877,21 +7963,7 @@
   });
 
   albumAudio.addEventListener("ended", () => {
-    // Auto-advance to next track if current album has a multi-track playlist (e.g. Japan 3-album playlist!)
-    const curAlbum = ALBUMS[activeAlbumIdx];
-    if (!detailView.hidden && curAlbum && Array.isArray(curAlbum.soundtracks) && curAlbum.soundtracks.length > 1 && isDisplayedTrackActiveOnPlayer()) {
-      const curIdx = albumTrackIndexByAlbum[curAlbum.id] || 0;
-      if (curIdx < curAlbum.soundtracks.length - 1) {
-        switchAlbumSoundtrack(curAlbum, curIdx + 1, true);
-        return;
-      }
-    }
-    albumSeekBar.value = "0";
-    albumCurrentTime.textContent = "00:00";
-    activeAlbumAudioMeta = null;
-    syncAlbumPlayerUI();
-    resumeTimelessIfAllowed();
-    syncBgmUI();
+    advanceAlbumPlaylistTrack();
   });
 
   albumSeekBar.addEventListener("input", () => {
@@ -8077,6 +8149,7 @@
       heroArtCol.hidden = true;
       if (heroBgImg) heroBgImg.hidden = true;
       heroBgVideo.hidden = false;
+      heroBgVideo.loop = !(Array.isArray(album.heroLiveVideos) && album.heroLiveVideos.length > 1);
       const lv = getActiveLiveVideo(album);
       const srcUrl = resolveLiveVideoSrc(lv, album.heroVideo);
       if (heroBgVideo.getAttribute("src") !== srcUrl) {
@@ -8095,6 +8168,7 @@
       heroArtCol.hidden = true;
       if (heroBgImg) heroBgImg.hidden = true;
       heroBgVideo.hidden = false;
+      heroBgVideo.loop = true;
       heroBgVideo.muted = true;
       if (heroBgVideo.getAttribute("src") !== album.heroVideo) {
         heroBgVideo.src = album.heroVideo;
