@@ -1580,7 +1580,7 @@
     {
       id: "urumqi",
       titleEn: "URUMQI",
-      titleCn: "乌鲁木齐 · 鸟市的雪 / 教室&自习 / 校园&学校路上 / 晚霞 / 晚风与月亮",
+      titleCn: "乌鲁木齐 · 鸟市的雪 / 教室&自习 / 校园&学校路上 / 晚霞 / 晚风与月亮 / 和朋友们",
       shortLabel: "Urumqi HS",
       location: "URUMQI · 43.8256°N 87.6168°E · ORIGIN",
       time: "HIGH SCHOOL",
@@ -1703,6 +1703,15 @@
           cover: (UMQ_DATA && UMQ_DATA.covers && UMQ_DATA.covers["night-moon"]) || "assets/albums/urumqi-hs/dusk-night-03.jpg",
           defaultNote: "深蓝夜色里高悬的月亮、晚自习放学后的晚风、微晃的球场与校门光影。",
           photos: (UMQ_DATA && UMQ_DATA.chapters && UMQ_DATA.chapters["night-moon"]) || [],
+        },
+        {
+          id: "friends",
+          titleEn: "和朋友们",
+          titleCn: "WITH FRIENDS · 并肩、发光与没说出口的青春",
+          handwrittenHero: true,
+          cover: (UMQ_DATA && UMQ_DATA.covers && UMQ_DATA.covers["friends"]) || "assets/albums/urumqi-hs/friends-01.jpg",
+          defaultNote: "春游草地、黑板与老师、走廊镜面、校巴窗帘与一起发光的青春合照。",
+          photos: (UMQ_DATA && UMQ_DATA.chapters && UMQ_DATA.chapters["friends"]) || [],
         },
       ],
     },
@@ -6493,7 +6502,7 @@
       num: "00",
       albumId: "urumqi",
       title: "URUMQI · HIGH SCHOOL",
-      meta: "ORIGIN · 43.8256°N 87.6168°E · SONY CCD CONTACT SHEET · 5 CHAPTERS",
+      meta: "ORIGIN · 43.8256°N 87.6168°E · SONY CCD CONTACT SHEET · 6 CHAPTERS",
       plateSrc: "assets/collages/urumqi-contact-sheet.jpg",
       landscape: true,
       anchors: [
@@ -8121,6 +8130,8 @@
     "ui-chapters-heading": { src: "assets/handwriting/ui-chapters-heading.png?v=1", w: 531, h: 50 },
     "ui-swipe-hint":       { src: "assets/handwriting/ui-swipe-hint.png?v=1",       w: 141, h: 34 },
     "ui-close-album":      { src: "assets/handwriting/ui-close-album.png?v=1",      w: 150, h: 38 },
+    "ui-timeless":         { src: "assets/handwriting/ui-timeless.png?v=1",         w: 183, h: 52 },
+    "ui-album-soundtrack": { src: "assets/handwriting/ui-album-soundtrack.png?v=1", w: 292, h: 50 },
     "ch-title-snow-winter":      { src: "assets/handwriting/ch-title-snow-winter.png?v=1",      w: 329, h: 115 },
     "ch-sub-snow-winter":        { src: "assets/handwriting/ch-sub-snow-winter.png?v=1",        w: 638, h: 60 },
     "ch-title-classroom-desk":   { src: "assets/handwriting/ch-title-classroom-desk.png?v=1",   w: 392, h: 94 },
@@ -8153,18 +8164,23 @@
     const total = getAlbumTotalPhotos(album);
     const counterText = `ALBUM ${String(activeAlbumIdx + 1).padStart(2, "0")} / ${String(ALBUMS.length).padStart(2, "0")}`;
     const subHeadMeta = subalbumsSection ? subalbumsSection.querySelector(".meta-key") : null;
+    const playerHeadMeta = albumPlayerCard ? albumPlayerCard.querySelector(".player-top-label .meta-key") : null;
     if (isUrumqiHw) {
       if (backGalleryBtn) backGalleryBtn.innerHTML = makeHwInkHtml("ui-back-archive", "← BACK TO ARCHIVE", "hw-ink--back");
       detailTopCounter.innerHTML = makeHwInkHtml("ui-album-05", counterText, "hw-ink--album05");
+      if (detailBackTimelessBtn) detailBackTimelessBtn.innerHTML = makeHwInkHtml("ui-timeless", "↺ Timeless", "hw-ink--timeless");
       if (detailPrevBtn) detailPrevBtn.innerHTML = makeHwInkHtml("ui-prev", "PREV", "hw-ink--prev");
       if (detailNextBtn) detailNextBtn.innerHTML = makeHwInkHtml("ui-next", "NEXT", "hw-ink--next");
+      if (playerHeadMeta) playerHeadMeta.innerHTML = makeHwInkHtml("ui-album-soundtrack", "ALBUM SOUNDTRACK", "hw-ink--soundtrack");
       if (subHeadMeta) subHeadMeta.innerHTML = makeHwInkHtml("ui-chapters-heading", "CHAPTERS / 分类小相册（点击任意小相册展开横向画册）", "hw-ink--chapters-head");
       if (closeProjectBtn) closeProjectBtn.innerHTML = makeHwInkHtml("ui-close-album", "CLOSE ALBUM", "hw-ink--close");
     } else {
       if (backGalleryBtn) backGalleryBtn.textContent = "← BACK TO ARCHIVE";
       detailTopCounter.textContent = counterText;
+      if (detailBackTimelessBtn) detailBackTimelessBtn.textContent = "↺ Timeless";
       if (detailPrevBtn) detailPrevBtn.textContent = "PREV";
       if (detailNextBtn) detailNextBtn.textContent = "NEXT";
+      if (playerHeadMeta) playerHeadMeta.textContent = "ALBUM SOUNDTRACK";
       if (subHeadMeta) subHeadMeta.textContent = "CHAPTERS / 分类小相册（点击任意小相册展开横向画册）";
       if (closeProjectBtn) closeProjectBtn.textContent = "CLOSE ALBUM";
     }

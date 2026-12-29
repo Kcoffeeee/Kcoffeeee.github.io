@@ -7608,6 +7608,8 @@ body.is-korea-dark-body .lightbox-cap { color: rgba(255, 255, 255, 0.68); }
 .detail-view.is-urumqi-handwritten .hw-ink--back { height: 22px; }
 .detail-view.is-urumqi-handwritten .hw-ink--album05 { height: 19px; }
 .detail-view.is-urumqi-handwritten .hw-ink--pausedtmf { height: 23px; margin: -4px 0; }
+.detail-view.is-urumqi-handwritten .hw-ink--timeless { height: 21px; margin: -3px 0; }
+.detail-view.is-urumqi-handwritten .hw-ink--soundtrack { height: 20px; }
 .detail-view.is-urumqi-handwritten .hw-ink--prev { height: 17px; }
 .detail-view.is-urumqi-handwritten .hw-ink--next { height: 20px; }
 .detail-view.is-urumqi-handwritten .hw-ink--chapters-head {
