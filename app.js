@@ -1710,7 +1710,7 @@
 
   const DEFAULT_PROFILE = {
     name: "苹果气泡美式",
-    bio: "VISUAL ARCHIVE · MUSIC & FILM-TONED JOURNEYS",
+    bio: "只是希望不要忘记这些",
     email: "jinrongthecreator111@gmail.com",
     githubLabel: "jinrongthecreator111-wq",
     githubUrl: "https://github.com/jinrongthecreator111-wq",
@@ -8905,7 +8905,13 @@
   lightboxPrev.addEventListener("click", () => openPhotoLightbox(currentLightboxIdx - 1, -1));
   lightboxNext.addEventListener("click", () => openPhotoLightbox(currentLightboxIdx + 1, 1));
 
-  function loadProfile() { return { ...DEFAULT_PROFILE, ...loadStore(PROFILE_KEY) }; }
+  function loadProfile() {
+    const profile = { ...DEFAULT_PROFILE, ...loadStore(PROFILE_KEY) };
+    if (profile.bio === "VISUAL ARCHIVE · MUSIC & FILM-TONED JOURNEYS") {
+      profile.bio = DEFAULT_PROFILE.bio;
+    }
+    return profile;
+  }
   function applyProfile(profile) {
     document.querySelectorAll("[data-editable]").forEach((el) => {
       const k = el.dataset.editable;
