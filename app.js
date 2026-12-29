@@ -3546,12 +3546,143 @@
     updateReadingProgressBar();
   }
 
+  // ------------------------------------------------------------------------
+  // Cover-Harmonized Archival Paper Theme for Bookshelf & E-Book Reader
+  // (Extracts dominant pigment from actual book cover -> whisper-soft eye-safe paper wash + calm neutral prose)
+  // ------------------------------------------------------------------------
+  const bookCoverHslCache = new Map();
+
+  function rgbToHsl(r, g, b) {
+    r /= 255; g /= 255; b /= 255;
+    const max = Math.max(r, g, b), min = Math.min(r, g, b);
+    let h = 0, s = 0;
+    const l = (max + min) / 2;
+    if (max !== min) {
+      const d = max - min;
+      s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+      switch (max) {
+        case r: h = ((g - b) / d + (g < b ? 6 : 0)) / 6; break;
+        case g: h = ((b - r) / d + 2) / 6; break;
+        case b: h = ((r - g) / d + 4) / 6; break;
+      }
+    }
+    return [h * 360, s * 100, l * 100];
+  }
+
+  function hexToHslFallback(hex) {
+    const clean = String(hex || "").replace("#", "");
+    if (!/^[0-9a-fA-F]{6}$/.test(clean)) return [36, 16, 48];
+    return rgbToHsl(
+      parseInt(clean.slice(0, 2), 16),
+      parseInt(clean.slice(2, 4), 16),
+      parseInt(clean.slice(4, 6), 16)
+    );
+  }
+
+  function writeBookThemeVars(targetEl, hsl) {
+    if (!targetEl) return;
+    let [h, s] = hsl || [36, 14];
+    // Monochrome / B&W book covers gently resolve to warm archival stone-ivory paper
+    if (s < 9) { h = 38; s = 14; }
+    const H = Math.round(((h % 360) + 360) % 360);
+    const paperS = Math.round(clamp(s * 0.24, 5, 14));
+    const centerS = Math.round(clamp(s * 0.30, 7, 18));
+    const outerS = Math.round(clamp(s * 0.44, 10, 25));
+    const edgeS = Math.round(clamp(s * 0.50, 12, 29));
+    const inkS = Math.round(clamp(s * 0.56, 16, 40));
+    const rimS = Math.round(clamp(s * 0.36, 12, 28));
+
+    const ink = `hsl(${H}, ${inkS}%, 30%)`;
+    const inkDark = `hsl(${H}, ${inkS}%, 22%)`;
+    const inkMid = `hsl(${H}, ${inkS}%, 38%)`;
+    const rim = `hsl(${H}, ${rimS}%, 68%)`;
+
+    targetEl.style.setProperty("--steel-ink", ink);
+    targetEl.style.setProperty("--steel-rim", rim);
+    targetEl.style.setProperty("--steel-rule", `linear-gradient(102deg, ${ink} 0%, hsl(${H}, ${rimS}%, 62%) 50%, ${ink} 100%)`);
+    targetEl.style.setProperty("--steel-polish", `linear-gradient(112deg, ${inkDark} 0%, ${inkMid} 52%, ${inkDark} 100%)`);
+    targetEl.style.setProperty("--blue-pen", ink);
+
+    targetEl.style.setProperty("--lib-bg-1", `hsl(${H}, ${centerS}%, 98.4%)`);
+    targetEl.style.setProperty("--lib-bg-2", `hsl(${H}, ${outerS}%, 94.6%)`);
+    targetEl.style.setProperty("--lib-bg-3", `hsl(${H}, ${edgeS}%, 90.2%)`);
+
+    targetEl.style.setProperty("--br-paper", `hsl(${H}, ${paperS}%, 98.5%)`);
+    targetEl.style.setProperty("--br-bg-center", `hsl(${H}, ${centerS}%, 97.6%)`);
+    targetEl.style.setProperty("--br-bg-outer", `hsl(${H}, ${outerS}%, 93.8%)`);
+    targetEl.style.setProperty("--br-bg-edge", `hsl(${H}, ${edgeS}%, 89.0%)`);
+    targetEl.style.setProperty("--br-topbar-bg", `hsla(${H}, ${Math.round(outerS * 0.85)}%, 96.4%, 0.92)`);
+    targetEl.style.setProperty("--br-surface", `hsla(${H}, ${paperS}%, 99.2%, 0.88)`);
+    targetEl.style.setProperty("--br-border", `hsla(${H}, ${inkS}%, 24%, 0.09)`);
+    targetEl.style.setProperty("--br-border-strong", `hsla(${H}, ${inkS}%, 24%, 0.16)`);
+    targetEl.style.setProperty("--br-accent-soft", `hsla(${H}, ${inkS}%, 36%, 0.10)`);
+    targetEl.style.setProperty("--br-selection", `hsl(${H}, ${Math.round(clamp(s * 0.45, 14, 34))}%, 85%)`);
+  }
+
+  function applyBookCoverTheme(bk, targets) {
+    if (!bk) return;
+    const list = (Array.isArray(targets) ? targets : [targets]).filter(Boolean);
+    if (!list.length) return;
+    const cacheKey = bk.cover || bk.id;
+    if (bookCoverHslCache.has(cacheKey)) {
+      const cached = bookCoverHslCache.get(cacheKey);
+      list.forEach((el) => writeBookThemeVars(el, cached));
+      return;
+    }
+    // Instant fallback from bk.color so there is zero flash while cover image samples
+    const fb = hexToHslFallback(bk.color);
+    list.forEach((el) => writeBookThemeVars(el, fb));
+
+    if (!bk.cover) return;
+    const img = new Image();
+    img.crossOrigin = "anonymous";
+    img.onload = () => {
+      try {
+        const c = document.createElement("canvas");
+        c.width = 24; c.height = 36;
+        const ctx = c.getContext("2d", { willReadFrequently: true });
+        ctx.drawImage(img, 0, 0, 24, 36);
+        const d = ctx.getImageData(0, 0, 24, 36).data;
+        // Circular weighted mean of hue & saturation (ignoring stark white margins & pitch black text)
+        let sinSum = 0, cosSum = 0, satSum = 0, lumSum = 0, wSum = 0;
+        for (let i = 0; i < d.length; i += 4) {
+          if (d[i + 3] < 200) continue;
+          const [hh, ss, ll] = rgbToHsl(d[i], d[i + 1], d[i + 2]);
+          if (ll < 8 || ll > 94) continue;
+          const midLightWeight = Math.max(0.12, 1 - Math.abs(ll - 50) / 55);
+          const satWeight = Math.pow(ss / 100, 1.18) + 0.04;
+          const w = satWeight * midLightWeight;
+          const rad = (hh * Math.PI) / 180;
+          sinSum += Math.sin(rad) * w;
+          cosSum += Math.cos(rad) * w;
+          satSum += ss * w;
+          lumSum += ll * w;
+          wSum += w;
+        }
+        const sampled = wSum > 0.1
+          ? [((Math.atan2(sinSum, cosSum) * 180) / Math.PI + 360) % 360, satSum / wSum, lumSum / wSum]
+          : fb;
+        bookCoverHslCache.set(cacheKey, sampled);
+        // Only apply if this book is still the active one on the target element
+        list.forEach((el) => {
+          if (el === bookReaderOverlay && activeReaderBook && activeReaderBook.id === bk.id) {
+            writeBookThemeVars(el, sampled);
+          } else if (el === libraryRoom && shelfBooks[selectedBook] && shelfBooks[selectedBook].id === bk.id) {
+            writeBookThemeVars(el, sampled);
+          }
+        });
+      } catch {}
+    };
+    img.src = bk.cover;
+  }
+
   async function openBook3dExperience(bk, bookIndex, totalCount) {
     if (bookPortalBusy || roomBusy) return;
     bookPortalBusy = true;
     clearTimeout(coverAutoDockTimer);
     activeReaderBook = bk;
     viewingShelfBookId = bk.id;
+    applyBookCoverTheme(bk, [bookReaderOverlay, libraryRoom]);
 
     // Populate Cover Spotlight & Docked Top-Left Mini Cover immediately
     const numStr = String(bookIndex + 1).padStart(2, "0");
@@ -3786,6 +3917,7 @@
       document.getElementById("shelfPosition").textContent=folio(selectedBook+1)+" / "+folio(shelfBooks.length);
       bookScrollPrevBtn.disabled=selectedBook===0;
       bookScrollNextBtn.disabled=selectedBook===shelfBooks.length-1;
+      applyBookCoverTheme(bk, libraryRoom);
     }
     const thumb=100/Math.max(1,shelfBooks.length);
     bookGlideThumb.style.width=thumb+"%";

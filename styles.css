@@ -5111,23 +5111,24 @@ body.is-korea-dark-body .lightbox-cap { color: rgba(255, 255, 255, 0.68); }
 .to-reader .silver-sheet {
   background:linear-gradient(100deg,transparent,#8995a5 7%,#d8dfe8 13%,#fff 31%,#e5ebf1 68%,#a9b5c6 86%,#fafcff 90%,transparent);
 }
-.book-reader-overlay ::selection { color:#172535;background:#d6dfe9; }
+.book-reader-overlay ::selection { color:#16181d;background:var(--br-selection, #d6dfe9); }
 
 /* ==========================================================================
-   VIEW 1.8: MODERN WESTERN PURE-WHITE EDITORIAL COVER SHOWCASE & READER
+   VIEW 1.8: COVER-HARMONIZED ARCHIVAL PAPER COVER SHOWCASE & READER
+   (Soft Cover-Matched Desk & Cotton Paper + Calm Neutral Charcoal Prose)
    ========================================================================== */
 .book-reader-overlay {
   position: fixed;
   inset: 0;
   z-index: 120;
-  background: #ffffff;
-  color: #19202a;
+  background: var(--br-bg-outer, #f6f7f9);
+  color: #1c1f24;
   display: flex;
   flex-direction: column;
   visibility: hidden;
   opacity: 0;
   pointer-events: none;
-  transition:opacity .22s ease;
+  transition: opacity .22s ease, background-color .55s ease;
   overflow: hidden;
   user-select: none;
 }
@@ -5146,8 +5147,11 @@ body.is-korea-dark-body .lightbox-cap { color: rgba(255, 255, 255, 0.68); }
   justify-content: space-between;
   gap: 14px;
   padding: 13px 28px;
-  border-bottom: 1px solid rgba(10, 10, 10, 0.08);
-  background:linear-gradient(102deg,#eef1f5,#fefeff 43%,#e8edf2);
+  border-bottom: 1px solid var(--br-border, rgba(16, 18, 24, 0.08));
+  background: var(--br-topbar-bg, linear-gradient(102deg, #eef1f5, #fefeff 43%, #e8edf2));
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  transition: background .55s ease, border-color .55s ease;
   z-index: 25;
 }
 
@@ -5216,9 +5220,9 @@ body.is-korea-dark-body .lightbox-cap { color: rgba(255, 255, 255, 0.68); }
 .br-icon-btn,
 .br-close-btn {
   padding: 6px 12px;
-  border: 1px solid rgba(10, 10, 10, 0.14);
-  background: #ffffff;
-  color: #19202a;
+  border: 1px solid var(--br-border-strong, rgba(16, 18, 24, 0.14));
+  background: var(--br-surface, rgba(255, 255, 255, 0.86));
+  color: #1c1f24;
   font-family: var(--font-display);
   font-size: 10px;
   font-weight: 600;
@@ -5272,8 +5276,9 @@ body.is-korea-dark-body .lightbox-cap { color: rgba(255, 255, 255, 0.68); }
   position: relative;
   flex: 1;
   min-height: 0;
-  background: #ffffff;
+  background: var(--br-bg-outer, #f5f6f8);
   overflow: hidden;
+  transition: background-color 0.55s ease;
 }
 
 /* ---------- PHASE A: FRONT-COVER-ONLY SPOTLIGHT (Glides & Shrinks to Top-Left!) ---------- */
@@ -5284,7 +5289,7 @@ body.is-korea-dark-body .lightbox-cap { color: rgba(255, 255, 255, 0.68); }
   align-items: center;
   justify-content: center;
   padding: 28px 48px;
-  background:radial-gradient(ellipse at 45% 40%,#fff 12%,#f4f6f9 70%,#e2e7ed);
+  background: radial-gradient(ellipse at 42% 40%, var(--br-bg-center, #fcfcfb) 10%, var(--br-bg-outer, #f4f6f9) 64%, var(--br-bg-edge, #e4e8ee) 100%);
   opacity: 0;
   pointer-events: none;
   transform: translateY(18px) scale(0.95);
@@ -5446,12 +5451,12 @@ body.is-korea-dark-body .lightbox-cap { color: rgba(255, 255, 255, 0.68); }
   color: #8E8E98;
 }
 
-/* ---------- PHASE B: SPACIOUS WEREAD-STYLE PURE-WHITE READING WORKSPACE ---------- */
+/* ---------- PHASE B: SPACIOUS WEREAD-STYLE COVER-HARMONIZED PAPER WORKSPACE ---------- */
 .wr-workspace {
   position: relative;
   width: 100%;
   height: 100%;
-  background: #ffffff;
+  background: var(--br-bg-outer, #f5f6f8);
   opacity: 0;
   pointer-events: none;
   transform: translateY(16px);
@@ -5541,9 +5546,9 @@ body.is-korea-dark-body .lightbox-cap { color: rgba(255, 255, 255, 0.68); }
   align-self: flex-start;
   margin-top: 2px;
   padding: 5px 10px;
-  border: 1px solid rgba(10, 10, 10, 0.14);
-  background: #ffffff;
-  color: #19202a;
+  border: 1px solid var(--br-border-strong, rgba(16, 18, 24, 0.14));
+  background: var(--br-surface, rgba(255, 255, 255, 0.86));
+  color: #1c1f24;
   font-size: 10.5px;
   font-weight: 600;
   letter-spacing: 0.06em;
@@ -5557,24 +5562,27 @@ body.is-korea-dark-body .lightbox-cap { color: rgba(255, 255, 255, 0.68); }
   background: rgba(74, 92, 115, 0.04);
 }
 
-/* Spacious Centered Pure-White WeRead Scroll Canvas */
+/* Spacious Centered Cover-Harmonized Cotton Paper Scroll Canvas */
 .wr-scroll-canvas {
   width: 100%;
   height: 100%;
   overflow-y: auto;
-  background:linear-gradient(90deg,#f6f8fa,#fff 23%,#fff 77%,#f6f8fa);
+  background:
+    radial-gradient(ellipse 80% 56% at 50% 0%, var(--br-bg-center, #fafaf8) 0%, transparent 72%),
+    linear-gradient(90deg, var(--br-bg-edge, #ebeff4) 0%, var(--br-bg-outer, #f5f6f8) 20%, var(--br-bg-outer, #f5f6f8) 80%, var(--br-bg-edge, #ebeff4) 100%);
   scroll-behavior: smooth;
   scrollbar-width: thin;
-  scrollbar-color: rgba(10, 10, 10, 0.16) transparent;
+  scrollbar-color: rgba(16, 18, 24, 0.16) transparent;
 }
 
 .wr-paper-column {
   width: min(820px, calc(100% - 340px));
   min-height: 100%;
   margin: 0 auto;
-  padding: 52px 48px 110px;
-  background: #ffffff;
-  transition: width 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  padding: 52px 52px 110px;
+  background: var(--br-paper, #fcfcfa);
+  box-shadow: 0 0 0 1px var(--br-border, rgba(16, 18, 24, 0.06)), 0 16px 48px -24px rgba(16, 18, 24, 0.12);
+  transition: width 0.28s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.55s ease;
 }
 
 .wr-workspace.is-two-col .wr-paper-column {
@@ -5618,7 +5626,7 @@ body.is-korea-dark-body .lightbox-cap { color: rgba(255, 255, 255, 0.68); }
   font-size: var(--br-font-size, 18.5px);
   line-height: 2.08;
   letter-spacing: 0.03em;
-  color: #1A1A1F;
+  color: #222428;
   user-select: text;
 }
 
@@ -5650,12 +5658,12 @@ body.is-korea-dark-body .lightbox-cap { color: rgba(255, 255, 255, 0.68); }
 .wr-info-card {
   margin: 28px 0;
   padding: 22px 26px;
-  border: 1px solid rgba(10, 10, 10, 0.10);
-  background: #FAFAFC;
+  border: 1px solid var(--br-border, rgba(16, 18, 24, 0.09));
+  background: var(--br-bg-outer, #f6f6f4);
   font-family: var(--font-sans);
   font-size: 13.5px;
   line-height: 1.8;
-  color: #484850;
+  color: #46484f;
   break-inside: avoid;
 }
 
@@ -5665,7 +5673,7 @@ body.is-korea-dark-body .lightbox-cap { color: rgba(255, 255, 255, 0.68); }
 .wr-chapter-footer {
   margin-top: 64px;
   padding-top: 28px;
-  border-top: 1px solid rgba(10, 10, 10, 0.10);
+  border-top: 1px solid var(--br-border, rgba(16, 18, 24, 0.09));
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -5675,9 +5683,9 @@ body.is-korea-dark-body .lightbox-cap { color: rgba(255, 255, 255, 0.68); }
 .wr-chap-nav-btn {
   min-width: 148px;
   padding: 12px 22px;
-  border: 1px solid rgba(10, 10, 10, 0.16);
-  background: #ffffff;
-  color: #19202a;
+  border: 1px solid var(--br-border-strong, rgba(16, 18, 24, 0.15));
+  background: var(--br-surface, rgba(255, 255, 255, 0.86));
+  color: #1c1f24;
   font-family: var(--font-sans);
   font-size: 13px;
   font-weight: 600;
@@ -5733,9 +5741,11 @@ body.is-korea-dark-body .lightbox-cap { color: rgba(255, 255, 255, 0.68); }
   width: 52px;
   height: 52px;
   border-radius: 50%;
-  border: 1px solid rgba(10, 10, 10, 0.11);
-  background: #ffffff;
-  color: #1A1A1F;
+  border: 1px solid var(--br-border, rgba(16, 18, 24, 0.11));
+  background: var(--br-surface, rgba(255, 255, 255, 0.88));
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: #1c1f24;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -5785,7 +5795,7 @@ body.is-korea-dark-body .lightbox-cap { color: rgba(255, 255, 255, 0.68); }
   top: 0;
   bottom: 0;
   width: min(380px, 88vw);
-  background: #ffffff;
+  background: var(--br-paper, #fcfcfa);
   z-index: 32;
   display: flex;
   flex-direction: column;
@@ -5794,17 +5804,17 @@ body.is-korea-dark-body .lightbox-cap { color: rgba(255, 255, 255, 0.68); }
 
 .wr-side-drawer--left {
   left: 0;
-  border-right: 1px solid rgba(10, 10, 10, 0.10);
+  border-right: 1px solid var(--br-border, rgba(16, 18, 24, 0.10));
 }
 
 .wr-side-drawer--right {
   right: 0;
-  border-left: 1px solid rgba(10, 10, 10, 0.10);
+  border-left: 1px solid var(--br-border, rgba(16, 18, 24, 0.10));
 }
 
 .wr-drawer-head {
   padding: 20px 24px 16px;
-  border-bottom: 1px solid rgba(10, 10, 10, 0.08);
+  border-bottom: 1px solid var(--br-border, rgba(16, 18, 24, 0.08));
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -6564,21 +6574,21 @@ body.is-korea-dark-body .lightbox-cap { color: rgba(255, 255, 255, 0.68); }
 .sound-wipe>div:nth-child(4n) {background:#0a39bc;}
 .sound-wipe>div:nth-child(5n) {background:#101326;}
 #libraryRoom {
-  background:radial-gradient(ellipse at 50% 46%,#fff 35%,#f5f7fa 78%,#e9edf2);
+  background: radial-gradient(ellipse at 50% 44%, var(--lib-bg-1, #fcfcfb) 28%, var(--lib-bg-2, #f4f6f9) 74%, var(--lib-bg-3, #e8ecf2) 100%);
+  transition: background-color 0.55s ease;
 }
 #libraryRoom .shelf-title {
-  color:var(--steel-ink);
-  background:linear-gradient(115deg,#16202b 9%,#758190 34%,#a0acbc 42%,#36404d 58%,#66778d);
-  background-clip:text;-webkit-background-clip:text;
-  -webkit-text-fill-color:transparent;
+  color:#1a1d22;
+  background:none;
+  -webkit-text-fill-color:currentColor;
   padding:0 .14em .13em 0;
 }
-#libraryRoom #selectionOpen {font-weight:600;}
+#libraryRoom #selectionOpen {font-weight:600;color:var(--steel-ink);}
 #libraryRoom .book-glide-thumb {background:var(--steel-rule);}
 #libraryRoom :focus-visible,.book-reader-overlay :focus-visible {outline:2px solid var(--steel-rim);outline-offset:3px;}
 #bookRack>button {will-change:auto;}
-.book-reader-overlay .br-pill-btn--accent {background:#eaf0f6;}
-.book-reader-overlay .br-pill-btn--accent:hover {background:var(--steel-ink);}
+.book-reader-overlay .br-pill-btn--accent {background:var(--br-accent-soft, #eaf0f6);}
+.book-reader-overlay .br-pill-btn--accent:hover {background:var(--steel-ink);color:#ffffff;}
 @media(prefers-reduced-motion:reduce) {
   .book-reader-overlay,.book-cover-stage,.wr-workspace,.wr-docked-cover {transition:none;}
 }
