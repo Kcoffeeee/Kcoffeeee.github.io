@@ -7428,29 +7428,33 @@ body.is-korea-dark-body .lightbox-cap { color: rgba(255, 255, 255, 0.68); }
   100% { transform: scale(1); }
 }
 
-/* Fallback LCD overlay only if raw file:/// blocks WebGL texImage2D */
+/* Keep the same OSD and 4:3 crop in local previews and on the sprite fallback. */
 .t9-lcd-fallback {
   position: absolute;
-  overflow: hidden;
-  border-radius: 3px;
+  top: 0;
+  left: 0;
+  width: 640px;
+  height: 480px;
+  max-width: none;
+  transform-origin: 0 0;
+  filter: brightness(1.11) saturate(1.22) contrast(.94);
   pointer-events: none;
-  box-shadow: inset 0 0 12px rgba(0, 0, 0, 0.45);
 }
-.t9-lcd-fallback-img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
+.t9-hw-btn .t9-hw-ring {
+  inset: 12% 2%;
+  filter: opacity(.53);
 }
-.t9-lcd-fallback-osd {
-  position: absolute;
-  left: 8px;
-  bottom: 6px;
-  padding: 2px 7px;
-  background: rgba(6, 16, 28, 0.68);
-  color: #d6fbff;
-  font-size: 11px;
-  border-radius: 4px;
+.t9-hw-btn--enter .t9-hw-ring {
+  inset: 8%;
+  aspect-ratio: 1;
+  margin: auto;
+}
+.t9-hw-btn--enter.is-enter-guide .t9-hw-ring {
+  inset: 0;
+}
+@media (max-width: 580px) {
+  .t9-hw-btn .t9-hw-ring { inset: 23% 1%; }
+  .t9-hw-btn--enter .t9-hw-ring { inset: 10%; }
 }
 @media (max-width: 760px) {
   .afc-plate.t9-slot { width: clamp(116px, 27vw, 164px); }

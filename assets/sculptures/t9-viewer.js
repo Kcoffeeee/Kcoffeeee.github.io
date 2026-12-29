@@ -29,10 +29,7 @@ window.initT9Viewer = function ({
   hudLayer.className = "t9-dpad-layer";
   hudLayer.hidden = true;
   hudLayer.innerHTML = `
-    <div class="t9-lcd-fallback" hidden>
-      <img class="t9-lcd-fallback-img" alt="" />
-      <div class="t9-lcd-fallback-osd"></div>
-    </div>
+    <canvas class="t9-lcd-fallback" width="640" height="480" hidden aria-hidden="true"></canvas>
     <button type="button" class="t9-hw-btn t9-hw-btn--left" data-dpad="prev" aria-label="上一张小相册封面" title="切换上一张封面 (◀)">
       <span class="t9-hw-ring" aria-hidden="true"></span>
     </button>
@@ -49,8 +46,6 @@ window.initT9Viewer = function ({
   const btnRight = hudLayer.querySelector('[data-dpad="next"]');
   const btnEnter = hudLayer.querySelector('[data-dpad="enter"]');
   const lcdFallback = hudLayer.querySelector(".t9-lcd-fallback");
-  const lcdFallbackImg = hudLayer.querySelector(".t9-lcd-fallback-img");
-  const lcdFallbackOsd = hudLayer.querySelector(".t9-lcd-fallback-osd");
 
   const fragment = studio + `
     float grit(vec3 p){
@@ -68,9 +63,55 @@ window.initT9Viewer = function ({
       c+=vec3(.56,.53,.5)*exp(-sq((u+.48)*7.));
       return clamp(c,0.,1.1);
     }
+    uniform sampler2D lcd;
+    uniform mat4 rotation;
+    // In camera coordinates the screen faces -Z. Evaluate the glass separately
+    // from the picture so the highlights stay in the room as the camera turns.
+    vec3 playbackGlass(vec3 r, float fresnel, float grain) {
+      vec2 uv=(vec2(-P.x,-P.y)+vec2(37.32,19.09))/vec2(52.64,39.48);
+      vec2 px=vec2(1./640.,1./480.);
+      vec3 raw=texture2D(lcd,uv).rgb;
+      vec3 soft=(texture2D(lcd,uv+px*vec2(1.,1.)).rgb+texture2D(lcd,uv-px*vec2(1.,1.)).rgb)*.5;
+      vec3 c=mix(raw,soft,.28);
+      c.r=mix(c.r,texture2D(lcd,uv+vec2(px.x,0.)).r,.25);
+      c.b=mix(c.b,texture2D(lcd,uv-vec2(px.x,0.)).b,.29);
+      // Low blacks, cool fluorescent backlight and narrow LCD viewing cone.
+      float luma=dot(c,vec3(.23,.68,.09));
+      c=mix(vec3(luma),c,1.20);
+      c=pow(max(c,vec3(0.)),vec3(.94,.90,.85));
+      c=c*vec3(.912,.977,1.024)+vec3(.035,.077,.148);
+      c+=soft*soft*.025;
+      float detail=smoothstep(330.,900.,fx.y)*max(0.,1.-4.*fresnel);
+      float line=cos(uv.y*1507.964);
+      vec3 cells=cos(uv.x*2010.619+vec3(0.,2.094,4.189));
+      c+=detail*(line*.023+cells*.016+grain*.029);
+      c+=.012*sin(uv.y*82.+uv.x*2.5);
+      vec2 edge=min(uv,1.-uv)*vec2(1.,.75);
+      c*=1.-.22*exp(-155.*min(edge.x,edge.y));
+      float panel=exp(-sq((r.x*.88+r.y+.32)*4.));
+      c+=vec3(.042,.062,.09)*panel;
+      c=mix(c,vec3(.25,.46,.86),min(.77,fresnel*2.5));
+      return c+fx.x*vec3(.58,.75,.86);
+    }
+    // The brushed caps have a radial cut, unlike the broad planar mirror.
+    vec3 cap(vec2 p, vec3 r) {
+      vec2 center=p.y<0.?vec2(24.,-7.72):vec2(24.,2.76);
+      if(p.y>8.)center=vec2(31.96,12.);
+      if(p.y>19.)center=p.x>30.?vec2(39.36,23.26):vec2(23.9,23.28);
+      vec2 q=p-center;
+      float angle=atan(q.y,q.x)+.71*r.x+.45*r.y;
+      float lightBand=pow(abs(cos(angle+.34)),7.);
+      float ring=.019*cos(length(q)*52.);
+      return vec3(.38,.421,.495)+.32*lightBand+.15*sin(2.*angle)+.12*r.y+ring;
+    }
     void main(){
       vec3 n=normalize(N), v=normalize(eye-R), r=reflect(-v,n);
       float m=floor(T.z+.5);
+      if(m==7.){
+        // The plane has a single normal, independent of the rounded glass edge.
+        n=-rotation[2].xyz;
+        r=reflect(-v,n);
+      }
       float f=pow(1.-abs(dot(n,v)),3.);
       float key=dot(n,normalize(vec3(-.55,.74,.44)));
       float grain=grit(floor(P*41.));
@@ -98,8 +139,29 @@ window.initT9Viewer = function ({
         c=reflections(env)*.84+vec3(.035,.044,.048)+gleam*.07;
         c+=.08*exp(-sq((length(uv)-.985)*110.));
       }
-      if(m==6.)c=vec3(.032,.041,.068)+.07*gleam+.035*stripe;
-      if(m==8.)c=c*.6+.24*reflections(r);
+      vec2 p=vec2(-P.x,-P.y);
+      float sheen=.5+.5*cos(.059*p.x+.038*p.y+3.2*r.x+1.37*r.y);
+      if(m==5.||m==16.){
+        c=mix(vec3(.55,.59,.66),vec3(.80,.85,.90),sheen);
+        c+=.09*key+.21*gleam+brush*.027;
+        c+=.12*exp(-sq((p.x+8.+p.y*.6+34.*r.x)*.077));
+        if(m==16.)c=mix(c,.18+.88*reflections(r),.40)+key*.09;
+        if(m==5.){
+          vec2 d=abs(p-vec2(-11.,2.))-vec2(30.2,24.5);
+          c-=.22*exp(-max(d.x,d.y)*1.67)*step(-.1,max(d.x,d.y));
+          c-=.11*exp(-sq((p.y+22.8)*2.2))*step(23.,p.x);
+          c-=.14*exp(-max(0.,length(p-vec2(38.,.65))-2.6)*1.1);
+        }
+      }
+      if(m==6.)c=vec3(.023,.031,.058)+.057*gleam+.039*stripe+.016*sheen;
+      if(m==8.){
+        float bar=exp(-sq((r.y+.02*p.x-.49)*6.));
+        c=vec3(.34,.378,.42)+.14*sheen+.19*bar+.095*sin(1.1*p.x+2.*r.x);
+        if(p.y<0.)c+=.16*key+.08;
+      }
+      if(m==17.)c=cap(p,r)+.13*gleam;
+      if(m==18.)c=vec3(.25,.28,.33)+.12*key;
+      if(m==19.)c=vec3(.71,.709,.657)+.08*key;
       if(m==9.||m==10.){
         c=vec3(.61,.596,.566)*(.82+.35*key)+gleam*.06;
         if(m==9.)c+=.066*sin(T.y*100.+sin(T.x*2350.))+.034*sin(T.x*1730.-T.y*66.)+.08*grain;
@@ -109,9 +171,7 @@ window.initT9Viewer = function ({
       if(m==0.||m==3.||m==5.||m==6.||m==7.||m==8.||m==11.||m==12.||m==13.){
         vec4 ink=texture2D(sheet,T.xy);
         if(m==7.){
-          float rows=sin(T.y*4280.)*.014;
-          c=ink.rgb*vec3(.963,1.,1.045)+vec3(.018,.036,.067)+rows;
-          c=mix(c,vec3(.43,.62,.89),f*.72)+.07*gleam+.04*stripe;
+          c=playbackGlass(r,f,grain);
         }else{
           c=mix(c,ink.rgb*(.91+.095*key)+gleam*.11,ink.a);
         }
@@ -124,8 +184,6 @@ window.initT9Viewer = function ({
   let yaw = 0.32, pitch = 0.16, roll = -0.066;
   let target = yaw, tilt = pitch, bank = roll;
   let spinAnim = null;
-  let baseTextureImg = null;
-  let atlasCanvas = null, atlasCtx = null;
   let activeChIdx = 0;
   let hasSwitchedOnce = false;
   let lcdFlashUntil = 0;
@@ -138,8 +196,8 @@ window.initT9Viewer = function ({
     chapterList.forEach((ch) => {
       if (!ch.cover || coverCache.has(ch.cover)) return;
       const img = new Image();
+      coverCache.set(ch.cover, img);
       img.onload = () => {
-        coverCache.set(ch.cover, img);
         if (chapterList[activeChIdx] && chapterList[activeChIdx].cover === ch.cover) {
           redrawLcdTexture();
         }
@@ -168,117 +226,78 @@ window.initT9Viewer = function ({
     btnEnter.classList.toggle("is-soft-lit", !hasSwitchedOnce);
   }
 
-  function redrawLcdTexture(flash = false) {
-    const ch = chapterList[activeChIdx] || chapterList[0];
-    updateGuideUI();
-
-    if (lcdFallbackImg && ch) {
-      lcdFallbackImg.src = ch.cover;
-      if (lcdFallbackOsd) {
-        lcdFallbackOsd.textContent = `${activeChIdx + 1}/${chapterList.length}`;
-      }
-    }
-
-    if (!mesh || !baseTextureImg || !atlasCanvas || !atlasCtx) return;
-    const S = atlasCanvas.width;
-    const mm = S / 160.0;
-    const g = atlasCtx;
-
-    // 1. Restore pristine camera body UV print
-    g.clearRect(0, 0, S, S);
-    g.drawImage(baseTextureImg, 0, 0, S, S);
-
-    // 2. Redraw the exact 4:3 Clear Photo LCD area (from tools/t9-print.cjs: origin (50,96), offset (-38.6,-17.8), size 53.6x40.2mm)
-    const lx = (50 - 38.6) * mm;
-    const ly = (96 - 17.8) * mm;
-    const lw = 53.6 * mm;
-    const lh = 40.2 * mm;
-
+  // Keep the capture in a low-resolution buffer. The camera's OSD is a
+  // separate, sharper layer, as in the original playback mode.
+  const capture = document.createElement("canvas");
+  capture.width = 320;
+  capture.height = 240;
+  const photo = capture.getContext("2d");
+  const g = lcdFallback.getContext("2d");
+  function paintStatus(ch) {
     g.save();
-    g.beginPath();
-    g.rect(lx, ly, lw, lh);
-    g.clip();
-    g.fillStyle = "#080d14";
-    g.fillRect(lx, ly, lw, lh);
-
-    const covImg = ch ? coverCache.get(ch.cover) : null;
-    if (covImg && covImg.complete && covImg.naturalWidth > 0) {
-      // Aspect-preserving cover crop into 4:3 LCD
-      const iw = covImg.naturalWidth, ih = covImg.naturalHeight;
-      const targetAr = lw / lh, srcAr = iw / ih;
-      let sx = 0, sy = 0, sw = iw, sh = ih;
-      if (srcAr > targetAr) {
-        sw = ih * targetAr;
-        sx = (iw - sw) * 0.5;
-      } else {
-        sh = iw / targetAr;
-        sy = (ih - sh) * 0.5;
-      }
-      g.drawImage(covImg, sx, sy, sw, sh, lx, ly, lw, lh);
-    }
-
-    // Subtle dark gradient bars top & bottom for authentic Sony DSC-T9 numeric OSD legibility
-    const topGrad = g.createLinearGradient(lx, ly, lx, ly + lh * 0.22);
-    topGrad.addColorStop(0, "rgba(4, 12, 24, 0.42)");
-    topGrad.addColorStop(1, "rgba(4, 12, 24, 0)");
-    g.fillStyle = topGrad;
-    g.fillRect(lx, ly, lw, lh * 0.22);
-
-    const botGrad = g.createLinearGradient(lx, ly + lh * 0.80, lx, ly + lh);
-    botGrad.addColorStop(0, "rgba(4, 12, 24, 0)");
-    botGrad.addColorStop(1, "rgba(4, 12, 24, 0.44)");
-    g.fillStyle = botGrad;
-    g.fillRect(lx, ly + lh * 0.80, lw, lh * 0.20);
-
-    // Authentic minimal Sony DSC-T9 640x480 numeric OSD (zero Chinese, zero instruction clutter!)
-    g.translate(lx, ly);
-    g.scale(lw / 640, lh / 480);
-    g.shadowColor = "rgba(2, 28, 60, 0.88)";
-    g.shadowBlur = 3;
-    g.shadowOffsetX = 1;
-    g.shadowOffsetY = 1;
-
-    // Battery icon
-    g.fillStyle = "#e0ffff";
-    g.fillRect(28, 30, 52, 20);
-    g.fillRect(80, 35, 5, 10);
-    g.fillStyle = "#48749c";
-    g.fillRect(31, 33, 46, 14);
-    g.fillStyle = "#c8fff9";
-    g.fillRect(33, 35, 38, 10);
-
-    // Top status
-    g.fillStyle = "#e8ffff";
+    g.fillStyle = "#d7e6ed";
+    g.strokeStyle = "#273453";
+    g.lineJoin = "round";
+    g.lineWidth = 3;
     g.textBaseline = "middle";
-    g.textAlign = "left";
-    g.font = "600 20px Consolas, monospace";
-    g.fillText("117min", 96, 41);
-    g.textAlign = "right";
-    g.font = "700 24px Consolas, monospace";
-    g.fillText(`101  ${activeChIdx + 1}/${chapterList.length}`, 610, 44);
-    g.font = "600 18px Consolas, monospace";
-    g.fillStyle = "#aef6ff";
-    g.fillText("6M  PLAY", 610, 72);
-
-    // Clean Sony file index at bottom corners only
-    g.textAlign = "left";
-    g.fillStyle = "#e2fbff";
-    g.font = "600 20px Consolas, monospace";
-    g.fillText(`101-000${activeChIdx + 1}`, 28, 438);
-    g.textAlign = "right";
-    g.fillText("URUMQI", 610, 438);
-
-    if (flash) {
-      g.fillStyle = "rgba(225, 248, 255, 0.34)";
-      g.fillRect(0, 0, 640, 480);
-    }
+    const label = (str,x,y,h=25,stretch=.76) => {
+      g.save();
+      g.translate(x,y);
+      g.scale(stretch,1);
+      g.font = "bold " + h + "px Consolas,monospace";
+      g.strokeText(str,0,0);
+      g.fillText(str,0,0);
+      g.restore();
+    };
+    const block=(x,y,w,h)=>{
+      g.strokeRect(x,y,w,h);
+      g.fillRect(x,y,w,h);
+    };
+    // Remaining minutes, multi-image folder, remaining card and file position.
+    block(48,42,48,20);
+    g.fillRect(43,47,5,10);
+    label("117",102,54,25);
+    label("min",137,56,16,.63);
+    block(334,35,26,19);
+    g.save();g.fillStyle="#29436d";g.fillRect(337,38,20,13);g.restore();
+    label("6M",359,56,24);
+    block(359,73,44,20);
+    g.save();g.fillStyle="#426399";g.font="bold 18px Consolas";g.fillText("101",365,84);g.restore();
+    label("▶",405,84,16);
+    label(String(activeChIdx+1).padStart(3,"0")+"/"+String(chapterList.length).padStart(3,"0"),419,85,25,.72);
+    block(558,38,31,57);
+    g.fillStyle="#25456d";g.fillRect(562,41,23,11);
+    g.fillStyle="#e7fbff";g.fillRect(575,41,4,6);
+    label("101-"+String(activeChIdx+1).padStart(4,"0"),66,415,26);
+    label("URUMQI",276,415,25);
+    label(ch.count+" PHOTOS",459,415,25);
+    g.globalAlpha=.78;
+    g.fillStyle="#b6f2ff";
+    g.fillRect(46,439,548,2);
+    label("◀ ▶",126,451,18);
+    label("VOLUME",316,451,18,.98);
     g.restore();
+  }
 
-    try {
-      mesh.texture(atlasCanvas);
-      useHtmlLcdFallback = false;
-    } catch {
-      useHtmlLcdFallback = true;
+  function redrawLcdTexture() {
+    const ch = chapterList[activeChIdx];
+    updateGuideUI();
+    const cover = coverCache.get(ch.cover);
+    if (!cover || !cover.naturalWidth) return;
+    const w = cover.naturalWidth, h = cover.naturalHeight;
+    const sw = Math.min(w,h*4/3), sh = sw*3/4;
+    photo.imageSmoothingQuality = "high";
+    photo.drawImage(cover,(w-sw)/2,(h-sh)/2,sw,sh,0,0,320,240);
+    g.drawImage(capture,0,0,640,480);
+    paintStatus(ch);
+    useHtmlLcdFallback = !mesh;
+    if(mesh){
+      try {
+        mesh.playback(lcdFallback);
+      } catch {
+        // Chrome disallows file:// photographs in a WebGL texture.
+        useHtmlLcdFallback = true;
+      }
     }
     schedule();
   }
@@ -295,47 +314,55 @@ window.initT9Viewer = function ({
   }
 
   function syncDpadHotspots(mvp) {
-    const showControls = viewer.open && mesh && mvp && Math.cos(yaw) < -0.72 && Math.abs(pitch) < 0.65 && !spinAnim;
+    const showControls = viewer.open && Math.cos(yaw) < (mesh ? -0.72 : -0.9963) && Math.abs(pitch) < 0.65 && !spinAnim;
     hudLayer.hidden = !showControls;
     if (!showControls) return;
 
-    const pLeft = projectPoint(mvp, -25.4, -11.6, -9.05);
-    const pCenter = projectPoint(mvp, -32.3, -11.6, -8.98);
-    const pRight = projectPoint(mvp, -39.35, -11.6, -9.05);
+    // The sprite strip uses the same optical projection as the original map view.
+    const project = (x,y,z) => mvp ? projectPoint(mvp,x,y,z) : {
+      leftPct: 50+(-x-4)*100/120.06*276/(276+z),
+      topPct: 50-(y+6)*100/87*276/(276+z)
+    };
+    const pLeft = project(-25.13, -12, -9.05);
+    const pCenter = project(-31.96, -12, -8.97);
+    const pRight = project(-38.96, -12, -9.05);
     if (!pLeft || !pCenter || !pRight) return;
 
     // Exact projected mm-to-px scale right at the D-pad plane!
     const distPct = Math.hypot(pRight.leftPct - pLeft.leftPct, pRight.topPct - pLeft.topPct);
     const stageW = stage.clientWidth || 640;
     const stageH = stage.clientHeight || 460;
-    const pxPerMm = (distPct / 100 * stageW) / (39.35 - 25.4);
+    const pxPerMm = (distPct / 100 * stageW) / (38.96 - 25.13);
 
     const place = (el, pt, wMm, hMm) => {
       el.style.left = `${pt.leftPct.toFixed(3)}%`;
       el.style.top = `${pt.topPct.toFixed(3)}%`;
-      el.style.width = `${Math.max(26, wMm * pxPerMm).toFixed(1)}px`;
-      el.style.height = `${Math.max(22, hMm * pxPerMm).toFixed(1)}px`;
+      el.style.width = `${Math.min(6.75 * pxPerMm, Math.max(19, wMm * pxPerMm)).toFixed(1)}px`;
+      el.style.height = `${Math.max(24, hMm * pxPerMm).toFixed(1)}px`;
     };
 
     place(btnLeft, pLeft, 7.6, 5.2);
     place(btnRight, pRight, 7.6, 5.2);
     place(btnEnter, pCenter, 6.2, 6.2);
 
-    // Optional file:/// fallback LCD image strictly aligned to the 3D LCD corners
-    if (lcdFallback) {
-      lcdFallback.hidden = !useHtmlLcdFallback;
-      if (useHtmlLcdFallback) {
-        const tl = projectPoint(mvp, 11.8 + 26.76, -2.30 + 20.06, -9.42);
-        const br = projectPoint(mvp, 11.8 - 26.76, -2.30 - 20.06, -9.42);
-        if (tl && br) {
-          const x0 = Math.min(tl.leftPct, br.leftPct);
-          const y0 = Math.min(tl.topPct, br.topPct);
-          lcdFallback.style.left = `${x0.toFixed(3)}%`;
-          lcdFallback.style.top = `${y0.toFixed(3)}%`;
-          lcdFallback.style.width = `${Math.abs(br.leftPct - tl.leftPct).toFixed(3)}%`;
-          lcdFallback.style.height = `${Math.abs(br.topPct - tl.topPct).toFixed(3)}%`;
-        }
-      }
+    lcdFallback.hidden = !useHtmlLcdFallback && !!mesh;
+    if (!lcdFallback.hidden) {
+      const tl = project(37.32,19.09,-9.188);
+      const br = project(-15.32,-20.39,-9.188);
+      const tr = project(-15.32,19.09,-9.188);
+      const bl = project(37.32,-20.39,-9.188);
+      // The fallback canvas follows the same perspective divide as the glass.
+      const corners = [tl,tr,bl,br].map(p=>[p.leftPct*stageW/100,p.topPct*stageH/100]);
+      const [[x,y],[r,t],[l,b],[u,v]] = corners;
+      const det=(r-u)*(b-v)-(l-u)*(t-v);
+      if(Math.abs(det)<.001)return;
+      const dx=x-r-l+u, dy=y-t-b+v;
+      const a=(dx*(b-v)-dy*(l-u))/det, d=((r-u)*dy-(t-v)*dx)/det;
+      lcdFallback.style.transform = "matrix3d("+[
+        ((1+a)*r-x)/640,((1+a)*t-y)/640,0,a/640,
+        ((1+d)*l-x)/480,((1+d)*b-y)/480,0,d/480,
+        0,0,1,0,x,y,0,1
+      ].join(",")+")";
     }
   }
 
@@ -349,11 +376,9 @@ window.initT9Viewer = function ({
     if (btnEl) flashButton(btnEl);
     activeChIdx = (activeChIdx + delta + chapterList.length) % chapterList.length;
     hasSwitchedOnce = true;
-    lcdFlashUntil = performance.now() + 125;
-    redrawLcdTexture(true);
-    setTimeout(() => {
-      if (performance.now() >= lcdFlashUntil - 5) redrawLcdTexture(false);
-    }, 130);
+    lcdFlashUntil = reducedMotion.matches ? 0 : performance.now() + 115;
+    redrawLcdTexture();
+    schedule();
   }
 
   function enterSelectedChapter() {
@@ -373,7 +398,10 @@ window.initT9Viewer = function ({
       const rot = mul(rz(roll), mul(rx(pitch), ry(yaw)));
       const span = Math.max(87, 119 * h / w);
       const dist = viewer.open ? 256 : 276;
-      mvp = mesh.draw(rot, [-4 * Math.cos(yaw), -6, dist], 2 * Math.atan(span / 552), 1, [0, 0, 0, 0]);
+      const pulse = Math.max(0, (lcdFlashUntil - performance.now()) / 115);
+      if (pulse > 0) schedule();
+      mvp = mesh.draw(rot, [-4 * Math.cos(yaw), -6, dist], 2 * Math.atan(span / 552), 1,
+        [.17*pulse*pulse, h, 0, 0]);
     } else {
       const index = (Math.round(yaw * 18 / pi) % 36 + 36) % 36;
       orbit.style.backgroundPosition = (index % 6) * 20 + "% " + Math.floor(index / 6) * 20 + "%";
@@ -433,8 +461,10 @@ window.initT9Viewer = function ({
 
   function fallback() {
     mesh = null;
+    useHtmlLcdFallback = true;
+    preloadCovers();
     orbit.classList.remove("has-mesh");
-    orbit.style.backgroundImage = 'url("assets/sculptures/t9-orbit.webp")';
+    orbit.style.backgroundImage = 'url("assets/sculptures/t9-orbit.webp?v=3")';
     orbit.style.backgroundSize = "600% 600%";
     paint();
   }
@@ -445,16 +475,11 @@ window.initT9Viewer = function ({
     image.onload = () => {
       mesh = mountMesh(canvas, window.urumqiT9.mesh, fragment);
       if (!mesh) return fallback();
-      baseTextureImg = image;
-      atlasCanvas = document.createElement("canvas");
-      atlasCanvas.width = image.naturalWidth || 2048;
-      atlasCanvas.height = image.naturalHeight || 2048;
-      atlasCtx = atlasCanvas.getContext("2d");
       mesh.texture(image);
       orbit.style.backgroundImage = "";
       orbit.classList.add("has-mesh");
       preloadCovers();
-      redrawLcdTexture(false);
+      redrawLcdTexture();
       resize();
     };
     image.onerror = fallback;
@@ -465,7 +490,7 @@ window.initT9Viewer = function ({
   function load() {
     if (window.urumqiT9) { init(); return; }
     const file = document.createElement("script");
-    file.src = "assets/sculptures/dsc-t9.js";
+    file.src = "assets/sculptures/dsc-t9.js?v=3";
     file.onload = init;
     file.onerror = () => { loading = false; fallback(); };
     document.head.appendChild(file);
@@ -491,7 +516,7 @@ window.initT9Viewer = function ({
     void viewer.offsetWidth;
     viewer.classList.add("is-entering");
     resize();
-    redrawLcdTexture(false);
+    redrawLcdTexture();
 
     // Full glamorous 360°+ spin landing squarely rear-facing (LCD directly toward visitor!)
     const baseTurns = Math.round(yaw / (2 * pi)) * 2 * pi;
