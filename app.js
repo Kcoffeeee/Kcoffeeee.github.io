@@ -1580,7 +1580,7 @@
     {
       id: "urumqi",
       titleEn: "URUMQI",
-      titleCn: "乌鲁木齐 · 鸟市的雪 / 教室&自习 / 校园&学校路上 / 晚霞 / 晚风与月亮 / 生活碎片",
+      titleCn: "乌鲁木齐 · 鸟市的雪 / 教室&自习 / 校园&学校路上 / 晚霞 / 晚风与月亮",
       shortLabel: "Urumqi HS",
       location: "URUMQI · 43.8256°N 87.6168°E · ORIGIN",
       time: "HIGH SCHOOL",
@@ -1690,14 +1690,6 @@
           cover: (UMQ_DATA && UMQ_DATA.covers && UMQ_DATA.covers["night-moon"]) || "assets/albums/urumqi-hs/dusk-night-03.jpg",
           defaultNote: "深蓝夜色里高悬的月亮、晚自习放学后的晚风、微晃的球场与校门光影。",
           photos: (UMQ_DATA && UMQ_DATA.chapters && UMQ_DATA.chapters["night-moon"]) || [],
-        },
-        {
-          id: "fragments-spring",
-          titleEn: "生活碎片",
-          titleCn: "FRAGMENTS · 白猫 / 玫瑰纸条与日常小物",
-          cover: (UMQ_DATA && UMQ_DATA.covers && UMQ_DATA.covers["fragments-spring"]) || "assets/albums/urumqi-hs/fragments-spring-03.jpg",
-          defaultNote: "窗台与格子布上的白猫、帆布袋里的红玫瑰、手写吐槽纸条、勾织向日葵和春游小动物。",
-          photos: (UMQ_DATA && UMQ_DATA.chapters && UMQ_DATA.chapters["fragments-spring"]) || [],
         },
       ],
     },
@@ -6488,7 +6480,7 @@
       num: "00",
       albumId: "urumqi",
       title: "URUMQI · HIGH SCHOOL",
-      meta: "ORIGIN · 43.8256°N 87.6168°E · SONY CCD CONTACT SHEET · 6 CHAPTERS",
+      meta: "ORIGIN · 43.8256°N 87.6168°E · SONY CCD CONTACT SHEET · 5 CHAPTERS",
       plateSrc: "assets/collages/urumqi-contact-sheet.jpg",
       landscape: true,
       anchors: [
@@ -6497,7 +6489,6 @@
         { subId: "sunset-dusk",      side: "left",  ax: 0.19, ay: 0.72 },
         { subId: "campus-courtyard", side: "right", ax: 0.81, ay: 0.28 },
         { subId: "night-moon",       side: "right", ax: 0.50, ay: 0.72 },
-        { subId: "fragments-spring", side: "right", ax: 0.81, ay: 0.72 },
       ],
     },
   ];
