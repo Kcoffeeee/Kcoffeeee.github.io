@@ -6207,6 +6207,21 @@ body.is-korea-dark-body .lightbox-cap { color: rgba(255, 255, 255, 0.68); }
 }
 .listening-model::before {inset:90% 4% -1%;}
 
+/* Keep the live region and owner's LRC editor available while the glass is lit. */
+#soundRoom.use-player-lcd.lcd-ready .lyric-lines-stream,
+body:not(.is-owner) #soundRoom.use-player-lcd.lcd-ready .lyric-float-dock {
+  position:absolute;
+  width:1px;
+  height:1px;
+  overflow:hidden;
+  clip-path:inset(50%);
+  padding:0;
+  border:0;
+}
+body:not(.is-owner) #soundRoom.use-player-lcd.lcd-ready .shelf-head--listening {
+  grid-template-columns:1fr auto;
+}
+
 /* Left-Side Borderless Feathered MV Cinema Stage (Melts Invisibly Into Live MV-Synced Page Color!) */
 .listening-mv-stage {
   position:absolute;
@@ -6724,6 +6739,11 @@ body.is-korea-dark-body .lightbox-cap { color: rgba(255, 255, 255, 0.68); }
   #soundRoom {grid-template-rows:auto 1fr auto;}
   .listening-side {width:100%;}
   .listening-model {height:clamp(194px,31vh,310px);}
+  #soundRoom.use-player-lcd.lcd-ready .listening-model {
+    width:106%;
+    margin-inline:-3%;
+    height:clamp(206px,34vh,324px);
+  }
   .sound-type {font-size:32vw;top:22%;left:1%;}
   .collection-room .shelf-title {font-size:41px;}
   .collection-room .shelf-kicker {font-size:8px;letter-spacing:.06em;}

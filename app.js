@@ -2996,6 +2996,7 @@
     }
 
     const showMv = hasMv && !userPrefer3dInSoundRoom && (playing || al.id === activeShelfTrackId);
+    soundRoom.classList.toggle("use-player-lcd", inSoundRoom && !!al && !hasMv);
     listeningSide.classList.toggle("has-mv-active", showMv);
     if (listeningMvStage) listeningMvStage.setAttribute("aria-hidden", String(!showMv));
 
@@ -4712,13 +4713,25 @@
     const loc=Object.fromEntries(["mvp","rotation","bloom","eye","fx","codeFx"].map(k=>[k,uniform(k)]));
     const decode=s=>Uint8Array.fromBase64?Uint8Array.fromBase64(s):Uint8Array.from(atob(s),c=>c.charCodeAt(0));
     const vertices=new Int16Array(decode(data[0]).buffer);
-    const indices=new Uint16Array(decode(data[1]).buffer);
+    let indices=new Uint16Array(decode(data[1]).buffer);
     function upload(target,buffer){
       gl.bindBuffer(target,gl.createBuffer());
       gl.bufferData(target,buffer,gl.STATIC_DRAW);
     }
     upload(gl.ARRAY_BUFFER,vertices);
     upload(gl.ELEMENT_ARRAY_BUFFER,indices);
+    // Both Philips poses use the same quantization, vertex layout and materials.
+    // Keep the original buffers bound to the attributes, replacing only their data.
+    const originalIndices=indices;
+    let alternate;
+    function playerPose(pose){
+      if(pose && !alternate){
+        alternate={vertices:new Int16Array(decode(pose[0]).buffer),indices:new Uint16Array(decode(pose[1]).buffer)};
+      }
+      indices=pose?alternate.indices:originalIndices;
+      gl.bufferData(gl.ARRAY_BUFFER,pose?alternate.vertices:vertices,gl.STATIC_DRAW);
+      gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,indices,gl.STATIC_DRAW);
+    }
     ["position","normal","bud","budNormal","tag"].forEach((name,i)=>{
       const a=gl.getAttribLocation(program,name);
       if(a<0)return;
@@ -4772,7 +4785,7 @@
       gl.uniform4fv(loc.fx,fx);
       if(loc.codeFx)gl.uniform4fv(loc.codeFx,codeFx);
       gl.uniform1f(loc.bloom,bloom);
-      const solid=data[3]??indices.length;
+      const solid=indices===originalIndices ? (data[3]??indices.length) : indices.length;
       gl.drawElements(gl.TRIANGLES,solid,gl.UNSIGNED_SHORT,0);
       if(solid<indices.length){
         gl.enable(gl.BLEND);
@@ -4784,7 +4797,7 @@
       }
       return mvp;
     }
-    // The T9 changes photographs independently of its 2048px case markings.
+    // The T9 and the Philips update their displays independently of the case.
     const lcdLoc=uniform("lcd");
     let playback;
     if(lcdLoc){
@@ -4807,7 +4820,7 @@
         }
       };
     }
-    return {texture,playback,draw,vertices,scale:data[2]};
+    return {texture,playback,playerPose,draw,vertices,scale:data[2]};
   }
 
   // ========================================================================
@@ -5774,6 +5787,7 @@
 
   // Lighting in camera space, wear in the player's own millimetre coordinates.
   const objectFragment = studio + `
+    uniform sampler2D lcd;
     void main(){
       float m=floor(T.z+.5);
       vec3 n=normalize(N),v=normalize(eye-R);
@@ -5783,6 +5797,7 @@
       float k=dot(n,normalize(vec3(-.48,.78,.61)));
       vec2 b=P.xy-vec2(-11.,4.);
       vec2 q=mat2(.91712,-.39861,.39861,.91712)*b;
+      if(fx.y>.5)q=vec2(P.y-20.,-P.x-5.);
       vec2 d=q+vec2(0.,17.1);
       vec2 uv=vec2(.5+q.x/29.,.5-q.y/58.);
       if(m<2.)uv+=vec2(P.z*.03,P.z*.005);
@@ -5814,6 +5829,16 @@
         col+=.39*env+.24*edge+.029*aged+.018*grain;
         col+=(.135+.21*worn+.17*box)*dust+.059*worn*grain;
         col+=.19*exp(-sq((a+.49)*95.));
+        if(fx.y>.5){
+          // Local millimetres on the smoked window, between the logo and rocker.
+          vec2 px=vec2(20.35-q.y,8.36-q.x)/28.2;
+          px.y*=640./480.;
+          col=col*.38+vec3(.008,.012,.018);
+          if(px.x>0. && px.x<1. && px.y>0. && px.y<.80){
+            vec4 ink=texture2D(lcd,px);
+            col+=ink.rgb*ink.a*vec3(.94,.986,1.);
+          }
+        }
       }else if(m==4.){
         col=silver*(.81+.53*sin(9.*r.y+3.*r.x))+.54*env;
       }else if(m==5.||m==17.){
@@ -5933,6 +5958,112 @@
   ];
 
   const soundBounds=[];
+  // The LCD occupies the first 380 rows of the shared 640 × 480 texture.
+  function makePlayerDisplay(model){
+    const screen=document.createElement("canvas");
+    screen.width=640; screen.height=480;
+    const ctx=screen.getContext("2d");
+    ctx.textAlign="center";
+    ctx.textBaseline="middle";
+    let current, previous, changedAt, lastStamp, lastTrack;
+    const font=size=>'600 '+size+'px "Segoe UI", "Microsoft YaHei", sans-serif';
+    function wrap(text,size,width=618){
+      ctx.font=font(size);
+      const rows=[];
+      let line="";
+      // Keep words intact when possible, breaking CJK and long tokens by character.
+      for(const token of text.match(/[a-zA-Z0-9’'-]+|./gu)||[]){
+        if(ctx.measureText(line+token).width>width){
+          if(line.trim())rows.push(line.trim());
+          line="";
+        }
+        if(ctx.measureText(token).width>width){
+          for(const ch of token){
+            if(ctx.measureText(line+ch).width>width){rows.push(line);line="";}
+            line+=ch;
+          }
+        }else line+=token;
+      }
+      if(line.trim())rows.push(line.trim());
+      return rows;
+    }
+    function layout(text){
+      let size=76,rows=wrap(text,size);
+      while(rows.length*size*1.18>270 && size>10){
+        size-=2;
+        rows=wrap(text,size);
+      }
+      // Avoid an orphan word or character. Prefer a modest reduction in type
+      // size to an extra row, then balance the remaining breaks.
+      for(let s=size-2;rows.length>1 && s>=size*.86;s-=2){
+        const shorter=wrap(text,s);
+        if(shorter.length<rows.length){size=s;rows=shorter;break;}
+      }
+      for(let w=598;rows.length>1 && w>=318;w-=20){
+        const balanced=wrap(text,size,w);
+        if(balanced.length>rows.length)break;
+        rows=balanced;
+      }
+      return {text,rows,size,step:Math.min(270/rows.length,size*1.18)};
+    }
+    function drawLine(line,y,opacity){
+      ctx.globalAlpha=opacity;
+      ctx.font=font(line.size);
+      line.rows.forEach((row,i)=>ctx.fillText(row,320,y+(i-(line.rows.length-1)/2)*line.step,618));
+    }
+    return ts=>{
+      const track=activeShelfTrackId+":"+activeShelfTrackSubId;
+      const timed=activeLyricLines.length || activeLyricPlain.length;
+      const text=(timed && lyricCurrentLine.textContent) || spTrackTitle.textContent;
+      const start=shelfTrackBounds.start || 0;
+      const duration=(shelfTrackBounds.end || shelfAudio.duration || 0)-start;
+      const elapsed=Math.max(0,shelfAudio.currentTime-start);
+      const stamp=[track,Math.floor(elapsed),duration,shelfAudio.paused,lastRenderedLyricIdx,lyricFetchSeq].join("|");
+      if(!current || current.text!==text || track!==lastTrack){
+        previous=track===lastTrack && !reducedMotion.matches && !shelfAudio.paused ? current : null;
+        current=layout(text);
+        changedAt=ts; lastTrack=track; lastStamp=null;
+      }
+      if(lastStamp===stamp && !previous)return false;
+      lastStamp=stamp;
+      ctx.clearRect(0,0,640,480);
+      ctx.fillStyle="#fff";
+      ctx.font='bold 40px Consolas, monospace';
+      ctx.fillText(formatTime(elapsed)+" / "+formatTime(duration),310,37);
+      if(shelfAudio.paused){
+        ctx.fillRect(16,19,11,33); ctx.fillRect(36,19,11,33);
+      }else{
+        ctx.beginPath();ctx.moveTo(16,16);ctx.lineTo(48,35);ctx.lineTo(16,54);ctx.fill();
+      }
+      for(let i=0;i<5;i++){
+        const height=shelfAudio.paused?1:1+((i*3+Math.floor(elapsed))%5);
+        ctx.fillRect(69+i*11,52-height*7,7,height*7);
+      }
+      ctx.strokeStyle="#fff";ctx.lineWidth=5;
+      ctx.strokeRect(546,20,69,30);ctx.fillRect(619,28,7,14);
+      for(let i=0;i<4;i++)ctx.fillRect(552+i*15,26,12,18);
+      ctx.globalAlpha=.30;ctx.fillRect(10,72,620,4);
+      ctx.globalAlpha=1;
+      if(duration>0)ctx.fillRect(10,72,620*clamp(elapsed/duration,0,1),4);
+      ctx.save();
+      ctx.beginPath();ctx.rect(0,80,640,296);ctx.clip();
+      const f=previous ? 1-Math.pow(1-clamp((ts-changedAt)/420,0,1),3) : 1;
+      if(previous)drawLine(previous,228-165*f,1-f);
+      drawLine(current,228+165*(1-f),f);
+      if(f===1)previous=null;
+      // Use spare space for context only when the adjoining sentence fits in full.
+      if(timed && current.rows.length<=2){
+        ctx.font=font(37);
+        ctx.globalAlpha=.52*f*f;
+        for(const [node,y] of [[lyricPrev1,106],[lyricNextLine,350]]){
+          if(ctx.measureText(node.textContent).width<=615)ctx.fillText(node.textContent,320,y);
+        }
+      }
+      ctx.restore();
+      model.playback(screen);
+      return true;
+    };
+  }
 
   function fitObject(obj){
     const canvas=obj.canvas;
@@ -5947,22 +6078,52 @@
     if(homeView.hidden||lilyOpenState||readerOpenState)return;
     for(const obj of sculptures){
       if(!obj.model||(!currentRoom&&!obj.visible)||(currentRoom&&currentRoom!==obj.room))continue;
-      const moving=Math.abs(obj.toYaw-obj.yaw)+Math.abs(obj.toPitch-obj.pitch)>.0003;
-      if(reducedMotion.matches&&!obj.dirty&&!moving)continue;
-      obj.dirty=false;
-      const t=ts*.001, a=1-Math.exp(-dt*18);
-      obj.yaw+=(obj.toYaw-obj.yaw)*a;
-      obj.pitch+=(obj.toPitch-obj.pitch)*a;
-      const idle=obj.drag||reducedMotion.matches?0:1;
       const audio=obj.key==="sound";
       const zoom=currentRoom===soundRoom;
+      const lcd=!!(audio && zoom && soundRoom.classList.contains("use-player-lcd") && window.studioObjects.listening);
+      if(audio && !!obj.lcd!==lcd){
+        obj.model.playerPose(lcd ? window.studioObjects.listening : null);
+        obj.lcd=lcd;
+        obj.dirty=true;
+        obj.tilt=-.46;
+        soundRoom.classList.toggle("lcd-ready",lcd);
+        if(lcd) obj.display ??= makePlayerDisplay(obj.model);
+      }
+      const reading=lcd && !shelfAudio.paused;
+      if(audio && !!obj.reading!==reading){
+        obj.reading=reading;
+        obj.toYaw=Math.round(obj.yaw/(2*Math.PI))*2*Math.PI+(reading?0:-.32);
+        obj.toPitch=reading?0:.13;
+        obj.dirty=true;
+      }
+      if(lcd && obj.display(ts))obj.dirty=true;
+      const moving=Math.abs(obj.toYaw-obj.yaw)+Math.abs(obj.toPitch-obj.pitch)>.0003;
+      if((reducedMotion.matches || (reading && !obj.tilt))&&!obj.dirty&&!moving)continue;
+      obj.dirty=false;
+      const t=ts*.001, a=reducedMotion.matches?1:1-Math.exp(-dt*(lcd&&!obj.drag?7:18));
+      obj.yaw+=(obj.toYaw-obj.yaw)*a;
+      obj.pitch+=(obj.toPitch-obj.pitch)*a;
+      if(lcd){
+        const target=reading?0:-.46;
+        obj.tilt+=(target-obj.tilt)*a;
+        if(Math.abs(target-obj.tilt)<.0005)obj.tilt=target;
+      }
+      const idle=obj.drag||reducedMotion.matches||reading?0:1;
       const yaw=obj.yaw+idle*Math.sin(t*.63)*(zoom ? .095 : .048);
-      const roll=obj.roll+idle*.025*Math.sin(t*.74);
+      const roll=(lcd?obj.tilt:obj.roll)+idle*.025*Math.sin(t*.74);
       const rot=mat4Mul(mat4RotZ(roll),orbit(yaw,obj.pitch));
       const aspect=obj.canvas.width/obj.canvas.height;
       const sweep=idle*.20*Math.sin(t*.85);
       let h=0,x=2,y=-1;
-      if(audio){
+      if(lcd){
+        y=-4;
+        h=Math.max(79,101/aspect);
+        // Make room for the corners as the player tilts or is inspected.
+        for(const px of [-47,48])for(const py of [-40,32])for(const pz of [-12,10]){
+          const v=projectMat4Point([px,py,pz],rot,2,2);
+          h=Math.max(h,2.02*Math.max(Math.abs(v.x-1)/aspect,Math.abs(1-v.y-y))*415/(415-v.z));
+        }
+      }else if(audio){
         h=zoom?99:101;x=0;y=0;
         for(const point of soundBounds){
           const v=projectMat4Point(point,rot,2,2);
@@ -5994,7 +6155,7 @@
         const cellPx=clamp(obj.canvas.width/48,9,19);
         codeFx=[obj.codeReveal,t,cellPx,obj.canvas.height];
       }
-      obj.model.draw(rot,[x,y,415],2*Math.atan(h/830),1,[sweep,0,0,0],codeFx);
+      obj.model.draw(rot,[lcd?0:x,y,415],2*Math.atan(h/830),1,[sweep,lcd?1:0,0,0],codeFx);
       if(audio&&obj.canvas.classList.contains("use-still"))obj.canvas.classList.remove("use-still");
     }
   }
@@ -6028,7 +6189,13 @@
         obj.toYaw+=dx*.012;obj.toPitch=clamp(obj.toPitch+dy*.008,-1.44,1.44);
         d.x=e.clientX;d.y=e.clientY;
       });
-      canvas.addEventListener("lostpointercapture",()=>{obj.drag=null;});
+      canvas.addEventListener("lostpointercapture",()=>{
+        obj.drag=null;
+        if(obj.reading){
+          obj.toYaw=Math.round(obj.yaw/(2*Math.PI))*2*Math.PI;
+          obj.toPitch=0;
+        }
+      });
       entry.addEventListener("click",e=>{
         if(e.target===canvas&&e.detail&&moved>6)return;
         switchRoom(obj,true);
