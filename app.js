@@ -1625,15 +1625,28 @@
           endSec: 0,
         },
         {
-          id: "urumqi-over-now",
-          title: "Over Now",
-          artist: "Calvin Harris, The Weeknd · Over Now",
-          shortLabel: "02 Over Now",
-          src: "assets/music/urumqi-over-now.mp3",
+          id: "urumqi-texas",
+          title: "Texas",
+          artist: "keshi · Requiem",
+          shortLabel: "02 Texas",
+          src: "assets/music/urumqi-texas.mp3",
           coverType: "img",
-          coverSrc: "assets/covers/urumqi-over-now.jpg",
-          accent: "#C26B7E",
-          lyricKey: "korea-over-now",
+          coverSrc: "assets/covers/urumqi-texas.jpg",
+          accent: "#8B7E66",
+          lyricKey: "urumqi-texas",
+          startSec: 0,
+          endSec: 0,
+        },
+        {
+          id: "urumqi-the-greatest",
+          title: "The greatest",
+          artist: "Lana Del Rey · Norman Fucking Rockwell!",
+          shortLabel: "03 The greatest",
+          src: "assets/music/urumqi-the-greatest.mp3",
+          coverType: "img",
+          coverSrc: "assets/covers/urumqi-the-greatest.jpg",
+          accent: "#3F88B8",
+          lyricKey: "urumqi-the-greatest",
           startSec: 0,
           endSec: 0,
         },
@@ -7620,6 +7633,7 @@
     const raw = key
       ? ((JP_DATA && JP_DATA.lyrics && JP_DATA.lyrics[key]) ||
          (JEJU_DATA && JEJU_DATA.lyrics && JEJU_DATA.lyrics[key]) ||
+         (UMQ_DATA && UMQ_DATA.lyrics && UMQ_DATA.lyrics[key]) ||
          (KF_LYRICS && KF_LYRICS[key]) ||
          (loadStore(LRC_CACHE_KEY) || {})[`album:${key}`] ||
          null)
