@@ -8134,6 +8134,8 @@
     "ui-timeless":         { src: "assets/handwriting/ui-timeless.png?v=1",         w: 183, h: 52 },
     "ui-album-soundtrack": { src: "assets/handwriting/ui-album-soundtrack.png?v=1", w: 292, h: 50 },
     "ui-chapter-done":     { src: "assets/handwriting/ui-chapter-done.png?v=1",     w: 799, h: 104 },
+    "ui-to-next-chapter":  { src: "assets/handwriting/ui-to-next-chapter.png?v=1",  w: 293, h: 139 },
+    "ui-to-next-album":    { src: "assets/handwriting/ui-to-next-album.png?v=1",    w: 419, h: 135 },
     "ch-title-snow-winter":      { src: "assets/handwriting/ch-title-snow-winter.png?v=1",      w: 329, h: 115 },
     "ch-sub-snow-winter":        { src: "assets/handwriting/ch-sub-snow-winter.png?v=1",        w: 638, h: 60 },
     "ch-title-classroom-desk":   { src: "assets/handwriting/ch-title-classroom-desk.png?v=1",   w: 392, h: 94 },
@@ -8471,16 +8473,28 @@
         <button type="button" class="photo-note-trigger">${savedNote ? "编辑备注" : "+ 添加备注"}</button>
       </div>
 
-      ${isLastPhoto && nextInfo ? `
+      ${isLastPhoto && nextInfo ? (isUrumqiHw ? `
+        <div class="pb-next-chapter-cue pb-next-chapter-cue--paper-note" id="pbNextChapterCue">
+          <button type="button" class="pb-paper-note-btn" id="pbCueGoBtn" aria-label="${nextInfo.type === "chapter"
+            ? `至下一章 · ${escapeHtml(nextInfo.sub.titleEn)}`
+            : `下一个相册 · ${escapeHtml(nextInfo.album.titleEn)}`}" title="${nextInfo.type === "chapter"
+            ? `至下一章 · ${escapeHtml(nextInfo.sub.titleEn)}`
+            : `下一个相册 · ${escapeHtml(nextInfo.album.titleEn)}`}">
+            ${nextInfo.type === "chapter"
+              ? makeHwInkHtml("ui-to-next-chapter", "至下一章", "hw-ink--paper-note-ch")
+              : makeHwInkHtml("ui-to-next-album", "下一个相册", "hw-ink--paper-note-al")}
+          </button>
+        </div>
+      ` : `
         <div class="pb-next-chapter-cue" id="pbNextChapterCue">
           <span class="pb-cue-text">${nextInfo.type === "chapter"
             ? `已浏览至本章最后一张 · 上方「${escapeHtml(nextInfo.sub.titleEn)}」已为你点亮`
-            : (isUrumqiHw ? makeHwInkHtml("ui-chapter-done", "本章已全部看完，继续前往下一个相册。", "hw-ink--chapter-done") : `本章已全部看完 · 继续前往下一个相册`)}</span>
+            : `本章已全部看完 · 继续前往下一个相册`}</span>
           <button type="button" class="pb-cue-btn" id="pbCueGoBtn">${nextInfo.type === "chapter"
             ? `下一章 · ${escapeHtml(nextInfo.sub.titleEn)} →`
             : `下一个相册 · ${escapeHtml(nextInfo.album.titleEn)} →`}</button>
         </div>
-      ` : ""}
+      `) : ""}
 
       <div class="pb-frame-foot">
         <div class="photo-user-note" ${savedNote ? "" : "hidden"}>${escapeHtml(savedNote)}</div>

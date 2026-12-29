@@ -7694,3 +7694,52 @@ body.is-korea-dark-body .lightbox-cap { color: rgba(255, 255, 255, 0.68); }
   align-items: center;
   justify-content: center;
 }
+
+/* Crumpled Torn School-Notebook Classmate Note Slip (Urumqi End-of-Chapter Cue) */
+.detail-view.is-urumqi-handwritten .pb-next-chapter-cue.pb-next-chapter-cue--paper-note {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 0 4px;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.detail-view.is-urumqi-handwritten .pb-paper-note-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 244px;
+  height: 92px;
+  padding: 0 22px;
+  border: 0;
+  background: url("assets/handwriting/crumpled-note-slip.png?v=1") center / 100% 100% no-repeat;
+  color: #1f2431;
+  cursor: pointer;
+  transform: rotate(-1.5deg);
+  filter: drop-shadow(0 6px 13px rgba(10, 14, 18, 0.28)) drop-shadow(0 1px 3px rgba(10, 14, 18, 0.16));
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), filter 0.28s ease;
+}
+
+.detail-view.is-urumqi-handwritten .pb-paper-note-btn:hover {
+  transform: translateY(-3px) rotate(-0.2deg) scale(1.035);
+  filter: drop-shadow(0 12px 22px rgba(10, 14, 18, 0.34)) drop-shadow(0 2px 5px rgba(10, 14, 18, 0.20));
+}
+
+.detail-view.is-urumqi-handwritten .pb-paper-note-btn:active {
+  transform: translateY(0) rotate(-1.0deg) scale(0.99);
+}
+
+.detail-view.is-urumqi-handwritten .hw-ink--paper-note-ch {
+  height: 44px;
+  opacity: 0.90;
+  transform: rotate(-0.8deg);
+}
+
+.detail-view.is-urumqi-handwritten .hw-ink--paper-note-al {
+  height: 39px;
+  opacity: 0.90;
+  transform: rotate(0.6deg);
+}
