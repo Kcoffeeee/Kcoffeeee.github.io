@@ -1707,8 +1707,9 @@
         {
           id: "friends",
           titleEn: "和朋友们",
-          titleCn: "WITH FRIENDS · 并肩、发光与没说出口的青春",
+          titleCn: "WITH FRIENDS · 并肩、发光与青春",
           handwrittenHero: true,
+          heroHandwrittenPlate: "assets/handwriting/hero-friends.png?v=20261229-hw4",
           cover: (UMQ_DATA && UMQ_DATA.covers && UMQ_DATA.covers["friends"]) || "assets/albums/urumqi-hs/friends-01.jpg",
           defaultNote: "春游草地、黑板与老师、走廊镜面、校巴窗帘与一起发光的青春合照。",
           photos: (UMQ_DATA && UMQ_DATA.chapters && UMQ_DATA.chapters["friends"]) || [],
@@ -8132,6 +8133,7 @@
     "ui-close-album":      { src: "assets/handwriting/ui-close-album.png?v=1",      w: 150, h: 38 },
     "ui-timeless":         { src: "assets/handwriting/ui-timeless.png?v=1",         w: 183, h: 52 },
     "ui-album-soundtrack": { src: "assets/handwriting/ui-album-soundtrack.png?v=1", w: 292, h: 50 },
+    "ui-chapter-done":     { src: "assets/handwriting/ui-chapter-done.png?v=1",     w: 799, h: 104 },
     "ch-title-snow-winter":      { src: "assets/handwriting/ch-title-snow-winter.png?v=1",      w: 329, h: 115 },
     "ch-sub-snow-winter":        { src: "assets/handwriting/ch-sub-snow-winter.png?v=1",        w: 638, h: 60 },
     "ch-title-classroom-desk":   { src: "assets/handwriting/ch-title-classroom-desk.png?v=1",   w: 392, h: 94 },
@@ -8142,6 +8144,8 @@
     "ch-sub-sunset-dusk":        { src: "assets/handwriting/ch-sub-sunset-dusk.png?v=1",        w: 1269, h: 122 },
     "ch-title-night-moon":       { src: "assets/handwriting/ch-title-night-moon.png?v=1",       w: 430, h: 107 },
     "ch-sub-night-moon":         { src: "assets/handwriting/ch-sub-night-moon.png?v=1",         w: 719, h: 61 },
+    "ch-title-friends":          { src: "assets/handwriting/ch-title-friends.png?v=1",          w: 333, h: 103 },
+    "ch-sub-friends":            { src: "assets/handwriting/ch-sub-friends.png?v=1",            w: 723, h: 88 },
   };
 
   function makeHwInkHtml(key, altText, extraClass = "", useNaturalRatio = true) {
@@ -8471,7 +8475,7 @@
         <div class="pb-next-chapter-cue" id="pbNextChapterCue">
           <span class="pb-cue-text">${nextInfo.type === "chapter"
             ? `已浏览至本章最后一张 · 上方「${escapeHtml(nextInfo.sub.titleEn)}」已为你点亮`
-            : `本章已全部看完 · 继续前往下一个相册`}</span>
+            : (isUrumqiHw ? makeHwInkHtml("ui-chapter-done", "本章已全部看完，继续前往下一个相册。", "hw-ink--chapter-done") : `本章已全部看完 · 继续前往下一个相册`)}</span>
           <button type="button" class="pb-cue-btn" id="pbCueGoBtn">${nextInfo.type === "chapter"
             ? `下一章 · ${escapeHtml(nextInfo.sub.titleEn)} →`
             : `下一个相册 · ${escapeHtml(nextInfo.album.titleEn)} →`}</button>

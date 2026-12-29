@@ -7618,6 +7618,10 @@ body.is-korea-dark-body .lightbox-cap { color: rgba(255, 255, 255, 0.68); }
 }
 .detail-view.is-urumqi-handwritten .hw-ink--swipe { height: 20px; }
 .detail-view.is-urumqi-handwritten .hw-ink--close { height: 22px; }
+.detail-view.is-urumqi-handwritten .hw-ink--chapter-done {
+  height: 26px;
+  max-width: min(100%, 340px);
+}
 
 .detail-view.is-urumqi-handwritten .subalbum-hint-badge {
   display: inline-flex;
