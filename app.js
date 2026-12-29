@@ -1295,6 +1295,8 @@
           duration: "04:03",
           src: "assets/videos/korea/korea-less-than-zero-live.mp4",
           remoteSrc: "https://github.com/jinrongthecreator111-wq/jinrongthecreator111-wq.github.io/releases/download/korea-live-hd-v1/korea-less-than-zero-live.mp4",
+          mobileSrc: "assets/videos/korea/mobile-less-than-zero-live.mp4",
+          poster: "assets/videos/korea/mobile-less-than-zero-poster.jpg",
           fallbackAccent: "#38B6FF",
           stageCues: [
             [0, "#38B6FF"], [40, "#1E90FF"], [86, "#42D6FF"], [132, "#5B7BFF"],
@@ -1309,6 +1311,8 @@
           duration: "04:19",
           src: "assets/videos/korea/korea-blinding-lights-live.mp4",
           remoteSrc: "https://github.com/jinrongthecreator111-wq/jinrongthecreator111-wq.github.io/releases/download/korea-live-hd-v1/korea-blinding-lights-live.mp4",
+          mobileSrc: "assets/videos/korea/mobile-blinding-lights-live.mp4",
+          poster: "assets/videos/korea/mobile-blinding-lights-poster.jpg",
           fallbackAccent: "#FFB224",
           stageCues: [
             [0, "#FFB224"], [38, "#FF8C1A"], [78, "#FFD147"], [126, "#B45CFF"],
@@ -1323,6 +1327,8 @@
           duration: "06:12",
           src: "assets/videos/korea/korea-moth-live-hero.mp4",
           remoteSrc: "https://github.com/jinrongthecreator111-wq/jinrongthecreator111-wq.github.io/releases/download/korea-live-hd-v1/korea-moth-live-hero.mp4",
+          mobileSrc: "assets/videos/korea/mobile-moth-live-hero.mp4",
+          poster: "assets/videos/korea/mobile-moth-poster.jpg",
           fallbackAccent: "#FF3B4E",
           stageCues: [
             [0, "#FF3B4E"], [24, "#FF5828"], [62, "#FF2E54"], [118, "#FF7A24"],
@@ -2308,7 +2314,7 @@
       const hasMulti = Array.isArray(al.tracks) && al.tracks.length > 1;
       card.innerHTML = `
         ${coverHtml}
-        ${hasMulti ? `<span class="wheel-track-badge" aria-hidden="true">${al.tracks.length} TRACKS</span>` : ""}
+        ${hasMulti ? `<span class="wheel-track-badge" aria-hidden="true">${al.tracks.length}<span class="wtb-word"> TRACKS</span></span>` : ""}
         <span class="wheel-playing-dot" aria-hidden="true">${al.id === activeShelfTrackId && !shelfAudio.paused ? "❚❚" : "▶"}</span>
         <span class="wheel-card-overlay">
           <strong>${escapeHtml(al.title)}</strong>
@@ -6411,6 +6417,16 @@
       }
       scheduleAtlasLeaderLines();
       scheduleExhibitionLines();
+      if (window.matchMedia("(max-width: 768px)").matches) {
+        const ams = document.getElementById("atlasMapStage");
+        if (ams) {
+          requestAnimationFrame(() => {
+            if (ams.scrollWidth > ams.clientWidth) {
+              ams.scrollLeft = Math.round((ams.scrollWidth - ams.clientWidth) * 0.08);
+            }
+          });
+        }
+      }
       setTimeout(()=>{scheduleAtlasLeaderLines();scheduleExhibitionLines();},120);
       setTimeout(()=>{scheduleAtlasLeaderLines();scheduleExhibitionLines();},420);
     }else if(!instant){
@@ -7159,8 +7175,14 @@
     detailView.style.setProperty("--album-theme-cue-bg", `rgba(${ri}, ${gi}, ${bi}, 0.12)`);
   }
 
+  function isMobileLiveClient() {
+    return window.matchMedia("(max-width: 768px)").matches
+      || /Android|iPhone|iPad|iPod|MicroMessenger|Mobile/i.test(navigator.userAgent || "");
+  }
+
   function resolveLiveVideoSrc(vid, fallbackSrc) {
     const isLocalHost = /^(localhost|127\.0\.0\.1|0\.0\.0\.0|\[::1\])$/i.test(window.location.hostname) || window.location.protocol === "file:";
+    if (isMobileLiveClient() && vid && vid.mobileSrc) return vid.mobileSrc;
     if (!isLocalHost && vid && vid.remoteSrc) return vid.remoteSrc;
     return (vid && vid.src) || fallbackSrc || "";
   }
@@ -7288,6 +7310,8 @@
     const vid = album.heroLiveVideos[nextIdx];
     renderHeroLiveSwitcher(album);
     if (heroBgVideo && vid) {
+      if (vid.poster) heroBgVideo.poster = vid.poster;
+      else heroBgVideo.removeAttribute("poster");
       const targetUrl = resolveLiveVideoSrc(vid, album.heroVideo);
       if (heroBgVideo.getAttribute("src") !== targetUrl) {
         heroBgVideo.src = targetUrl;
@@ -7557,9 +7581,15 @@
     try {
       await heroBgVideo.play();
     } catch {
-      // If browser blocked unmuted autoplay (e.g. cold page reload), start visual playback muted and invite one tap
+      // If browser/WeChat blocked unmuted autoplay, start visual playback muted and invite one tap
       heroBgVideo.muted = true;
-      heroBgVideo.play().catch(() => {});
+      const tryMutedPlay = () => heroBgVideo.play().catch(() => {});
+      tryMutedPlay();
+      if (typeof window.WeixinJSBridge !== "undefined" && typeof window.WeixinJSBridge.invoke === "function") {
+        window.WeixinJSBridge.invoke("getNetworkType", {}, tryMutedPlay);
+      } else {
+        document.addEventListener("WeixinJSBridgeReady", tryMutedPlay, { once: true });
+      }
       showToast("轻点画面或右下角 🔊 开启现场原声");
     }
     syncHeroLiveControlsUI();
@@ -8282,6 +8312,8 @@
       heroBgVideo.hidden = false;
       heroBgVideo.loop = !(Array.isArray(album.heroLiveVideos) && album.heroLiveVideos.length > 1);
       const lv = getActiveLiveVideo(album);
+      if (lv && lv.poster) heroBgVideo.poster = lv.poster;
+      else heroBgVideo.removeAttribute("poster");
       const srcUrl = resolveLiveVideoSrc(lv, album.heroVideo);
       if (heroBgVideo.getAttribute("src") !== srcUrl) {
         heroBgVideo.src = srcUrl;
@@ -8290,6 +8322,7 @@
       startLiveStageGlowSampler((lv && lv.fallbackAccent) || album.heroLiveAccent || "#FF3B4E");
       syncHeroLiveControlsUI();
     } else if (album.heroVideo && heroBgVideo) {
+      heroBgVideo.removeAttribute("poster");
       ambientCanvasRgb = null;
       albumHeroBanner.classList.add("has-hero-video");
       albumHeroBanner.classList.remove("no-art");
@@ -8305,6 +8338,7 @@
         heroBgVideo.src = album.heroVideo;
         heroBgVideo.load();
       }
+      heroBgVideo.play().catch(() => {});
       startHeroVideoColorSampler();
     } else if (album.heroImage && heroBgImg) {
       ambientCanvasRgb = null;

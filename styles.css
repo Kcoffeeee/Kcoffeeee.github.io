@@ -7900,3 +7900,541 @@ body.is-korea-dark-body .lightbox-cap { color: rgba(255, 255, 255, 0.68); }
   opacity: 0.90;
   transform: rotate(0.6deg);
 }
+
+/* ==========================================================================
+   MOBILE-ONLY ADAPTATION (<= 768px ONLY — DESKTOP > 768px IS 100% UNTOUCHED!)
+   1) Listening Room: unobtrusive micro track badge + non-overlapping player bar
+   2) Atlas Map: full panoramic horizontal swipe (Urumqi CCD + 3D Film Bag + 日韩)
+   3) Album Detail: crisp 2-row topbar + full-width uncropped 16:9 hero video + sleek player
+   4) Korea Live Cinema: edge-to-edge mobile playback + compact fit-to-screen live controls
+   ========================================================================== */
+.atlas-foot-mobile-hint {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  /* --- 1. MUSIC LISTENING ROOM (#soundRoom) --- */
+  #soundRoom .wheel-track-badge {
+    top: 3px;
+    left: 3px;
+    padding: 1px 4px;
+    font-size: 6px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    line-height: 1.15;
+    white-space: nowrap;
+    background: rgba(10, 10, 14, 0.54);
+    border: 0.5px solid rgba(255, 255, 255, 0.16);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+  }
+  #soundRoom .wheel-track-badge .wtb-word {
+    display: none;
+  }
+  #soundRoom .wheel-track-badge::after {
+    content: "♪";
+    margin-left: 1px;
+    opacity: 0.85;
+  }
+  #soundRoom .wheel-playing-dot {
+    width: 16px;
+    height: 16px;
+    font-size: 7px;
+    bottom: 3px;
+    right: 3px;
+  }
+
+  #soundRoom .shelf-player-bar {
+    grid-template-columns: 48px minmax(0, 1fr) auto;
+    gap: 10px;
+    padding: 10px 12px;
+    border-radius: 16px;
+    max-width: 100%;
+  }
+  #soundRoom .sp-sleeve-wrap {
+    width: 48px;
+    height: 40px;
+  }
+  #soundRoom .sp-thumb {
+    width: 38px;
+    height: 38px;
+    border-radius: 8px;
+  }
+  #soundRoom .sp-vinyl-peek {
+    left: 10px;
+    top: 3px;
+    width: 34px;
+    height: 34px;
+  }
+  #soundRoom .sp-vinyl-peek span {
+    width: 10px;
+    height: 10px;
+    border-width: 2px;
+  }
+  #soundRoom .shelf-player-bar.is-playing .sp-vinyl-peek {
+    transform: translateX(3px);
+    animation: spVinylSpinMobile 7s linear infinite;
+  }
+  @keyframes spVinylSpinMobile {
+    from { transform: translateX(3px) rotate(0deg); }
+    to   { transform: translateX(3px) rotate(360deg); }
+  }
+  #soundRoom .sp-meta {
+    gap: 5px;
+    min-width: 0;
+  }
+  #soundRoom .sp-title-stack {
+    gap: 6px;
+  }
+  #soundRoom .sp-title-stack strong {
+    font-size: 12.5px;
+  }
+  #soundRoom .sp-artist {
+    font-size: 11px;
+  }
+  #soundRoom .sp-time {
+    font-size: 10px;
+  }
+  #soundRoom .sp-actions {
+    gap: 6px;
+  }
+  #soundRoom .sp-play-btn {
+    width: 36px;
+    height: 36px;
+    font-size: 12px;
+  }
+  #soundRoom .sp-note-btn {
+    padding: 5px 8px;
+    font-size: 9px;
+  }
+
+  /* --- 2. CAMERA / ATLAS MAP: PANORAMIC HORIZONTAL SWIPE --- */
+  .flower-view.is-map-mode .flower-topbar {
+    padding: 8px 10px;
+    gap: 6px;
+  }
+  .flower-view.is-map-mode .flower-back-btn {
+    font-size: 8.5px;
+    letter-spacing: 0.08em;
+    white-space: nowrap;
+  }
+  .flower-view.is-map-mode .fms-btn {
+    font-size: 8px;
+    letter-spacing: 0.06em;
+    padding: 5px 8px;
+    white-space: nowrap;
+  }
+  .flower-view.is-map-mode .flower-topbar-right {
+    max-width: 32vw;
+  }
+  .flower-view.is-map-mode .flower-topbar-right .minimal-pill-btn {
+    max-width: 100%;
+    padding: 4px 8px;
+    font-size: 9px;
+  }
+
+  .atlas-map-stage {
+    padding: 0 !important;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+    -webkit-overflow-scrolling: touch;
+    touch-action: pan-x;
+    scrollbar-width: none;
+  }
+  .atlas-map-stage::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Full 16:9 panoramic East Asia map so Urumqi CCD, 3D Film Bag, Korea, Jeju & Japan all sit cleanly unclipped */
+  .atlas-map-canvas {
+    width: max(1180px, 165vh) !important;
+    min-width: 1180px !important;
+    height: 100% !important;
+    flex-shrink: 0;
+  }
+
+  .atlas-bjt-cartouche {
+    position: fixed;
+    top: 52px;
+    left: 10px;
+    z-index: 18;
+    padding: 5px 9px;
+  }
+  .atlas-bjt-cartouche .abjt-top {
+    font-size: 8.5px;
+    letter-spacing: 0.14em;
+  }
+  .atlas-bjt-cartouche .abjt-sub {
+    display: none;
+  }
+
+  .atlas-map-canvas .afc-plate.t9-slot {
+    width: 168px !important;
+  }
+  .atlas-map-canvas .afc-plate--land {
+    width: 146px !important;
+  }
+  .atlas-map-canvas .afc-plate--port {
+    width: 106px !important;
+  }
+  .atlas-map-canvas .afc-label .exh-title.stamp-word,
+  .atlas-map-canvas .atlas-film-label .exh-title.stamp-word {
+    font-size: 16px;
+  }
+  .atlas-map-canvas .afc-label .exh-sub,
+  .atlas-map-canvas .atlas-film-label .exh-sub {
+    display: block;
+    font-size: 8.5px;
+  }
+  .atlas-map-canvas .t9-zoom {
+    background: var(--atlas-glass);
+    font-size: 9px;
+  }
+
+  /* Keep 3D Kraft Film Bag prominent, rotatable via touch, and never hidden off-screen */
+  .atlas-map-canvas .atlas-film-dock {
+    flex-direction: row !important;
+    gap: 10px !important;
+    left: 0;
+    bottom: auto;
+  }
+  .atlas-map-canvas .atlas-film-slot {
+    width: 126px !important;
+    height: 162px !important;
+  }
+  .atlas-map-canvas .atlas-film-slot .exh-bag-stage {
+    touch-action: none;
+  }
+  .atlas-map-canvas .atlas-film-slot .exh-bag-hint {
+    display: block !important;
+    font-size: 7.5px;
+  }
+
+  .atlas-foot {
+    position: fixed !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 8px !important;
+    z-index: 18;
+    padding: 0 12px !important;
+    display: flex;
+    justify-content: center;
+    pointer-events: none;
+  }
+  .atlas-foot .atlas-foot-desktop {
+    display: none !important;
+  }
+  .atlas-foot .atlas-foot-mobile-hint {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: var(--atlas-glass, rgba(11, 12, 14, 0.78));
+    border: 1px solid var(--atlas-glass-border, rgba(255, 255, 255, 0.16));
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    color: var(--atlas-ink, #f2f1ec);
+    font-size: 9.5px;
+    letter-spacing: 0.08em;
+    white-space: nowrap;
+  }
+
+  /* --- 3. ALBUM DETAIL TOPBAR (ALL ALBUMS: JAPAN / JEJU / KOREA / FILM / URUMQI) --- */
+  .detail-topbar {
+    padding: 0 !important;
+  }
+  .detail-topbar-inner {
+    padding: 9px 12px 10px !important;
+    display: grid !important;
+    grid-template-columns: auto 1fr auto;
+    grid-template-rows: auto auto;
+    column-gap: 8px;
+    row-gap: 7px;
+    align-items: center;
+  }
+  .detail-topbar-inner .back-btn {
+    grid-column: 1;
+    grid-row: 1;
+    justify-self: start;
+    font-size: 9.5px;
+    letter-spacing: 0.1em;
+    white-space: nowrap;
+  }
+  .detail-topbar-inner .detail-topbar-center {
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: center;
+    font-size: 9px;
+    letter-spacing: 0.12em;
+    white-space: nowrap;
+    text-align: center;
+  }
+  .detail-topbar-inner .detail-topbar-right {
+    display: contents !important;
+  }
+  .detail-topbar-inner .detail-nav-switch {
+    grid-column: 3;
+    grid-row: 1;
+    justify-self: end;
+    gap: 5px;
+    white-space: nowrap;
+  }
+  .detail-topbar-inner .switch-btn {
+    font-size: 9.5px;
+    letter-spacing: 0.1em;
+    white-space: nowrap;
+  }
+  .detail-topbar-inner .topbar-audio-group {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    justify-self: stretch;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-width: 0;
+  }
+  .detail-topbar-inner .minimal-pill-btn--sm {
+    max-width: 68vw;
+    padding: 4px 10px;
+    font-size: 10.5px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .detail-topbar-inner .topbar-return-btn {
+    flex-shrink: 0;
+    padding: 4px 9px;
+    font-size: 10px;
+    white-space: nowrap;
+  }
+  /* Urumqi handwritten mask images inside mobile 2-row topbar */
+  .detail-view.is-urumqi-handwritten .hw-ink--top-back { height: 17px; }
+  .detail-view.is-urumqi-handwritten .hw-ink--top-counter { height: 15px; }
+  .detail-view.is-urumqi-handwritten .hw-ink--top-nav { height: 16px; }
+  .detail-view.is-urumqi-handwritten .hw-ink--top-audio { height: 15px; }
+  .detail-view.is-urumqi-handwritten .hw-ink--top-return { height: 14px; }
+
+  /* --- 4. HORIZONTAL HERO ALBUMS (JAPAN / URUMQI / FILM): FULL 16:9 VIDEO + STACKED PLAYER --- */
+  .detail-view.is-ambient-hero:not(.is-split-vertical) .detail-shell {
+    padding: 0 14px 56px;
+  }
+  .detail-view.is-ambient-hero:not(.is-split-vertical) .album-hero-banner.has-hero-video:not(.is-live-cinema) {
+    display: flex !important;
+    flex-direction: column;
+    align-items: stretch;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 0 18px !important;
+    min-height: 0 !important;
+    gap: 14px !important;
+    overflow: visible !important;
+    box-shadow: none !important;
+  }
+  .detail-view.is-ambient-hero:not(.is-split-vertical) .album-hero-banner.has-hero-video:not(.is-live-cinema) .hero-media-layer {
+    position: relative !important;
+    inset: auto !important;
+    width: 100vw !important;
+    margin-left: calc(50% - 50vw) !important;
+    margin-right: calc(50% - 50vw) !important;
+    aspect-ratio: 16 / 9;
+    min-height: 210px;
+    max-height: 44vh;
+    overflow: hidden;
+  }
+  .detail-view.is-ambient-hero:not(.is-split-vertical) .album-hero-banner.has-hero-video:not(.is-live-cinema) .hero-bg-video {
+    object-fit: cover;
+    transform: none;
+  }
+  .detail-view.is-ambient-hero:not(.is-split-vertical) .album-hero-banner.has-hero-video:not(.is-live-cinema) .hero-video-veil {
+    display: none;
+  }
+  .detail-view.is-ambient-hero:not(.is-split-vertical) .album-hero-banner.has-hero-video:not(.is-live-cinema) .hero-media-layer::after {
+    background: linear-gradient(
+      180deg,
+      rgba(var(--album-canvas-rgb, 246, 247, 249), 0.14) 0%,
+      rgba(var(--album-canvas-rgb, 246, 247, 249), 0) 24%,
+      rgba(var(--album-canvas-rgb, 246, 247, 249), 0) 64%,
+      rgba(var(--album-canvas-rgb, 246, 247, 249), 0.72) 88%,
+      rgb(var(--album-canvas-rgb, 246, 247, 249)) 100%
+    );
+  }
+  .detail-view.is-ambient-hero:not(.is-split-vertical) .album-hero-banner.has-hero-video:not(.is-live-cinema) .hero-left-col {
+    margin-top: -22px;
+    position: relative;
+    z-index: 3;
+    padding: 0 2px;
+  }
+  .detail-view.is-ambient-hero:not(.is-split-vertical) .album-hero-banner.has-hero-video:not(.is-live-cinema) .detail-title {
+    font-size: clamp(32px, 9.5vw, 44px);
+    line-height: 1.04;
+  }
+  .detail-view.is-ambient-hero:not(.is-split-vertical) .album-hero-banner.has-hero-video:not(.is-live-cinema) .detail-subtitle-cn {
+    font-size: 12.5px;
+    margin: 8px 0 14px;
+  }
+  .detail-view.is-ambient-hero:not(.is-split-vertical) .album-hero-banner.has-hero-video:not(.is-live-cinema) .detail-meta-inline {
+    gap: 10px 18px;
+  }
+
+  /* Light vs Dark Ambient Text + Frosted Console Adaptation on Mobile Stacked Hero */
+  .detail-view.is-ambient-hero:not(.is-dark-ambient):not(.is-split-vertical) .album-hero-banner.has-hero-video:not(.is-live-cinema) {
+    --hero-ink: #111318;
+    --hero-sub: rgba(17, 19, 24, 0.74);
+    --hero-meta: rgba(17, 19, 24, 0.48);
+    --hero-accent: var(--blue-pen, #1E5BFF);
+    --hero-shadow: none;
+    --player-glass-bg: rgba(255, 255, 255, 0.56);
+    --player-glass-border: rgba(17, 19, 24, 0.08);
+    --player-ink: #111318;
+    --player-sub: rgba(17, 19, 24, 0.60);
+    --player-divider: rgba(17, 19, 24, 0.10);
+    --player-chip-bg: rgba(17, 19, 24, 0.06);
+    --player-chip-active-bg: #111318;
+    --player-chip-active-ink: #ffffff;
+    --player-btn-bg: rgba(17, 19, 24, 0.09);
+    --player-btn-ink: #111318;
+    --player-track-bg: rgba(17, 19, 24, 0.14);
+    --player-lyric-curr: #111318;
+  }
+  .detail-view.is-ambient-hero.is-dark-ambient:not(.is-split-vertical) .album-hero-banner.has-hero-video:not(.is-live-cinema) {
+    --hero-ink: #f6f8fc;
+    --hero-sub: rgba(246, 248, 252, 0.80);
+    --hero-meta: rgba(246, 248, 252, 0.52);
+    --hero-accent: var(--blue-pen, #96c4ff);
+    --hero-shadow: 0 2px 16px rgba(0, 0, 0, 0.36);
+    --player-glass-bg: rgba(255, 255, 255, 0.08);
+    --player-glass-border: rgba(255, 255, 255, 0.14);
+    --player-ink: rgba(255, 255, 255, 0.96);
+    --player-sub: rgba(255, 255, 255, 0.66);
+    --player-divider: rgba(255, 255, 255, 0.12);
+    --player-chip-bg: rgba(255, 255, 255, 0.09);
+    --player-chip-active-bg: rgba(255, 255, 255, 0.90);
+    --player-chip-active-ink: #0e1320;
+    --player-btn-bg: rgba(255, 255, 255, 0.16);
+    --player-btn-ink: #ffffff;
+    --player-track-bg: rgba(255, 255, 255, 0.22);
+    --player-lyric-curr: #ffffff;
+  }
+
+  /* Sleek Full-Width Mobile Album Soundtrack Player Card (Japan / Jeju / Urumqi / Film) */
+  .album-hero-banner.has-hero-video .album-player-card {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    padding: 13px 14px !important;
+    border-radius: 14px !important;
+    box-sizing: border-box;
+    backdrop-filter: blur(18px) saturate(145%);
+    -webkit-backdrop-filter: blur(18px) saturate(145%);
+  }
+  .album-hero-banner.has-hero-video .player-header-main {
+    gap: 12px;
+  }
+  .album-hero-banner.has-hero-video .player-sleeve-stage {
+    width: 66px;
+    height: 48px;
+  }
+  .album-hero-banner.has-hero-video .album-sleeve {
+    width: 48px;
+    height: 48px;
+  }
+  .album-hero-banner.has-hero-video .vinyl-disc {
+    width: 44px;
+    height: 44px;
+    left: 16px;
+    top: 2px;
+  }
+  .album-hero-banner.has-hero-video .album-lyrics-float {
+    min-height: 36px;
+    padding: 6px 0 4px;
+  }
+  .album-hero-banner.has-hero-video .album-lyric-curr {
+    font-size: 12.5px;
+    white-space: normal;
+  }
+  .album-hero-banner.has-hero-video .album-lyric-next {
+    font-size: 11px;
+    white-space: normal;
+  }
+
+  /* Jeju Vertical Split Hero on Mobile */
+  .detail-view.is-split-vertical .album-hero-banner.has-hero-video {
+    min-height: 76vh;
+    padding: 20px 14px 18px !important;
+    gap: 16px;
+  }
+
+  /* --- 5. KOREA LIVE CONCERT CINEMA PAGE (#detailView.is-korea-dark) --- */
+  .detail-view.is-korea-dark .detail-shell {
+    padding: 6px 14px 56px !important;
+  }
+  .detail-view.is-korea-dark .album-hero-banner.is-live-cinema {
+    display: flex !important;
+    flex-direction: column;
+    grid-template-columns: 1fr !important;
+    padding: 0 0 18px !important;
+    gap: 14px !important;
+    min-height: 0 !important;
+    border-radius: 0 !important;
+    overflow: visible !important;
+  }
+  .detail-view.is-korea-dark .album-hero-banner.is-live-cinema .hero-media-layer {
+    order: 1 !important;
+    position: relative !important;
+    inset: auto !important;
+    width: 100vw !important;
+    margin-left: calc(50% - 50vw) !important;
+    margin-right: calc(50% - 50vw) !important;
+    aspect-ratio: 16 / 9;
+    min-height: 215px;
+    max-height: 45vh;
+    background: #000000;
+  }
+  .detail-view.is-korea-dark .album-hero-banner.is-live-cinema .hero-bg-video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center center;
+    background: #000000;
+  }
+  /* Hide ugly Android/WeChat default big grey play triangle on inline video */
+  .detail-view.is-korea-dark .hero-bg-video::-webkit-media-controls-start-playback-button,
+  .detail-view.is-korea-dark .hero-bg-video::-webkit-media-controls-overlay-play-button,
+  .detail-view.is-korea-dark .hero-bg-video::-webkit-media-controls {
+    display: none !important;
+    -webkit-appearance: none;
+    opacity: 0 !important;
+  }
+  .detail-view.is-korea-dark .hero-live-controls {
+    left: 10px !important;
+    right: 10px !important;
+    bottom: 8px !important;
+    height: 32px !important;
+    padding: 0 8px !important;
+    gap: 6px !important;
+    max-width: calc(100% - 20px);
+    box-sizing: border-box;
+    background: rgba(6, 7, 11, 0.62);
+    opacity: 0.96;
+  }
+  .detail-view.is-korea-dark .hlc-btn {
+    width: 24px !important;
+    height: 24px !important;
+    font-size: 10px !important;
+  }
+  .detail-view.is-korea-dark .hlc-seek {
+    min-width: 36px !important;
+  }
+  .detail-view.is-korea-dark .hlc-time {
+    font-size: 9px !important;
+    letter-spacing: 0;
+  }
+  .detail-view.is-korea-dark .album-hero-banner.is-live-cinema .hero-left-col {
+    order: 2 !important;
+    padding: 2px 2px 6px !important;
+  }
+  .detail-view.is-korea-dark .album-hero-banner.is-live-cinema .detail-title {
+    font-size: clamp(28px, 8.5vw, 38px);
+  }
+}

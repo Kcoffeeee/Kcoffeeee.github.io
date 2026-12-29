@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Inter:wght@300;400;500;600&family=Long+Cang&family=Noto+Sans+SC:wght@300;400;500&family=Noto+Serif+SC:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@600;700;800&family=Unbounded:wght@600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=t9-playback3" />
+  <link rel="stylesheet" href="styles.css?v=mob-adapt-1" />
 </head>
 <body>
   <!-- Global BGM, Shelf Album Player & Opened-Album Soundtrack Elements -->
@@ -475,9 +475,10 @@
       </div>
 
       <footer class="exhibition-foot atlas-foot">
-        <span><i class="af-dot af-dot--origin"></i> ORIGIN · URUMQI HIGH SCHOOL</span>
-        <span><i class="af-dot af-dot--travel"></i> CLICK ANY COLLAGE OR BEACON TO OPEN ARCHIVE</span>
-        <span>DRAG CAMERA &amp; FILM BAG 360° · CLICK TO OPEN</span>
+        <span class="atlas-foot-desktop"><i class="af-dot af-dot--origin"></i> ORIGIN · URUMQI HIGH SCHOOL</span>
+        <span class="atlas-foot-desktop"><i class="af-dot af-dot--travel"></i> CLICK ANY COLLAGE OR BEACON TO OPEN ARCHIVE</span>
+        <span class="atlas-foot-desktop">DRAG CAMERA &amp; FILM BAG 360° · CLICK TO OPEN</span>
+        <span class="atlas-foot-mobile-hint">← 左右滑动浏览完整地图 · 乌鲁木齐 CCD / 胶卷袋 / 日韩 →</span>
       </footer>
     </div>
 
@@ -620,7 +621,7 @@
       <!-- TOP HERO BANNER (Supports Dynamic Looping Video, Photo Backdrop, OR Korea Borderless Live Cinema Stage) -->
       <header class="album-hero-banner" id="albumHeroBanner">
         <div class="hero-media-layer" id="heroMediaLayer">
-          <video id="heroBgVideo" class="hero-bg-video" autoplay muted loop playsinline preload="auto" hidden></video>
+          <video id="heroBgVideo" class="hero-bg-video" autoplay muted loop playsinline webkit-playsinline="true" x5-playsinline="true" x5-video-player-type="h5" x5-video-player-fullscreen="false" preload="auto" hidden></video>
           <img id="heroBgImg" class="hero-bg-video hero-bg-img" src="" alt="" hidden />
           <div class="hero-video-veil" aria-hidden="true"></div>
           <!-- Minimal Live Concert Cinema Controls (Docked Over Dark Crowd Band Only — Never Blocks Stage/Fireworks!) -->
@@ -1081,6 +1082,6 @@
   <script src="assets/urumqi-curated-data.js?v=20261229-friends"></script>
   <script src="assets/hero-color-timelines.js?v=20261229k"></script>
   <script src="assets/sculptures/t9-viewer.js?v=t9-playback3"></script>
-  <script src="app.js?v=t9-playback3"></script>
+  <script src="app.js?v=mob-adapt-1"></script>
 </body>
 </html>
