@@ -7569,3 +7569,122 @@ body.is-korea-dark-body .lightbox-cap { color: rgba(255, 255, 255, 0.68); }
   background: #ffffff;
   color: #0e1116;
 }
+
+/* ============================================================================
+   URUMQI FULL-PAGE REAL HANDWRITING THEME (Extracted Real Pen Ink Mask Sprites)
+   ============================================================================ */
+.hw-ink {
+  display: inline-block;
+  vertical-align: middle;
+  background-color: currentColor;
+  -webkit-mask-image: var(--hw-src);
+  mask-image: var(--hw-src);
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: left center;
+  mask-position: left center;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  flex-shrink: 0;
+  pointer-events: none;
+}
+
+.detail-view.is-urumqi-handwritten,
+.detail-view.is-urumqi-handwritten button,
+.detail-view.is-urumqi-handwritten input,
+.detail-view.is-urumqi-handwritten .detail-topbar-center,
+.detail-view.is-urumqi-handwritten .subalbum-hint-badge,
+.detail-view.is-urumqi-handwritten .pb-carousel-counter,
+.detail-view.is-urumqi-handwritten .album-player-card,
+.detail-view.is-urumqi-handwritten .pb-gate-title,
+.detail-view.is-urumqi-handwritten .pb-gate-sub,
+.detail-view.is-urumqi-handwritten .pb-gate-pill,
+.detail-view.is-urumqi-handwritten .pb-cue-text,
+.detail-view.is-urumqi-handwritten .pb-cue-btn {
+  font-family: "Urumqi Notes Text", "Urumqi Sunset", "KaiTi", "STKaiti", cursive !important;
+  letter-spacing: 0.02em;
+}
+
+.detail-view.is-urumqi-handwritten .hw-ink--back { height: 22px; }
+.detail-view.is-urumqi-handwritten .hw-ink--album05 { height: 19px; }
+.detail-view.is-urumqi-handwritten .hw-ink--pausedtmf { height: 23px; margin: -4px 0; }
+.detail-view.is-urumqi-handwritten .hw-ink--prev { height: 17px; }
+.detail-view.is-urumqi-handwritten .hw-ink--next { height: 20px; }
+.detail-view.is-urumqi-handwritten .hw-ink--chapters-head {
+  height: 24px;
+  max-width: min(100%, 420px);
+}
+.detail-view.is-urumqi-handwritten .hw-ink--swipe { height: 20px; }
+.detail-view.is-urumqi-handwritten .hw-ink--close { height: 22px; }
+
+.detail-view.is-urumqi-handwritten .subalbum-hint-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+}
+
+.detail-view.is-urumqi-handwritten .subalbum-info {
+  gap: 6px;
+}
+
+.detail-view.is-urumqi-handwritten .subalbum-info strong {
+  display: flex;
+  align-items: center;
+  min-height: 24px;
+}
+
+.detail-view.is-urumqi-handwritten .hw-ink--card-title {
+  height: 22px;
+  max-width: 100%;
+}
+
+.detail-view.is-urumqi-handwritten .subalbum-info .subalbum-hw-subline {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  min-height: 22px;
+}
+
+.detail-view.is-urumqi-handwritten .hw-ink--card-sub {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 20px;
+  width: 100%;
+}
+
+.detail-view.is-urumqi-handwritten .subalbum-hw-count {
+  flex-shrink: 0;
+  font-size: 13px;
+  opacity: 0.78;
+}
+
+.detail-view.is-urumqi-handwritten .pb-carousel-title {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.detail-view.is-urumqi-handwritten .hw-ink--bar-title {
+  height: 30px;
+  max-width: min(65vw, 240px);
+}
+
+.detail-view.is-urumqi-handwritten .hw-ink--bar-sub {
+  height: 23px;
+  max-width: min(68vw, 440px);
+  opacity: 0.78;
+}
+
+.detail-view.is-urumqi-handwritten .pb-carousel-counter {
+  font-size: 17px;
+  letter-spacing: 0.06em;
+}
+
+.detail-view.is-urumqi-handwritten .close-project-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}

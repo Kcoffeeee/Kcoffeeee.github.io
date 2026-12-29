@@ -6891,7 +6891,12 @@
 
     detailAudioBtn.classList.toggle("is-playing", st.playing);
     detailAudioBtn.setAttribute("aria-pressed", String(st.playing));
-    detailAudioLabel.textContent = topbarText;
+    const isUrumqiDetailOpen = detailView && !detailView.hidden && ALBUMS[activeAlbumIdx] && ALBUMS[activeAlbumIdx].id === "urumqi";
+    if (isUrumqiDetailOpen && st.playing && shortTitle === "DtMF") {
+      detailAudioLabel.innerHTML = makeHwInkHtml("ui-pause-dtmf", topbarText, "hw-ink--pausedtmf");
+    } else {
+      detailAudioLabel.textContent = topbarText;
+    }
     if (detailBackTimelessBtn) detailBackTimelessBtn.hidden = !st.isCustom;
 
     if (flowerAudioBtn && flowerAudioLabel) {
@@ -8087,12 +8092,18 @@
       }
     });
 
+    const isUrumqiHw = Boolean(ALBUMS[activeAlbumIdx] && ALBUMS[activeAlbumIdx].id === "urumqi");
     if (subalbumHintBadge) {
       if (nextInfo && nextInfo.type === "chapter") {
         subalbumHintBadge.textContent = `本章已看完 · 点亮下一章「${nextInfo.sub.titleEn}」↗`;
         subalbumHintBadge.style.color = "";
       } else if (activeSubAlbumId) {
-        subalbumHintBadge.textContent = `← → 左右切图 · ${String(activeCarouselIdx + 1).padStart(2, "0")} / ${String(currentPhotosFlat.length).padStart(2, "0")}`;
+        const counterTxt = `${String(activeCarouselIdx + 1).padStart(2, "0")} / ${String(currentPhotosFlat.length).padStart(2, "0")}`;
+        if (isUrumqiHw) {
+          subalbumHintBadge.innerHTML = `${makeHwInkHtml("ui-swipe-hint", "← → 左右切图", "hw-ink--swipe")}<span>· ${counterTxt}</span>`;
+        } else {
+          subalbumHintBadge.textContent = `← → 左右切图 · ${counterTxt}`;
+        }
         subalbumHintBadge.style.color = "";
       } else {
         subalbumHintBadge.textContent = "点击任意小相册展开";
@@ -8101,16 +8112,63 @@
     }
   }
 
+  const URUMQI_HW_ASSETS = {
+    "ui-back-archive":     { src: "assets/handwriting/ui-back-archive.png?v=1",     w: 276, h: 39 },
+    "ui-album-05":         { src: "assets/handwriting/ui-album-05.png?v=1",         w: 182, h: 32 },
+    "ui-pause-dtmf":       { src: "assets/handwriting/ui-pause-dtmf.png?v=1",       w: 128, h: 47 },
+    "ui-prev":             { src: "assets/handwriting/ui-prev.png?v=1",             w: 60,  h: 27 },
+    "ui-next":             { src: "assets/handwriting/ui-next.png?v=1",             w: 61,  h: 36 },
+    "ui-chapters-heading": { src: "assets/handwriting/ui-chapters-heading.png?v=1", w: 531, h: 50 },
+    "ui-swipe-hint":       { src: "assets/handwriting/ui-swipe-hint.png?v=1",       w: 141, h: 34 },
+    "ui-close-album":      { src: "assets/handwriting/ui-close-album.png?v=1",      w: 150, h: 38 },
+    "ch-title-snow-winter":      { src: "assets/handwriting/ch-title-snow-winter.png?v=1",      w: 329, h: 115 },
+    "ch-sub-snow-winter":        { src: "assets/handwriting/ch-sub-snow-winter.png?v=1",        w: 638, h: 60 },
+    "ch-title-classroom-desk":   { src: "assets/handwriting/ch-title-classroom-desk.png?v=1",   w: 392, h: 94 },
+    "ch-sub-classroom-desk":     { src: "assets/handwriting/ch-sub-classroom-desk.png?v=1",     w: 769, h: 53 },
+    "ch-title-campus-courtyard": { src: "assets/handwriting/ch-title-campus-courtyard.png?v=1", w: 655, h: 113 },
+    "ch-sub-campus-courtyard":   { src: "assets/handwriting/ch-sub-campus-courtyard.png?v=1",   w: 761, h: 52 },
+    "ch-title-sunset-dusk":      { src: "assets/handwriting/ch-title-sunset-dusk.png?v=1",      w: 367, h: 215 },
+    "ch-sub-sunset-dusk":        { src: "assets/handwriting/ch-sub-sunset-dusk.png?v=1",        w: 1269, h: 122 },
+    "ch-title-night-moon":       { src: "assets/handwriting/ch-title-night-moon.png?v=1",       w: 430, h: 107 },
+    "ch-sub-night-moon":         { src: "assets/handwriting/ch-sub-night-moon.png?v=1",         w: 719, h: 61 },
+  };
+
+  function makeHwInkHtml(key, altText, extraClass = "", useNaturalRatio = true) {
+    const item = URUMQI_HW_ASSETS[key];
+    if (!item) return escapeHtml(altText);
+    const ratioStyle = useNaturalRatio ? `aspect-ratio:${item.w}/${item.h};` : "";
+    return `<span class="hw-ink ${extraClass}" style="--hw-src:url('${item.src}');${ratioStyle}" role="img" aria-label="${escapeHtml(altText)}"></span>`;
+  }
+
   function renderAlbumDetail(forceTrackSwitch = false) {
     const album = ALBUMS[activeAlbumIdx];
+    const isUrumqiHw = Boolean(album && album.id === "urumqi");
     const sub = album.subAlbums && activeSubAlbumId && activeSubAlbumId !== "all"
       ? album.subAlbums.find((s) => s.id === activeSubAlbumId)
       : null;
 
+    detailView.classList.toggle("is-urumqi-handwritten", isUrumqiHw);
     setupAlbumPlayer(album, sub, forceTrackSwitch);
 
     const total = getAlbumTotalPhotos(album);
-    detailTopCounter.textContent = `ALBUM ${String(activeAlbumIdx + 1).padStart(2, "0")} / ${String(ALBUMS.length).padStart(2, "0")}`;
+    const counterText = `ALBUM ${String(activeAlbumIdx + 1).padStart(2, "0")} / ${String(ALBUMS.length).padStart(2, "0")}`;
+    const subHeadMeta = subalbumsSection ? subalbumsSection.querySelector(".meta-key") : null;
+    if (isUrumqiHw) {
+      if (backGalleryBtn) backGalleryBtn.innerHTML = makeHwInkHtml("ui-back-archive", "← BACK TO ARCHIVE", "hw-ink--back");
+      detailTopCounter.innerHTML = makeHwInkHtml("ui-album-05", counterText, "hw-ink--album05");
+      if (detailPrevBtn) detailPrevBtn.innerHTML = makeHwInkHtml("ui-prev", "PREV", "hw-ink--prev");
+      if (detailNextBtn) detailNextBtn.innerHTML = makeHwInkHtml("ui-next", "NEXT", "hw-ink--next");
+      if (subHeadMeta) subHeadMeta.innerHTML = makeHwInkHtml("ui-chapters-heading", "CHAPTERS / 分类小相册（点击任意小相册展开横向画册）", "hw-ink--chapters-head");
+      if (closeProjectBtn) closeProjectBtn.innerHTML = makeHwInkHtml("ui-close-album", "CLOSE ALBUM", "hw-ink--close");
+    } else {
+      if (backGalleryBtn) backGalleryBtn.textContent = "← BACK TO ARCHIVE";
+      detailTopCounter.textContent = counterText;
+      if (detailPrevBtn) detailPrevBtn.textContent = "PREV";
+      if (detailNextBtn) detailNextBtn.textContent = "NEXT";
+      if (subHeadMeta) subHeadMeta.textContent = "CHAPTERS / 分类小相册（点击任意小相册展开横向画册）";
+      if (closeProjectBtn) closeProjectBtn.textContent = "CLOSE ALBUM";
+    }
+    syncBgmUI();
     detailKicker.textContent = `ARCHIVE ${String(activeAlbumIdx + 1).padStart(2, "0")} / ${String(ALBUMS.length).padStart(2, "0")} · ${album.time}`;
     const handwritten = Boolean(sub && sub.handwrittenHero);
     albumHeroBanner.classList.toggle("is-notebook", handwritten);
@@ -8235,10 +8293,21 @@
         card.type = "button";
         card.dataset.subId = s.id;
         card.className = `subalbum-card ${activeSubAlbumId === s.id ? "is-active" : ""}`;
-        card.innerHTML = `
-          <div class="subalbum-thumb"><img src="${s.cover}" alt="${escapeHtml(s.titleCn)}" loading="lazy" /></div>
-          <div class="subalbum-info"><strong>${escapeHtml(s.titleEn)}</strong><span>${escapeHtml(s.titleCn)} · ${s.photos.length}</span></div>
-        `;
+        const hwTitleKey = `ch-title-${s.id}`;
+        const hwSubKey = `ch-sub-${s.id}`;
+        const useCardHw = isUrumqiHw && URUMQI_HW_ASSETS[hwTitleKey] && URUMQI_HW_ASSETS[hwSubKey];
+        card.innerHTML = useCardHw
+          ? `
+            <div class="subalbum-thumb"><img src="${s.cover}" alt="${escapeHtml(s.titleCn)}" loading="lazy" /></div>
+            <div class="subalbum-info">
+              <strong>${makeHwInkHtml(hwTitleKey, s.titleEn, "hw-ink--card-title")}</strong>
+              <span class="subalbum-hw-subline">${makeHwInkHtml(hwSubKey, s.titleCn, "hw-ink--card-sub", false)}<em class="subalbum-hw-count">· ${s.photos.length}</em></span>
+            </div>
+          `
+          : `
+            <div class="subalbum-thumb"><img src="${s.cover}" alt="${escapeHtml(s.titleCn)}" loading="lazy" /></div>
+            <div class="subalbum-info"><strong>${escapeHtml(s.titleEn)}</strong><span>${escapeHtml(s.titleCn)} · ${s.photos.length}</span></div>
+          `;
         card.addEventListener("click", () => {
           activeSubAlbumId = s.id;
           activeCarouselIdx = 0;
@@ -8354,11 +8423,17 @@
       ? `<div class="pb-float-card pb-float-card--next" id="pbGhostNext" title="下一张">${buildCardInner(nextSrc, true)}</div>`
       : "";
 
+    const isUrumqiHw = Boolean(album && album.id === "urumqi");
+    const barTitleKey = sub ? `ch-title-${sub.id}` : "";
+    const barSubKey = sub ? `ch-sub-${sub.id}` : "";
+    const useBarHw = isUrumqiHw && URUMQI_HW_ASSETS[barTitleKey] && URUMQI_HW_ASSETS[barSubKey];
     wrap.innerHTML = `
       <div class="pb-carousel-head">
         <div class="pb-carousel-title">
-          <strong>${escapeHtml(sub ? sub.titleEn : album.titleEn)}</strong>
-          <span>${escapeHtml(sub ? sub.titleCn : album.titleCn)}</span>
+          ${useBarHw
+            ? `<strong>${makeHwInkHtml(barTitleKey, sub.titleEn, "hw-ink--bar-title")}</strong><span>${makeHwInkHtml(barSubKey, sub.titleCn, "hw-ink--bar-sub")}</span>`
+            : `<strong>${escapeHtml(sub ? sub.titleEn : album.titleEn)}</strong><span>${escapeHtml(sub ? sub.titleCn : album.titleCn)}</span>`
+          }
         </div>
         <span class="pb-carousel-counter">${String(idx + 1).padStart(2, "0")} / ${String(currentPhotosFlat.length).padStart(2, "0")}</span>
       </div>
