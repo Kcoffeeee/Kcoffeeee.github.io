@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Inter:wght@300;400;500;600&family=Long+Cang&family=Noto+Sans+SC:wght@300;400;500&family=Noto+Serif+SC:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@600;700;800&family=Unbounded:wght@600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20261229c" />
+  <link rel="stylesheet" href="styles.css?v=20261229-hw" />
 </head>
 <body>
   <!-- Global BGM, Shelf Album Player & Opened-Album Soundtrack Elements -->
@@ -95,7 +95,7 @@
 
           <div class="identity-foot-note">
             <span id="ownerGateTrigger" title="站长管理入口（双击或 Ctrl+Shift+E）">ARCHIVE 2025 — 2026</span>
-            <span>04 ROLLS · 22 ALBUMS · 29 BOOKS</span>
+            <span>05 ARCHIVES · 22 ALBUMS · 29 BOOKS</span>
             <button type="button" class="owner-exit-pill owner-only" id="ownerExitBtn">● OWNER EDITING · 点击退出</button>
           </div>
         </div>
@@ -290,15 +290,19 @@
   </div>
 
   <!-- ======================================================================
-       VIEW 1.5: CURATED 4-WORK ARCHIVE EXHIBITION (3 User Collages + 3D Rotatable Kraft Film Bag + Precision Index Lines)
+       VIEW 1.5: PHOTO ARCHIVE — MINIMALIST EAST ASIA ORIGIN & JOURNEYS ATLAS
+       + CURATED WALL VIEW + COLLAGE / CONTACT-SHEET SPOTLIGHT
        ====================================================================== -->
-  <section class="flower-view" id="flowerView" aria-label="摄影档案展廊" aria-hidden="true">
+  <section class="flower-view is-map-mode" id="flowerView" aria-label="摄影档案展廊" aria-hidden="true">
     <header class="flower-topbar">
       <div class="flower-topbar-left">
-        <span class="flower-index-tag">( 04 ) PHOTO ARCHIVE</span>
+        <span class="flower-index-tag">( 05 ) PHOTO ARCHIVE</span>
         <button type="button" class="flower-back-btn" id="flowerBackHomeBtn">← BACK TO CAMERA</button>
       </div>
-      <div class="flower-topbar-center">CURATED ARCHIVE · 04 COLLECTIONS</div>
+      <div class="flower-mode-switch" id="flowerModeSwitch" role="tablist" aria-label="展廊视图切换">
+        <button type="button" class="fms-btn is-active" id="flowerModeMapBtn" role="tab" aria-selected="true">ATLAS MAP</button>
+        <button type="button" class="fms-btn" id="flowerModeWallBtn" role="tab" aria-selected="false">GALLERY WALL</button>
+      </div>
       <div class="flower-topbar-right">
         <div class="topbar-audio-group">
           <button type="button" class="minimal-pill-btn minimal-pill-btn--sm" id="flowerAudioBtn" aria-pressed="false" title="播放或暂停当前音乐">
@@ -311,40 +315,170 @@
     </header>
 
     <!-- Subtle Gallery Wall Watermark -->
-    <div class="flower-bg-word" aria-hidden="true">Archive</div>
+    <div class="flower-bg-word" aria-hidden="true">Atlas</div>
 
-    <!-- Vintage Linen-Paper Rubber-Stamp Ink Bleed SVG Filter (Echoing "ARCHIVES") -->
-    <svg class="xerox-svg-defs" width="0" height="0" aria-hidden="true">
-      <defs>
-        <filter id="stampInk" x="-12%" y="-24%" width="124%" height="148%" color-interpolation-filters="sRGB">
-          <!-- Soft ink-bleed rounding into cotton paper -->
-          <feGaussianBlur in="SourceAlpha" stdDeviation="0.85" result="soft" />
-          <feComponentTransfer in="soft" result="blotted">
-            <feFuncA type="linear" slope="2.6" intercept="-0.72" />
-          </feComponentTransfer>
-          <!-- Fine organic rubber-stamp micro-grain & uneven ink absorption -->
-          <feTurbulence type="fractalNoise" baseFrequency="0.16 0.28" numOctaves="3" seed="11" result="grain" />
-          <feDisplacementMap in="blotted" in2="grain" scale="1.6" xChannelSelector="R" yChannelSelector="G" result="stampedAlpha" />
-          <!-- Subtle patchy ink density variation (like real rubber stamp lift on C / E / S) -->
-          <feTurbulence type="fractalNoise" baseFrequency="0.045 0.09" numOctaves="2" seed="7" result="patch" />
-          <feColorMatrix in="patch" type="matrix"
-            values="0 0 0 0 0.08
-                    0 0 0 0 0.08
-                    0 0 0 0 0.09
-                    0 0 0 0.42 0.72" result="inkShade" />
-          <feComposite in="inkShade" in2="stampedAlpha" operator="in" result="stampedInk" />
-          <!-- Tiny paper-bleed outer softness -->
-          <feGaussianBlur in="stampedInk" stdDeviation="0.38" result="finalSoft" />
-          <feMerge>
-            <feMergeNode in="finalSoft" />
-            <feMergeNode in="stampedInk" />
-          </feMerge>
-        </filter>
-      </defs>
-    </svg>
+    <!-- High-Precision Natural Earth 50m East Asia Atlas (Circadian Beijing-Time Theme + Floating City Collages + Prominent 3D Kraft Bag) -->
+    <div class="atlas-map-stage" id="atlasMapStage">
+      <div class="atlas-map-canvas" id="atlasMapCanvas">
+        <!-- Live Beijing Time (UTC+8) Circadian Cartouche -->
+        <button type="button" class="atlas-bjt-cartouche" id="atlasBjtClock" title="根据实时北京时间自动切换主题配色（点击可预览不同时段）">
+          <span class="abjt-top">
+            <i class="abjt-dot" aria-hidden="true"></i>
+            <span id="atlasBjtLabel">BEIJING TIME · DAYLIGHT</span>
+          </span>
+          <span class="abjt-sub">EAST ASIA CARTOGRAPHY · ORIGIN 43.83°N 87.62°E</span>
+        </button>
 
-    <!-- Curated 4-Work Editorial Wall Spread + Precision SVG Hairline Leader Lines -->
-    <div class="exhibition-stage" id="exhibitionStage">
+        <!-- High-Precision Full-Bleed 1920x1080 Asia-Pacific Satellite Risograph Telemetry Map -->
+        <svg class="atlas-svg" id="atlasSvg" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <!-- Real Grainy Satellite & Hillshade Raster Print Underlay (Auto-Switches Day/Night w/ Beijing Time!) -->
+          <image id="atlasRasterBg" href="assets/atlas/east-asia-day.jpg?v=20261229h" x="0" y="0" width="1920" height="1080" preserveAspectRatio="none" />
+
+          <g class="atlas-grid" id="atlasGridGroup"></g>
+          <g class="atlas-ticks" id="atlasTicksGroup"></g>
+          <g class="atlas-neighbors" id="atlasNeighborsGroup"></g>
+          <g class="atlas-focus" id="atlasFocusGroup"></g>
+
+          <!-- Iconic Reference Vermilion Full-Span Crosshair Axes & Right-Margin Registration Marks -->
+          <g class="atlas-telemetry-axes">
+            <line class="ata-red-axis" x1="644.2" y1="0" x2="644.2" y2="1080" />
+            <line class="ata-red-axis" x1="0" y1="454.0" x2="1920" y2="454.0" />
+            <line class="ata-hairline" x1="1225.5" y1="360" x2="1225.5" y2="740" />
+            <line class="ata-hairline" x1="1412.7" y1="420" x2="1412.7" y2="740" />
+            <!-- Reference-Style Right-Margin Signal-Red Square Registration Blocks -->
+            <rect class="ata-reg-sq" x="1908" y="442" width="12" height="26" />
+            <rect class="ata-reg-sq" x="1892" y="860" width="28" height="30" />
+          </g>
+
+          <!-- Multi-Ring Radar Telemetry Dials & Detailed Regional Sub-Locations (Urumqi / Korea / Jeju / Japan) -->
+          <g class="atlas-radar-detail" id="atlasRadarDetailGroup"></g>
+
+          <!-- Geodesic Flight Arcs From Urumqi -> Korea / Jeju / Japan -->
+          <g class="atlas-arcs" id="atlasArcsGroup">
+            <path class="atlas-arc" data-arc="korea" d="M 644.2 454.0 Q 950 470 1225.5 572.0" />
+            <path class="atlas-arc" data-arc="jeju"  d="M 644.2 454.0 Q 920 580 1218.9 643.4" />
+            <path class="atlas-arc" data-arc="japan" d="M 644.2 454.0 Q 1065 445 1412.7 605.6" />
+          </g>
+
+          <!-- Precision Architectural Hairline Leader Lines (Drawn Dynamically From Cities to Floating Hand-Painted Collages!) -->
+          <g class="atlas-leaders" id="atlasLeadersGroup"></g>
+        </svg>
+
+        <!-- Exact Geographic Signal-Red Square Target Beacons (Positioned via JS Exact Slice Projection!) -->
+        <div class="atlas-pins-layer" id="atlasPinsLayer">
+          <!-- ORIGIN: URUMQI (43.8256°N, 87.6168°E) -->
+          <button type="button" class="atlas-pin atlas-pin--origin" data-atlas-id="urumqi" data-spotlight-idx="3" aria-label="乌鲁木齐 高中原点档案">
+            <span class="atlas-beacon" aria-hidden="true">
+              <i class="ab-ring ab-ring--1"></i>
+              <i class="ab-ring ab-ring--2"></i>
+              <i class="ab-core"></i>
+            </span>
+            <span class="atlas-pin-micro">URUMQI · 43.83°N</span>
+          </button>
+
+          <!-- JOURNEY 03: KOREA (37.5665°N, 126.9780°E) -->
+          <button type="button" class="atlas-pin atlas-pin--travel" data-atlas-id="korea" data-spotlight-idx="2" aria-label="韩国 首尔与釜山">
+            <span class="atlas-beacon" aria-hidden="true">
+              <i class="ab-ring ab-ring--1"></i>
+              <i class="ab-core"></i>
+            </span>
+            <span class="atlas-pin-micro atlas-pin-micro--left">SEOUL · 37.57°N</span>
+          </button>
+
+          <!-- JOURNEY 02: JEJU (33.4996°N, 126.5312°E) -->
+          <button type="button" class="atlas-pin atlas-pin--travel" data-atlas-id="jeju" data-spotlight-idx="1" aria-label="济州岛">
+            <span class="atlas-beacon" aria-hidden="true">
+              <i class="ab-ring ab-ring--1"></i>
+              <i class="ab-core"></i>
+            </span>
+            <span class="atlas-pin-micro atlas-pin-micro--left">JEJU · 33.50°N</span>
+          </button>
+
+          <!-- JOURNEY 01: JAPAN (35.6762°N, 139.6503°E) -->
+          <button type="button" class="atlas-pin atlas-pin--travel" data-atlas-id="japan" data-spotlight-idx="0" aria-label="日本纪行">
+            <span class="atlas-beacon" aria-hidden="true">
+              <i class="ab-ring ab-ring--1"></i>
+              <i class="ab-core"></i>
+            </span>
+            <span class="atlas-pin-micro atlas-pin-micro--bottom">TOKYO · 35.68°N</span>
+          </button>
+        </div>
+
+        <!-- Floating Hand-Painted Gouache/Printmaker City Collage Insets Directly Beside Each City! -->
+        <div class="atlas-cards-layer" id="atlasCardsLayer">
+          <!-- ORIGIN · URUMQI (Hand-Printed Darkroom Contact Sheet beside Urumqi) -->
+          <article class="atlas-float-card atlas-float-card--urumqi atlas-float-card--origin" data-atlas-card="urumqi" data-spotlight-idx="3">
+            <button type="button" class="afc-plate afc-plate--land" data-spotlight-idx="3" aria-label="展开乌鲁木齐高中档案暗房接触印相">
+              <img src="assets/atlas/riso-urumqi.jpg?v=20261229h" alt="乌鲁木齐高中暗房接触印相" loading="eager" />
+              <span class="afc-reg-pip" aria-hidden="true"></span>
+            </button>
+            <button type="button" class="exh-label afc-label" data-spotlight-idx="3">
+              <span class="exh-kicker"><span class="exh-num">ORIGIN</span> / HIGH SCHOOL · CCD</span>
+              <h2 class="exh-title stamp-word">URUMQI</h2>
+              <span class="exh-sub">乌鲁木齐 · 6 CHAPTERS · 62P <i aria-hidden="true">↗</i></span>
+            </button>
+          </article>
+
+          <!-- 03 · KOREA (Hand-Painted Collage Inset beside Seoul) -->
+          <article class="atlas-float-card atlas-float-card--korea" data-atlas-card="korea" data-spotlight-idx="2">
+            <button type="button" class="afc-plate afc-plate--port" data-spotlight-idx="2" aria-label="展开韩国拼贴索引与小相册">
+              <img src="assets/atlas/riso-korea.jpg?v=20261229h" alt="韩国演唱会与旅行拼贴封面" loading="eager" />
+              <span class="afc-reg-pip" aria-hidden="true"></span>
+            </button>
+            <button type="button" class="exh-label afc-label" data-spotlight-idx="2">
+              <span class="exh-kicker"><span class="exh-num">03</span> / ARCHIVE · 2026.10</span>
+              <h2 class="exh-title stamp-word">KOREA</h2>
+              <span class="exh-sub">首尔 · 高阳现场 · 釜山 <i aria-hidden="true">↗</i></span>
+            </button>
+          </article>
+
+          <!-- 02 · JEJU (Hand-Painted Collage Inset beside Jeju Island) -->
+          <article class="atlas-float-card atlas-float-card--jeju" data-atlas-card="jeju" data-spotlight-idx="1">
+            <button type="button" class="afc-plate afc-plate--port" data-spotlight-idx="1" aria-label="展开济州岛拼贴索引与小相册">
+              <img src="assets/atlas/riso-jeju.jpg?v=20261229h" alt="济州岛旅行拼贴封面" loading="eager" />
+              <span class="afc-reg-pip" aria-hidden="true"></span>
+            </button>
+            <button type="button" class="exh-label afc-label" data-spotlight-idx="1">
+              <span class="exh-kicker"><span class="exh-num">02</span> / ARCHIVE · 2026.04</span>
+              <h2 class="exh-title stamp-word">JEJU</h2>
+              <span class="exh-sub">济州岛 · 6 CHAPTERS <i aria-hidden="true">↗</i></span>
+            </button>
+          </article>
+
+          <!-- 01 · JAPAN (Hand-Painted Collage Inset beside Japan Archipelago) -->
+          <article class="atlas-float-card atlas-float-card--japan" data-atlas-card="japan" data-spotlight-idx="0">
+            <button type="button" class="afc-plate afc-plate--land" data-spotlight-idx="0" aria-label="展开日本拼贴索引与小相册">
+              <img src="assets/atlas/riso-japan.jpg?v=20261229h" alt="日本旅行拼贴封面" loading="eager" />
+              <span class="afc-reg-pip" aria-hidden="true"></span>
+            </button>
+            <button type="button" class="exh-label afc-label" data-spotlight-idx="0">
+              <span class="exh-kicker"><span class="exh-num">01</span> / ARCHIVE · 2025.07</span>
+              <h2 class="exh-title stamp-word">JAPAN</h2>
+              <span class="exh-sub">日本纪行 · 6 CHAPTERS <i aria-hidden="true">↗</i></span>
+            </button>
+          </article>
+        </div>
+
+        <!-- Prominent Lower-Center 3D Kraft C-41 Film Bag Plinth -->
+        <aside class="atlas-film-dock" id="atlasFilmDock" aria-label="35mm 胶卷冲洗袋快捷入口">
+          <div class="atlas-film-slot" id="atlasFilmSlot"></div>
+          <button type="button" class="exh-label atlas-film-label" data-exh-direct="film">
+            <span class="exh-kicker"><span class="exh-num">04</span> / 3D OBJECT · C-41</span>
+            <h2 class="exh-title stamp-word">FILM 35MM</h2>
+            <span class="exh-sub">拖动 360° · 点击进相册 <i aria-hidden="true">→</i></span>
+          </button>
+        </aside>
+      </div>
+
+      <footer class="exhibition-foot atlas-foot">
+        <span><i class="af-dot af-dot--origin"></i> ORIGIN · URUMQI HIGH SCHOOL</span>
+        <span><i class="af-dot af-dot--travel"></i> CLICK ANY COLLAGE OR BEACON TO OPEN ARCHIVE</span>
+        <span>DRAG 3D KRAFT BAG 360° · CLICK TO ENTER FILM</span>
+      </footer>
+    </div>
+
+    <!-- Curated Editorial Wall Spread (Optional Toggle View) -->
+    <div class="exhibition-stage" id="exhibitionStage" hidden>
       <svg class="exhibition-leader-svg" id="exhibitionLeaderSvg" aria-hidden="true"></svg>
 
       <div class="exhibition-wall" id="exhibitionWall">
@@ -515,6 +649,8 @@
               <span class="meta-val" id="detailArchiveMeta">182 PHOTOS · 6 CHAPTERS</span>
             </div>
           </div>
+
+          <img class="hero-handwritten-plate" id="heroHandwrittenPlate" src="" alt="" hidden draggable="false" />
 
           <!-- 3-Track Live Concert Stage Video Switcher (Shown in Korea Dark Cinema Mode) -->
           <div class="hero-live-switcher" id="heroLiveSwitcher" hidden aria-label="切换现场演出视频"></div>
@@ -918,11 +1054,14 @@
 
   <script src="assets/sculptures/film-sleeve.js"></script>
   <script src="assets/sculptures/objects.js"></script>
-  <script src="assets/sculptures/meshes.js?v=20261229c"></script>
+  <script src="assets/sculptures/meshes.js?v=20261229d"></script>
   <script src="assets/flower-thumbs/lily-atlas.js"></script>
   <script src="assets/books/books-data.js"></script>
   <script src="assets/japan-curated-data.js"></script>
   <script src="assets/jeju-curated-data.js"></script>
-  <script src="app.js?v=20261229c"></script>
+  <script src="assets/east-asia-atlas.js?v=20261229h"></script>
+  <script src="assets/urumqi-curated-data.js?v=20261229i"></script>
+  <script src="assets/hero-color-timelines.js?v=20261229k"></script>
+  <script src="app.js?v=20261229-hw"></script>
 </body>
 </html>

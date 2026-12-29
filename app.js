@@ -860,6 +860,7 @@
   // ------------------------------------------------------------------------
   const JP_DATA = window.JAPAN_CURATED_DATA || null;
   const JEJU_DATA = window.JEJU_CURATED_DATA || null;
+  const UMQ_DATA = window.URUMQI_CURATED_DATA || null;
   const KF_LYRICS = window.KOREA_FILM_LYRICS || {};
 
   const FLOWER_PETALS = [
@@ -1117,7 +1118,7 @@
           src: "assets/music/jp-utada-one-last-kiss.m4a",
           coverType: "img",
           coverSrc: "assets/covers/jp-utada-one-last-kiss.jpg",
-          accent: "#D9586E",
+          accent: "#3A95E5",
           lyricKey: "jp-utada-one-last-kiss",
           startSec: 0,
           endSec: 0,
@@ -1573,6 +1574,124 @@
             "assets/albums/film/f2-08-bluestadium.jpg","assets/albums/film/f2-09-miststatue.jpg","assets/albums/film/f2-11-croffle.jpg","assets/albums/film/f2-13-bridge.jpg",
             "assets/albums/film/f2-12-busanbeach.jpg","assets/albums/film/f2-10-sunwindow.jpg","assets/albums/film/f2-04-plates.jpg","assets/albums/film/f2-06-church.jpg","assets/albums/film/f2-02-nightbus.jpg",
           ],
+        },
+      ],
+    },
+    {
+      id: "urumqi",
+      titleEn: "URUMQI",
+      titleCn: "乌鲁木齐 · 鸟市的雪 / 教室&自习 / 校园&学校路上 / 晚霞 / 晚风与月亮 / 生活碎片",
+      shortLabel: "Urumqi HS",
+      location: "URUMQI · 43.8256°N 87.6168°E · ORIGIN",
+      time: "HIGH SCHOOL",
+      themeAccent: "#6B7F3C",
+      autoPlayTrackId: "urumqi-dtmf",
+      cover: (UMQ_DATA && UMQ_DATA.covers && UMQ_DATA.covers["dusk-night"]) || "assets/albums/urumqi-hs/dusk-night-05.jpg",
+      heroVideo: "assets/videos/urumqi/urumqi-hero-ccd.mp4",
+      heroVideoPoster: (UMQ_DATA && UMQ_DATA.covers && UMQ_DATA.covers["campus-courtyard"]) || "assets/albums/urumqi-hs/campus-courtyard-04.jpg",
+      headerArt: "assets/collages/urumqi-contact-sheet.jpg",
+      artMeta: {
+        fig: "ORIGIN · 43.8256° N 87.6168° E",
+        sub: "URUMQI HIGH SCHOOL · SONY CCD ARCHIVE",
+        accent: [200, 100, 40],
+        spark: [224, 152, 68],
+        glyphs: "43°N/87°E::CCD",
+      },
+      soundtrack: {
+        id: "urumqi-dtmf",
+        title: "DtMF",
+        artist: "Bad Bunny · DeBÍ TiRAR MáS FOToS",
+        shortLabel: "01 DtMF",
+        src: "assets/music/urumqi-dtmf.mp3",
+        coverType: "img",
+        coverSrc: "assets/covers/urumqi-dtmf.jpg",
+        accent: "#6B7F3C",
+        lyricKey: "urumqi-dtmf",
+        startSec: 0,
+        endSec: 0,
+      },
+      soundtracks: [
+        {
+          id: "urumqi-dtmf",
+          title: "DtMF",
+          artist: "Bad Bunny · DeBÍ TiRAR MáS FOToS",
+          shortLabel: "01 DtMF",
+          src: "assets/music/urumqi-dtmf.mp3",
+          coverType: "img",
+          coverSrc: "assets/covers/urumqi-dtmf.jpg",
+          accent: "#6B7F3C",
+          lyricKey: "urumqi-dtmf",
+          startSec: 0,
+          endSec: 0,
+        },
+        {
+          id: "urumqi-over-now",
+          title: "Over Now",
+          artist: "Calvin Harris, The Weeknd · Over Now",
+          shortLabel: "02 Over Now",
+          src: "assets/music/urumqi-over-now.mp3",
+          coverType: "img",
+          coverSrc: "assets/covers/urumqi-over-now.jpg",
+          accent: "#C26B7E",
+          lyricKey: "korea-over-now",
+          startSec: 0,
+          endSec: 0,
+        },
+      ],
+      defaultNote: "乌鲁木齐高中三年：冬夜雪光、晚自习台灯与高考倒计时、夏日绿荫、22点的晚霞与 Sony CCD 碎片。",
+      subAlbums: [
+        {
+          id: "snow-winter",
+          titleEn: "鸟市的雪",
+          titleCn: "SNOW & WINTER · 雾夜操场与清晨雪街",
+          cover: (UMQ_DATA && UMQ_DATA.covers && UMQ_DATA.covers["snow-winter"]) || "assets/albums/urumqi-hs/snow-winter-11.jpg",
+          defaultNote: "雪后清晨、蓝调雪径、大雾里亮着一盏灯的操场，以及粉橘色黄昏的林荫雪路。",
+          photos: (UMQ_DATA && UMQ_DATA.chapters && UMQ_DATA.chapters["snow-winter"]) || [],
+        },
+        {
+          id: "classroom-desk",
+          titleEn: "教室&自习",
+          titleCn: "CLASSROOM & STUDY · 晚自习台灯与黑板倒计时",
+          handwrittenHero: true,
+          heroHandwrittenPlate: "assets/handwriting/hero-classroom-desk.png?v=20261229-hw",
+          cover: (UMQ_DATA && UMQ_DATA.covers && UMQ_DATA.covers["classroom-desk"]) || "assets/albums/urumqi-hs/classroom-desk-05.jpg",
+          defaultNote: "厚德励志教室、30天到10天的黑板倒计时、暖黄台灯与世界地图、逆光放空的走廊。",
+          photos: (UMQ_DATA && UMQ_DATA.chapters && UMQ_DATA.chapters["classroom-desk"]) || [],
+        },
+        {
+          id: "campus-courtyard",
+          titleEn: "校园&学校路上",
+          titleCn: "CAMPUS & WALK · 树影、烈日与上下学小路",
+          handwrittenHero: true,
+          heroHandwrittenPlate: "assets/handwriting/hero-campus-courtyard.png?v=20261229-hw",
+          cover: (UMQ_DATA && UMQ_DATA.covers && UMQ_DATA.covers["campus-courtyard"]) || "assets/albums/urumqi-hs/campus-courtyard-04.jpg",
+          defaultNote: "盛夏烈日耀斑、通往红亭子的小路、雨后倒影与上下学路上的林荫道。",
+          photos: (UMQ_DATA && UMQ_DATA.chapters && UMQ_DATA.chapters["campus-courtyard"]) || [],
+        },
+        {
+          id: "sunset-dusk",
+          titleEn: "晚霞",
+          titleCn: "22:00 SUNSET · 属于乌鲁木齐时差的落日橘金",
+          handwrittenHero: "sunset",
+          cover: (UMQ_DATA && UMQ_DATA.covers && UMQ_DATA.covers["sunset-dusk"]) || "assets/albums/urumqi-hs/dusk-night-05.jpg",
+          defaultNote: "属于乌鲁木齐时差的 22 点晚霞、楼缝间的落日橘金与粉蓝余晖。",
+          photos: (UMQ_DATA && UMQ_DATA.chapters && UMQ_DATA.chapters["sunset-dusk"]) || [],
+        },
+        {
+          id: "night-moon",
+          titleEn: "晚风/月亮",
+          titleCn: "NIGHT BREEZE & MOON · 月色、夜风与模糊光轨",
+          cover: (UMQ_DATA && UMQ_DATA.covers && UMQ_DATA.covers["night-moon"]) || "assets/albums/urumqi-hs/dusk-night-03.jpg",
+          defaultNote: "深蓝夜色里高悬的月亮、晚自习放学后的晚风、微晃的球场与校门光影。",
+          photos: (UMQ_DATA && UMQ_DATA.chapters && UMQ_DATA.chapters["night-moon"]) || [],
+        },
+        {
+          id: "fragments-spring",
+          titleEn: "生活碎片",
+          titleCn: "FRAGMENTS · 白猫 / 玫瑰纸条与日常小物",
+          cover: (UMQ_DATA && UMQ_DATA.covers && UMQ_DATA.covers["fragments-spring"]) || "assets/albums/urumqi-hs/fragments-spring-03.jpg",
+          defaultNote: "窗台与格子布上的白猫、帆布袋里的红玫瑰、手写吐槽纸条、勾织向日葵和春游小动物。",
+          photos: (UMQ_DATA && UMQ_DATA.chapters && UMQ_DATA.chapters["fragments-spring"]) || [],
         },
       ],
     },
@@ -5054,8 +5173,442 @@
     return { draw, resize: resizeBag };
   }
 
+  const ATLAS_VB_W = 1920;
+  const ATLAS_VB_H = 1080;
+  const ATLAS_CITY_ANCHORS = {
+    urumqi: { x: 644.2,  y: 454.0, side: "top-right",    cardX: 255,  cardY: 605 },
+    korea:  { x: 1225.5, y: 572.0, side: "bottom-right", cardX: 1055, cardY: 162 },
+    jeju:   { x: 1218.9, y: 643.4, side: "top-left",     cardX: 1325, cardY: 695 },
+    japan:  { x: 1412.7, y: 605.6, side: "bottom-left",  cardX: 1540, cardY: 220 },
+  };
+  const ATLAS_FILM_ANCHOR = { x: 855, y: 745 };
+
+  let activeAtlasKey = "";
+  let flowerArchiveMode = "map";
+  let atlasBjtOverridePhase = null; // null = live Beijing Time (UTC+8)
+  let atlasLeaderRaf = 0;
+
+  function getAtlasSliceTransform(rect) {
+    const scale = Math.max(rect.width / ATLAS_VB_W, rect.height / ATLAS_VB_H);
+    const ox = (rect.width - ATLAS_VB_W * scale) * 0.5;
+    const oy = (rect.height - ATLAS_VB_H * scale) * 0.5;
+    return { scale, ox, oy };
+  }
+
+  function getBeijingTimeParts() {
+    try {
+      const fmt = new Intl.DateTimeFormat("en-GB", {
+        timeZone: "Asia/Shanghai",
+        hour: "2-digit",
+        minute: "2-digit",
+        hour12: false,
+      });
+      const parts = fmt.formatToParts(new Date());
+      const hh = Number(parts.find((p) => p.type === "hour")?.value || 12);
+      const mm = parts.find((p) => p.type === "minute")?.value || "00";
+      return { hour: hh, text: `${String(hh).padStart(2, "0")}:${mm}` };
+    } catch {
+      const now = new Date();
+      const utcMs = now.getTime() + now.getTimezoneOffset() * 60000;
+      const bj = new Date(utcMs + 8 * 3600000);
+      const hh = bj.getHours();
+      const mm = String(bj.getMinutes()).padStart(2, "0");
+      return { hour: hh, text: `${String(hh).padStart(2, "0")}:${mm}` };
+    }
+  }
+
+  function resolveBeijingPhase(hour) {
+    if (hour >= 5 && hour < 9) return "dawn";
+    if (hour >= 9 && hour < 17) return "day";
+    if (hour >= 17 && hour < 20) return "dusk";
+    return "night";
+  }
+
+  function applyBeijingAtlasTheme() {
+    if (!flowerView) return;
+    const bj = getBeijingTimeParts();
+    const phase = atlasBjtOverridePhase || resolveBeijingPhase(bj.hour);
+    flowerView.dataset.bjtPhase = phase;
+    const rasterEl = document.getElementById("atlasRasterBg");
+    if (rasterEl) {
+      const targetHref = (phase === "night" || phase === "dusk")
+        ? "assets/atlas/east-asia-night.jpg?v=20261229h"
+        : "assets/atlas/east-asia-day.jpg?v=20261229h";
+      if (rasterEl.getAttribute("href") !== targetHref) rasterEl.setAttribute("href", targetHref);
+    }
+    const labelMap = {
+      dawn: "DAWN MIST",
+      day: "DAYLIGHT",
+      dusk: "GOLDEN DUSK",
+      night: "NOCTURNAL",
+    };
+    const labelEl = document.getElementById("atlasBjtLabel");
+    if (labelEl) {
+      const suffix = atlasBjtOverridePhase ? " · PREVIEW" : "";
+      labelEl.textContent = `BEIJING ${bj.text} · ${labelMap[phase] || "DAYLIGHT"}${suffix}`;
+    }
+  }
+
+  function renderNaturalEarthAtlas() {
+    const data = window.EAST_ASIA_ATLAS;
+    if (!data) return;
+    const SVG_NS = "http://www.w3.org/2000/svg";
+    const mk = (tag, attrs) => {
+      const el = document.createElementNS(SVG_NS, tag);
+      for (const [k, v] of Object.entries(attrs || {})) el.setAttribute(k, String(v));
+      return el;
+    };
+
+    const gridG = document.getElementById("atlasGridGroup");
+    const ticksG = document.getElementById("atlasTicksGroup");
+    const neighG = document.getElementById("atlasNeighborsGroup");
+    const focusG = document.getElementById("atlasFocusGroup");
+    if (!gridG || !focusG) return;
+
+    gridG.innerHTML = "";
+    if (ticksG) ticksG.innerHTML = "";
+    if (neighG) neighG.innerHTML = "";
+    focusG.innerHTML = "";
+
+    (data.lonLines || []).forEach(([lon, x]) => {
+      gridG.appendChild(mk("line", { x1: x, y1: 0, x2: x, y2: ATLAS_VB_H }));
+      if (ticksG) {
+        const t = mk("text", { x, y: 92 });
+        t.textContent = `${lon}°E`;
+        ticksG.appendChild(t);
+      }
+    });
+    (data.latLines || []).forEach(([lat, y]) => {
+      gridG.appendChild(mk("line", { x1: 0, y1: y, x2: ATLAS_VB_W, y2: y }));
+      if (ticksG) {
+        const t = mk("text", { x: 46, y: y + 3, "text-anchor": "end" });
+        t.textContent = `${lat}°N`;
+        ticksG.appendChild(t);
+      }
+    });
+
+    if (neighG) {
+      (data.neighbors || []).forEach((item) => {
+        neighG.appendChild(mk("path", { d: item.d, "data-country": item.name || item.id }));
+      });
+    }
+    (data.focus || []).forEach((item) => {
+      focusG.appendChild(mk("path", { d: item.d, "data-country": item.name || item.id }));
+    });
+
+    // Detailed Regional Telemetry Rings, Azimuth Ticks & Sub-Location Markers Around Urumqi / Korea / Jeju / Japan!
+    const radarG = document.getElementById("atlasRadarDetailGroup");
+    if (radarG) {
+      radarG.innerHTML = "";
+      const c = data.cities || {};
+      const s = data.subs || {};
+      const ux = (c.urumqi && c.urumqi.x) || 644.2;
+      const uy = (c.urumqi && c.urumqi.y) || 454.0;
+      const kx = (c.korea  && c.korea.x)  || 1225.5;
+      const ky = (c.korea  && c.korea.y)  || 572.0;
+      const jx = (c.jeju   && c.jeju.x)   || 1218.9;
+      const jy = (c.jeju   && c.jeju.y)   || 643.4;
+      const px = (c.japan  && c.japan.x)  || 1412.7;
+      const py = (c.japan  && c.japan.y)  || 605.6;
+
+      // 1) URUMQI — Reference-Style Multi-Ring Concentric Azimuth Dial + Tianshan Telemetry
+      [30, 64, 106, 154, 208].forEach((r, idx) => {
+        radarG.appendChild(mk("circle", {
+          cx: ux, cy: uy, r,
+          class: idx % 2 === 1 ? "ard-ring ard-ring--red" : "ard-ring",
+          "stroke-dasharray": idx === 4 ? "3 5" : (idx === 2 ? "6 4" : "none"),
+        }));
+      });
+      for (let deg = 0; deg < 360; deg += 15) {
+        const rad = (deg * Math.PI) / 180;
+        const rIn = deg % 45 === 0 ? 142 : 149;
+        const rOut = 158;
+        radarG.appendChild(mk("line", {
+          class: deg % 90 === 0 ? "ard-tick ard-tick--red" : "ard-tick",
+          x1: (ux + Math.cos(rad) * rIn).toFixed(1),
+          y1: (uy + Math.sin(rad) * rIn).toFixed(1),
+          x2: (ux + Math.cos(rad) * rOut).toFixed(1),
+          y2: (uy + Math.sin(rad) * rOut).toFixed(1),
+        }));
+      }
+      radarG.appendChild(mk("line", {
+        class: "ard-bearing",
+        x1: ux, y1: uy, x2: (ux - 134).toFixed(1), y2: (uy - 146).toFixed(1),
+      }));
+
+      // 2) Detailed Regional Reticles & Sub-City Pips Around Korea, Jeju & Japan!
+      const localHubs = [
+        { x: (s.bogda && s.bogda.x) || 654.7,       y: (s.bogda && s.bogda.y) || 454.5,       label: "BOGDA 5445M", red: false, dy: 14 },
+        { x: (s.tianshan && s.tianshan.x) || 602.6, y: (s.tianshan && s.tianshan.y) || 468.3, label: "TIANSHAN",    red: false, dy: 12 },
+        { x: (s.goyang && s.goyang.x) || 1223.3,    y: (s.goyang && s.goyang.y) || 570.3,     label: "GOYANG LIVE", red: true,  dy: -10 },
+        { x: (s.busan && s.busan.x) || 1256.4,      y: (s.busan && s.busan.y) || 614.3,       label: "BUSAN",       red: true,  dy: 4 },
+        { x: jx,                                    y: jy,                                    label: "HALLASAN 1947M", red: false, dy: 20 },
+        { x: (s.osaka && s.osaka.x) || 1351.4,      y: (s.osaka && s.osaka.y) || 622.9,       label: "OSAKA",       red: true,  dy: 14 },
+        { x: (s.kyoto && s.kyoto.x) || 1355.4,      y: (s.kyoto && s.kyoto.y) || 617.3,       label: "KYOTO",       red: false, dy: -9 },
+        { x: (s.fuji && s.fuji.x) || 1399.1,        y: (s.fuji && s.fuji.y) || 611.2,         label: "FUJI 3776M",  red: true,  dy: 15 },
+        { x: (s.kamakura && s.kamakura.x) || 1411.2,y: (s.kamakura && s.kamakura.y) || 611.9, label: "KAMAKURA",    red: false, dy: 27 },
+      ];
+
+      [
+        { x: kx, y: ky, rings: [20, 44, 72] },
+        { x: jx, y: jy, rings: [16, 36] },
+        { x: px, y: py, rings: [22, 50, 82] },
+      ].forEach((hub) => {
+        hub.rings.forEach((r, idx) => {
+          radarG.appendChild(mk("circle", {
+            cx: hub.x, cy: hub.y, r,
+            class: idx === 1 ? "ard-ring ard-ring--red" : "ard-ring",
+            "stroke-dasharray": idx === 2 ? "2 4" : "none",
+          }));
+        });
+      });
+
+      const gx = (s.goyang && s.goyang.x) || 1223.3, gy = (s.goyang && s.goyang.y) || 570.3;
+      const bx = (s.busan && s.busan.x) || 1256.4,   by = (s.busan && s.busan.y) || 614.3;
+      const ox = (s.osaka && s.osaka.x) || 1351.4,   oy = (s.osaka && s.osaka.y) || 622.9;
+      const kyx = (s.kyoto && s.kyoto.x) || 1355.4,  kyy = (s.kyoto && s.kyoto.y) || 617.3;
+      const fx = (s.fuji && s.fuji.x) || 1399.1,     fy = (s.fuji && s.fuji.y) || 611.2;
+      const kmx = (s.kamakura && s.kamakura.x) || 1411.2, kmy = (s.kamakura && s.kamakura.y) || 611.9;
+
+      radarG.appendChild(mk("polyline", { class: "ard-spine", points: `${gx},${gy} ${kx},${ky} ${bx},${by}` }));
+      radarG.appendChild(mk("polyline", { class: "ard-spine", points: `${ox},${oy} ${kyx},${kyy} ${fx},${fy} ${kmx},${kmy} ${px},${py}` }));
+
+      localHubs.forEach((pt) => {
+        radarG.appendChild(mk("rect", {
+          x: (pt.x - 2.4).toFixed(1),
+          y: (pt.y - 2.4).toFixed(1),
+          width: "4.8",
+          height: "4.8",
+          class: pt.red ? "ard-pip ard-pip--red" : "ard-pip",
+        }));
+        const tx = mk("text", {
+          x: (pt.x + 7).toFixed(1),
+          y: (pt.y + (pt.dy !== undefined ? pt.dy : -5)).toFixed(1),
+          class: "ard-micro-label",
+        });
+        tx.textContent = pt.label;
+        radarG.appendChild(tx);
+      });
+    }
+  }
+
+  function drawAtlasLeaderLines() {
+    const svg = document.getElementById("atlasSvg");
+    const leadersG = document.getElementById("atlasLeadersGroup");
+    const canvas = document.getElementById("atlasMapCanvas");
+    if (!svg || !leadersG || !canvas || flowerArchiveMode !== "map") return;
+    const rect = canvas.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+
+    // 1) Sync all geographic pins, floating hand-painted collages, and 3D Kraft Film Bag to exact full-bleed SVG slice coordinates!
+    const { scale, ox, oy } = getAtlasSliceTransform(rect);
+    const toScreenX = (svgX) => ox + svgX * scale;
+    const toScreenY = (svgY) => oy + svgY * scale;
+
+    canvas.querySelectorAll(".atlas-pin[data-atlas-id]").forEach((pin) => {
+      const a = ATLAS_CITY_ANCHORS[pin.dataset.atlasId];
+      if (!a) return;
+      pin.style.left = `${toScreenX(a.x).toFixed(1)}px`;
+      pin.style.top  = `${toScreenY(a.y).toFixed(1)}px`;
+    });
+
+    const topSafe = 74;
+    const botSafe = 46;
+    canvas.querySelectorAll(".atlas-float-card[data-atlas-card]").forEach((card) => {
+      const a = ATLAS_CITY_ANCHORS[card.dataset.atlasCard];
+      if (!a) return;
+      const cw = card.offsetWidth || 160;
+      const ch = card.offsetHeight || 200;
+      const sx = clamp(toScreenX(a.cardX), 18, Math.max(18, rect.width - cw - 20));
+      const sy = clamp(toScreenY(a.cardY), topSafe, Math.max(topSafe, rect.height - ch - botSafe));
+      card.style.left = `${sx.toFixed(1)}px`;
+      card.style.top  = `${sy.toFixed(1)}px`;
+    });
+
+    const filmDock = document.getElementById("atlasFilmDock");
+    if (filmDock) {
+      const fw = filmDock.offsetWidth || 260;
+      const fh = filmDock.offsetHeight || 210;
+      const fx = clamp(toScreenX(ATLAS_FILM_ANCHOR.x) - fw * 0.45, 18, Math.max(18, rect.width - fw - 18));
+      const fy = clamp(toScreenY(ATLAS_FILM_ANCHOR.y), topSafe + 80, Math.max(topSafe + 80, rect.height - fh - botSafe));
+      filmDock.style.left = `${fx.toFixed(1)}px`;
+      filmDock.style.top  = `${fy.toFixed(1)}px`;
+    }
+
+    // 2) Draw pixel-exact architectural elbow leader lines in SVG coordinates!
+    const SVG_NS = "http://www.w3.org/2000/svg";
+    const mk = (tag, attrs) => {
+      const el = document.createElementNS(SVG_NS, tag);
+      for (const [k, v] of Object.entries(attrs || {})) el.setAttribute(k, String(v));
+      return el;
+    };
+
+    leadersG.innerHTML = "";
+    canvas.querySelectorAll(".atlas-float-card[data-atlas-card]").forEach((card) => {
+      const key = card.dataset.atlasCard;
+      const anchor = ATLAS_CITY_ANCHORS[key];
+      const plate = card.querySelector(".afc-plate");
+      if (!anchor || !plate) return;
+      const pr = plate.getBoundingClientRect();
+      if (!pr.width || !pr.height) return;
+
+      let cxPx = pr.left - rect.left;
+      let cyPx = pr.top - rect.top;
+      if (anchor.side === "top-right") {
+        cxPx = pr.right - rect.left;
+        cyPx = pr.top + pr.height * 0.22 - rect.top;
+      } else if (anchor.side === "bottom-right") {
+        cxPx = pr.right - rect.left;
+        cyPx = pr.bottom - pr.height * 0.20 - rect.top;
+      } else if (anchor.side === "top-left") {
+        cxPx = pr.left - rect.left;
+        cyPx = pr.top + pr.height * 0.18 - rect.top;
+      } else if (anchor.side === "bottom-left") {
+        cxPx = pr.left - rect.left;
+        cyPx = pr.bottom - pr.height * 0.24 - rect.top;
+      }
+
+      const cx = (cxPx - ox) / scale;
+      const cy = (cyPx - oy) / scale;
+      const ax = anchor.x;
+      const ay = anchor.y;
+      const elbowX = ax + (cx - ax) * 0.48;
+      const elbowY = cy;
+      const cls = `atlas-leader${key === "urumqi" ? " is-origin" : ""}${activeAtlasKey === key ? " is-active" : ""}`;
+
+      leadersG.appendChild(mk("polyline", {
+        class: cls,
+        "data-leader": key,
+        points: `${ax.toFixed(1)},${ay.toFixed(1)} ${elbowX.toFixed(1)},${elbowY.toFixed(1)} ${cx.toFixed(1)},${cy.toFixed(1)}`,
+      }));
+      leadersG.appendChild(mk("circle", {
+        class: `atlas-leader-dot${key === "urumqi" ? " is-origin" : ""}${activeAtlasKey === key ? " is-active" : ""}`,
+        "data-leader-dot": key,
+        cx: cx.toFixed(1),
+        cy: cy.toFixed(1),
+        r: "3.4",
+      }));
+    });
+  }
+
+  function scheduleAtlasLeaderLines() {
+    if (atlasLeaderRaf) cancelAnimationFrame(atlasLeaderRaf);
+    atlasLeaderRaf = requestAnimationFrame(() => {
+      atlasLeaderRaf = 0;
+      drawAtlasLeaderLines();
+    });
+  }
+
   function buildFlowerGallery() {
     if (!exhibitionStage) return;
+
+    const atlasMapStage = document.getElementById("atlasMapStage");
+    const atlasFilmSlot = document.getElementById("atlasFilmSlot");
+    const atlasBjtClock = document.getElementById("atlasBjtClock");
+    const flowerModeMapBtn = document.getElementById("flowerModeMapBtn");
+    const flowerModeWallBtn = document.getElementById("flowerModeWallBtn");
+    const wallFilmSlot = exhibitionStage.querySelector(".exh-slot--film");
+    const bgWord = flowerView ? flowerView.querySelector(".flower-bg-word") : null;
+
+    renderNaturalEarthAtlas();
+    applyBeijingAtlasTheme();
+    setInterval(applyBeijingAtlasTheme, 30000);
+
+    if (atlasBjtClock) {
+      const cycleOrder = [null, "dawn", "day", "dusk", "night"];
+      atlasBjtClock.addEventListener("click", () => {
+        const curIdx = cycleOrder.indexOf(atlasBjtOverridePhase);
+        atlasBjtOverridePhase = cycleOrder[(curIdx + 1) % cycleOrder.length];
+        applyBeijingAtlasTheme();
+      });
+    }
+
+    function setAtlasHoverHighlight(key) {
+      activeAtlasKey = key || "";
+      if (!atlasMapStage) return;
+      atlasMapStage.querySelectorAll(".atlas-pin").forEach((pin) => {
+        pin.classList.toggle("is-active", Boolean(key && pin.dataset.atlasId === key));
+      });
+      atlasMapStage.querySelectorAll(".atlas-float-card").forEach((card) => {
+        card.classList.toggle("is-active", Boolean(key && card.dataset.atlasCard === key));
+      });
+      atlasMapStage.querySelectorAll(".atlas-arc").forEach((arc) => {
+        const arcId = arc.getAttribute("data-arc");
+        const lit = Boolean(key && (key === "urumqi" || arcId === key));
+        arc.classList.toggle("is-active", lit);
+        arc.classList.toggle("is-origin-pulse", key === "urumqi");
+      });
+      atlasMapStage.querySelectorAll(".atlas-leader").forEach((line) => {
+        line.classList.toggle("is-active", Boolean(key && line.getAttribute("data-leader") === key));
+      });
+      atlasMapStage.querySelectorAll(".atlas-leader-dot").forEach((dot) => {
+        dot.classList.toggle("is-active", Boolean(key && dot.getAttribute("data-leader-dot") === key));
+      });
+    }
+
+    function setFlowerArchiveMode(mode) {
+      flowerArchiveMode = mode === "wall" ? "wall" : "map";
+      const isMap = flowerArchiveMode === "map";
+      if (flowerView) flowerView.classList.toggle("is-map-mode", isMap);
+      if (atlasMapStage) atlasMapStage.hidden = !isMap;
+      if (exhibitionStage) exhibitionStage.hidden = isMap;
+      if (bgWord) bgWord.textContent = isMap ? "Atlas" : "Archive";
+      if (flowerModeMapBtn) {
+        flowerModeMapBtn.classList.toggle("is-active", isMap);
+        flowerModeMapBtn.setAttribute("aria-selected", String(isMap));
+      }
+      if (flowerModeWallBtn) {
+        flowerModeWallBtn.classList.toggle("is-active", !isMap);
+        flowerModeWallBtn.setAttribute("aria-selected", String(!isMap));
+      }
+      if (filmBagStage) {
+        if (isMap && atlasFilmSlot && filmBagStage.parentElement !== atlasFilmSlot) {
+          atlasFilmSlot.appendChild(filmBagStage);
+        } else if (!isMap && wallFilmSlot && filmBagStage.parentElement !== wallFilmSlot) {
+          wallFilmSlot.insertBefore(filmBagStage, wallFilmSlot.firstChild);
+        }
+      }
+      requestAnimationFrame(() => {
+        if (filmBagRenderer) filmBagRenderer.resize();
+        if (isMap) scheduleAtlasLeaderLines();
+        else scheduleExhibitionLines();
+      });
+    }
+
+    if (flowerModeMapBtn) flowerModeMapBtn.addEventListener("click", () => setFlowerArchiveMode("map"));
+    if (flowerModeWallBtn) flowerModeWallBtn.addEventListener("click", () => setFlowerArchiveMode("wall"));
+
+    if (atlasMapStage) {
+      atlasMapStage.querySelectorAll(".atlas-pin").forEach((pin) => {
+        const key = pin.dataset.atlasId;
+        const sIdx = Number(pin.dataset.spotlightIdx);
+        pin.addEventListener("mouseenter", () => setAtlasHoverHighlight(key));
+        pin.addEventListener("mouseleave", () => setAtlasHoverHighlight(""));
+        pin.addEventListener("focus", () => setAtlasHoverHighlight(key));
+        pin.addEventListener("blur", () => setAtlasHoverHighlight(""));
+        pin.addEventListener("click", () => {
+          setAtlasHoverHighlight(key);
+          openFlowerSpotlight(sIdx);
+        });
+      });
+
+      atlasMapStage.querySelectorAll(".atlas-float-card").forEach((card) => {
+        const key = card.dataset.atlasCard;
+        const sIdx = Number(card.dataset.spotlightIdx);
+        card.addEventListener("mouseenter", () => setAtlasHoverHighlight(key));
+        card.addEventListener("mouseleave", () => setAtlasHoverHighlight(""));
+        card.querySelectorAll("[data-spotlight-idx]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            setAtlasHoverHighlight(key);
+            openFlowerSpotlight(sIdx);
+          });
+        });
+      });
+
+      atlasMapStage.querySelectorAll("img").forEach((img) => {
+        img.addEventListener("load", scheduleAtlasLeaderLines);
+      });
+    }
 
     exhibitionStage.querySelectorAll(".exh-slot").forEach((slot) => {
       const idx = Number(slot.dataset.exhIdx);
@@ -5070,7 +5623,7 @@
       });
     });
 
-    exhibitionStage.querySelectorAll("[data-exh-direct]").forEach((btn) => {
+    (flowerView || document).querySelectorAll("[data-exh-direct]").forEach((btn) => {
       btn.addEventListener("click", () => openFilmAlbumDirect());
     });
 
@@ -5083,10 +5636,21 @@
         if (filmBagRenderer) filmBagRenderer.resize();
         scheduleExhibitionLines();
       }).observe(exhibitionStage);
+      if (atlasMapStage) {
+        new ResizeObserver(() => {
+          if (filmBagRenderer) filmBagRenderer.resize();
+          scheduleAtlasLeaderLines();
+        }).observe(atlasMapStage);
+      }
     }
-    window.addEventListener("resize", scheduleExhibitionLines);
+    window.addEventListener("resize", () => {
+      scheduleExhibitionLines();
+      scheduleAtlasLeaderLines();
+    });
 
     filmBagRenderer = initFilmBag3D();
+    setFlowerArchiveMode("map");
+    scheduleAtlasLeaderLines();
     scheduleExhibitionLines();
   }
 
@@ -5771,13 +6335,15 @@
     flowerView.classList.toggle("is-closing",!open&&!instant);
     if(open){
       setExhibitionActive(-1);
+      applyBeijingAtlasTheme();
       if(filmBagRenderer){
         filmBagRenderer.resize();
         filmBagRenderer.draw(performance.now(),0.016);
       }
+      scheduleAtlasLeaderLines();
       scheduleExhibitionLines();
-      setTimeout(scheduleExhibitionLines,120);
-      setTimeout(scheduleExhibitionLines,420);
+      setTimeout(()=>{scheduleAtlasLeaderLines();scheduleExhibitionLines();},120);
+      setTimeout(()=>{scheduleAtlasLeaderLines();scheduleExhibitionLines();},420);
     }else if(!instant){
       setTimeout(()=>flowerView.classList.remove("is-closing"),360);
       wrap.focus({preventScroll:true});
@@ -5899,6 +6465,22 @@
         { subId: "concert", side: "left",  ax: 0.44, ay: 0.57 },
         { subId: "seoul",   side: "left",  ax: 0.21, ay: 0.82 },
         { subId: "busan",   side: "right", ax: 0.67, ay: 0.22 },
+      ],
+    },
+    {
+      num: "00",
+      albumId: "urumqi",
+      title: "URUMQI · HIGH SCHOOL",
+      meta: "ORIGIN · 43.8256°N 87.6168°E · SONY CCD CONTACT SHEET · 6 CHAPTERS",
+      plateSrc: "assets/collages/urumqi-contact-sheet.jpg",
+      landscape: true,
+      anchors: [
+        { subId: "snow-winter",      side: "left",  ax: 0.19, ay: 0.28 },
+        { subId: "classroom-desk",   side: "left",  ax: 0.50, ay: 0.28 },
+        { subId: "sunset-dusk",      side: "left",  ax: 0.19, ay: 0.72 },
+        { subId: "campus-courtyard", side: "right", ax: 0.81, ay: 0.28 },
+        { subId: "night-moon",       side: "right", ax: 0.50, ay: 0.72 },
+        { subId: "fragments-spring", side: "right", ax: 0.81, ay: 0.72 },
       ],
     },
   ];
@@ -6656,23 +7238,148 @@
 
   function applyDetailTrackTheme(accentHex) {
     if (!detailView) return;
-    const hex = (accentHex && /^#[0-9a-fA-F]{6}$/.test(accentHex.trim())) ? accentHex.trim() : "#1E5BFF";
-    const r = parseInt(hex.slice(1, 3), 16);
-    const g = parseInt(hex.slice(3, 5), 16);
-    const b = parseInt(hex.slice(5, 7), 16);
-    detailView.style.setProperty("--blue-pen", hex);
-    detailView.style.setProperty("--album-theme-soft", `rgba(${r}, ${g}, ${b}, 0.08)`);
-    detailView.style.setProperty("--album-theme-border", `rgba(${r}, ${g}, ${b}, 0.46)`);
-    detailView.style.setProperty("--album-theme-glow", `rgba(${r}, ${g}, ${b}, 0.24)`);
-    detailView.style.setProperty("--album-theme-glow-strong", `rgba(${r}, ${g}, ${b}, 0.38)`);
-    detailView.style.setProperty("--album-theme-cue-bg", `rgba(${r}, ${g}, ${b}, 0.05)`);
+    lastDetailAccentHex = (accentHex && /^#[0-9a-fA-F]{6}$/.test(accentHex.trim())) ? accentHex.trim() : "#1E5BFF";
+    applyDetailAccentForAmbientMode();
+  }
+
+  let ambientCanvasRgb = null;
+  let ambientCanvasDark = false;
+  let lastDetailAccentHex = "#1E5BFF";
+
+  function applyDetailAccentForAmbientMode() {
+    if (!detailView || detailView.classList.contains("is-korea-dark")) return;
+    const rawHex = lastDetailAccentHex || "#1E5BFF";
+    const effHex = ambientCanvasDark ? brightenAccentForDarkBackdrop(rawHex) : rawHex;
+    const hex = (effHex && /^#[0-9a-fA-F]{6}$/.test(effHex.trim())) ? effHex.trim() : null;
+    let r = 30, g = 91, b = 255;
+    if (hex) {
+      r = parseInt(hex.slice(1, 3), 16);
+      g = parseInt(hex.slice(3, 5), 16);
+      b = parseInt(hex.slice(5, 7), 16);
+    } else {
+      const m = String(effHex || "").match(/(\d+)\s*,\s*(\d+)\s*,\s*(\d+)/);
+      if (m) { r = Number(m[1]); g = Number(m[2]); b = Number(m[3]); }
+    }
+    const col = hex || `rgb(${r}, ${g}, ${b})`;
+    detailView.style.setProperty("--blue-pen", col);
+    detailView.style.setProperty("--album-theme-soft", `rgba(${r}, ${g}, ${b}, ${ambientCanvasDark ? 0.16 : 0.08})`);
+    detailView.style.setProperty("--album-theme-border", `rgba(${r}, ${g}, ${b}, ${ambientCanvasDark ? 0.62 : 0.46})`);
+    detailView.style.setProperty("--album-theme-glow", `rgba(${r}, ${g}, ${b}, ${ambientCanvasDark ? 0.34 : 0.24})`);
+    detailView.style.setProperty("--album-theme-glow-strong", `rgba(${r}, ${g}, ${b}, ${ambientCanvasDark ? 0.52 : 0.38})`);
+    detailView.style.setProperty("--album-theme-cue-bg", `rgba(${r}, ${g}, ${b}, ${ambientCanvasDark ? 0.14 : 0.05})`);
+  }
+
+  function sampleHeroTimelineRgb(albumId, timeSec = 0) {
+    const bank = window.HERO_COLOR_TIMELINES;
+    const entry = bank && albumId ? bank[albumId] : null;
+    if (!entry || !Array.isArray(entry.frames) || !entry.frames.length) return null;
+    const frames = entry.frames;
+    if (frames.length === 1) return { r: frames[0][0], g: frames[0][1], b: frames[0][2] };
+    const fps = entry.fps || 2;
+    const fIdx = ((Math.max(0, timeSec) * fps) % frames.length);
+    const i0 = Math.floor(fIdx) % frames.length;
+    const i1 = (i0 + 1) % frames.length;
+    const t = fIdx - Math.floor(fIdx);
+    const a = frames[i0], b = frames[i1];
+    return {
+      r: a[0] + (b[0] - a[0]) * t,
+      g: a[1] + (b[1] - a[1]) * t,
+      b: a[2] + (b[2] - a[2]) * t,
+    };
+  }
+
+  function clearAmbientHeroCanvas() {
+    ambientCanvasRgb = null;
+    ambientCanvasDark = false;
+    if (detailView) {
+      detailView.classList.remove("is-ambient-hero", "is-dark-ambient");
+      detailView.style.removeProperty("--album-canvas-bg");
+      detailView.style.removeProperty("--album-canvas-rgb");
+      detailView.style.removeProperty("--album-topbar-bg");
+    }
+    document.body.style.removeProperty("background");
+  }
+
+  function sampleChromaticMoodRgb(ctx) {
+    const imgData = ctx.getImageData(0, 0, 24, 24).data;
+    let rSum = 0, gSum = 0, bSum = 0, wSum = 0;
+    for (let i = 0; i < imgData.length; i += 4) {
+      const r = imgData[i], g = imgData[i + 1], b = imgData[i + 2];
+      const mx = Math.max(r, g, b, 1);
+      const mn = Math.min(r, g, b);
+      const sat = (mx - mn) / mx;
+      // Emphasize expressive hues (foliage green, sky blue, golden sunset, twilight amber) over grey pavement
+      const w = 0.35 + sat * sat * 4.2 + sat * 1.4;
+      rSum += r * w;
+      gSum += g * w;
+      bSum += b * w;
+      wSum += w;
+    }
+    const inv = wSum > 0 ? 1 / wSum : 1;
+    return { r: rSum * inv, g: gSum * inv, b: bSum * inv };
+  }
+
+  function applyAmbientPageCanvasFromRgb(moodR, moodG, moodB, edgeR, edgeG, edgeB, smooth = true) {
+    if (!detailView || detailView.classList.contains("is-korea-dark")) return;
+    // Blend 68% true expressive video color + 32% contact boundary so the whole page breathes live with the video!
+    let tr = moodR * 0.68 + edgeR * 0.32;
+    let tg = moodG * 0.68 + edgeG * 0.32;
+    let tb = moodB * 0.68 + edgeB * 0.32;
+
+    // Gentle cinematic saturation & range calibration (NO white washout!)
+    const lum = 0.299 * tr + 0.587 * tg + 0.114 * tb;
+    tr = clamp(lum + (tr - lum) * 1.12, 16, 236);
+    tg = clamp(lum + (tg - lum) * 1.12, 16, 236);
+    tb = clamp(lum + (tb - lum) * 1.12, 16, 236);
+
+    if (smooth && ambientCanvasRgb) {
+      const a = 0.15;
+      ambientCanvasRgb = [
+        ambientCanvasRgb[0] + (tr - ambientCanvasRgb[0]) * a,
+        ambientCanvasRgb[1] + (tg - ambientCanvasRgb[1]) * a,
+        ambientCanvasRgb[2] + (tb - ambientCanvasRgb[2]) * a,
+      ];
+    } else {
+      ambientCanvasRgb = [tr, tg, tb];
+    }
+
+    const r = Math.round(clamp(ambientCanvasRgb[0], 14, 240));
+    const g = Math.round(clamp(ambientCanvasRgb[1], 14, 240));
+    const b = Math.round(clamp(ambientCanvasRgb[2], 14, 240));
+    const finalLum = 0.299 * r + 0.587 * g + 0.114 * b;
+    const prevDark = ambientCanvasDark;
+    // Smooth hysteresis so typography never flickers near mid-brightness frames
+    if (!ambientCanvasDark && finalLum < 138) ambientCanvasDark = true;
+    else if (ambientCanvasDark && finalLum > 158) ambientCanvasDark = false;
+
+    detailView.classList.add("is-ambient-hero");
+    detailView.classList.toggle("is-dark-ambient", ambientCanvasDark);
+    detailView.style.setProperty("--album-canvas-bg", `rgb(${r}, ${g}, ${b})`);
+    detailView.style.setProperty("--album-canvas-rgb", `${r}, ${g}, ${b}`);
+    detailView.style.setProperty("--album-topbar-bg", `rgba(${r}, ${g}, ${b}, ${ambientCanvasDark ? 0.68 : 0.72})`);
+    document.body.style.background = `rgb(${r}, ${g}, ${b})`;
+    if (prevDark !== ambientCanvasDark) applyDetailAccentForAmbientMode();
   }
 
   function applyAdaptiveHeroColorsFromSource(mediaEl) {
     if (!mediaEl || mediaEl.hidden || !albumHeroBanner) return;
-    if (mediaEl.tagName === "VIDEO" && (detailView.hidden || mediaEl.readyState < 2)) return;
-    if (mediaEl.tagName === "IMG" && (!mediaEl.complete || !mediaEl.naturalWidth)) return;
-    if (!heroSampleCanvas) {
+    const curAlbum = ALBUMS[activeAlbumIdx];
+    const albumId = curAlbum ? curAlbum.id : "";
+    const applyTimelineFallback = () => {
+      const tl = sampleHeroTimelineRgb(albumId, mediaEl.tagName === "VIDEO" ? (mediaEl.currentTime || 0) : 0);
+      if (tl) applyAmbientPageCanvasFromRgb(tl.r, tl.g, tl.b, tl.r, tl.g, tl.b, mediaEl.tagName === "VIDEO");
+    };
+
+    if (mediaEl.tagName === "VIDEO" && detailView.hidden) return;
+    if (mediaEl.tagName === "VIDEO" && mediaEl.readyState < 2) {
+      applyTimelineFallback();
+      return;
+    }
+    if (mediaEl.tagName === "IMG" && (!mediaEl.complete || !mediaEl.naturalWidth)) {
+      applyTimelineFallback();
+      return;
+    }
+    if (!heroSampleCanvas || heroSampleCanvas.width !== 24 || heroSampleCanvas.height !== 24) {
       heroSampleCanvas = document.createElement("canvas");
       heroSampleCanvas.width = 24;
       heroSampleCanvas.height = 24;
@@ -6687,6 +7394,15 @@
       const playerStats = isVertical
         ? sampleRegionRgb(heroSampleCtx, 0, 14, 24, 10)
         : sampleRegionRgb(heroSampleCtx, 14, 0, 10, 24);
+      const edgeStats = isVertical
+        ? sampleRegionRgb(heroSampleCtx, 18, 0, 6, 24)
+        : sampleRegionRgb(heroSampleCtx, 0, 18, 24, 6);
+      const moodStats = sampleChromaticMoodRgb(heroSampleCtx);
+      applyAmbientPageCanvasFromRgb(
+        moodStats.r, moodStats.g, moodStats.b,
+        edgeStats.r, edgeStats.g, edgeStats.b,
+        mediaEl.tagName === "VIDEO"
+      );
 
       // 1) Adaptive Hero Typography (Big Title & Kicker)
       if (titleStats.lum > 158) {
@@ -6728,7 +7444,11 @@
       albumHeroBanner.style.setProperty("--player-btn-ink", "#ffffff");
       albumHeroBanner.style.setProperty("--player-track-bg", "rgba(255, 255, 255, 0.26)");
       albumHeroBanner.style.setProperty("--player-lyric-curr", "#ffffff");
-    } catch {}
+    } catch {
+      // On file:/// or cross-origin frames where canvas.getImageData() is security-blocked,
+      // smoothly sync the page background directly from the pre-sampled real-video color timeline!
+      applyTimelineFallback();
+    }
   }
 
   function applyAdaptiveHeroColorsFromVideo() {
@@ -7007,6 +7727,16 @@
       ? sub.soundtrack
       : (hasMulti ? album.soundtracks[trIdx] : album.soundtrack);
 
+    if (!st) {
+      displayedAlbumSoundtrack = null;
+      if (albumPlayerCard) albumPlayerCard.hidden = true;
+      renderAlbumTrackSwitcher(album, [], 0);
+      loadAlbumFloatingLyrics(null);
+      applyDetailTrackTheme(album.themeAccent || "#C86428");
+      return;
+    }
+    if (albumPlayerCard) albumPlayerCard.hidden = false;
+
     displayedAlbumSoundtrack = st;
     albumTrackTitle.textContent = st.title;
     albumTrackArtist.textContent = st.artist;
@@ -7218,12 +7948,15 @@
     // Keep any currently playing album soundtrack playing smoothly across views until it finishes!
     const wasLive = Boolean(ALBUMS[activeAlbumIdx] && ALBUMS[activeAlbumIdx].heroLiveMode);
     stopHeroVideoColorSampler();
+    clearAmbientHeroCanvas();
     if (heroBgVideo) heroBgVideo.muted = true;
     closePopDrawers();
     document.body.classList.remove("is-korea-dark-body");
     detailView.hidden = true;
     homeView.hidden = false;
     setFlowerOpen(true, true);
+    applyBeijingAtlasTheme();
+    scheduleAtlasLeaderLines();
     if (wasLive) resumeTimelessIfAllowed();
     syncBgmUI();
     window.scrollTo({ top: 0, behavior: "instant" });
@@ -7285,11 +8018,38 @@
     const total = getAlbumTotalPhotos(album);
     detailTopCounter.textContent = `ALBUM ${String(activeAlbumIdx + 1).padStart(2, "0")} / ${String(ALBUMS.length).padStart(2, "0")}`;
     detailKicker.textContent = `ARCHIVE ${String(activeAlbumIdx + 1).padStart(2, "0")} / ${String(ALBUMS.length).padStart(2, "0")} · ${album.time}`;
+    const handwritten = Boolean(sub && sub.handwrittenHero);
+    albumHeroBanner.classList.toggle("is-notebook", handwritten);
+    albumHeroBanner.classList.toggle("is-sunset", sub?.handwrittenHero === "sunset");
     detailTitleEn.textContent = sub ? `${album.titleEn} / ${sub.titleEn}` : album.titleEn;
-    detailTitleCn.textContent = sub ? sub.titleCn : album.titleCn;
+    const subtitle = sub ? sub.titleCn : album.titleCn;
+    const split = subtitle.indexOf(" · ");
+    if (handwritten && split !== -1) {
+      const separator = document.createElement("span");
+      separator.className = "notes-separator";
+      separator.textContent = " · ";
+      detailTitleCn.replaceChildren(subtitle.slice(0, split), separator, subtitle.slice(split + 3));
+    } else {
+      detailTitleCn.textContent = subtitle;
+    }
     detailLocation.textContent = sub ? `${album.titleEn} · ${sub.titleEn}` : album.location;
     detailTime.textContent = album.time;
     detailArchiveMeta.textContent = album.subAlbums ? `${total} PHOTOS · ${album.subAlbums.length} CHAPTERS` : `${total} PHOTOS`;
+
+    const heroLeftCol = albumHeroBanner ? albumHeroBanner.querySelector(".hero-left-col") : null;
+    const hwPlateEl = document.getElementById("heroHandwrittenPlate");
+    if (heroLeftCol && hwPlateEl) {
+      if (sub && sub.heroHandwrittenPlate) {
+        hwPlateEl.src = sub.heroHandwrittenPlate;
+        hwPlateEl.alt = `${album.titleEn} / ${sub.titleEn} · ${sub.titleCn}`;
+        hwPlateEl.hidden = false;
+        heroLeftCol.classList.add("has-handwritten-plate");
+      } else {
+        hwPlateEl.hidden = true;
+        hwPlateEl.removeAttribute("src");
+        heroLeftCol.classList.remove("has-handwritten-plate");
+      }
+    }
 
     detailView.dataset.albumId = album.id;
     detailView.classList.toggle("is-korea-dark", Boolean(album.heroLiveMode));
@@ -7301,6 +8061,7 @@
     renderHeroLiveSwitcher(album);
 
     if (album.heroLiveMode && heroBgVideo) {
+      clearAmbientHeroCanvas();
       stopHeroVideoColorSampler(false);
       albumHeroBanner.classList.add("has-hero-video");
       albumHeroBanner.classList.remove("no-art");
@@ -7316,8 +8077,12 @@
       startLiveStageGlowSampler((lv && lv.fallbackAccent) || album.heroLiveAccent || "#FF3B4E");
       syncHeroLiveControlsUI();
     } else if (album.heroVideo && heroBgVideo) {
+      ambientCanvasRgb = null;
       albumHeroBanner.classList.add("has-hero-video");
       albumHeroBanner.classList.remove("no-art");
+      detailView.classList.add("is-ambient-hero");
+      const initTl = sampleHeroTimelineRgb(album.id, heroBgVideo.currentTime || 0);
+      if (initTl) applyAmbientPageCanvasFromRgb(initTl.r, initTl.g, initTl.b, initTl.r, initTl.g, initTl.b, false);
       heroArtCol.hidden = true;
       if (heroBgImg) heroBgImg.hidden = true;
       heroBgVideo.hidden = false;
@@ -7328,9 +8093,13 @@
       }
       startHeroVideoColorSampler();
     } else if (album.heroImage && heroBgImg) {
+      ambientCanvasRgb = null;
       stopHeroVideoColorSampler();
       albumHeroBanner.classList.add("has-hero-video");
       albumHeroBanner.classList.remove("no-art");
+      detailView.classList.add("is-ambient-hero");
+      const initTl = sampleHeroTimelineRgb(album.id, 0);
+      if (initTl) applyAmbientPageCanvasFromRgb(initTl.r, initTl.g, initTl.b, initTl.r, initTl.g, initTl.b, false);
       heroArtCol.hidden = true;
       if (heroBgVideo) heroBgVideo.hidden = true;
       heroBgImg.hidden = false;
@@ -7341,6 +8110,7 @@
         applyAdaptiveHeroColorsFromSource(heroBgImg);
       }
     } else {
+      clearAmbientHeroCanvas();
       stopHeroVideoColorSampler();
       albumHeroBanner.classList.remove("has-hero-video");
       if (heroBgVideo) heroBgVideo.hidden = true;

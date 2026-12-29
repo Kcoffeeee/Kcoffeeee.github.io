@@ -3498,6 +3498,111 @@ body.is-korea-dark-body .lightbox-cap { color: rgba(255, 255, 255, 0.68); }
 .album-hero-banner.has-hero-video .hero-left-col .meta-key { color: var(--hero-meta); }
 .album-hero-banner.has-hero-video .hero-left-col .meta-val { color: var(--hero-ink); text-shadow: var(--hero-shadow); }
 
+/* Urumqi school notes. Keep the player's video-driven palette independent. */
+@font-face {
+  font-family: "Urumqi Notes Title";
+  src: url("assets/handwriting/urumqi-notes-title.woff2") format("woff2");
+  font-display: swap;
+}
+@font-face {
+  font-family: "Urumqi Notes Text";
+  src: url("assets/handwriting/urumqi-notes-text.woff2") format("woff2");
+  font-display: swap;
+}
+.album-hero-banner.is-notebook .hero-left-col {
+  min-width: 0;
+  container-type: inline-size;
+  --hero-ink: white;
+  --hero-meta: white;
+  --hero-accent: white;
+  --hero-sub: white;
+  --hero-shadow: 0 1px 3px #080c1866, 0 2px 15px #080c1866;
+}
+.album-hero-banner.is-notebook .hero-video-veil {
+  background: linear-gradient(105deg, #090e1a88, #0a112342 43%, transparent 75%);
+}
+.is-notebook .hero-left-col :is(.detail-kicker, .detail-title, .detail-subtitle-cn, .meta-key, .meta-val) {
+  font-family: "Urumqi Notes Text", "KaiTi", cursive;
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 1.3;
+  text-shadow: var(--hero-shadow);
+}
+.is-notebook .hero-left-col .detail-kicker {
+  font-size: 17px;
+  letter-spacing: .055em;
+  margin-bottom: 10px;
+}
+.is-notebook .hero-left-col .detail-title {
+  font-family: "Urumqi Notes Title", "KaiTi", cursive;
+  font-size: min(62px, 10.5cqi);
+  line-height: 1.2;
+}
+.is-notebook .hero-left-col .detail-subtitle-cn {
+  font-size: clamp(17px, 4.65cqi, 22px);
+  margin: 12px 0 25px;
+}
+.is-notebook .detail-meta-inline { gap: 14px clamp(16px, 4cqi, 36px); }
+.is-notebook .hero-left-col .meta-key { font-size: 15px; letter-spacing: .06em; }
+.is-notebook .hero-left-col .meta-val { font-size: 18px; }
+@media (max-width: 900px) {
+  .detail-view.is-ambient-hero:not(.is-split-vertical) .album-hero-banner.has-hero-video.is-notebook {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 38px clamp(18px, 5vw, 36px) 72px;
+  }
+  .is-notebook .album-player-card { max-width: 400px; width: 100%; }
+  .album-hero-banner.is-notebook .hero-video-veil {
+    background: linear-gradient(160deg, #080c188c, #080c1866 44%, transparent 75%);
+  }
+}
+@container (max-width: 440px) {
+  .is-notebook .hero-left-col .detail-kicker { font-size: 14px; }
+  .is-notebook .hero-left-col .detail-subtitle-cn { line-height: 1.55; }
+  .is-notebook .notes-separator { display: block; height: 0; overflow: hidden; }
+  .is-notebook .hero-left-col .meta-key { font-size: 14px; }
+  .is-notebook .hero-left-col .meta-val { font-size: 16px; }
+}
+
+@font-face {
+  font-family: "Urumqi Sunset";
+  src: url("assets/handwriting/urumqi-sunset.woff2") format("woff2");
+  font-display: swap;
+}
+.is-notebook.is-sunset .hero-left-col :is(.detail-kicker, .detail-title, .detail-subtitle-cn, .meta-key, .meta-val) {
+  font-family: "Urumqi Sunset", "Urumqi Notes Text", "KaiTi", cursive;
+}
+.is-notebook.is-sunset .hero-left-col .detail-title {
+  font-feature-settings: "ss01";
+  font-size: min(76px, 14cqi);
+}
+.is-notebook.is-sunset .hero-left-col .detail-subtitle-cn {
+  font-size: clamp(18px, 4.65cqi, 23px);
+}
+
+/* Real Extracted Friend Handwriting Plates (教室&自习 & 校园&学校路上) */
+.hero-left-col.has-handwritten-plate .detail-kicker,
+.hero-left-col.has-handwritten-plate .detail-title,
+.hero-left-col.has-handwritten-plate .detail-subtitle-cn,
+.hero-left-col.has-handwritten-plate .detail-meta-inline {
+  display: none;
+}
+
+.hero-handwritten-plate {
+  display: block;
+  width: min(100%, 660px);
+  height: auto;
+  max-height: 268px;
+  object-fit: contain;
+  object-position: left center;
+  filter: drop-shadow(0 2px 14px rgba(8, 12, 24, 0.52)) drop-shadow(0 0 1px rgba(255, 255, 255, 0.30));
+  user-select: none;
+  pointer-events: none;
+}
+
+.hero-handwritten-plate[hidden] {
+  display: none !important;
+}
+
 /* Crisp Pure-White Architectural Blueprint Illustration + Code-Wave Stage */
 .hero-art-col {
   display: flex;
@@ -6634,3 +6739,748 @@ body.is-korea-dark-body .lightbox-cap { color: rgba(255, 255, 255, 0.68); }
 }
 @media(prefers-reduced-motion:reduce){.playing .signal i {animation:none;}}
 
+
+
+/* ==========================================================================
+   HIGH-PRECISION NATURAL EARTH 50M EAST ASIA ATLAS + BEIJING TIME CIRCADIAN THEME
+   + FLOATING CITY COLLAGES + PROMINENT 3D KRAFT FILM BAG
+   ========================================================================== */
+.flower-view.is-map-mode {
+  background: var(--atlas-sea, #f5f6f8);
+  color: var(--atlas-ink, #0e1116);
+  transition: background-color 0.85s ease, color 0.65s ease;
+}
+
+/* 4 Curated Risograph Telemetry Palettes Driven by Live Beijing Time (UTC+8) */
+.flower-view[data-bjt-phase="day"] {
+  --atlas-sea: #f0efe9;
+  --atlas-land-focus-stroke: rgba(20, 24, 22, 0.34);
+  --atlas-land-neighbor-stroke: rgba(20, 24, 22, 0.14);
+  --atlas-grid: rgba(20, 24, 22, 0.08);
+  --atlas-tick: rgba(20, 24, 22, 0.48);
+  --atlas-ink: #0e1012;
+  --atlas-ink-sub: rgba(16, 18, 20, 0.62);
+  --atlas-origin: #ff2414;
+  --atlas-travel: #2146b8;
+  --atlas-arc: rgba(33, 70, 184, 0.42);
+  --atlas-leader: rgba(14, 16, 18, 0.48);
+  --atlas-radar-ring: rgba(14, 16, 18, 0.30);
+  --atlas-radar-red: rgba(255, 36, 20, 0.66);
+  --atlas-glass: rgba(244, 243, 238, 0.88);
+  --atlas-glass-border: rgba(14, 16, 18, 0.18);
+  --atlas-watermark: rgba(14, 16, 18, 0.032);
+}
+
+.flower-view[data-bjt-phase="dawn"] {
+  --atlas-sea: #ebedf2;
+  --atlas-land-focus-stroke: rgba(28, 32, 46, 0.34);
+  --atlas-land-neighbor-stroke: rgba(28, 32, 46, 0.13);
+  --atlas-grid: rgba(28, 34, 52, 0.08);
+  --atlas-tick: rgba(28, 34, 52, 0.48);
+  --atlas-ink: #12151e;
+  --atlas-ink-sub: rgba(18, 21, 30, 0.62);
+  --atlas-origin: #ff2a1a;
+  --atlas-travel: #254cc8;
+  --atlas-arc: rgba(37, 76, 200, 0.44);
+  --atlas-leader: rgba(18, 21, 30, 0.46);
+  --atlas-radar-ring: rgba(18, 21, 30, 0.28);
+  --atlas-radar-red: rgba(255, 42, 26, 0.68);
+  --atlas-glass: rgba(245, 246, 250, 0.88);
+  --atlas-glass-border: rgba(18, 21, 30, 0.18);
+  --atlas-watermark: rgba(18, 21, 30, 0.032);
+}
+
+.flower-view[data-bjt-phase="dusk"],
+.flower-view[data-bjt-phase="night"] {
+  --atlas-sea: #0b0c0e;
+  --atlas-land-focus-stroke: rgba(242, 242, 236, 0.34);
+  --atlas-land-neighbor-stroke: rgba(242, 242, 236, 0.12);
+  --atlas-grid: rgba(242, 242, 236, 0.075);
+  --atlas-tick: rgba(242, 242, 236, 0.48);
+  --atlas-ink: #f2f1ec;
+  --atlas-ink-sub: rgba(242, 241, 236, 0.64);
+  --atlas-origin: #ff2614;
+  --atlas-travel: #3a6aff;
+  --atlas-arc: rgba(255, 38, 20, 0.42);
+  --atlas-leader: rgba(242, 241, 236, 0.48);
+  --atlas-radar-ring: rgba(242, 241, 236, 0.34);
+  --atlas-radar-red: rgba(255, 38, 20, 0.72);
+  --atlas-glass: rgba(11, 12, 14, 0.84);
+  --atlas-glass-border: rgba(242, 241, 236, 0.22);
+  --atlas-watermark: rgba(242, 241, 236, 0.03);
+}
+
+.flower-view[data-bjt-phase="dusk"] #atlasRasterBg {
+  filter: sepia(0.18) saturate(1.12) brightness(1.04);
+}
+
+.flower-view.is-map-mode .flower-bg-word {
+  color: var(--atlas-watermark, rgba(16, 20, 30, 0.035));
+}
+
+.flower-view.is-map-mode .flower-topbar {
+  position: relative;
+  z-index: 25;
+  background: transparent;
+  border-bottom: 0;
+}
+.flower-view.is-map-mode .flower-index-tag,
+.flower-view.is-map-mode .flower-back-btn {
+  color: var(--atlas-ink, #0e1116);
+}
+.flower-view[data-bjt-phase="night"].is-map-mode .minimal-pill-btn,
+.flower-view[data-bjt-phase="dusk"].is-map-mode .minimal-pill-btn {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.20);
+  color: #f2f1ec;
+}
+.flower-view[data-bjt-phase="night"].is-map-mode .flower-mode-switch,
+.flower-view[data-bjt-phase="dusk"].is-map-mode .flower-mode-switch {
+  background: rgba(255, 255, 255, 0.07);
+  border-color: rgba(255, 255, 255, 0.14);
+}
+.flower-view[data-bjt-phase="night"].is-map-mode .fms-btn,
+.flower-view[data-bjt-phase="dusk"].is-map-mode .fms-btn {
+  color: rgba(242, 241, 236, 0.58);
+}
+.flower-view[data-bjt-phase="night"].is-map-mode .fms-btn.is-active,
+.flower-view[data-bjt-phase="dusk"].is-map-mode .fms-btn.is-active {
+  background: rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+}
+
+.flower-mode-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px;
+  border-radius: 999px;
+  background: rgba(16, 18, 26, 0.045);
+  border: 1px solid rgba(16, 18, 26, 0.08);
+}
+.fms-btn {
+  padding: 5px 14px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: rgba(16, 18, 26, 0.56);
+  font: 600 9.5px/1.1 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  letter-spacing: 0.16em;
+  cursor: pointer;
+  transition: background 0.22s ease, color 0.22s ease, box-shadow 0.22s ease;
+}
+.fms-btn:hover { color: var(--atlas-ink, #0e1116); }
+.fms-btn.is-active {
+  background: #ffffff;
+  color: #0e1116;
+  box-shadow: 0 3px 10px rgba(10, 14, 24, 0.08);
+}
+
+/* TRUE FULL-BLEED 100vw x 100vh BORDERLESS EXPANDED ASIA MAP! */
+.atlas-map-stage {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  display: block;
+  padding: 0;
+  overflow: hidden;
+}
+.atlas-map-stage[hidden],
+.exhibition-stage[hidden] {
+  display: none !important;
+}
+
+.atlas-map-canvas {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  display: block;
+  border: 0;
+  box-shadow: none;
+}
+
+/* Live Beijing Time Circadian Cartouche (Floating Cleanly Under Top-Left Topbar) */
+.atlas-bjt-cartouche {
+  position: absolute;
+  left: 26px;
+  top: 76px;
+  z-index: 12;
+  border: 1px solid var(--atlas-glass-border, rgba(16, 20, 30, 0.18));
+  background: var(--atlas-glass, rgba(244, 243, 238, 0.86));
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-radius: 0;
+  padding: 7px 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+  cursor: pointer;
+  text-align: left;
+  transition: border-color 0.25s ease, transform 0.25s ease, background 0.65s ease;
+}
+.atlas-bjt-cartouche:hover {
+  border-color: var(--atlas-origin, #ff2414);
+  transform: translateY(-1px);
+}
+.abjt-top {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font: 700 9.5px/1.1 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  letter-spacing: 0.18em;
+  color: var(--atlas-ink, #0e1012);
+}
+.abjt-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 0;
+  background: var(--atlas-origin, #ff2414);
+}
+.abjt-sub {
+  font: 500 8px/1.1 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  letter-spacing: 0.14em;
+  color: var(--atlas-ink-sub, rgba(16, 18, 20, 0.62));
+}
+
+.atlas-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  user-select: none;
+}
+
+.atlas-grid line {
+  stroke: var(--atlas-grid, rgba(20, 24, 22, 0.08));
+  stroke-width: 0.8;
+}
+.atlas-ticks text {
+  fill: var(--atlas-tick, rgba(20, 24, 22, 0.48));
+  font: 600 8.5px/1 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  letter-spacing: 0.12em;
+  text-anchor: middle;
+}
+/* Vector Coastlines Stay Transparent So Real Grainy Satellite Print Shines Through Crisp! */
+.atlas-neighbors path {
+  fill: none;
+  stroke: var(--atlas-land-neighbor-stroke, rgba(20, 24, 22, 0.14));
+  stroke-width: 0.65;
+  stroke-linejoin: round;
+}
+.atlas-focus path {
+  fill: none;
+  stroke: var(--atlas-land-focus-stroke, rgba(20, 24, 22, 0.34));
+  stroke-width: 0.95;
+  stroke-linejoin: round;
+}
+
+/* Iconic Reference Signal-Red Telemetry Axes, Concentric Radar Dials & Regional Detail */
+.ata-red-axis {
+  stroke: var(--atlas-radar-red, rgba(255, 36, 20, 0.68));
+  stroke-width: 0.85;
+}
+.ata-hairline {
+  stroke: var(--atlas-radar-ring, rgba(242, 241, 236, 0.32));
+  stroke-width: 0.65;
+  stroke-dasharray: 2 4;
+}
+.ata-reg-sq {
+  fill: var(--atlas-origin, #ff2414);
+}
+.ard-ring {
+  fill: none;
+  stroke: var(--atlas-radar-ring, rgba(242, 241, 236, 0.32));
+  stroke-width: 0.85;
+}
+.ard-ring--red {
+  stroke: var(--atlas-radar-red, rgba(255, 36, 20, 0.64));
+  stroke-width: 0.95;
+}
+.ard-tick {
+  stroke: var(--atlas-radar-ring, rgba(242, 241, 236, 0.45));
+  stroke-width: 0.8;
+}
+.ard-tick--red {
+  stroke: var(--atlas-origin, #ff2414);
+  stroke-width: 1.1;
+}
+.ard-bearing {
+  stroke: var(--atlas-radar-ring, rgba(242, 241, 236, 0.55));
+  stroke-width: 0.75;
+}
+.ard-spine {
+  fill: none;
+  stroke: var(--atlas-origin, #ff2414);
+  stroke-width: 0.9;
+  stroke-dasharray: 2 2;
+  opacity: 0.78;
+}
+.ard-pip {
+  fill: var(--atlas-ink, #f2f1ec);
+}
+.ard-pip--red {
+  fill: var(--atlas-origin, #ff2414);
+}
+.ard-micro-label {
+  fill: var(--atlas-ink, #f2f1ec);
+  font: 700 7.6px/1 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  letter-spacing: 0.12em;
+  opacity: 0.84;
+  paint-order: stroke;
+  stroke: var(--atlas-sea, #0b0c0e);
+  stroke-width: 2.4px;
+  stroke-linejoin: round;
+}
+
+.atlas-arc {
+  fill: none;
+  stroke: var(--atlas-arc, rgba(33, 70, 184, 0.42));
+  stroke-width: 1.25;
+  stroke-dasharray: 4 5;
+  stroke-linecap: square;
+  transition: stroke 0.35s ease, stroke-width 0.35s ease;
+  animation: atlasArcFlow 22s linear infinite;
+}
+.atlas-arc.is-active {
+  stroke: var(--atlas-origin, #ff2414);
+  stroke-width: 1.8;
+  stroke-dasharray: 6 4;
+}
+.atlas-arc.is-origin-pulse {
+  stroke: var(--atlas-origin, #ff2414);
+  stroke-width: 1.65;
+}
+@keyframes atlasArcFlow {
+  from { stroke-dashoffset: 220; }
+  to   { stroke-dashoffset: 0; }
+}
+
+/* Precision Architectural Hairline Leader Lines (City Beacon <-> Floating Riso Inset) */
+.atlas-leader {
+  fill: none;
+  stroke: var(--atlas-leader, rgba(242, 241, 236, 0.48));
+  stroke-width: 0.95;
+  stroke-dasharray: 3 3;
+  transition: stroke 0.28s ease, stroke-width 0.28s ease;
+}
+.atlas-leader.is-origin {
+  stroke: var(--atlas-origin, #ff2414);
+  stroke-opacity: 0.72;
+}
+.atlas-leader.is-active {
+  stroke: var(--atlas-origin, #ff2414);
+  stroke-opacity: 1;
+  stroke-width: 1.5;
+  stroke-dasharray: none;
+}
+.atlas-leader-dot {
+  fill: var(--atlas-origin, #ff2414);
+}
+
+/* Exact Projected Geographic Target Beacons (Sharp Signal-Red Squares Echoing Reference!) */
+.atlas-pins-layer,
+.atlas-cards-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.atlas-pin {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  pointer-events: auto;
+  border: 0;
+  background: transparent;
+  padding: 6px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  z-index: 6;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.atlas-pin:hover,
+.atlas-pin.is-active {
+  z-index: 14;
+  transform: translate(-50%, -50%) scale(1.18);
+}
+
+.atlas-beacon {
+  position: relative;
+  width: 22px;
+  height: 22px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+.ab-core {
+  width: 8px;
+  height: 8px;
+  border-radius: 0;
+  background: var(--atlas-origin, #ff2414);
+  box-shadow: 0 0 0 2px var(--atlas-sea, #0b0c0e), 0 0 12px rgba(255, 36, 20, 0.55);
+}
+.ab-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1.2px solid var(--atlas-origin, #ff2414);
+  opacity: 0.78;
+  animation: atlasBeaconPulse 2.6s cubic-bezier(0.2, 0.7, 0.3, 1) infinite;
+}
+.ab-ring--2 { animation-delay: 1.3s; }
+
+.atlas-pin--origin .ab-core {
+  width: 11px;
+  height: 11px;
+  border-radius: 0;
+  background: var(--atlas-origin, #ff2414);
+  box-shadow: 0 0 0 2.5px var(--atlas-sea, #0b0c0e), 0 0 18px rgba(255, 36, 20, 0.72);
+}
+@keyframes atlasBeaconPulse {
+  0%   { transform: scale(0.65); opacity: 0.92; }
+  100% { transform: scale(2.65); opacity: 0; }
+}
+
+.atlas-pin-micro {
+  position: absolute;
+  left: 22px;
+  top: 50%;
+  transform: translateY(-50%);
+  white-space: nowrap;
+  font: 700 8px/1 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  letter-spacing: 0.14em;
+  color: var(--atlas-ink, #f2f1ec);
+  background: var(--atlas-glass, rgba(11, 12, 14, 0.84));
+  border: 1px solid var(--atlas-glass-border, rgba(242, 241, 236, 0.22));
+  padding: 3px 6px;
+  border-radius: 0;
+}
+.atlas-pin--origin .atlas-pin-micro {
+  color: #ffffff;
+  background: var(--atlas-origin, #ff2414);
+  border-color: var(--atlas-origin, #ff2414);
+}
+.atlas-pin-micro--left {
+  left: auto;
+  right: 22px;
+}
+.atlas-pin-micro--bottom {
+  left: 50%;
+  top: 24px;
+  transform: translateX(-50%);
+}
+
+/* Floating Sharp-Cutout Risograph Collage Insets Directly Beside Each City! */
+.atlas-float-card {
+  position: absolute;
+  pointer-events: auto;
+  z-index: 8;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 7px;
+  transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), z-index 0s;
+}
+.atlas-float-card:hover,
+.atlas-float-card.is-active {
+  z-index: 16;
+  transform: translateY(-6px) scale(1.03);
+}
+
+/* Positions are synced dynamically in JS to exact 1920x1080 slice map projection! */
+.atlas-float-card--urumqi,
+.atlas-float-card--korea,
+.atlas-float-card--jeju,
+.atlas-float-card--japan {
+  left: 0;
+  top: 0;
+}
+
+.afc-plate {
+  position: relative;
+  display: block;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  overflow: visible;
+  filter: drop-shadow(0 16px 32px rgba(0, 0, 0, 0.34));
+  transition: filter 0.3s ease;
+}
+.atlas-float-card:hover .afc-plate,
+.atlas-float-card.is-active .afc-plate {
+  filter: drop-shadow(0 22px 42px rgba(255, 36, 20, 0.28));
+}
+
+/* Zero-Radius Crisp Risograph Print Cutout (Echoing Reference Bottom-Right Blue Inset!) */
+.afc-plate img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 0;
+  border: 1px solid var(--atlas-glass-border, rgba(242, 241, 236, 0.22));
+}
+.afc-reg-pip {
+  position: absolute;
+  right: -4px;
+  bottom: -4px;
+  width: 8px;
+  height: 8px;
+  background: var(--atlas-origin, #ff2414);
+  pointer-events: none;
+}
+.afc-plate--land { width: clamp(148px, 14.2vw, 198px); }
+.afc-plate--port { width: clamp(102px, 9.4vw, 132px); }
+
+/* Editorial Typography Matching Previous Exhibition Wall (.exh-label / .stamp-word) */
+.afc-label,
+.atlas-film-label {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  padding: 4px 7px;
+  border: 0;
+  background: var(--atlas-glass, rgba(11, 12, 14, 0.78));
+  backdrop-filter: blur(6px);
+  text-align: left;
+  cursor: pointer;
+}
+.afc-label .exh-kicker,
+.atlas-film-label .exh-kicker {
+  font-size: 8.5px;
+  letter-spacing: 0.16em;
+  color: var(--atlas-ink-sub, rgba(242, 241, 236, 0.64));
+}
+.afc-label .exh-num,
+.atlas-film-label .exh-num {
+  color: var(--atlas-origin, #ff2414);
+  font-weight: 700;
+}
+.afc-label .exh-title.stamp-word,
+.atlas-film-label .exh-title.stamp-word {
+  margin: 0;
+  font-size: clamp(15px, 1.45vw, 22px);
+  line-height: 1.05;
+  color: var(--atlas-ink, #f2f1ec);
+  white-space: nowrap;
+}
+.afc-label .exh-sub,
+.atlas-film-label .exh-sub {
+  font-size: 9.5px;
+  color: var(--atlas-ink-sub, rgba(242, 241, 236, 0.66));
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+}
+
+/* Prominent Lower-Center 3D Kraft C-41 Film Bag Spotlight (Positioned via JS Slice Projection) */
+.atlas-film-dock {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 11;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  pointer-events: auto;
+}
+.atlas-film-slot {
+  width: clamp(138px, 13.5vw, 192px);
+  height: clamp(176px, 17.2vw, 244px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  filter: drop-shadow(0 24px 32px rgba(0, 0, 0, 0.34));
+}
+.atlas-film-slot .exh-bag-stage {
+  width: 100% !important;
+  height: 100% !important;
+  max-height: none !important;
+}
+.atlas-film-slot .exh-bag-hint {
+  font-size: 8px;
+  bottom: 4px;
+  color: var(--atlas-ink-sub, rgba(16, 20, 30, 0.56));
+}
+
+.atlas-foot {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 10px;
+  z-index: 14;
+  padding: 0 28px;
+  pointer-events: none;
+  color: var(--atlas-ink-sub, rgba(16, 20, 30, 0.56));
+}
+.atlas-foot i.af-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  margin-right: 6px;
+  vertical-align: middle;
+}
+.af-dot--origin { background: var(--atlas-origin, #C86428); }
+.af-dot--travel { background: var(--atlas-travel, #1E5BFF); }
+
+@media (max-width: 1040px) {
+  .atlas-map-stage { padding: 6px 10px 12px; }
+  .atlas-bjt-cartouche { padding: 5px 9px; left: 2%; top: 2%; }
+  .abjt-sub { display: none; }
+  .afc-plate--land { width: clamp(104px, 14vw, 146px); }
+  .afc-plate--port { width: clamp(76px, 10vw, 104px); }
+  .afc-label .exh-sub, .atlas-film-label .exh-sub { display: none; }
+  .atlas-film-dock { left: 42%; bottom: 1%; gap: 8px; }
+  .atlas-film-slot { width: 104px; height: 132px; }
+  .atlas-pin-micro { display: none; }
+}
+
+/* ==========================================================================
+   SEAMLESS FULL-BLEED AMBIENT HERO VIDEO BLEND (ALL ALBUM DETAIL PAGES!)
+   Melts Dynamic Video / Hero Photo Invisibly Into Live Color-Matched Page Canvas
+   ========================================================================== */
+.detail-view.is-ambient-hero {
+  background: var(--album-canvas-bg, #f6f7f9) !important;
+  overflow-x: clip;
+  transition: background-color 0.55s ease, color 0.55s ease;
+}
+
+.detail-view.is-ambient-hero .detail-topbar {
+  background: var(--album-topbar-bg, rgba(246, 247, 249, 0.72));
+  border-bottom: 1px solid rgba(128, 136, 152, 0.14);
+  backdrop-filter: blur(18px) saturate(145%);
+  -webkit-backdrop-filter: blur(18px) saturate(145%);
+  transition: background 0.55s ease, border-color 0.55s ease;
+}
+
+/* Horizontal Hero Albums (Japan / Urumqi / Film): Full-Bleed Edge-to-Edge Video Melting Downward Into Page Canvas */
+.detail-view.is-ambient-hero:not(.is-split-vertical) .detail-shell {
+  padding-top: 0;
+}
+
+.detail-view.is-ambient-hero:not(.is-split-vertical) .album-hero-banner.has-hero-video {
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  margin-right: calc(50% - 50vw);
+  border-radius: 0;
+  box-shadow: none;
+  border-bottom: 0;
+  min-height: clamp(410px, 52vh, 540px);
+  padding: 58px max(32px, calc((100vw - 1340px) / 2)) 82px;
+  background: transparent;
+}
+
+.detail-view.is-ambient-hero:not(.is-split-vertical) .album-hero-banner.has-hero-video .hero-media-layer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background:
+    linear-gradient(
+      180deg,
+      rgba(var(--album-canvas-rgb, 246, 247, 249), 0.24) 0%,
+      rgba(var(--album-canvas-rgb, 246, 247, 249), 0) 18%,
+      rgba(var(--album-canvas-rgb, 246, 247, 249), 0) 54%,
+      rgba(var(--album-canvas-rgb, 246, 247, 249), 0.56) 79%,
+      rgba(var(--album-canvas-rgb, 246, 247, 249), 0.92) 93%,
+      rgb(var(--album-canvas-rgb, 246, 247, 249)) 100%
+    );
+  transition: background 1.05s ease;
+}
+
+/* Vertical Split Hero Album (Jeju): Dissolves Right Edge Seamlessly Into Gallery Workspace! */
+@media (min-width: 981px) {
+  .detail-view.is-ambient-hero.is-split-vertical .album-hero-banner.has-hero-video {
+    border-right: 0;
+  }
+  .detail-view.is-ambient-hero.is-split-vertical .album-hero-banner.has-hero-video .hero-media-layer::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    background:
+      linear-gradient(
+        90deg,
+        rgba(var(--album-canvas-rgb, 246, 247, 249), 0) 0%,
+        rgba(var(--album-canvas-rgb, 246, 247, 249), 0) 68%,
+        rgba(var(--album-canvas-rgb, 246, 247, 249), 0.52) 86%,
+        rgb(var(--album-canvas-rgb, 246, 247, 249)) 100%
+      );
+  }
+}
+
+.detail-view.is-ambient-hero .subalbum-card {
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(12px);
+  border-color: rgba(16, 20, 30, 0.08);
+}
+.detail-view.is-ambient-hero .subalbum-card.is-active {
+  background: rgba(255, 255, 255, 0.94);
+}
+.detail-view.is-ambient-hero .pb-chapter-gate {
+  background: rgba(255, 255, 255, 0.42);
+  border-color: rgba(16, 20, 30, 0.14);
+}
+
+/* Automatic Deep-Twilight Contrast Adaptation When Video Edge Is Dark (e.g. Urumqi Twilight Gazebo / Night Shots) */
+.detail-view.is-ambient-hero.is-dark-ambient {
+  color: #f3f5fa;
+  --ink: #f3f5fa;
+  --ink-2: rgba(243, 245, 250, 0.72);
+  --ink-3: rgba(243, 245, 250, 0.50);
+  --line: rgba(255, 255, 255, 0.12);
+}
+.detail-view.is-ambient-hero.is-dark-ambient .back-btn,
+.detail-view.is-ambient-hero.is-dark-ambient .switch-btn,
+.detail-view.is-ambient-hero.is-dark-ambient .pb-gate-title,
+.detail-view.is-ambient-hero.is-dark-ambient .pb-carousel-title strong,
+.detail-view.is-ambient-hero.is-dark-ambient .subalbum-info strong,
+.detail-view.is-ambient-hero.is-dark-ambient .pb-nav-arrow {
+  color: #f3f5fa;
+}
+.detail-view.is-ambient-hero.is-dark-ambient .detail-topbar-center,
+.detail-view.is-ambient-hero.is-dark-ambient .switch-sep,
+.detail-view.is-ambient-hero.is-dark-ambient .subalbum-info span,
+.detail-view.is-ambient-hero.is-dark-ambient .pb-gate-sub,
+.detail-view.is-ambient-hero.is-dark-ambient .pb-carousel-title span {
+  color: rgba(243, 245, 250, 0.62);
+}
+.detail-view.is-ambient-hero.is-dark-ambient .minimal-pill-btn {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.22);
+  color: #f3f5fa;
+}
+.detail-view.is-ambient-hero.is-dark-ambient .subalbum-card {
+  background: rgba(255, 255, 255, 0.07);
+  border-color: rgba(255, 255, 255, 0.13);
+}
+.detail-view.is-ambient-hero.is-dark-ambient .subalbum-card.is-active {
+  background: rgba(255, 255, 255, 0.14);
+}
+.detail-view.is-ambient-hero.is-dark-ambient .pb-chapter-gate {
+  background: rgba(255, 255, 255, 0.045);
+  border-color: rgba(255, 255, 255, 0.16);
+}
+.detail-view.is-ambient-hero.is-dark-ambient .pb-gate-pill {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.22);
+  color: #f3f5fa;
+}
+.detail-view.is-ambient-hero.is-dark-ambient .pb-gate-pill:hover {
+  background: #ffffff;
+  color: #0e1116;
+}
+.detail-view.is-ambient-hero.is-dark-ambient .close-project-btn {
+  border-color: rgba(255, 255, 255, 0.28);
+  color: #f3f5fa;
+}
+.detail-view.is-ambient-hero.is-dark-ambient .close-project-btn:hover {
+  background: #ffffff;
+  color: #0e1116;
+}
