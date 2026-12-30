@@ -10,14 +10,14 @@
   <link rel="icon" type="image/png" sizes="256x256" href="assets/favicon-apple.png?v=ruby1" />
   <link rel="apple-touch-icon" sizes="180x180" href="assets/favicon-apple-180.png?v=ruby1" />
   <meta name="description" content="纯白极简个人空间：3D 旋转音乐专辑墙、实时同步歌词、极简书架与胶片相机 / 3D 百合花摄影档案。" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Inter:wght@300;400;500;600&family=Long+Cang&family=Noto+Sans+SC:wght@300;400;500&family=Noto+Serif+SC:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@600;700;800&family=Unbounded:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Inter:wght@300;400;500;600&family=Long+Cang&family=Noto+Sans+SC:wght@300;400;500&family=Noto+Serif+SC:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@600;700;800&family=Unbounded:wght@600;700;800&display=swap" rel="stylesheet" media="print" fetchpriority="low" onload="this.media='all'" />
+  <link rel="preload" href="assets/sculptures/objects.js" as="script" />
+  <link rel="preload" href="assets/sculptures/prima-camera.js?v=1" as="script" />
   <link rel="stylesheet" href="styles.css?v=hw-umq-full2" />
 </head>
 <body>
   <!-- Global BGM, Shelf Album Player & Opened-Album Soundtrack Elements -->
-  <audio id="bgmAudio" src="assets/bgm-timeless-lv-extended.m4a" autoplay loop preload="auto"></audio>
+  <audio id="bgmAudio" src="assets/bgm-timeless-lv-extended.m4a" loop preload="none"></audio>
   <audio id="shelfAudio" preload="metadata"></audio>
   <audio id="albumAudio" preload="metadata"></audio>
 
@@ -112,7 +112,7 @@
           </button>
           <button type="button" class="object-entry frames-entry" id="eyewearEntry" aria-label="拖动旋转 Gentle Monster Eden 02 银色眼镜，点击进入书架">
             <span class="object-caption"><span><b>03</b>　GENTLE MONSTER</span><span>EDEN 02　/　SILVER</span></span>
-            <span class="object-space"><canvas id="opticalObject" aria-hidden="true"></canvas></span>
+            <span class="object-space"><canvas id="opticalObject" class="use-still" aria-hidden="true"></canvas></span>
             <span class="object-caption"><span id="bookTotal"></span><b>READ ↗</b></span>
           </button>
         </div>
@@ -124,7 +124,7 @@
               <span><b>04</b> &nbsp; CANON PRIMA MINI</span>
               <button type="button" class="cam-fx-toggle" id="camFxToggleBtn" aria-pressed="false">CODE WAVE · OFF</button>
             </div>
-            <div class="ascii-canvas-wrap" id="asciiCanvasWrap" role="button" tabindex="0" aria-label="拖动或用方向键旋转相机，点击或按回车进入摄影档案展廊">
+            <div class="ascii-canvas-wrap no-model" id="asciiCanvasWrap" role="button" tabindex="0" aria-label="拖动或用方向键旋转相机，点击或按回车进入摄影档案展廊">
               <canvas id="camera3dCanvas" width="760" height="600" aria-hidden="true"></canvas>
               <span class="cam-callout cam-callout--tl">[01] &nbsp; DRAG 360°</span>
               <span class="cam-callout cam-callout--tr">[02] &nbsp; AiAF</span>
@@ -357,7 +357,7 @@
         <!-- High-Precision Full-Bleed 1920x1080 Asia-Pacific Satellite Risograph Telemetry Map -->
         <svg class="atlas-svg" id="atlasSvg" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
           <!-- Real Grainy Satellite & Hillshade Raster Print Underlay (Auto-Switches Day/Night w/ Beijing Time!) -->
-          <image id="atlasRasterBg" href="assets/atlas/east-asia-day.jpg?v=20261229h" x="0" y="0" width="1920" height="1080" preserveAspectRatio="none" />
+          <image id="atlasRasterBg" x="0" y="0" width="1920" height="1080" preserveAspectRatio="none" />
 
           <g class="atlas-grid" id="atlasGridGroup"></g>
           <g class="atlas-ticks" id="atlasTicksGroup"></g>
@@ -449,7 +449,7 @@
           <!-- 03 · KOREA (Hand-Painted Collage Inset beside Seoul) -->
           <article class="atlas-float-card atlas-float-card--korea" data-atlas-card="korea" data-spotlight-idx="2">
             <button type="button" class="afc-plate afc-plate--port" data-spotlight-idx="2" aria-label="展开韩国拼贴索引与小相册">
-              <img src="assets/atlas/riso-korea.jpg?v=20261229h" alt="韩国演唱会与旅行拼贴封面" loading="eager" />
+              <img data-src="assets/atlas/riso-korea.jpg?v=20261229h" alt="韩国演唱会与旅行拼贴封面" loading="eager" />
               <span class="afc-reg-pip" aria-hidden="true"></span>
             </button>
             <button type="button" class="exh-label afc-label" data-spotlight-idx="2">
@@ -462,7 +462,7 @@
           <!-- 02 · JEJU (Hand-Painted Collage Inset beside Jeju Island) -->
           <article class="atlas-float-card atlas-float-card--jeju" data-atlas-card="jeju" data-spotlight-idx="1">
             <button type="button" class="afc-plate afc-plate--port" data-spotlight-idx="1" aria-label="展开济州岛拼贴索引与小相册">
-              <img src="assets/atlas/riso-jeju.jpg?v=20261229h" alt="济州岛旅行拼贴封面" loading="eager" />
+              <img data-src="assets/atlas/riso-jeju.jpg?v=20261229h" alt="济州岛旅行拼贴封面" loading="eager" />
               <span class="afc-reg-pip" aria-hidden="true"></span>
             </button>
             <button type="button" class="exh-label afc-label" data-spotlight-idx="1">
@@ -475,7 +475,7 @@
           <!-- 01 · JAPAN (Hand-Painted Collage Inset beside Japan Archipelago) -->
           <article class="atlas-float-card atlas-float-card--japan" data-atlas-card="japan" data-spotlight-idx="0">
             <button type="button" class="afc-plate afc-plate--land" data-spotlight-idx="0" aria-label="展开日本拼贴索引与小相册">
-              <img src="assets/atlas/riso-japan.jpg?v=20261229h" alt="日本旅行拼贴封面" loading="eager" />
+              <img data-src="assets/atlas/riso-japan.jpg?v=20261229h" alt="日本旅行拼贴封面" loading="eager" />
               <span class="afc-reg-pip" aria-hidden="true"></span>
             </button>
             <button type="button" class="exh-label afc-label" data-spotlight-idx="0">
@@ -518,14 +518,14 @@
             <span class="exh-sub">日本纪行 · 6 CHAPTERS <i aria-hidden="true">↗</i></span>
           </button>
           <button type="button" class="exh-plate exh-plate--landscape" data-exh-trigger="0" aria-label="展开日本拼贴索引与小相册">
-            <img src="assets/collages/japan-collage.jpg" alt="日本旅行拼贴封面" loading="eager" />
+            <img data-src="assets/collages/japan-collage.jpg" alt="日本旅行拼贴封面" loading="eager" />
           </button>
         </article>
 
         <!-- 02 · JEJU (3:4 Portrait) -->
         <article class="exh-slot exh-slot--jeju" data-exh-idx="1" data-album-id="jeju">
           <button type="button" class="exh-plate exh-plate--portrait" data-exh-trigger="1" aria-label="展开济州岛拼贴索引与小相册">
-            <img src="assets/collages/jeju-collage.jpg" alt="济州岛旅行拼贴封面" loading="eager" />
+            <img data-src="assets/collages/jeju-collage.jpg" alt="济州岛旅行拼贴封面" loading="eager" />
           </button>
           <button type="button" class="exh-label exh-label--bottom" data-exh-trigger="1">
             <span class="exh-kicker"><span class="exh-num">02</span> / ARCHIVE · 2026.04</span>
@@ -542,14 +542,14 @@
             <span class="exh-sub">韩国 · 高阳现场 · 3 CHAPTERS <i aria-hidden="true">↗</i></span>
           </button>
           <button type="button" class="exh-plate exh-plate--portrait" data-exh-trigger="2" aria-label="展开韩国拼贴索引与小相册">
-            <img src="assets/collages/korea-collage.jpg" alt="韩国演唱会与旅行拼贴封面" loading="eager" />
+            <img data-src="assets/collages/korea-collage.jpg" alt="韩国演唱会与旅行拼贴封面" loading="eager" />
           </button>
         </article>
 
         <!-- 04 · FILM 35MM (Interactive 3D Rotatable Kraft Paper Developing Envelope -> Direct Jump to Film Album) -->
         <article class="exh-slot exh-slot--film" data-exh-idx="3" data-album-id="film">
           <div class="exh-bag-stage" id="filmBagStage" role="button" tabindex="0" aria-label="拖动 360 度旋转 35mm 胶卷牛皮纸冲洗袋，点击直接进入胶卷相册">
-            <img class="exh-bag-poster" src="assets/collages/film-bag-front.jpg?c41-v2" alt="" />
+            <img class="exh-bag-poster" data-src="assets/collages/film-bag-front.jpg?c41-v2" alt="" />
             <canvas id="filmBagCanvas" width="620" height="860" aria-hidden="true"></canvas>
             <span class="exh-bag-hint" aria-hidden="true">DRAG 360° · CLICK TO OPEN</span>
           </div>
@@ -1094,11 +1094,6 @@
   </dialog>
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
-  <script src="assets/sculptures/film-sleeve.js"></script>
-  <script src="assets/sculptures/objects.js"></script>
-  <script async src="assets/sculptures/philips-listening.js?v=2"></script>
-  <script src="assets/sculptures/meshes.js?v=20261229d"></script>
-  <script src="assets/flower-thumbs/lily-atlas.js"></script>
   <script src="assets/books/books-data.js"></script>
   <script src="assets/japan-curated-data.js"></script>
   <script src="assets/jeju-curated-data.js"></script>
@@ -1106,6 +1101,6 @@
   <script src="assets/urumqi-curated-data.js?v=20261229-friends"></script>
   <script src="assets/hero-color-timelines.js?v=20261229k"></script>
   <script src="assets/sculptures/t9-viewer.js?v=t9-playback3"></script>
-  <script src="app.js?v=hw-umq-full1"></script>
+  <script src="app.js?v=stream-1"></script>
 </body>
 </html>
