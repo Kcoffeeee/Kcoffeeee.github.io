@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Inter:wght@300;400;500;600&family=Long+Cang&family=Noto+Sans+SC:wght@300;400;500&family=Noto+Serif+SC:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@600;700;800&family=Unbounded:wght@600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=philips-lcd1" />
+  <link rel="stylesheet" href="styles.css?v=oled-liner-1" />
 </head>
 <body>
   <!-- Global BGM, Shelf Album Player & Opened-Album Soundtrack Elements -->
@@ -191,6 +191,29 @@
                   <div class="lyric-line lyric-line--current" id="lyricCurrentLine">CLICK ANY COVER · SYNCED LYRICS</div>
                   <div class="lyric-line lyric-line--near" id="lyricNext1">实时同步歌词 · 配色随专辑封面自动切换</div>
                   <div class="lyric-line lyric-line--far" id="lyricNext2"></div>
+                </div>
+              </div>
+
+              <!-- Editorial Record Liner + Real-Time Micro Oscilloscope (Desktop when Philips MP3 LCD shows lyrics) -->
+              <div class="album-editorial-strip" id="albumEditorialStrip" aria-label="唱片馆藏信息与实时声纹">
+                <div class="aes-meta">
+                  <div class="aes-kicker">
+                    <span class="aes-dot" aria-hidden="true"></span>
+                    <span id="aesCatNo">NO. 01</span>
+                    <span class="aes-sep" aria-hidden="true">·</span>
+                    <span id="aesYear">2020</span>
+                    <span class="aes-sep" aria-hidden="true">·</span>
+                    <span id="aesGenre">SYNTH R&amp;B</span>
+                  </div>
+                  <div class="aes-title-line">
+                    <strong id="aesAlbumTitle">Modus Vivendi</strong>
+                    <span id="aesArtistName">— 070 Shake</span>
+                  </div>
+                  <div class="aes-sub" id="aesLabelLine">G.O.O.D. / DEF JAM · TRACK 01 / 01</div>
+                </div>
+                <div class="aes-scope-wrap" aria-hidden="true">
+                  <canvas id="albumScopeCanvas" class="aes-scope-canvas" width="180" height="56"></canvas>
+                  <span class="aes-scope-tag" id="aesScopeTag">STANDBY</span>
                 </div>
               </div>
 
@@ -1083,6 +1106,6 @@
   <script src="assets/urumqi-curated-data.js?v=20261229-friends"></script>
   <script src="assets/hero-color-timelines.js?v=20261229k"></script>
   <script src="assets/sculptures/t9-viewer.js?v=t9-playback3"></script>
-  <script src="app.js?v=oled-glow-1"></script>
+  <script src="app.js?v=oled-liner-1"></script>
 </body>
 </html>

@@ -1777,6 +1777,32 @@
     "al-inrainbows":    "#D45514", // Radiohead In Rainbows warm vermilion
   };
 
+  const ALBUM_CURATION_META = {
+    "al-popstar":       { genre: "ALT R&B",         label: "NICE LIFE" },
+    "al-gtavi":         { genre: "ELECTRO SCORE",   label: "ED BANGER" },
+    "al-petal":         { genre: "DREAM POP",       label: "REPUBLIC" },
+    "al-dttg":          { genre: "HIP-HOP",         label: "COLUMBIA" },
+    "al-midwest":       { genre: "SYNTH POP",       label: "ISLAND / AMUSEMENT" },
+    "al-melodrama":     { genre: "ART POP",         label: "UNIVERSAL" },
+    "al-backward":      { genre: "ALT R&B / FUNK",  label: "INTERSCOPE" },
+    "al-essexhoney":    { genre: "INDIE SOUL",      label: "DOMINO" },
+    "al-spergy":        { genre: "NEO-SOUL",        label: "REPUBLIC" },
+    "al-neverenough":   { genre: "ALT R&B",         label: "REPUBLIC" },
+    "al-flowerboy":     { genre: "HIP-HOP / JAZZ",  label: "COLUMBIA" },
+    "al-cmiygl":        { genre: "HIP-HOP",         label: "COLUMBIA" },
+    "al-channelorange": { genre: "ALT R&B",         label: "DEF JAM" },
+    "al-nostalgia":     { genre: "ALT R&B MIXTAPE", label: "INDEPENDENT" },
+    "al-lonnybreaux":   { genre: "R&B ARCHIVE",     label: "UNRELEASED" },
+    "al-hmhas":         { genre: "ALT POP",         label: "DARKROOM / INTERSCOPE" },
+    "al-modusvivendi":  { genre: "SYNTH R&B",       label: "G.O.O.D. / DEF JAM" },
+    "al-lngshot":       { genre: "ALT HIP-HOP",     label: "INDEPENDENT" },
+    "al-dawnfm":        { genre: "SYNTHWAVE POP",   label: "XO / REPUBLIC" },
+    "al-blonde":        { genre: "AVANT-SOUL",      label: "BOYS DON'T CRY" },
+    "al-ctrl":          { genre: "ALT R&B",         label: "TOP DAWG ENT." },
+    "al-sos":           { genre: "R&B / POP",       label: "TOP DAWG / RCA" },
+    "al-inrainbows":    { genre: "ART ROCK",        label: "XL RECORDINGS" },
+  };
+
   // State
   let activeAlbumIdx = 0;
   let activeSubAlbumId = null;
@@ -3107,9 +3133,172 @@
       ? `<img src="${al.cover}" alt="${escapeHtml(al.title)}" />`
       : `<span>${escapeHtml(al.title.slice(0, 4))}</span>`;
     applyLyricAccentColor(resolveAlbumAccentColor(al));
+    updateAlbumEditorialStrip(al, trackObj);
     renderTrackSwitcher(al);
     loadLyricsForAlbum(al, trackObj);
     syncListeningMvStage(true);
+  }
+
+  function updateAlbumEditorialStrip(al, trackObj = null) {
+    const strip = document.getElementById("albumEditorialStrip");
+    if (!strip || !al) return;
+    const all = getShelfAlbums();
+    const idx = Math.max(0, all.findIndex((x) => x.id === al.id));
+    const meta = ALBUM_CURATION_META[al.id] || { genre: "PERSONAL ARCHIVE", label: "EDITION 33⅓" };
+    const tracks = getAlbumTracks(al);
+    const tIdx = trackObj ? Math.max(0, tracks.findIndex((t) => t.id === trackObj.id)) : 0;
+    const catEl = document.getElementById("aesCatNo");
+    const yearEl = document.getElementById("aesYear");
+    const genreEl = document.getElementById("aesGenre");
+    const titleEl = document.getElementById("aesAlbumTitle");
+    const artistEl = document.getElementById("aesArtistName");
+    const labelEl = document.getElementById("aesLabelLine");
+    if (catEl) catEl.textContent = `NO. ${String(idx + 1).padStart(2, "0")}`;
+    if (yearEl) yearEl.textContent = al.year || "ARCHIVE";
+    if (genreEl) genreEl.textContent = meta.genre;
+    if (titleEl) titleEl.textContent = al.title || "";
+    if (artistEl) artistEl.textContent = al.artist ? `— ${al.artist}` : "";
+    if (labelEl) {
+      const sideStr = `TRACK ${String(tIdx + 1).padStart(2, "0")} / ${String(Math.max(1, tracks.length)).padStart(2, "0")}`;
+      labelEl.textContent = `${meta.label} · ${sideStr}`;
+    }
+    kickAlbumMicroScope();
+  }
+
+  // Real-Time Hi-Fi Micro Oscilloscope beside "Albums" (Web Audio Analyser on HTTP/S + Smooth Harmonic Fallback)
+  let scopeAudioCtx = null;
+  let scopeAnalyser = null;
+  let scopeData = null;
+  let scopeAudioWired = false;
+  let scopeRafId = 0;
+  let scopeSmoothAmp = 0;
+
+  function ensureShelfScopeAnalyser() {
+    if (scopeAudioWired || location.protocol === "file:") return;
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if (!AudioCtx || !shelfAudio) return;
+    try {
+      scopeAudioCtx = new AudioCtx();
+      const srcNode = scopeAudioCtx.createMediaElementSource(shelfAudio);
+      scopeAnalyser = scopeAudioCtx.createAnalyser();
+      scopeAnalyser.fftSize = 256;
+      scopeAnalyser.smoothingTimeConstant = 0.82;
+      srcNode.connect(scopeAnalyser);
+      scopeAnalyser.connect(scopeAudioCtx.destination);
+      scopeData = new Uint8Array(scopeAnalyser.frequencyBinCount);
+      scopeAudioWired = true;
+    } catch {
+      scopeAudioCtx = null;
+      scopeAnalyser = null;
+    }
+  }
+
+  function renderAlbumMicroScope(ts) {
+    scopeRafId = 0;
+    const sr = document.getElementById("soundRoom");
+    const canvas = document.getElementById("albumScopeCanvas");
+    if (!sr || !canvas || sr.hidden) return;
+    const isVisible = sr.classList.contains("use-player-lcd") && sr.classList.contains("lcd-ready") && window.innerWidth > 768;
+    if (!isVisible) return;
+
+    const playing = !shelfAudio.paused;
+    const tagEl = document.getElementById("aesScopeTag");
+    if (tagEl) tagEl.textContent = playing ? "LIVE SIGNAL" : "STANDBY";
+
+    const ctx = canvas.getContext("2d");
+    const w = canvas.width;
+    const h = canvas.height;
+    const midY = h * 0.5;
+    ctx.clearRect(0, 0, w, h);
+
+    const pal = resolveMp3OledPalette();
+    // Subtle zero-axis hairline
+    ctx.beginPath();
+    ctx.moveTo(6, midY);
+    ctx.lineTo(w - 6, midY);
+    ctx.strokeStyle = "rgba(255, 255, 255, 0.12)";
+    ctx.lineWidth = 1;
+    ctx.stroke();
+
+    const targetAmp = playing ? 1 : 0;
+    scopeSmoothAmp += (targetAmp - scopeSmoothAmp) * (playing ? 0.14 : 0.10);
+
+    let hasLiveSamples = false;
+    if (playing && scopeAnalyser && scopeData) {
+      if (scopeAudioCtx && scopeAudioCtx.state === "suspended") {
+        scopeAudioCtx.resume().catch(() => {});
+      }
+      scopeAnalyser.getByteTimeDomainData(scopeData);
+      let peak = 0;
+      for (let i = 0; i < scopeData.length; i++) {
+        const d = Math.abs(scopeData[i] - 128);
+        if (d > peak) peak = d;
+      }
+      if (peak > 1.5) hasLiveSamples = true;
+    }
+
+    const pts = 72;
+    const tSec = (ts || performance.now()) * 0.001;
+    const buildPath = () => {
+      ctx.beginPath();
+      for (let i = 0; i <= pts; i++) {
+        const u = i / pts;
+        const x = 6 + u * (w - 12);
+        // Smooth Hann-like envelope so both ends taper organically into thin air
+        const win = Math.pow(Math.sin(Math.PI * u), 1.45);
+        let sample = 0;
+        if (hasLiveSamples) {
+          const idx = Math.min(scopeData.length - 1, Math.floor(u * scopeData.length));
+          const v = (scopeData[idx] - 128) / 128;
+          sample = clamp(v * 2.1, -1, 1);
+        } else {
+          // Musical organic harmonic wave fallback (e.g. file:// or silent intro)
+          const w1 = Math.sin(u * 14.5 - tSec * 5.2) * 0.44;
+          const w2 = Math.sin(u * 27.0 + tSec * 7.8) * 0.28;
+          const w3 = Math.cos(u * 9.0 - tSec * 2.9) * 0.22;
+          const pulse = 0.65 + 0.35 * Math.sin(tSec * 3.4);
+          sample = (w1 + w2 + w3) * pulse;
+        }
+        const y = midY + sample * (h * 0.37) * win * scopeSmoothAmp;
+        if (i === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      }
+    };
+
+    // Pass 1: Soft Luminous Album-Colored Phosphor Halo
+    ctx.save();
+    buildPath();
+    ctx.strokeStyle = pal.glow;
+    ctx.shadowColor = pal.glow;
+    ctx.shadowBlur = playing ? 12 : 4;
+    ctx.lineWidth = 2.4;
+    ctx.globalAlpha = playing ? 0.56 : 0.24;
+    ctx.lineCap = "round";
+    ctx.lineJoin = "round";
+    ctx.stroke();
+    ctx.restore();
+
+    // Pass 2: Razor-Sharp Luminous Silk Core
+    ctx.save();
+    buildPath();
+    ctx.strokeStyle = pal.core;
+    ctx.shadowColor = pal.core;
+    ctx.shadowBlur = playing ? 5 : 0;
+    ctx.lineWidth = 1.45;
+    ctx.globalAlpha = playing ? 0.96 : 0.52;
+    ctx.lineCap = "round";
+    ctx.lineJoin = "round";
+    ctx.stroke();
+    ctx.restore();
+
+    if (playing || scopeSmoothAmp > 0.015) {
+      scopeRafId = requestAnimationFrame(renderAlbumMicroScope);
+    }
+  }
+
+  function kickAlbumMicroScope() {
+    if (!shelfAudio.paused) ensureShelfScopeAnalyser();
+    if (!scopeRafId) scopeRafId = requestAnimationFrame(renderAlbumMicroScope);
   }
 
   function syncShelfPlayerUI() {
@@ -3141,6 +3330,7 @@
       });
     }
     syncListeningMvStage(false);
+    kickAlbumMicroScope();
   }
 
   // Custom LRC Editor Modal Handlers
@@ -6233,7 +6423,10 @@
         obj.dirty=true;
         obj.tilt=-.46;
         soundRoom.classList.toggle("lcd-ready",lcd);
-        if(lcd) obj.display ??= makePlayerDisplay(obj.model);
+        if(lcd) {
+          obj.display ??= makePlayerDisplay(obj.model);
+          kickAlbumMicroScope();
+        }
       }
       const reading=lcd && !shelfAudio.paused;
       if(audio && !!obj.reading!==reading){

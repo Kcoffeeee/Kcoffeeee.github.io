@@ -6218,8 +6218,174 @@ body:not(.is-owner) #soundRoom.use-player-lcd.lcd-ready .lyric-float-dock {
   padding:0;
   border:0;
 }
-body:not(.is-owner) #soundRoom.use-player-lcd.lcd-ready .shelf-head--listening {
-  grid-template-columns:1fr auto;
+
+/* Editorial Record Liner + Real-Time Micro Oscilloscope (Desktop Beside "Albums" when Philips MP3 LCD is Active!) */
+.album-editorial-strip {
+  display:none;
+}
+
+@media (min-width: 769px) {
+  #soundRoom.use-player-lcd.lcd-ready .shelf-head--listening,
+  body:not(.is-owner) #soundRoom.use-player-lcd.lcd-ready .shelf-head--listening {
+    position:relative;
+    grid-template-columns:auto minmax(0, 1fr) auto;
+  }
+
+  body.is-owner #soundRoom.use-player-lcd.lcd-ready .lyric-float-dock {
+    position:absolute;
+    top:0;
+    right:104px;
+    width:auto;
+    padding:0;
+    border:0;
+    pointer-events:auto;
+  }
+  body.is-owner #soundRoom.use-player-lcd.lcd-ready .lyric-live-tag {
+    display:none;
+  }
+
+  #soundRoom.use-player-lcd.lcd-ready .album-editorial-strip {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:16px;
+    min-width:0;
+    padding:4px 4px 4px 20px;
+    border-left:1px solid color-mix(in srgb, var(--mv-accent, var(--room-lyric-accent, #ffffff)) 34%, rgba(255, 255, 255, 0.14));
+    animation:aesReveal .48s cubic-bezier(.22, 1, .36, 1) both;
+  }
+}
+
+@keyframes aesReveal {
+  from { opacity:0; transform:translateY(4px); }
+  to   { opacity:1; transform:translateY(0); }
+}
+
+.aes-meta {
+  min-width:0;
+  display:flex;
+  flex-direction:column;
+  gap:4px;
+}
+
+.aes-kicker {
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  min-width:0;
+  font:600 9.5px/1.2 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  letter-spacing:.15em;
+  text-transform:uppercase;
+  color:var(--mv-accent, var(--room-lyric-accent, #9ce8ff));
+  text-shadow:0 0 14px color-mix(in srgb, var(--mv-accent, var(--room-lyric-accent, #ffffff)) 42%, transparent);
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+
+.aes-dot {
+  width:5px;
+  height:5px;
+  border-radius:50%;
+  flex-shrink:0;
+  background:currentColor;
+  box-shadow:0 0 10px currentColor;
+}
+
+#soundRoom.playing .aes-dot {
+  animation:lyricPulse 1.8s ease-in-out infinite;
+}
+
+.aes-sep {
+  opacity:.42;
+}
+
+.aes-title-line {
+  display:flex;
+  align-items:baseline;
+  gap:7px;
+  min-width:0;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+
+.aes-title-line strong {
+  font-family:"Space Grotesk", "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size:14.5px;
+  font-weight:500;
+  letter-spacing:-0.01em;
+  color:rgba(255, 255, 255, 0.94);
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+
+.aes-title-line span {
+  font-size:12px;
+  font-weight:400;
+  color:rgba(255, 255, 255, 0.56);
+  flex-shrink:0;
+}
+
+.aes-sub {
+  font:500 8.5px/1.2 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:rgba(255, 255, 255, 0.44);
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+
+#soundRoom:not(.has-cover-backdrop):not(.is-mv-dark) .album-editorial-strip {
+  border-left-color:color-mix(in srgb, var(--room-lyric-accent, #1e5bff) 26%, rgba(10, 12, 20, 0.10));
+}
+#soundRoom:not(.has-cover-backdrop):not(.is-mv-dark) .aes-kicker {
+  text-shadow:none;
+}
+#soundRoom:not(.has-cover-backdrop):not(.is-mv-dark) .aes-title-line strong {
+  color:#111318;
+}
+#soundRoom:not(.has-cover-backdrop):not(.is-mv-dark) .aes-title-line span {
+  color:rgba(17, 19, 24, 0.56);
+}
+#soundRoom:not(.has-cover-backdrop):not(.is-mv-dark) .aes-sub {
+  color:rgba(17, 19, 24, 0.44);
+}
+
+.aes-scope-wrap {
+  flex-shrink:0;
+  display:flex;
+  flex-direction:column;
+  align-items:flex-end;
+  gap:3px;
+}
+
+.aes-scope-canvas {
+  width:90px;
+  height:28px;
+  display:block;
+}
+
+.aes-scope-tag {
+  font:600 7.5px/1 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  letter-spacing:.18em;
+  color:rgba(255, 255, 255, 0.42);
+  transition:color .35s ease, text-shadow .35s ease;
+}
+
+#soundRoom.playing .aes-scope-tag {
+  color:var(--mv-accent, var(--room-lyric-accent, #9ce8ff));
+  text-shadow:0 0 10px color-mix(in srgb, var(--mv-accent, var(--room-lyric-accent, #ffffff)) 48%, transparent);
+}
+
+#soundRoom:not(.has-cover-backdrop):not(.is-mv-dark) .aes-scope-tag {
+  color:rgba(17, 19, 24, 0.42);
+  text-shadow:none;
+}
+
+@media (max-width: 1120px) and (min-width: 769px) {
+  .aes-scope-wrap { display:none; }
 }
 
 /* Left-Side Borderless Feathered MV Cinema Stage (Melts Invisibly Into Live MV-Synced Page Color!) */
