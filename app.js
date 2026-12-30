@@ -5836,7 +5836,7 @@
           col=col*.38+vec3(.008,.012,.018);
           if(px.x>0. && px.x<1. && px.y>0. && px.y<.80){
             vec4 ink=texture2D(lcd,px);
-            col+=ink.rgb*ink.a*vec3(.94,.986,1.);
+            col+=ink.rgb*ink.a*1.18;
           }
         }
       }else if(m==4.){
@@ -5958,11 +5958,47 @@
   ];
 
   const soundBounds=[];
+  function resolveMp3OledPalette(){
+    const al=getShelfAlbums().find(x=>x.id===activeShelfTrackId);
+    const rawHex=resolveAlbumAccentColor(al)||"#1E5BFF";
+    const clean=String(rawHex).replace("#","");
+    if(!/^[0-9a-fA-F]{6}$/.test(clean)){
+      return {key:"ice",core:"#F0F8FF",glow:"#7CC8FF",ui:"#BCE4FF",soft:"#E2F1FF"};
+    }
+    const r=parseInt(clean.slice(0,2),16)/255;
+    const g=parseInt(clean.slice(2,4),16)/255;
+    const b=parseInt(clean.slice(4,6),16)/255;
+    const mx=Math.max(r,g,b),mn=Math.min(r,g,b),d=mx-mn;
+    const l=(mx+mn)/2;
+    const s=d===0?0:d/(1-Math.abs(2*l-1));
+    if(s<0.14){
+      return {key:clean,core:"#F4F8FF",glow:"#9AC8FF",ui:"#DCEBFF",soft:"#EEF5FF"};
+    }
+    let h=0;
+    if(d>0){
+      if(mx===r)h=((g-b)/d+(g<b?6:0))*60;
+      else if(mx===g)h=((b-r)/d+2)*60;
+      else h=((r-g)/d+4)*60;
+    }
+    const hue=Math.round(h);
+    const sat=Math.round(clamp(s*100+18,82,100));
+    return {
+      key:clean,
+      core:`hsl(${hue}, ${sat}%, 81%)`,
+      glow:`hsl(${hue}, 100%, 60%)`,
+      ui:`hsl(${hue}, ${sat}%, 75%)`,
+      soft:`hsl(${hue}, 44%, 91%)`
+    };
+  }
+
   // The LCD occupies the first 380 rows of the shared 640 × 480 texture.
   function makePlayerDisplay(model){
     const screen=document.createElement("canvas");
     screen.width=640; screen.height=480;
     const ctx=screen.getContext("2d",{alpha:false});
+    const lyricLayer=document.createElement("canvas");
+    lyricLayer.width=640; lyricLayer.height=236;
+    const lyricCtx=lyricLayer.getContext("2d");
     const mask=document.createElement("canvas");
     const sample=4; // Sample the centre of each dot, away from antialiased edges.
     mask.height=16*sample;
@@ -5984,7 +6020,7 @@
 
     // Rasterize onto the font's native dot grid once. Move cached strips by
     // fractional pixels during scrolling, without re-hinting the glyphs.
-    function dotRow(text){
+    function dotRow(text,color="#fff"){
       pixels.font=font;
       mask.width=(Math.ceil(pixels.measureText(text).width)+2)*sample;
       pixels.scale(sample,sample);
@@ -5996,7 +6032,7 @@
       strip.width=width/sample*pitch;
       strip.height=height/sample*pitch;
       const dots=strip.getContext("2d");
-      dots.fillStyle="#fff";
+      dots.fillStyle=color;
       for(let y=0;y<height/sample;y++)for(let x=0;x<width/sample;x++){
         const centre=(y*sample+2)*width+x*sample+2;
         if(data[centre*4+3]<100)continue;
@@ -6026,17 +6062,26 @@
       const w=row.width*scale,h=row.height*scale;
       ctx.drawImage(row,320-w/2,y-h/2,w,h);
     }
-    function drawStatus(elapsed,duration){
+    function drawStatus(elapsed,duration,pal){
       ctx.fillStyle="#000";
       ctx.fillRect(0,0,640,480);
       ctx.save();ctx.translate(0,65);
-      ctx.fillStyle="#fff";
       const time=formatTime(elapsed)+" / "+formatTime(duration);
-      if(time!==clockText){
-        clockText=time;
-        clock=dotRow(time);
+      const clockKey=time+"|"+pal.key;
+      if(clockKey!==clockText){
+        clockText=clockKey;
+        clock=dotRow(time,pal.soft);
       }
+      ctx.save();
+      ctx.shadowColor=pal.glow;
+      ctx.shadowBlur=9;
       drawRow(clock,36,52);
+      ctx.restore();
+
+      ctx.save();
+      ctx.fillStyle=pal.ui;
+      ctx.shadowColor=pal.glow;
+      ctx.shadowBlur=12;
       if(shelfAudio.paused){
         ctx.fillRect(16,19,11,33); ctx.fillRect(36,19,11,33);
       }else{
@@ -6046,12 +6091,24 @@
         const height=shelfAudio.paused?1:1+((i*3+Math.floor(elapsed))%5);
         for(let j=0;j<height;j++)ctx.fillRect(69+i*11,47-j*7,7,5);
       }
-      ctx.strokeStyle="#fff";ctx.lineWidth=5;
+      ctx.restore();
+
+      ctx.save();
+      ctx.strokeStyle=pal.soft;ctx.fillStyle=pal.soft;ctx.lineWidth=5;
+      ctx.shadowColor=pal.glow;ctx.shadowBlur=7;
       ctx.strokeRect(546,20,69,30);ctx.fillRect(619,28,7,14);
       for(let i=0;i<4;i++)ctx.fillRect(552+i*15,26,12,18);
-      ctx.globalAlpha=.30;ctx.fillRect(10,72,620,4);
+      ctx.restore();
+
+      ctx.fillStyle=pal.ui;
+      ctx.globalAlpha=.26;ctx.fillRect(10,72,620,4);
       ctx.globalAlpha=1;
-      if(duration>0)ctx.fillRect(10,72,620*clamp(elapsed/duration,0,1),4);
+      if(duration>0){
+        ctx.save();
+        ctx.shadowColor=pal.glow;ctx.shadowBlur=10;
+        ctx.fillRect(10,72,620*clamp(elapsed/duration,0,1),4);
+        ctx.restore();
+      }
       ctx.restore();
     }
 
@@ -6122,16 +6179,32 @@
       const cue=cueAt(time,end);
       const strip=layout(cue.text);
       const {x,scale}=position(strip,cue,time);
-      const stamp=[Math.floor(elapsed),end,shelfAudio.paused,cue.text,x,scale].join("|");
+      const pal=resolveMp3OledPalette();
+      const stamp=[Math.floor(elapsed),end,shelfAudio.paused,cue.text,x,scale,pal.key].join("|");
       if(lastStamp===stamp)return false;
       lastStamp=stamp;
-      drawStatus(elapsed,end-start);
-      ctx.save();
-      ctx.beginPath();ctx.rect(12,144,616,232);ctx.clip();
+      drawStatus(elapsed,end-start,pal);
+      lyricCtx.clearRect(0,0,640,236);
+      lyricCtx.globalCompositeOperation="source-over";
       for(const part of strip.parts){
         const dx=x+part.x*scale,w=part.row.width*scale,h=part.row.height*scale;
-        if(dx<628 && dx+w>12)ctx.drawImage(part.row,dx,220-h/2,w,h);
+        if(dx<628 && dx+w>12)lyricCtx.drawImage(part.row,dx,76-h/2,w,h);
       }
+      lyricCtx.globalCompositeOperation="source-in";
+      lyricCtx.fillStyle=pal.core;
+      lyricCtx.fillRect(0,0,640,236);
+      lyricCtx.globalCompositeOperation="source-over";
+
+      ctx.save();
+      ctx.beginPath();ctx.rect(12,144,616,232);ctx.clip();
+      ctx.shadowColor=pal.glow;
+      ctx.shadowBlur=24;
+      ctx.globalAlpha=.78;
+      ctx.drawImage(lyricLayer,0,144);
+      ctx.shadowColor=pal.core;
+      ctx.shadowBlur=8;
+      ctx.globalAlpha=1;
+      ctx.drawImage(lyricLayer,0,144);
       ctx.restore();
       model.playback(screen);
       return true;
