@@ -2831,7 +2831,7 @@
       return;
     }
     if (soundCoverBlur) {
-      const targetBg = `url("${previewSrc(al.cover)}")`;
+      const targetBg = `url("${al.cover}")`;
       if (soundCoverBlur.style.backgroundImage !== targetBg) {
         soundCoverBlur.style.backgroundImage = targetBg;
       }
@@ -2920,8 +2920,10 @@
     } catch {}
   }
 
-  // Same-origin media allows canvas sampling without a third-party video host.
+  // Same-origin GitHub Pages media shards (direct mainland China access without VPN + 100% original uncompressed HD MVs!)
   const ALBUM_MEDIA_SHARD_MAP = {
+    "full-midwest-casual.flac": "mv-bank-1",
+    "full-midwest-naked.flac": "mv-bank-3",
     "mv-backward-juicy.mp4": "mv-bank-3",
     "mv-backward-themselves.mp4": "mv-bank-2",
     "mv-channelorange-lost.mp4": "mv-bank-2",
@@ -2950,16 +2952,15 @@
     "mv-spergy-who-knows.mp4": "mv-bank-3",
   };
 
-  function resolveAlbumMediaUrl(localSrc,original=false) {
+  function resolveAlbumMediaUrl(localSrc) {
     if (!localSrc) return "";
     if (/^https?:\/\//i.test(localSrc) || /^data:/i.test(localSrc) || /^blob:/i.test(localSrc)) return localSrc;
-    if (/^assets\/music\/full-midwest-(casual|naked)\.flac$/.test(localSrc)) return localSrc.replace(".flac",".m4a");
     if (location.protocol === "file:" || /^(localhost|127\.0\.0\.1|0\.0\.0\.0|\[::1\])$/i.test(location.hostname)) return localSrc;
     const clean = localSrc.split("?")[0];
     const base = clean.split("/").pop();
     const shard = ALBUM_MEDIA_SHARD_MAP[base];
     if (shard) {
-      return `/${shard}/${original?"":"stream/"}${encodeURIComponent(base)}`;
+      return `/${shard}/${encodeURIComponent(base)}`;
     }
     return localSrc;
   }
@@ -3075,8 +3076,8 @@
       if (soundSigLeft) soundSigLeft.textContent = mvInfo.mvMeta || "OFFICIAL MUSIC VIDEO";
       if (soundSigRight) soundSigRight.hidden = true;
 
-      if(mvKey!==mvInfo.mvSrc){mvKey=mvInfo.mvSrc;mvOriginal=false;}
-      const resolvedMvSrc = resolveAlbumMediaUrl(mvInfo.mvSrc,mvOriginal);
+      if(mvKey!==mvInfo.mvSrc){mvKey=mvInfo.mvSrc;}
+      const resolvedMvSrc = resolveAlbumMediaUrl(mvInfo.mvSrc);
       const srcChanged = listeningMvVideo.getAttribute("src") !== resolvedMvSrc;
       if (srcChanged) {
         listeningSide.classList.remove("is-mv-ready");
@@ -3138,11 +3139,7 @@
     };
     listeningMvVideo.addEventListener("error",()=>{
       if(!mvKey || soundRoom.hidden || !listeningMvVideo.hasAttribute("src"))return;
-      if(!mvOriginal && resolveAlbumMediaUrl(mvKey)!==resolveAlbumMediaUrl(mvKey,true)){
-        mvOriginal=true;
-      }else{
-        userPrefer3dInSoundRoom=true;
-      }
+      userPrefer3dInSoundRoom=true;
       syncListeningMvStage(true);
     });
     listeningMvVideo.addEventListener("loadeddata", revealMvReady);
@@ -7830,8 +7827,17 @@
     detailView.style.setProperty("--album-theme-cue-bg", `rgba(${ri}, ${gi}, ${bi}, 0.12)`);
   }
 
+  function isMobileLiveClient() {
+    return window.matchMedia("(max-width: 768px)").matches
+      || /Android|iPhone|iPad|iPod|MicroMessenger|Mobile/i.test(navigator.userAgent || "");
+  }
+
+  let liveUseSameOriginFallback = false;
   function resolveLiveVideoSrc(vid, fallbackSrc) {
-    return vid?.mobileSrc || vid?.src || fallbackSrc || "";
+    const isLocalHost = /^(localhost|127\.0\.0\.1|0\.0\.0\.0|\[::1\])$/i.test(window.location.hostname) || window.location.protocol === "file:";
+    if ((isMobileLiveClient() || liveUseSameOriginFallback) && vid && vid.mobileSrc) return vid.mobileSrc;
+    if (!isLocalHost && vid && vid.remoteSrc) return vid.remoteSrc;
+    return (vid && vid.src) || fallbackSrc || "";
   }
 
   function sampleStageCueFallback(vid, sec) {
@@ -8256,6 +8262,16 @@
     });
     heroBgVideo.addEventListener("pause", () => {
       if (isLiveHeroActive()) { syncHeroLiveControlsUI(); syncBgmUI(); }
+    });
+    heroBgVideo.addEventListener("error", () => {
+      if (!isLiveHeroActive() || liveUseSameOriginFallback) return;
+      const al = ALBUMS[activeAlbumIdx];
+      const lv = getActiveLiveVideo(al);
+      if (lv && lv.mobileSrc && heroBgVideo.getAttribute("src") !== lv.mobileSrc) {
+        liveUseSameOriginFallback = true;
+        heroBgVideo.src = lv.mobileSrc;
+        startHeroLivePlayback();
+      }
     });
     heroBgVideo.addEventListener("ended", () => {
       if (!isLiveHeroActive()) return;
