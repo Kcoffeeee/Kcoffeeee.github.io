@@ -2516,7 +2516,7 @@
     if (lyricCurrentLine) lyricCurrentLine.textContent = curText || "";
     if (lyricNextLine) lyricNextLine.textContent = (ctx && ctx.n1 !== undefined) ? ctx.n1 : (nextText || "");
     if (lyricNext2) lyricNext2.textContent = (ctx && ctx.n2) || "";
-    if (animate && lyricCurrentLine) {
+    if (animate && lyricCurrentLine && !soundRoom.classList.contains("lcd-ready")) {
       lyricCurrentLine.classList.remove("is-swap");
       void lyricCurrentLine.offsetWidth;
       lyricCurrentLine.classList.add("is-swap");
@@ -5962,82 +5962,89 @@
   function makePlayerDisplay(model){
     const screen=document.createElement("canvas");
     screen.width=640; screen.height=480;
-    const ctx=screen.getContext("2d");
-    ctx.textAlign="center";
-    ctx.textBaseline="middle";
-    let current, previous, changedAt, lastStamp, lastTrack;
-    const font=size=>'600 '+size+'px "Segoe UI", "Microsoft YaHei", sans-serif';
-    function wrap(text,size,width=618){
-      ctx.font=font(size);
-      const rows=[];
-      let line="";
-      // Keep words intact when possible, breaking CJK and long tokens by character.
-      for(const token of text.match(/[a-zA-Z0-9’'-]+|./gu)||[]){
-        if(ctx.measureText(line+token).width>width){
-          if(line.trim())rows.push(line.trim());
-          line="";
-        }
-        if(ctx.measureText(token).width>width){
-          for(const ch of token){
-            if(ctx.measureText(line+ch).width>width){rows.push(line);line="";}
-            line+=ch;
-          }
-        }else line+=token;
-      }
-      if(line.trim())rows.push(line.trim());
-      return rows;
+    const ctx=screen.getContext("2d",{alpha:false});
+    const mask=document.createElement("canvas");
+    const sample=4; // Sample the centre of each dot, away from antialiased edges.
+    mask.height=16*sample;
+    const pixels=mask.getContext("2d",{willReadFrequently:true});
+    const glyphSize=12, pitch=6;
+    const font='12px "Ark LCD", monospace';
+    const cache=new Map();
+    let lastStamp, clock, clockText;
+    // Load only for the listening-room LCD. System glyphs use the same dot grid
+    // while the local font loads, or if it lacks a character.
+    if(window.FontFace){
+      const face=new FontFace("Ark LCD",'url("assets/fonts/ark-pixel/ark-pixel-12px-monospaced-zh_hans.ttf.woff2")');
+      face.load().then(()=>{
+        document.fonts.add(face);
+        cache.clear();
+        lastStamp=clockText=null;
+      }).catch(()=>{});
     }
+
+    // Rasterize onto the font's native dot grid once. Move cached strips by
+    // fractional pixels during scrolling, without re-hinting the glyphs.
+    function dotRow(text){
+      pixels.font=font;
+      mask.width=(Math.ceil(pixels.measureText(text).width)+2)*sample;
+      pixels.scale(sample,sample);
+      pixels.font=font;
+      pixels.fillStyle="white";
+      pixels.fillText(text,1,12);
+      const {data,width,height}=pixels.getImageData(0,0,mask.width,mask.height);
+      const strip=document.createElement("canvas");
+      strip.width=width/sample*pitch;
+      strip.height=height/sample*pitch;
+      const dots=strip.getContext("2d");
+      dots.fillStyle="#fff";
+      for(let y=0;y<height/sample;y++)for(let x=0;x<width/sample;x++){
+        const centre=(y*sample+2)*width+x*sample+2;
+        if(data[centre*4+3]<100)continue;
+        dots.fillRect(x*pitch+.36,y*pitch+.36,pitch-.72,pitch-.72);
+      }
+      return strip;
+    }
+
+    // Keep a sentence on one strip. Split only the backing canvases so long
+    // lines stay below mobile texture limits, even for an unbroken word.
     function layout(text){
-      let size=76,rows=wrap(text,size);
-      while(rows.length*size*1.18>270 && size>10){
-        size-=2;
-        rows=wrap(text,size);
+      if(cache.has(text))return cache.get(text);
+      const chars=Array.from(text),parts=[];
+      let width=0;
+      for(let i=0;i<chars.length;i+=40){
+        const row=dotRow(chars.slice(i,i+40).join(""));
+        parts.push({row,x:width-pitch});
+        width+=row.width-2*pitch; // dotRow adds a blank column at each edge.
       }
-      // Avoid an orphan word or character. Prefer a modest reduction in type
-      // size to an extra row, then balance the remaining breaks.
-      for(let s=size-2;rows.length>1 && s>=size*.86;s-=2){
-        const shorter=wrap(text,s);
-        if(shorter.length<rows.length){size=s;rows=shorter;break;}
-      }
-      for(let w=598;rows.length>1 && w>=318;w-=20){
-        const balanced=wrap(text,size,w);
-        if(balanced.length>rows.length)break;
-        rows=balanced;
-      }
-      return {text,rows,size,step:Math.min(270/rows.length,size*1.18)};
+      const strip={width,parts};
+      if(cache.size>=5)cache.delete(cache.keys().next().value);
+      cache.set(text,strip);
+      return strip;
     }
-    function drawLine(line,y,opacity){
-      ctx.globalAlpha=opacity;
-      ctx.font=font(line.size);
-      line.rows.forEach((row,i)=>ctx.fillText(row,320,y+(i-(line.rows.length-1)/2)*line.step,618));
+    function drawRow(row,y,size){
+      const scale=size/(glyphSize*pitch);
+      const w=row.width*scale,h=row.height*scale;
+      ctx.drawImage(row,320-w/2,y-h/2,w,h);
     }
-    return ts=>{
-      const track=activeShelfTrackId+":"+activeShelfTrackSubId;
-      const timed=activeLyricLines.length || activeLyricPlain.length;
-      const text=(timed && lyricCurrentLine.textContent) || spTrackTitle.textContent;
-      const start=shelfTrackBounds.start || 0;
-      const duration=(shelfTrackBounds.end || shelfAudio.duration || 0)-start;
-      const elapsed=Math.max(0,shelfAudio.currentTime-start);
-      const stamp=[track,Math.floor(elapsed),duration,shelfAudio.paused,lastRenderedLyricIdx,lyricFetchSeq].join("|");
-      if(!current || current.text!==text || track!==lastTrack){
-        previous=track===lastTrack && !reducedMotion.matches && !shelfAudio.paused ? current : null;
-        current=layout(text);
-        changedAt=ts; lastTrack=track; lastStamp=null;
-      }
-      if(lastStamp===stamp && !previous)return false;
-      lastStamp=stamp;
-      ctx.clearRect(0,0,640,480);
+    function drawStatus(elapsed,duration){
+      ctx.fillStyle="#000";
+      ctx.fillRect(0,0,640,480);
+      ctx.save();ctx.translate(0,65);
       ctx.fillStyle="#fff";
-      ctx.font='bold 40px Consolas, monospace';
-      ctx.fillText(formatTime(elapsed)+" / "+formatTime(duration),310,37);
+      const time=formatTime(elapsed)+" / "+formatTime(duration);
+      if(time!==clockText){
+        clockText=time;
+        clock=dotRow(time);
+      }
+      drawRow(clock,36,52);
       if(shelfAudio.paused){
         ctx.fillRect(16,19,11,33); ctx.fillRect(36,19,11,33);
       }else{
-        ctx.beginPath();ctx.moveTo(16,16);ctx.lineTo(48,35);ctx.lineTo(16,54);ctx.fill();
+        for(let i=0;i<5;i++)ctx.fillRect(15+i*6,14+i*4,6,42-i*8);
       }
       for(let i=0;i<5;i++){
         const height=shelfAudio.paused?1:1+((i*3+Math.floor(elapsed))%5);
-        ctx.fillRect(69+i*11,52-height*7,7,height*7);
+        for(let j=0;j<height;j++)ctx.fillRect(69+i*11,47-j*7,7,5);
       }
       ctx.strokeStyle="#fff";ctx.lineWidth=5;
       ctx.strokeRect(546,20,69,30);ctx.fillRect(619,28,7,14);
@@ -6045,19 +6052,85 @@
       ctx.globalAlpha=.30;ctx.fillRect(10,72,620,4);
       ctx.globalAlpha=1;
       if(duration>0)ctx.fillRect(10,72,620*clamp(elapsed/duration,0,1),4);
+      ctx.restore();
+    }
+
+    // The shared lyrics dock anticipates each timestamp by 180 ms. Use the
+    // audio clock for the LCD so pause, seek and playback rate stay in sync.
+    function cueAt(time,end){
+      const lines=activeLyricLines;
+      if(lines.length){
+        if(lines[lastRenderedLyricIdx+1]?.t<=time+.18)syncLyricToTime(time);
+        let i=Math.min(lastRenderedLyricIdx,lines.length-1);
+        while(i>=0 && lines[i].t>time+.1)i--;
+        return {
+          text:lines[i]?.text || spTrackTitle.textContent,
+          start:Math.max(0,(lines[i]?.t || 0)-.1),
+          end:lines[i+1] ? lines[i+1].t-.1 : end,
+          last:!lines[i+1]
+        };
+      }
+      if(activeLyricPlain.length && shelfAudio.duration>0){
+        const gap=shelfAudio.duration/activeLyricPlain.length;
+        const i=Math.min(Math.floor(time/gap),activeLyricPlain.length-1);
+        return {text:activeLyricPlain[i],start:i*gap,end:(i+1)*gap,last:i===activeLyricPlain.length-1};
+      }
+      return {text:spTrackTitle.textContent,start:0,end,last:true};
+    }
+
+    // A short ramp on either side of a constant reading speed.
+    function scrollProgress(u){
+      const r=.12;
+      if(u<r)return u*u/(2*r*(1-r));
+      if(u>1-r)return 1-(1-u)*(1-u)/(2*r*(1-r));
+      return (u-r/2)/(1-r);
+    }
+    function position(strip,cue,time){
+      const span=Math.max(.05,cue.end-cue.start);
+      const t=clamp(time-cue.start,0,span);
+      const natural=strip.width/(pitch*glyphSize);
+      const fit=616/Math.max(1,natural);
+      // A small adjustment keeps near-fitting sentences still at full width.
+      const size=fit>=68?Math.min(86,fit):clamp(60+span*4,68,80);
+      const scale=size/(pitch*glyphSize);
+      const w=strip.width*scale;
+      const overflow=Math.max(0,w-616);
+      const left=overflow ? 12 : (640-w)/2;
+      const enter=cue.start>0?Math.min(.29,span*.18):0;
+      const exit=cue.last?0:Math.min(.21,span*.15);
+      const hold=Math.min(.46,span*.14);
+      const travel=Math.min(span-enter-exit-2*hold,Math.max(2.8,overflow/190));
+      const u=clamp((t-enter-hold)/travel,0,1);
+      let x=left-overflow*scrollProgress(u);
+      // Only one sentence is visible. Its tail clears the glass before the
+      // following sentence comes in from the right.
+      if(reducedMotion.matches){
+        const pages=Math.ceil(w/616);
+        if(pages>1)x=left-overflow*Math.min(pages-1,Math.floor(u*pages))/(pages-1);
+      }else if(t<enter){
+        x+=(628-left)*(1-t/enter)**2;
+      }else if(t>span-exit){
+        x-=(628-left)*((t-span+exit)/exit)**2;
+      }
+      return {x,scale};
+    }
+    return ()=>{
+      const time=shelfAudio.currentTime;
+      const start=shelfTrackBounds.start || 0;
+      const end=shelfTrackBounds.end || shelfAudio.duration || 0;
+      const elapsed=Math.max(0,time-start);
+      const cue=cueAt(time,end);
+      const strip=layout(cue.text);
+      const {x,scale}=position(strip,cue,time);
+      const stamp=[Math.floor(elapsed),end,shelfAudio.paused,cue.text,x,scale].join("|");
+      if(lastStamp===stamp)return false;
+      lastStamp=stamp;
+      drawStatus(elapsed,end-start);
       ctx.save();
-      ctx.beginPath();ctx.rect(0,80,640,296);ctx.clip();
-      const f=previous ? 1-Math.pow(1-clamp((ts-changedAt)/420,0,1),3) : 1;
-      if(previous)drawLine(previous,228-165*f,1-f);
-      drawLine(current,228+165*(1-f),f);
-      if(f===1)previous=null;
-      // Use spare space for context only when the adjoining sentence fits in full.
-      if(timed && current.rows.length<=2){
-        ctx.font=font(37);
-        ctx.globalAlpha=.52*f*f;
-        for(const [node,y] of [[lyricPrev1,106],[lyricNextLine,350]]){
-          if(ctx.measureText(node.textContent).width<=615)ctx.fillText(node.textContent,320,y);
-        }
+      ctx.beginPath();ctx.rect(12,144,616,232);ctx.clip();
+      for(const part of strip.parts){
+        const dx=x+part.x*scale,w=part.row.width*scale,h=part.row.height*scale;
+        if(dx<628 && dx+w>12)ctx.drawImage(part.row,dx,220-h/2,w,h);
       }
       ctx.restore();
       model.playback(screen);
