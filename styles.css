@@ -7965,6 +7965,74 @@ body:not(.is-owner) #soundRoom.use-player-lcd.lcd-ready .lyric-float-dock {
   height: 26px;
   max-width: min(100%, 340px);
 }
+.detail-view.is-urumqi-handwritten .hw-ink--click-open {
+  height: 22px;
+  max-width: 145px;
+}
+.detail-view.is-urumqi-handwritten .hw-ink--umq-kicker {
+  height: 20px;
+  max-width: min(88vw, 240px);
+}
+.detail-view.is-urumqi-handwritten .hw-ink--umq-title {
+  height: clamp(38px, 4.4vw, 56px);
+  max-width: min(86vw, 310px);
+}
+.detail-view.is-urumqi-handwritten .detail-title-cn--hw-chapters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px 6px;
+  line-height: 1.5;
+}
+.detail-view.is-urumqi-handwritten .hw-ink--umq-sub-ch {
+  height: 22px;
+}
+.detail-view.is-urumqi-handwritten .umq-hw-sep {
+  opacity: 0.55;
+  font-size: 13px;
+  margin: 0 2px;
+}
+.detail-view.is-urumqi-handwritten .hw-ink--umq-meta-k {
+  height: 15px;
+  margin-bottom: 2px;
+}
+.detail-view.is-urumqi-handwritten .hw-ink--umq-meta-v {
+  height: 19px;
+  max-width: min(88vw, 320px);
+}
+.detail-view.is-urumqi-handwritten .hw-ink--umq-meta-ch {
+  height: 20px;
+}
+.detail-view.is-urumqi-handwritten .hw-ink--umq-gate-title {
+  height: 28px;
+  max-width: min(86vw, 340px);
+}
+.detail-view.is-urumqi-handwritten .hw-ink--umq-gate-sub {
+  height: 22px;
+  max-width: min(86vw, 350px);
+  opacity: 0.78;
+}
+.detail-view.is-urumqi-handwritten .pb-gate-pill--hw {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.detail-view.is-urumqi-handwritten .hw-ink--gate-pill {
+  height: 21px;
+}
+.detail-view.is-urumqi-handwritten .pb-gate-pill-num,
+.detail-view.is-urumqi-handwritten .pb-gate-pill-cnt {
+  font-size: 13px;
+  opacity: 0.82;
+}
+.detail-view.is-ambient-hero.is-dark-ambient .topbar-return-btn {
+  background: rgba(255, 255, 255, 0.14);
+  color: rgba(255, 255, 255, 0.94);
+}
+.detail-view.is-ambient-hero.is-dark-ambient .topbar-return-btn:hover {
+  background: rgba(255, 255, 255, 0.90);
+  color: #0e1320;
+}
 
 .detail-view.is-urumqi-handwritten .subalbum-hint-badge {
   display: inline-flex;
@@ -8107,6 +8175,34 @@ body:not(.is-owner) #soundRoom.use-player-lcd.lcd-ready .lyric-float-dock {
 
 @media (max-width: 768px) {
   /* --- 1. MUSIC LISTENING ROOM (#soundRoom) --- */
+  /* Keep ← ARCHIVE header strictly above 4:3 / 16:9 MV stage so mobile visitors can ALWAYS exit effortlessly! */
+  #soundRoom > .room-head {
+    position: relative;
+    z-index: 40;
+    padding: 10px 14px;
+  }
+  #soundRoom.has-mv-ambient .leave-room,
+  #soundRoom.has-cover-backdrop .leave-room {
+    display: inline-flex;
+    align-items: center;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: rgba(10, 14, 20, 0.44);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    color: #ffffff;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22);
+  }
+  #soundRoom .listening-side.has-mv-active {
+    position: relative;
+    z-index: 2;
+    margin-top: 2px;
+  }
+  #soundRoom .listening-mv-stage {
+    inset: 0 -2% 0 -2%;
+  }
+
   #soundRoom .wheel-track-badge {
     top: 3px;
     left: 3px;

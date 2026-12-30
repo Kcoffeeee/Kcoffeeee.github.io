@@ -7529,9 +7529,16 @@
       "Texas": "ui-pause-texas",
       "The greatest": "ui-pause-the-greatest",
     };
-    const urumqiPauseKey = isUrumqiDetailOpen && st.playing ? urumqiPauseKeyMap[shortTitle] : "";
-    if (urumqiPauseKey) {
-      detailAudioLabel.innerHTML = makeHwInkHtml(urumqiPauseKey, topbarText, "hw-ink--pausedtmf");
+    const urumqiResumeKeyMap = {
+      "DtMF": "ui-resume-dtmf",
+      "Texas": "ui-resume-texas",
+      "The greatest": "ui-resume-the-greatest",
+    };
+    const urumqiAudioHwKey = isUrumqiDetailOpen
+      ? (st.playing ? urumqiPauseKeyMap[shortTitle] : (st.isCustom ? urumqiResumeKeyMap[shortTitle] : ""))
+      : "";
+    if (urumqiAudioHwKey) {
+      detailAudioLabel.innerHTML = makeHwInkHtml(urumqiAudioHwKey, topbarText, "hw-ink--pausedtmf");
     } else {
       detailAudioLabel.textContent = topbarText;
     }
@@ -8758,7 +8765,11 @@
         }
         subalbumHintBadge.style.color = "";
       } else {
-        subalbumHintBadge.textContent = "点击任意小相册展开";
+        if (isUrumqiHw) {
+          subalbumHintBadge.innerHTML = makeHwInkHtml("ui-umq-click-open", "点击任意小相册展开", "hw-ink--click-open");
+        } else {
+          subalbumHintBadge.textContent = "点击任意小相册展开";
+        }
         subalbumHintBadge.style.color = "";
       }
     }
@@ -8770,6 +8781,21 @@
     "ui-pause-dtmf":         { src: "assets/handwriting/ui-pause-dtmf.png?v=1",         w: 128, h: 47 },
     "ui-pause-texas":        { src: "assets/handwriting/ui-pause-texas.png?v=1",        w: 241, h: 59 },
     "ui-pause-the-greatest": { src: "assets/handwriting/ui-pause-the-greatest.png?v=1", w: 319, h: 58 },
+    "ui-resume-dtmf":         { src: "assets/handwriting/ui-resume-dtmf.png?v=1",         w: 232, h: 67 },
+    "ui-resume-texas":        { src: "assets/handwriting/ui-resume-texas.png?v=1",        w: 220, h: 57 },
+    "ui-resume-the-greatest": { src: "assets/handwriting/ui-resume-the-greatest.png?v=1", w: 329, h: 62 },
+    "ui-umq-kicker":          { src: "assets/handwriting/ui-umq-kicker.png?v=1",          w: 535, h: 53 },
+    "ui-umq-title":           { src: "assets/handwriting/ui-umq-title.png?v=1",           w: 249, h: 59 },
+    "ui-umq-city":            { src: "assets/handwriting/ui-umq-city.png?v=1",            w: 140, h: 62 },
+    "ui-umq-meta-loc-k":      { src: "assets/handwriting/ui-umq-meta-loc-k.png?v=1",      w: 147, h: 44 },
+    "ui-umq-meta-time-k":     { src: "assets/handwriting/ui-umq-meta-time-k.png?v=1",     w: 106, h: 37 },
+    "ui-umq-meta-loc-v":      { src: "assets/handwriting/ui-umq-meta-loc-v.png?v=1",      w: 647, h: 59 },
+    "ui-umq-meta-time-v":     { src: "assets/handwriting/ui-umq-meta-time-v.png?v=1",     w: 196, h: 48 },
+    "ui-umq-meta-cur-k":      { src: "assets/handwriting/ui-umq-meta-cur-k.png?v=1",      w: 174, h: 39 },
+    "ui-umq-meta-cur-v":      { src: "assets/handwriting/ui-umq-meta-cur-v.png?v=1",      w: 390, h: 54 },
+    "ui-umq-click-open":      { src: "assets/handwriting/ui-umq-click-open.png?v=1",      w: 277, h: 69 },
+    "ui-umq-gate-title":      { src: "assets/handwriting/ui-umq-gate-title.png?v=1",      w: 718, h: 72 },
+    "ui-umq-gate-sub":        { src: "assets/handwriting/ui-umq-gate-sub.png?v=1",        w: 763, h: 64 },
     "ui-prev":             { src: "assets/handwriting/ui-prev.png?v=1",             w: 60,  h: 27 },
     "ui-next":             { src: "assets/handwriting/ui-next.png?v=1",             w: 61,  h: 36 },
     "ui-chapters-heading": { src: "assets/handwriting/ui-chapters-heading.png?v=1", w: 531, h: 50 },
@@ -8835,24 +8861,58 @@
       if (closeProjectBtn) closeProjectBtn.textContent = "CLOSE ALBUM";
     }
     syncBgmUI();
-    detailKicker.textContent = `ARCHIVE ${String(activeAlbumIdx + 1).padStart(2, "0")} / ${String(ALBUMS.length).padStart(2, "0")} · ${album.time}`;
+    const kickerPlain = `ARCHIVE ${String(activeAlbumIdx + 1).padStart(2, "0")} / ${String(ALBUMS.length).padStart(2, "0")} · ${album.time}`;
+    const metaKeyEls = albumHeroBanner ? albumHeroBanner.querySelectorAll(".detail-meta-inline .meta-key") : [];
     const handwritten = Boolean(sub && sub.handwrittenHero);
     albumHeroBanner.classList.toggle("is-notebook", handwritten);
     albumHeroBanner.classList.toggle("is-sunset", sub?.handwrittenHero === "sunset");
-    detailTitleEn.textContent = sub ? `${album.titleEn} / ${sub.titleEn}` : album.titleEn;
-    const subtitle = sub ? sub.titleCn : album.titleCn;
-    const split = subtitle.indexOf(" · ");
-    if (handwritten && split !== -1) {
-      const separator = document.createElement("span");
-      separator.className = "notes-separator";
-      separator.textContent = " · ";
-      detailTitleCn.replaceChildren(subtitle.slice(0, split), separator, subtitle.slice(split + 3));
+    detailTitleCn.classList.toggle("detail-title-cn--hw-chapters", isUrumqiHw && !sub);
+
+    if (isUrumqiHw) {
+      detailKicker.innerHTML = makeHwInkHtml("ui-umq-kicker", kickerPlain, "hw-ink--umq-kicker");
+      if (metaKeyEls[0]) metaKeyEls[0].innerHTML = makeHwInkHtml("ui-umq-meta-loc-k", "LOCATION", "hw-ink--umq-meta-k");
+      if (metaKeyEls[1]) metaKeyEls[1].innerHTML = makeHwInkHtml("ui-umq-meta-time-k", "TIME", "hw-ink--umq-meta-k");
+      if (metaKeyEls[2]) metaKeyEls[2].innerHTML = makeHwInkHtml("ui-umq-meta-cur-k", "CURATION", "hw-ink--umq-meta-k");
+      if (!sub) {
+        detailTitleEn.innerHTML = makeHwInkHtml("ui-umq-title", album.titleEn, "hw-ink--umq-title");
+        const chParts = (album.subAlbums || []).map((s) =>
+          makeHwInkHtml(`ch-title-${s.id}`, s.titleEn, "hw-ink--umq-sub-ch")
+        );
+        detailTitleCn.innerHTML =
+          `${makeHwInkHtml("ui-umq-city", "乌鲁木齐", "hw-ink--umq-sub-ch")}` +
+          `<span class="umq-hw-sep">·</span>` +
+          chParts.join(`<span class="umq-hw-sep">/</span>`);
+        detailLocation.innerHTML = makeHwInkHtml("ui-umq-meta-loc-v", album.location, "hw-ink--umq-meta-v");
+      } else {
+        detailTitleEn.textContent = `${album.titleEn} / ${sub.titleEn}`;
+        detailTitleCn.textContent = sub.titleCn;
+        detailLocation.innerHTML =
+          `${makeHwInkHtml("ui-umq-city", "乌鲁木齐", "hw-ink--umq-meta-ch")}` +
+          `<span class="umq-hw-sep">·</span>` +
+          `${makeHwInkHtml(`ch-title-${sub.id}`, sub.titleEn, "hw-ink--umq-meta-ch")}`;
+      }
+      detailTime.innerHTML = makeHwInkHtml("ui-umq-meta-time-v", album.time, "hw-ink--umq-meta-v");
+      detailArchiveMeta.innerHTML = makeHwInkHtml("ui-umq-meta-cur-v", `${total} PHOTOS · ${album.subAlbums.length} CHAPTERS`, "hw-ink--umq-meta-v");
     } else {
-      detailTitleCn.textContent = subtitle;
+      detailKicker.textContent = kickerPlain;
+      if (metaKeyEls[0]) metaKeyEls[0].textContent = "LOCATION";
+      if (metaKeyEls[1]) metaKeyEls[1].textContent = "TIME";
+      if (metaKeyEls[2]) metaKeyEls[2].textContent = "CURATION";
+      detailTitleEn.textContent = sub ? `${album.titleEn} / ${sub.titleEn}` : album.titleEn;
+      const subtitle = sub ? sub.titleCn : album.titleCn;
+      const split = subtitle.indexOf(" · ");
+      if (handwritten && split !== -1) {
+        const separator = document.createElement("span");
+        separator.className = "notes-separator";
+        separator.textContent = " · ";
+        detailTitleCn.replaceChildren(subtitle.slice(0, split), separator, subtitle.slice(split + 3));
+      } else {
+        detailTitleCn.textContent = subtitle;
+      }
+      detailLocation.textContent = sub ? `${album.titleEn} · ${sub.titleEn}` : album.location;
+      detailTime.textContent = album.time;
+      detailArchiveMeta.textContent = album.subAlbums ? `${total} PHOTOS · ${album.subAlbums.length} CHAPTERS` : `${total} PHOTOS`;
     }
-    detailLocation.textContent = sub ? `${album.titleEn} · ${sub.titleEn}` : album.location;
-    detailTime.textContent = album.time;
-    detailArchiveMeta.textContent = album.subAlbums ? `${total} PHOTOS · ${album.subAlbums.length} CHAPTERS` : `${total} PHOTOS`;
 
     const heroLeftCol = albumHeroBanner ? albumHeroBanner.querySelector(".hero-left-col") : null;
     const hwPlateEl = document.getElementById("heroHandwrittenPlate");
@@ -9037,9 +9097,15 @@
 
     // Chapter-First Gate: Do NOT dump all photos before the visitor selects a chapter!
     if (album.subAlbums && album.subAlbums.length && !sub) {
+      const isUrumqiHw = album.id === "urumqi";
       const gate = document.createElement("div");
       gate.className = "pb-chapter-gate";
-      gate.innerHTML = `
+      gate.innerHTML = isUrumqiHw ? `
+        <div class="pb-gate-icon" aria-hidden="true">◎</div>
+        <h3 class="pb-gate-title">${makeHwInkHtml("ui-umq-gate-title", "点击上方任意小相册，展开悬浮画册浏览", "hw-ink--umq-gate-title")}</h3>
+        <p class="pb-gate-sub">${makeHwInkHtml("ui-umq-gate-sub", `${album.titleEn} · ${album.subAlbums.length} CHAPTERS · SELECT A ROLL TO BEGIN`, "hw-ink--umq-gate-sub")}</p>
+        <div class="pb-gate-pills"></div>
+      ` : `
         <div class="pb-gate-icon" aria-hidden="true">◎</div>
         <h3 class="pb-gate-title">点击上方任意小相册，展开悬浮画册浏览</h3>
         <p class="pb-gate-sub">${escapeHtml(album.titleEn)} · ${album.subAlbums.length} CHAPTERS · SELECT A ROLL TO BEGIN</p>
@@ -9050,7 +9116,12 @@
         const pill = document.createElement("button");
         pill.type = "button";
         pill.className = "pb-gate-pill";
-        pill.textContent = `${String(idx + 1).padStart(2, "0")} · ${s.titleEn} (${s.photos.length})`;
+        if (isUrumqiHw && URUMQI_HW_ASSETS[`ch-title-${s.id}`]) {
+          pill.classList.add("pb-gate-pill--hw");
+          pill.innerHTML = `<span class="pb-gate-pill-num">${String(idx + 1).padStart(2, "0")} ·</span>${makeHwInkHtml(`ch-title-${s.id}`, s.titleEn, "hw-ink--gate-pill")}<span class="pb-gate-pill-cnt">(${s.photos.length})</span>`;
+        } else {
+          pill.textContent = `${String(idx + 1).padStart(2, "0")} · ${s.titleEn} (${s.photos.length})`;
+        }
         pill.addEventListener("click", () => {
           activeSubAlbumId = s.id;
           activeCarouselIdx = 0;
