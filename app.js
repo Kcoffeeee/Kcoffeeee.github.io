@@ -651,6 +651,25 @@
       note: "LNGSHOT《S.W.I.S.H.》——《Bananas》，冷银金属感高能节奏，配 1080p 官方 MV。",
     },
     {
+      id: "al-delulupack",
+      title: "Delulu Pack",
+      artist: "KiiiKiii",
+      year: "2026",
+      color: "#D93B5E",
+      cover: "assets/covers/kiiikiii-delulu.jpg",
+      trackTitle: "Delulu",
+      audioSrc: "assets/music/full-kiiikiii-delulu.mp3",
+      mvSrc: "assets/videos/albums/mv-kiiikiii-delulu.mp4",
+      mvAspect: "16 / 9",
+      mvOffsetSec: -0.96,
+      mvMeta: "DELULU · TRACK FILM",
+      mvFallbackBg: [44, 24, 30],
+      mvFallbackAccent: "#FF5C8A",
+      startSec: 0,
+      endSec: 0,
+      note: "KiiiKiii《Delulu Pack》——《Delulu》，霓虹夜色与元气律动，配 1080p Track Film。",
+    },
+    {
       id: "al-dawnfm",
       title: "Dawn FM",
       artist: "The Weeknd",
@@ -1737,7 +1756,7 @@
 
   // Persistence Keys
   const PROFILE_KEY = "jr_black_profile_v9";
-  const SHELF_ALBUMS_KEY = "jr_shelf_albums_v19";
+  const SHELF_ALBUMS_KEY = "jr_shelf_albums_v20";
   const SHELF_BOOKS_KEY = "jr_shelf_books_v13";
   const BOOK_NOTES_KEY = "jr_book_notes_v1";
   const BOOK_CUSTOM_TXT_KEY = "jr_book_txt_v1";
@@ -1770,6 +1789,7 @@
     "al-hmhas":         "#16689E", // Billie Eilish HIT ME HARD AND SOFT ocean abyss blue
     "al-modusvivendi":  "#E8561A", // 070 Shake Modus Vivendi cybernetic chrome-orange
     "al-lngshot":       "#C42530", // LNGSHOT S.W.I.S.H. chrome-crimson
+    "al-delulupack":    "#D93B5E", // KiiiKiii Delulu Pack cherry-rose crimson
     "al-dawnfm":        "#1D64A8", // The Weeknd Dawn FM synth slate-blue
     "al-blonde":        "#1B7A54", // Frank Ocean Blonde deep sage-emerald
     "al-ctrl":          "#1E7A45", // SZA Ctrl lush forest green
@@ -1796,6 +1816,7 @@
     "al-hmhas":         { genre: "ALT POP",         label: "DARKROOM / INTERSCOPE" },
     "al-modusvivendi":  { genre: "SYNTH R&B",       label: "G.O.O.D. / DEF JAM" },
     "al-lngshot":       { genre: "ALT HIP-HOP",     label: "INDEPENDENT" },
+    "al-delulupack":    { genre: "K-POP / DANCE",   label: "STARSHIP ENT." },
     "al-dawnfm":        { genre: "SYNTHWAVE POP",   label: "XO / REPUBLIC" },
     "al-blonde":        { genre: "AVANT-SOUL",      label: "BOYS DON'T CRY" },
     "al-ctrl":          { genre: "ALT R&B",         label: "TOP DAWG ENT." },
@@ -2913,6 +2934,7 @@
     "mv-hmhas-chihiro.mp4": "mv-bank-2",
     "mv-hmhas-wildflower-live.mp4": "mv-bank-2",
     "mv-inrainbows-weird-fishes.mp4": "mv-bank-1",
+    "mv-kiiikiii-delulu.mp4": "mv-bank-1",
     "mv-lngshot-bananas.mp4": "mv-bank-3",
     "mv-melodrama-perfect-places.mp4": "mv-bank-2",
     "mv-midwest-casual.mp4": "mv-bank-1",
