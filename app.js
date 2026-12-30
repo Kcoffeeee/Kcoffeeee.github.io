@@ -7502,8 +7502,14 @@
     detailAudioBtn.classList.toggle("is-playing", st.playing);
     detailAudioBtn.setAttribute("aria-pressed", String(st.playing));
     const isUrumqiDetailOpen = detailView && !detailView.hidden && ALBUMS[activeAlbumIdx] && ALBUMS[activeAlbumIdx].id === "urumqi";
-    if (isUrumqiDetailOpen && st.playing && shortTitle === "DtMF") {
-      detailAudioLabel.innerHTML = makeHwInkHtml("ui-pause-dtmf", topbarText, "hw-ink--pausedtmf");
+    const urumqiPauseKeyMap = {
+      "DtMF": "ui-pause-dtmf",
+      "Texas": "ui-pause-texas",
+      "The greatest": "ui-pause-the-greatest",
+    };
+    const urumqiPauseKey = isUrumqiDetailOpen && st.playing ? urumqiPauseKeyMap[shortTitle] : "";
+    if (urumqiPauseKey) {
+      detailAudioLabel.innerHTML = makeHwInkHtml(urumqiPauseKey, topbarText, "hw-ink--pausedtmf");
     } else {
       detailAudioLabel.textContent = topbarText;
     }
@@ -8739,7 +8745,9 @@
   const URUMQI_HW_ASSETS = {
     "ui-back-archive":     { src: "assets/handwriting/ui-back-archive.png?v=1",     w: 276, h: 39 },
     "ui-album-05":         { src: "assets/handwriting/ui-album-05.png?v=1",         w: 182, h: 32 },
-    "ui-pause-dtmf":       { src: "assets/handwriting/ui-pause-dtmf.png?v=1",       w: 128, h: 47 },
+    "ui-pause-dtmf":         { src: "assets/handwriting/ui-pause-dtmf.png?v=1",         w: 128, h: 47 },
+    "ui-pause-texas":        { src: "assets/handwriting/ui-pause-texas.png?v=1",        w: 241, h: 59 },
+    "ui-pause-the-greatest": { src: "assets/handwriting/ui-pause-the-greatest.png?v=1", w: 319, h: 58 },
     "ui-prev":             { src: "assets/handwriting/ui-prev.png?v=1",             w: 60,  h: 27 },
     "ui-next":             { src: "assets/handwriting/ui-next.png?v=1",             w: 61,  h: 36 },
     "ui-chapters-heading": { src: "assets/handwriting/ui-chapters-heading.png?v=1", w: 531, h: 50 },
@@ -8749,7 +8757,7 @@
     "ui-album-soundtrack": { src: "assets/handwriting/ui-album-soundtrack.png?v=1", w: 292, h: 50 },
     "ui-chapter-done":     { src: "assets/handwriting/ui-chapter-done.png?v=1",     w: 799, h: 104 },
     "ui-to-next-chapter":  { src: "assets/handwriting/ui-to-next-chapter.png?v=1",  w: 293, h: 139 },
-    "ui-to-next-album":    { src: "assets/handwriting/ui-to-next-album.png?v=1",    w: 419, h: 135 },
+    "ui-to-next-album":    { src: "assets/handwriting/ui-to-next-album.png?v=2",    w: 411, h: 77 },
     "ch-title-snow-winter":      { src: "assets/handwriting/ch-title-snow-winter.png?v=1",      w: 329, h: 115 },
     "ch-sub-snow-winter":        { src: "assets/handwriting/ch-sub-snow-winter.png?v=1",        w: 638, h: 60 },
     "ch-title-classroom-desk":   { src: "assets/handwriting/ch-title-classroom-desk.png?v=1",   w: 392, h: 94 },
@@ -9100,7 +9108,7 @@
             : `下一个相册 · ${escapeHtml(nextInfo.album.titleEn)}`}">
             ${nextInfo.type === "chapter"
               ? makeHwInkHtml("ui-to-next-chapter", "至下一章", "hw-ink--paper-note-ch")
-              : makeHwInkHtml("ui-to-next-album", "下一个相册", "hw-ink--paper-note-al")}
+              : makeHwInkHtml("ui-to-next-album", "继续前往下一个相册", "hw-ink--paper-note-al")}
           </button>
         </div>
       ` : `

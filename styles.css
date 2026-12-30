@@ -8088,7 +8088,8 @@ body:not(.is-owner) #soundRoom.use-player-lcd.lcd-ready .lyric-float-dock {
 }
 
 .detail-view.is-urumqi-handwritten .hw-ink--paper-note-al {
-  height: 40px;
+  height: 36px;
+  max-width: min(84vw, 310px);
   opacity: 1;
   transform: none;
 }
