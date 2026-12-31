@@ -13,7 +13,7 @@
   <link rel="stylesheet" href="assets/fonts/web/fonts.css?v=1" />
   <link rel="preload" href="assets/sculptures/objects.js" as="script" />
   <link rel="preload" href="assets/sculptures/prima-camera.js?v=1" as="script" />
-  <link rel="stylesheet" href="styles.css?v=reader-audio1" />
+  <link rel="stylesheet" href="styles.css?v=friends1" />
 </head>
 <body>
   <!-- Global BGM, Shelf Album Player & Opened-Album Soundtrack Elements -->
@@ -35,7 +35,7 @@
           <div class="identity-top">
             <h1 class="wordmark" data-editable="name">苹果气泡美式</h1>
             <p class="identity-sub" data-editable="bio">
-              只是希望不要忘记这些
+              记忆储藏室
             </p>
           </div>
 
@@ -99,6 +99,18 @@
             <span id="ownerGateTrigger" title="站长管理入口（双击或 Ctrl+Shift+E）">ARCHIVE 2025 — 2026</span>
             <span>05 ARCHIVES · 22 ALBUMS · 29 BOOKS</span>
             <button type="button" class="owner-exit-pill owner-only" id="ownerExitBtn">● OWNER EDITING · 点击退出</button>
+
+            <div class="identity-friends" id="identityFriends" aria-label="友情链接">
+              <button type="button" class="friends-trigger-btn" id="openFriendsModalBtn" title="查看友情链接与朋友的个人网站">
+                <img class="friends-shuiyuan-icon" src="assets/shuiyuan-icon.png" alt="水源图标" />
+                <span class="friends-trigger-copy">
+                  <strong class="friends-trigger-title">友链 · FRIENDS</strong>
+                  <span class="friends-trigger-sub" id="friendsCountLabel">朋友的个人网站</span>
+                </span>
+                <i class="friends-trigger-arrow" aria-hidden="true">↗</i>
+              </button>
+              <div class="friends-inline-list" id="sidebarFriendsList" hidden></div>
+            </div>
           </div>
         </div>
       </aside>
@@ -894,6 +906,39 @@
     </div>
   </div>
 
+  <!-- Friend Links Modal -->
+  <div class="modal-backdrop" id="friendsModal" hidden role="dialog" aria-modal="true" aria-labelledby="friendsModalTitle">
+    <div class="modal-box modal-box--friends">
+      <div class="modal-head">
+        <div class="friends-modal-title-wrap">
+          <img class="friends-modal-icon" src="assets/shuiyuan-icon.png" alt="水源图标" />
+          <div>
+            <h3 id="friendsModalTitle">友情链接 · FRIENDS</h3>
+            <p class="friends-modal-sub">朋友们的个人网站与线上坐标</p>
+          </div>
+        </div>
+        <button type="button" class="modal-close" data-close-modal="friendsModal" aria-label="关闭">×</button>
+      </div>
+
+      <div class="friends-modal-list" id="friendsModalList"></div>
+
+      <div class="friends-modal-empty" id="friendsModalEmpty" hidden>
+        <p>这里预留给朋友们的个人网站。</p>
+        <button type="button" class="outline-btn" id="friendsCopyEmailBtn">复制邮箱交换友链</button>
+      </div>
+
+      <form id="addFriendForm" class="modal-form friends-add-form owner-only">
+        <div class="meta-key">ADD FRIEND LINK · 添加朋友的个人网站</div>
+        <label><span>朋友昵称 / 站点名</span><input type="text" name="name" required placeholder="例如：小明的个人站" /></label>
+        <label><span>网站链接 / URL</span><input type="url" name="url" required placeholder="https://example.com" /></label>
+        <label><span>一句话简介（可选）</span><input type="text" name="note" placeholder="摄影、音乐或生活记录" /></label>
+        <div class="editor-actions">
+          <button type="submit" class="solid-btn">+ 添加友链</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <!-- Custom LRC Lyrics Editor Modal -->
   <div class="modal-backdrop" id="lrcModal" hidden role="dialog" aria-modal="true" aria-labelledby="lrcModalTitle">
     <div class="modal-box">
@@ -1109,6 +1154,6 @@
   <script src="assets/urumqi-curated-data.js?v=20261229-friends"></script>
   <script src="assets/hero-color-timelines.js?v=20261229k"></script>
   <script src="assets/sculptures/t9-viewer.js?v=t9-playback3"></script>
-  <script src="app.js?v=reader-audio1"></script>
+  <script src="app.js?v=friends1"></script>
 </body>
 </html>

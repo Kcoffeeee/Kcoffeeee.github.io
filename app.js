@@ -1742,7 +1742,7 @@
 
   const DEFAULT_PROFILE = {
     name: "苹果气泡美式",
-    bio: "只是希望不要忘记这些",
+    bio: "记忆储藏室",
     email: "jinrongthecreator111@gmail.com",
     githubLabel: "Kcoffeeee",
     githubUrl: "https://github.com/Kcoffeeee",
@@ -1751,8 +1751,12 @@
     location: "SHANGHAI · ON THE ROAD",
   };
 
+  // Friend Links (add friends here to publish globally to all visitors, e.g. { id: "fl-1", name: "朋友站名", url: "https://...", note: "一句话简介" })
+  const DEFAULT_FRIEND_LINKS = [];
+
   // Persistence Keys
-  const PROFILE_KEY = "jr_black_profile_v10";
+  const PROFILE_KEY = "jr_black_profile_v11";
+  const FRIEND_LINKS_KEY = "jr_friend_links_v1";
   const SHELF_ALBUMS_KEY = "jr_shelf_albums_v20";
   const SHELF_BOOKS_KEY = "jr_shelf_books_v13";
   const BOOK_NOTES_KEY = "jr_book_notes_v1";
@@ -2196,6 +2200,15 @@
   const resetProfileBtn = document.getElementById("resetProfileBtn");
   const copyEmailBtn = document.getElementById("copyEmailBtn");
 
+  const friendsModal = document.getElementById("friendsModal");
+  const openFriendsModalBtn = document.getElementById("openFriendsModalBtn");
+  const friendsCountLabel = document.getElementById("friendsCountLabel");
+  const sidebarFriendsList = document.getElementById("sidebarFriendsList");
+  const friendsModalList = document.getElementById("friendsModalList");
+  const friendsModalEmpty = document.getElementById("friendsModalEmpty");
+  const friendsCopyEmailBtn = document.getElementById("friendsCopyEmailBtn");
+  const addFriendForm = document.getElementById("addFriendForm");
+
   const photoLightbox = document.getElementById("photoLightbox");
   const lightboxImg = document.getElementById("lightboxImg");
   const lightboxCap = document.getElementById("lightboxCap");
@@ -2262,8 +2275,8 @@
       if (target) target.hidden = true;
     });
   });
-  [addAlbumModal, viewAlbumModal, addBookModal, viewBookModal, profileModal, lrcModal].forEach((m) => {
-    m.addEventListener("click", (e) => { if (e.target === m) m.hidden = true; });
+  [addAlbumModal, viewAlbumModal, addBookModal, viewBookModal, profileModal, friendsModal, lrcModal].forEach((m) => {
+    if (m) m.addEventListener("click", (e) => { if (e.target === m) m.hidden = true; });
   });
 
   // ------------------------------------------------------------------------
@@ -9911,6 +9924,141 @@
     showToast(`邮箱 ${email} 已复制`);
   });
 
+  // ------------------------------------------------------------------------
+  // Friend Links (Shuiyuan Icon Entry + Modal + Owner Add/Delete)
+  // ------------------------------------------------------------------------
+  function normalizeFriendUrl(raw) {
+    const s = String(raw || "").trim();
+    if (!s) return "";
+    return /^https?:\/\//i.test(s) ? s : `https://${s}`;
+  }
+  function getFriendHost(url) {
+    try { return new URL(url).hostname.replace(/^www\./i, ""); } catch { return url; }
+  }
+  function loadFriendLinks() {
+    const saved = loadStore(FRIEND_LINKS_KEY, null);
+    if (Array.isArray(saved)) return saved;
+    return DEFAULT_FRIEND_LINKS.map((item) => ({ ...item }));
+  }
+  function saveFriendLinks(list) {
+    saveStore(FRIEND_LINKS_KEY, list);
+  }
+  function renderFriendLinks() {
+    const links = loadFriendLinks();
+    if (friendsCountLabel) {
+      friendsCountLabel.textContent = links.length ? `${links.length} 位朋友的站点` : "朋友的个人网站";
+    }
+    if (sidebarFriendsList) {
+      sidebarFriendsList.innerHTML = "";
+      sidebarFriendsList.hidden = links.length === 0;
+      links.forEach((item) => {
+        const a = document.createElement("a");
+        a.className = "friends-inline-chip";
+        a.href = item.url;
+        a.target = "_blank";
+        a.rel = "noopener noreferrer";
+        a.title = item.note ? `${item.name} · ${item.note}` : item.url;
+        const labelSpan = document.createElement("span");
+        labelSpan.textContent = item.name;
+        const arrow = document.createElement("i");
+        arrow.setAttribute("aria-hidden", "true");
+        arrow.textContent = "↗";
+        a.append(labelSpan, arrow);
+        sidebarFriendsList.appendChild(a);
+      });
+    }
+    if (friendsModalList && friendsModalEmpty) {
+      friendsModalList.innerHTML = "";
+      friendsModalEmpty.hidden = links.length > 0;
+      friendsModalList.hidden = links.length === 0;
+      links.forEach((item) => {
+        const card = document.createElement("div");
+        card.className = "friend-card";
+
+        const link = document.createElement("a");
+        link.className = "friend-card-link";
+        link.href = item.url;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+
+        const badge = document.createElement("span");
+        badge.className = "friend-card-badge";
+        badge.setAttribute("aria-hidden", "true");
+        badge.textContent = (item.name || "F").slice(0, 1).toUpperCase();
+
+        const body = document.createElement("span");
+        body.className = "friend-card-body";
+        const nameEl = document.createElement("strong");
+        nameEl.className = "friend-card-name";
+        nameEl.textContent = item.name;
+        body.appendChild(nameEl);
+        if (item.note) {
+          const noteEl = document.createElement("span");
+          noteEl.className = "friend-card-note";
+          noteEl.textContent = item.note;
+          body.appendChild(noteEl);
+        }
+        const hostEl = document.createElement("span");
+        hostEl.className = "friend-card-host";
+        hostEl.textContent = getFriendHost(item.url);
+        body.appendChild(hostEl);
+
+        const ext = document.createElement("i");
+        ext.className = "friend-card-ext";
+        ext.setAttribute("aria-hidden", "true");
+        ext.textContent = "↗";
+
+        link.append(badge, body, ext);
+        card.appendChild(link);
+
+        const delBtn = document.createElement("button");
+        delBtn.type = "button";
+        delBtn.className = "friend-card-del owner-only";
+        delBtn.textContent = "移除";
+        delBtn.addEventListener("click", () => {
+          if (!isOwnerMode) return;
+          const next = loadFriendLinks().filter((x) => x.id !== item.id);
+          saveFriendLinks(next);
+          renderFriendLinks();
+          showToast(`已移除友链：${item.name}`);
+        });
+        card.appendChild(delBtn);
+
+        friendsModalList.appendChild(card);
+      });
+    }
+  }
+  if (openFriendsModalBtn && friendsModal) {
+    openFriendsModalBtn.addEventListener("click", () => {
+      renderFriendLinks();
+      friendsModal.hidden = false;
+    });
+  }
+  if (friendsCopyEmailBtn) {
+    friendsCopyEmailBtn.addEventListener("click", () => {
+      const email = copyEmailBtn ? copyEmailBtn.textContent.trim() : DEFAULT_PROFILE.email;
+      if (navigator.clipboard) navigator.clipboard.writeText(email).catch(() => {});
+      showToast(`邮箱 ${email} 已复制`);
+    });
+  }
+  if (addFriendForm) {
+    addFriendForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (!isOwnerMode) return;
+      const fd = new FormData(addFriendForm);
+      const name = String(fd.get("name") || "").trim();
+      const url = normalizeFriendUrl(fd.get("url"));
+      const note = String(fd.get("note") || "").trim();
+      if (!name || !url) return;
+      const next = loadFriendLinks();
+      next.push({ id: `fl-${Date.now()}`, name, url, note });
+      saveFriendLinks(next);
+      addFriendForm.reset();
+      renderFriendLinks();
+      showToast(`已添加友链：${name}`);
+    });
+  }
+
   document.addEventListener("keydown", (e) => {
     if (document.getElementById("t9Viewer")?.open) return;
     if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === "e") {
@@ -9948,14 +10096,14 @@
         if (e.key === "ArrowRight") { e.preventDefault(); stepAlbumCarousel(1); }
       }
       if (e.key === "Escape") {
-        [addAlbumModal, viewAlbumModal, addBookModal, viewBookModal, profileModal, lrcModal].forEach((m) => { m.hidden = true; });
+        [addAlbumModal, viewAlbumModal, addBookModal, viewBookModal, profileModal, friendsModal, lrcModal].forEach((m) => { if (m) m.hidden = true; });
       }
     } else if (!flowerSpotlight.hidden) {
       if (e.key === "Escape") flowerSpotlight.hidden = true;
       if (e.key === "ArrowLeft") openFlowerSpotlight(spotlightIdx - 1);
       if (e.key === "ArrowRight") openFlowerSpotlight(spotlightIdx + 1);
     } else if (e.key === "Escape") {
-      [addAlbumModal, viewAlbumModal, addBookModal, viewBookModal, profileModal, lrcModal].forEach((m) => { m.hidden = true; });
+      [addAlbumModal, viewAlbumModal, addBookModal, viewBookModal, profileModal, friendsModal, lrcModal].forEach((m) => { if (m) m.hidden = true; });
       if (lilyOpenState && !transitionBusy) flowerBackHomeBtn.click();
     }
   });
@@ -10188,6 +10336,7 @@
   // 12. Boot (Auto-Start Timeless BGM + Live ASCII Camera + 3D Photo Flower!)
   // ------------------------------------------------------------------------
   applyProfile(loadProfile());
+  renderFriendLinks();
   applyOwnerMode(false);
   const initialAlbums = getShelfAlbums();
   const startIdx = Math.max(0, initialAlbums.findIndex((x) => x.id === "al-modusvivendi"));
