@@ -21,8 +21,9 @@ window.initT9Viewer = function ({
     { id: "campus-courtyard", titleEn: "校园&学校路上", titleCn: "CAMPUS & WALK", cover: "assets/albums/urumqi-hs/campus-courtyard-04.jpg", count: 19 },
     { id: "sunset-dusk", titleEn: "晚霞", titleCn: "22:00 SUNSET", cover: "assets/albums/urumqi-hs/dusk-night-05.jpg", count: 3 },
     { id: "night-moon", titleEn: "晚风/月亮", titleCn: "NIGHT BREEZE & MOON", cover: "assets/albums/urumqi-hs/dusk-night-03.jpg", count: 5 },
-    { id: "friends", titleEn: "和朋友们", titleCn: "WITH FRIENDS", cover: "assets/albums/urumqi-hs/friends-01.jpg", count: 14 },
+    { id: "friends", titleEn: "和朋友们", titleCn: "WITH FRIENDS", cover: "assets/albums/urumqi-hs/friends-01.jpg", count: 12 },
   ];
+  const resolveAsset = (p) => (typeof window.__COS_URL === "function" ? window.__COS_URL(p) : p);
 
   // Create exact 3D-projected glowing D-pad hotspot overlay inside .t9-stage
   const hudLayer = document.createElement("div");
@@ -196,13 +197,15 @@ window.initT9Viewer = function ({
     chapterList.forEach((ch) => {
       if (!ch.cover || coverCache.has(ch.cover)) return;
       const img = new Image();
+      const url = resolveAsset(ch.cover);
+      if (/^https?:\/\//i.test(url)) img.crossOrigin = "anonymous";
       coverCache.set(ch.cover, img);
       img.onload = () => {
         if (chapterList[activeChIdx] && chapterList[activeChIdx].cover === ch.cover) {
           redrawLcdTexture();
         }
       };
-      img.src = ch.cover;
+      img.src = url;
     });
   }
 
@@ -464,7 +467,7 @@ window.initT9Viewer = function ({
     useHtmlLcdFallback = true;
     preloadCovers();
     orbit.classList.remove("has-mesh");
-    orbit.style.backgroundImage = 'url("assets/sculptures/t9-orbit.webp?v=3")';
+    orbit.style.backgroundImage = `url("${resolveAsset("assets/sculptures/t9-orbit.webp?v=3")}")`;
     orbit.style.backgroundSize = "600% 600%";
     paint();
   }
@@ -489,10 +492,23 @@ window.initT9Viewer = function ({
   let loading = false;
   function load() {
     if (window.urumqiT9) { init(); return; }
+    const localSrc = "assets/sculptures/dsc-t9.js?v=3";
+    const remoteSrc = resolveAsset(localSrc);
     const file = document.createElement("script");
-    file.src = "assets/sculptures/dsc-t9.js?v=3";
+    file.src = remoteSrc;
     file.onload = init;
-    file.onerror = () => { loading = false; fallback(); };
+    file.onerror = () => {
+      if (remoteSrc !== localSrc) {
+        const fb = document.createElement("script");
+        fb.src = localSrc;
+        fb.onload = init;
+        fb.onerror = () => { loading = false; fallback(); };
+        document.head.appendChild(fb);
+        return;
+      }
+      loading = false;
+      fallback();
+    };
     document.head.appendChild(file);
   }
 

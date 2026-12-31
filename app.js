@@ -11,6 +11,22 @@
 (() => {
   "use strict";
 
+  // Tencent Cloud COS (ap-shanghai) high-speed lossless media origin for mainland China direct access
+  const COS_MEDIA_ORIGIN = "https://kcoffeeee-1591307770.cos.ap-shanghai.myqcloud.com";
+  const USE_COS_MEDIA = !(
+    location.protocol === "file:" ||
+    /^(localhost|127\.0\.0\.1|0\.0\.0\.0|\[::1\])$/i.test(location.hostname)
+  );
+  function cosUrl(rawSrc) {
+    if (!rawSrc || typeof rawSrc !== "string") return rawSrc || "";
+    if (!USE_COS_MEDIA) return rawSrc;
+    if (/^https?:\/\//i.test(rawSrc) || /^data:/i.test(rawSrc) || /^blob:/i.test(rawSrc)) return rawSrc;
+    const clean = rawSrc.replace(/^\.?\//, "");
+    if (clean.startsWith("assets/")) return `${COS_MEDIA_ORIGIN}/${clean}`;
+    return rawSrc;
+  }
+  window.__COS_URL = cosUrl;
+
   // ------------------------------------------------------------------------
   // 1. Complete 17-Album 3D Spinning Wall (Lossless FLAC / Full MP3 + Official Covers)
   // ------------------------------------------------------------------------
@@ -1876,6 +1892,17 @@
   const bgmAudio = document.getElementById("bgmAudio");
   const shelfAudio = document.getElementById("shelfAudio");
   const albumAudio = document.getElementById("albumAudio");
+  if (USE_COS_MEDIA) {
+    [bgmAudio, shelfAudio, albumAudio].forEach((el) => { if (el) el.crossOrigin = "anonymous"; });
+    if (bgmAudio) {
+      bgmAudio.src = cosUrl("assets/bgm-timeless-lv-extended.m4a");
+      bgmAudio.addEventListener("error", () => {
+        if (bgmAudio.dataset.cosFb) return;
+        bgmAudio.dataset.cosFb = "1";
+        bgmAudio.src = "assets/bgm-timeless-lv-extended.m4a";
+      });
+    }
+  }
   const audioToggleBtn = document.getElementById("audioToggleBtn");
   const audioLabel = document.getElementById("audioLabel");
   const bgmConsole = document.getElementById("bgmConsole");
@@ -2364,8 +2391,9 @@
 
   // Small derivatives are only used for thumbnail strips and the album wheel.
   function previewSrc(src) {
-    return /^assets\/(covers|albums)\/.+\.jpg$/i.test(src)
+    const out = /^assets\/(covers|albums)\/.+\.jpg$/i.test(src)
       ? src.replace("assets/", "assets/preview/").replace(/\.jpg$/i, ".webp") : src;
+    return cosUrl(out);
   }
 
   function renderAlbumWheel() {
@@ -2484,6 +2512,26 @@
 
   // Shelf Album Audio Engine + Cover-Tinted Floating Synced Lyrics Engine
   shelfAudio.volume = 0.72;
+  shelfAudio.addEventListener("error", () => {
+    if (!USE_COS_MEDIA || shelfAudio.dataset.cosFb || !shelfAudio.dataset.rawSrc) return;
+    const fb = resolveFallbackAlbumMediaUrl(shelfAudio.dataset.rawSrc);
+    if (fb && fb !== shelfAudio.getAttribute("src")) {
+      shelfAudio.dataset.cosFb = "1";
+      shelfAudio.src = fb;
+      shelfAudio.load();
+    }
+  });
+  if (listeningMvVideo) {
+    listeningMvVideo.addEventListener("error", () => {
+      if (!USE_COS_MEDIA || listeningMvVideo.dataset.cosFb || !listeningMvVideo.dataset.rawSrc) return;
+      const fb = resolveFallbackAlbumMediaUrl(listeningMvVideo.dataset.rawSrc);
+      if (fb && fb !== listeningMvVideo.getAttribute("src")) {
+        listeningMvVideo.dataset.cosFb = "1";
+        listeningMvVideo.src = fb;
+        listeningMvVideo.load();
+      }
+    });
+  }
   let activeLyricLines = []; // [{ t: sec, text: str }]
   let activeLyricPlain = []; // fallback untimed lines
   let lastRenderedLyricIdx = -2;
@@ -2861,7 +2909,7 @@
       return;
     }
     if (soundCoverBlur) {
-      const targetBg = `url("${al.cover}")`;
+      const targetBg = `url("${cosUrl(al.cover)}")`;
       if (soundCoverBlur.style.backgroundImage !== targetBg) {
         soundCoverBlur.style.backgroundImage = targetBg;
       }
@@ -2982,17 +3030,21 @@
     "mv-spergy-who-knows.mp4": "mv-bank-3",
   };
 
-  function resolveAlbumMediaUrl(localSrc) {
+  function resolveFallbackAlbumMediaUrl(localSrc) {
     if (!localSrc) return "";
     if (/^https?:\/\//i.test(localSrc) || /^data:/i.test(localSrc) || /^blob:/i.test(localSrc)) return localSrc;
-    if (location.protocol === "file:" || /^(localhost|127\.0\.0\.1|0\.0\.0\.0|\[::1\])$/i.test(location.hostname)) return localSrc;
     const clean = localSrc.split("?")[0];
     const base = clean.split("/").pop();
     const shard = ALBUM_MEDIA_SHARD_MAP[base];
-    if (shard) {
-      return `/${shard}/${encodeURIComponent(base)}`;
-    }
+    if (shard) return `/${shard}/${encodeURIComponent(base)}`;
     return localSrc;
+  }
+
+  function resolveAlbumMediaUrl(localSrc) {
+    if (!localSrc) return "";
+    if (/^https?:\/\//i.test(localSrc) || /^data:/i.test(localSrc) || /^blob:/i.test(localSrc)) return localSrc;
+    if (!USE_COS_MEDIA) return localSrc;
+    return cosUrl(localSrc);
   }
 
   function resolveTrackMv(al, tr = null) {
@@ -3113,6 +3165,9 @@
         listeningSide.classList.remove("is-mv-ready");
         listeningMvVideo.playbackRate=1;
         lastMvSeekMs=0;
+        if (USE_COS_MEDIA) listeningMvVideo.crossOrigin = "anonymous";
+        listeningMvVideo.dataset.rawSrc = mvInfo.mvSrc;
+        listeningMvVideo.dataset.cosFb = "";
         listeningMvVideo.src = resolvedMvSrc;
       }
       listeningMvVideo.muted = true;
@@ -3501,6 +3556,8 @@
     const request = ++shelfPlayRequest;
     pendingShelfPlay = request;
     if (shelfAudio.getAttribute("src") !== src) {
+      shelfAudio.dataset.rawSrc = rawSrc;
+      shelfAudio.dataset.cosFb = "";
       shelfAudio.src = src;
       shelfAudio.load();
       spSeekBar.value = "0";
@@ -3624,7 +3681,7 @@
     }
     viewAlbumNote.textContent = al.note || "暂无乐评。";
     viewAlbumArt.style.background = al.color || "#181818";
-    viewAlbumArt.innerHTML = al.cover ? `<img src="${al.cover}" alt="${escapeHtml(al.title)}" />` : `<span>${escapeHtml(al.title)}</span>`;
+    viewAlbumArt.innerHTML = al.cover ? `<img src="${cosUrl(al.cover)}" alt="${escapeHtml(al.title)}" />` : `<span>${escapeHtml(al.title)}</span>`;
     viewAlbumModal.hidden = false;
   }
 
@@ -3722,10 +3779,22 @@
     if (loadedBookScriptPromises[slug]) return loadedBookScriptPromises[slug];
 
     loadedBookScriptPromises[slug] = new Promise((resolve) => {
+      const localSrc = `assets/books/texts/${encodeURIComponent(slug)}.js`;
+      const remoteSrc = cosUrl(localSrc);
       const sc = document.createElement("script");
-      sc.src = `assets/books/texts/${encodeURIComponent(slug)}.js`;
+      sc.src = remoteSrc;
       sc.onload = () => resolve((window.__BOOK_TEXTS && window.__BOOK_TEXTS[slug]) || null);
-      sc.onerror = () => resolve(null);
+      sc.onerror = () => {
+        if (remoteSrc !== localSrc) {
+          const fb = document.createElement("script");
+          fb.src = localSrc;
+          fb.onload = () => resolve((window.__BOOK_TEXTS && window.__BOOK_TEXTS[slug]) || null);
+          fb.onerror = () => resolve(null);
+          document.body.appendChild(fb);
+          return;
+        }
+        resolve(null);
+      };
       document.body.appendChild(sc);
     });
     return loadedBookScriptPromises[slug];
@@ -4085,7 +4154,7 @@
         });
       } catch {}
     };
-    img.src = bk.cover;
+    img.src = cosUrl(bk.cover);
   }
 
   async function openBook3dExperience(bk, bookIndex, totalCount) {
@@ -4103,9 +4172,9 @@
     if (b3dCoverIndex) b3dCoverIndex.textContent = `READING ARCHIVE · ${numStr} OF ${totStr}`;
     brTopTitle.textContent = bk.title;
     if (brTopChapter) brTopChapter.textContent = "加载章节中...";
-    book3dCoverImg.src = bk.cover || "";
+    book3dCoverImg.src = cosUrl(bk.cover) || "";
     book3dCoverImg.alt = bk.title;
-    if (wrMiniCoverImg) { wrMiniCoverImg.src = bk.cover || ""; wrMiniCoverImg.alt = bk.title; }
+    if (wrMiniCoverImg) { wrMiniCoverImg.src = cosUrl(bk.cover) || ""; wrMiniCoverImg.alt = bk.title; }
     if (wrDockedTitle) wrDockedTitle.textContent = bk.title;
     if (wrDockedAuthor) wrDockedAuthor.textContent = bk.author;
     b3dBackTitle.textContent = bk.title;
@@ -4407,7 +4476,7 @@
         btn.title = `${bk.title} — ${bk.author}${bk.hasFullBook ? "（完整可读）" : ""}`;
         btn.innerHTML = `
           ${bk.hasFullBook ? `<span class="book-pd-dot">${bk.isPublicDomain ? "公版" : "全本"}</span>` : ""}
-          <img src="${bk.cover}" alt="${escapeHtml(bk.title)}" loading="${Math.abs(idx-selectedBook)<=4?"eager":"lazy"}" decoding="async" draggable="false" />
+          <img src="${cosUrl(bk.cover)}" alt="${escapeHtml(bk.title)}" loading="${Math.abs(idx-selectedBook)<=4?"eager":"lazy"}" decoding="async" draggable="false" />
           <span class="book-card-caption">${escapeHtml(bk.title)}</span>
         `;
       } else {
@@ -5352,15 +5421,23 @@
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
       const img = new Image();
       img.decoding = "async";
+      const resolvedSrc = cosUrl(src);
+      if (/^https?:\/\//i.test(resolvedSrc)) img.crossOrigin = "anonymous";
       img.onload = () => uploadKraftImage(tex, img);
       img.onerror = () => {
+        if (resolvedSrc !== src && !img.dataset.cosFb) {
+          img.dataset.cosFb = "1";
+          img.crossOrigin = "";
+          img.src = src;
+          return;
+        }
         if (!loadFailed) {
           loadFailed = true;
           const hintEl = filmBagStage.querySelector(".exh-bag-hint");
           if (hintEl) hintEl.textContent = "CLICK TO OPEN";
         }
       };
-      img.src = src;
+      img.src = resolvedSrc;
       if (img.complete && img.naturalWidth > 0) {
         img.onload = null;
         uploadKraftImage(tex, img);
@@ -5932,7 +6009,7 @@
       if (exhibitionStage) exhibitionStage.hidden = isMap;
       const panel=isMap?atlasMapStage:exhibitionStage;
       panel?.querySelectorAll("img[data-src]").forEach(img=>{
-        img.src=img.dataset.src;
+        img.src=cosUrl(img.dataset.src);
         delete img.dataset.src;
       });
       if (bgWord) bgWord.textContent = isMap ? "Atlas" : "Archive";
@@ -6588,10 +6665,22 @@
   // Keep controls and stills usable while the WebGL assets are in flight.
   function loadModelScript(file){
     return new Promise(resolve=>{
+      const localSrc="assets/sculptures/"+file;
+      const remoteSrc=cosUrl(localSrc);
       const script=document.createElement("script");
-      script.src="assets/sculptures/"+file;
+      script.src=remoteSrc;
       script.onload=()=>resolve(true);
-      script.onerror=()=>resolve(false);
+      script.onerror=()=>{
+        if(remoteSrc!==localSrc){
+          const fb=document.createElement("script");
+          fb.src=localSrc;
+          fb.onload=()=>resolve(true);
+          fb.onerror=()=>resolve(false);
+          document.head.appendChild(fb);
+          return;
+        }
+        resolve(false);
+      };
       document.head.appendChild(script);
     });
   }
@@ -7409,7 +7498,7 @@
     });
 
     spotlightCounter.textContent = `COLLECTION ${spec.num} / ${String(n).padStart(2, "0")}`;
-    spotlightMainImg.src = spec.plateSrc;
+    spotlightMainImg.src = cosUrl(spec.plateSrc);
     spotlightMainImg.alt = `${spec.title} 拼贴封面`;
     if (spotlightPlateWrap) {
       spotlightPlateWrap.classList.toggle("is-landscape", Boolean(spec.landscape));
@@ -7883,9 +7972,9 @@
 
   let liveUseSameOriginFallback = false;
   function resolveLiveVideoSrc(vid, fallbackSrc) {
-    const isLocalHost = /^(localhost|127\.0\.0\.1|0\.0\.0\.0|\[::1\])$/i.test(window.location.hostname) || window.location.protocol === "file:";
-    if ((isMobileLiveClient() || liveUseSameOriginFallback) && vid && vid.mobileSrc) return vid.mobileSrc;
-    if (!isLocalHost && vid && vid.remoteSrc) return vid.remoteSrc;
+    if (liveUseSameOriginFallback && vid && vid.mobileSrc) return vid.mobileSrc;
+    if (isMobileLiveClient() && vid && vid.mobileSrc) return cosUrl(vid.mobileSrc);
+    if (USE_COS_MEDIA) return cosUrl((vid && vid.src) || fallbackSrc || "");
     return (vid && vid.src) || fallbackSrc || "";
   }
 
@@ -8014,10 +8103,11 @@
     const vid = album.heroLiveVideos[nextIdx];
     renderHeroLiveSwitcher(album);
     if (heroBgVideo && vid) {
-      if (vid.poster) heroBgVideo.poster = vid.poster;
+      if (vid.poster) heroBgVideo.poster = cosUrl(vid.poster);
       else heroBgVideo.removeAttribute("poster");
       const targetUrl = resolveLiveVideoSrc(vid, album.heroVideo);
       if (heroBgVideo.getAttribute("src") !== targetUrl) {
+        if (USE_COS_MEDIA) heroBgVideo.crossOrigin = "anonymous";
         heroBgVideo.src = targetUrl;
       }
       startLiveStageGlowSampler(vid.fallbackAccent || "#FF3B4E");
@@ -8574,16 +8664,18 @@
     renderAlbumTrackSwitcher(album, activeAlbumTrackList, trIdx);
     loadAlbumFloatingLyrics(st);
 
+    const resolvedStSrc = cosUrl(st.src);
     if (st.coverType === "video") {
       albumCoverImg.hidden = true;
       albumCoverVideo.hidden = false;
-      if (albumCoverVideo.getAttribute("src") !== st.src) albumCoverVideo.src = st.src;
+      if (USE_COS_MEDIA) albumCoverVideo.crossOrigin = "anonymous";
+      if (albumCoverVideo.getAttribute("src") !== resolvedStSrc) albumCoverVideo.src = resolvedStSrc;
       albumCoverVideo.onloadedmetadata = () => { albumCoverVideo.currentTime = st.coverFrameSec || 12; };
       if (albumCoverVideo.readyState >= 1) albumCoverVideo.currentTime = st.coverFrameSec || 12;
     } else {
       albumCoverVideo.hidden = true;
       albumCoverImg.hidden = false;
-      albumCoverImg.src = st.coverSrc || album.cover;
+      albumCoverImg.src = cosUrl(st.coverSrc || album.cover);
     }
 
     // Do NOT interrupt another album's soundtrack unless the user explicitly switched tracks!
@@ -8597,8 +8689,8 @@
     }
 
     currentTrackBounds = { start: st.startSec || 0, end: st.endSec || 0 };
-    if (albumAudio.getAttribute("src") !== st.src) {
-      albumAudio.src = st.src;
+    if (albumAudio.getAttribute("src") !== resolvedStSrc) {
+      albumAudio.src = resolvedStSrc;
       albumAudio.load();
       activeAlbumAudioMeta = { src: st.src, title: st.title, artist: st.artist, start: st.startSec || 0, end: st.endSec || 0, albumId: album.id };
       albumSeekBar.value = 0;
@@ -8631,9 +8723,10 @@
     bgmUnlocked = true;
     removeBgmUnlockListeners();
 
+    const resolvedPlaySrc = cosUrl(st.src);
     currentTrackBounds = { start: st.startSec || 0, end: st.endSec || 0 };
-    if (albumAudio.getAttribute("src") !== st.src) {
-      albumAudio.src = st.src;
+    if (albumAudio.getAttribute("src") !== resolvedPlaySrc) {
+      albumAudio.src = resolvedPlaySrc;
       albumAudio.load();
       albumSeekBar.value = "0";
       albumCurrentTime.textContent = "00:00";
@@ -8732,8 +8825,9 @@
       // Even outside the album (map / homepage), seamlessly play the next album track without falling back to Timeless!
       if (!bgmAudio.paused) bgmAudio.pause();
       currentTrackBounds = { start: nextTrack.startSec || 0, end: nextTrack.endSec || 0 };
-      if (albumAudio.getAttribute("src") !== nextTrack.src) {
-        albumAudio.src = nextTrack.src;
+      const resolvedNextSrc = cosUrl(nextTrack.src);
+      if (albumAudio.getAttribute("src") !== resolvedNextSrc) {
+        albumAudio.src = resolvedNextSrc;
         albumAudio.load();
       }
       activeAlbumAudioMeta = {
@@ -8959,7 +9053,7 @@
     const item = URUMQI_HW_ASSETS[key];
     if (!item) return escapeHtml(altText);
     const ratioStyle = useNaturalRatio ? `aspect-ratio:${item.w}/${item.h};` : "";
-    return `<span class="hw-ink ${extraClass}" style="--hw-src:url('${item.src}');${ratioStyle}" role="img" aria-label="${escapeHtml(altText)}"></span>`;
+    return `<span class="hw-ink ${extraClass}" style="--hw-src:url('${cosUrl(item.src)}');${ratioStyle}" role="img" aria-label="${escapeHtml(altText)}"></span>`;
   }
 
   function renderAlbumDetail(forceTrackSwitch = false) {
@@ -9084,10 +9178,11 @@
       heroBgVideo.hidden = false;
       heroBgVideo.loop = !(Array.isArray(album.heroLiveVideos) && album.heroLiveVideos.length > 1);
       const lv = getActiveLiveVideo(album);
-      if (lv && lv.poster) heroBgVideo.poster = lv.poster;
+      if (lv && lv.poster) heroBgVideo.poster = cosUrl(lv.poster);
       else heroBgVideo.removeAttribute("poster");
       const srcUrl = resolveLiveVideoSrc(lv, album.heroVideo);
       if (heroBgVideo.getAttribute("src") !== srcUrl) {
+        if (USE_COS_MEDIA) heroBgVideo.crossOrigin = "anonymous";
         heroBgVideo.src = srcUrl;
       }
       startLiveStageGlowSampler((lv && lv.fallbackAccent) || album.heroLiveAccent || "#FF3B4E");
@@ -9105,8 +9200,10 @@
       heroBgVideo.hidden = false;
       heroBgVideo.loop = true;
       heroBgVideo.muted = true;
-      if (heroBgVideo.getAttribute("src") !== album.heroVideo) {
-        heroBgVideo.src = album.heroVideo;
+      const resolvedHeroVid = cosUrl(album.heroVideo);
+      if (heroBgVideo.getAttribute("src") !== resolvedHeroVid) {
+        if (USE_COS_MEDIA) heroBgVideo.crossOrigin = "anonymous";
+        heroBgVideo.src = resolvedHeroVid;
       }
       startHeroVideoColorSampler();
     } else if (album.heroImage && heroBgImg) {
@@ -9121,9 +9218,11 @@
       if (heroBgVideo) heroBgVideo.hidden = true;
       releaseVideo(heroBgVideo);
       heroBgImg.hidden = false;
+      const resolvedHeroImg = cosUrl(album.heroImage);
+      if (USE_COS_MEDIA) heroBgImg.crossOrigin = "anonymous";
       heroBgImg.onload = () => applyAdaptiveHeroColorsFromSource(heroBgImg);
-      if (heroBgImg.getAttribute("src") !== album.heroImage) {
-        heroBgImg.src = album.heroImage;
+      if (heroBgImg.getAttribute("src") !== resolvedHeroImg) {
+        heroBgImg.src = resolvedHeroImg;
       } else {
         applyAdaptiveHeroColorsFromSource(heroBgImg);
       }
@@ -9136,7 +9235,7 @@
       if (heroBgImg) heroBgImg.hidden = true;
       if (album.headerArt) {
         heroArtCol.hidden = false;
-        heroArtImg.src = album.headerArt;
+        heroArtImg.src = cosUrl(album.headerArt);
         heroArtImg.alt = `${album.titleEn} 主题插画`;
         const meta = album.artMeta || {};
         if (heroArtFig) heroArtFig.textContent = meta.fig || `FIG. ${String(activeAlbumIdx + 1).padStart(2, "0")} · ${album.location}`;
@@ -9162,14 +9261,14 @@
         const useCardHw = isUrumqiHw && URUMQI_HW_ASSETS[hwTitleKey] && URUMQI_HW_ASSETS[hwSubKey];
         card.innerHTML = useCardHw
           ? `
-            <div class="subalbum-thumb"><img src="${s.cover}" alt="${escapeHtml(s.titleCn)}" loading="lazy" /></div>
+            <div class="subalbum-thumb"><img src="${cosUrl(s.cover)}" alt="${escapeHtml(s.titleCn)}" loading="lazy" /></div>
             <div class="subalbum-info">
               <strong>${makeHwInkHtml(hwTitleKey, s.titleEn, "hw-ink--card-title")}</strong>
               <span class="subalbum-hw-subline">${makeHwInkHtml(hwSubKey, s.titleCn, "hw-ink--card-sub", false)}<em class="subalbum-hw-count">· ${s.photos.length}</em></span>
             </div>
           `
           : `
-            <div class="subalbum-thumb"><img src="${s.cover}" alt="${escapeHtml(s.titleCn)}" loading="lazy" /></div>
+            <div class="subalbum-thumb"><img src="${cosUrl(s.cover)}" alt="${escapeHtml(s.titleCn)}" loading="lazy" /></div>
             <div class="subalbum-info"><strong>${escapeHtml(s.titleEn)}</strong><span>${escapeHtml(s.titleCn)} · ${s.photos.length}</span></div>
           `;
         const warmFirstPhoto = () => {
@@ -9236,7 +9335,7 @@
     prefetchedAlbumPhotos.add(src);
     const img = new Image();
     img.decoding = "async";
-    img.src = src;
+    img.src = cosUrl(src);
   }
 
   function renderZeroCropPhotobook() {
@@ -9306,11 +9405,12 @@
     wrap.className = "pb-carousel";
 
     const buildCardInner = (pSrc, isGhost) => {
+      const url = cosUrl(pSrc);
       if (/\.mp4$/i.test(pSrc)) {
         if (isGhost) return `<div class="pb-ghost-video">▶ CLIP</div>`;
-        return `<video src="${pSrc}" controls playsinline preload="metadata"></video><span class="video-badge-pill">LIVE VIDEO</span>`;
+        return `<video src="${url}" controls playsinline preload="metadata"></video><span class="video-badge-pill">LIVE VIDEO</span>`;
       }
-      return `<img src="${pSrc}" fetchpriority="${isGhost ? 'low' : 'high'}" decoding="async" alt="${escapeHtml(sub ? sub.titleCn : album.titleCn)}" draggable="false" />`;
+      return `<img src="${url}" fetchpriority="${isGhost ? 'low' : 'high'}" decoding="async" alt="${escapeHtml(sub ? sub.titleCn : album.titleCn)}" draggable="false" />`;
     };
 
     const prevCardHtml = prevSrc
@@ -9879,7 +9979,7 @@
     currentLightboxIdx = next;
     const src = currentPhotosFlat[currentLightboxIdx];
     const notesStore = loadStore(PHOTO_NOTES_KEY);
-    lightboxImg.src = src;
+    lightboxImg.src = cosUrl(src);
     lightboxCap.textContent = notesStore[src] || "";
     photoLightbox.hidden = false;
   }
