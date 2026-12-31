@@ -879,6 +879,7 @@
   // ------------------------------------------------------------------------
   const JP_DATA = window.JAPAN_CURATED_DATA || null;
   const JEJU_DATA = window.JEJU_CURATED_DATA || null;
+  const KR_DATA = window.KOREA_CURATED_DATA || null;
   const UMQ_DATA = window.URUMQI_CURATED_DATA || null;
   const KF_LYRICS = window.KOREA_FILM_LYRICS || {};
 
@@ -1296,7 +1297,7 @@
     {
       id: "korea",
       titleEn: "KOREA",
-      titleCn: "韩国 · 盆栽演唱会 / 首尔 / 釜山",
+      titleCn: "韩国 · 盆栽演唱会 / 首尔 / 釜山 / 釜山 CCD",
       shortLabel: "Korea '26",
       location: "SEOUL · BUSAN · GOYANG",
       time: "2026.10",
@@ -1461,34 +1462,30 @@
         {
           id: "seoul",
           titleEn: "SEOUL",
-          titleCn: "首尔 · 南山夜色 / 汉江 / 街巷",
-          cover: "assets/albums/korea/m-seoul-namsan-view.jpg",
-          defaultNote: "汉江日落列车、南山俯瞰首尔万家灯火、蓝色暮色街道与安静的夜晚石阶。",
-          photos: [
-            "assets/albums/korea/m-seoul-airport.jpg","assets/albums/korea/m-seoul-hanbridge.jpg","assets/albums/korea/m-seoul-bluehour.jpg",
-            "assets/albums/korea/m-seoul-namsan-view.jpg","assets/albums/korea/m-seoul-namsan-tower.jpg","assets/albums/korea/m-seoul-weeknd-red.jpg",
-            "assets/albums/korea/m-seoul-nightcity.jpg","assets/albums/korea/m-seoul-locks.jpg","assets/albums/korea/m-seoul-neon.jpg",
-            "assets/albums/korea/m-seoul-brickalley.jpg","assets/albums/korea/m-seoul-parknight.jpg","assets/albums/korea/m-seoul-morningalley.jpg",
-            "assets/albums/korea/m-seoul-signs.jpg","assets/albums/korea/m-seoul-duskbus.jpg","assets/albums/korea/m-seoul-myeongdong.jpg",
-            "assets/albums/korea/m-seoul-stairs.jpg","assets/albums/korea/m-seoul-hantrain.jpg","assets/albums/korea/m-seoul-sunnystreet.jpg",
-            "assets/albums/korea/seoul-add-01.jpg","assets/albums/korea/seoul-add-02.jpg","assets/albums/korea/seoul-add-03.jpg",
-            "assets/albums/korea/seoul-add-04.jpg","assets/albums/korea/seoul-add-05.jpg","assets/albums/korea/seoul-add-06.jpg",
-            "assets/albums/korea/seoul-add-07.jpg","assets/albums/korea/seoul-add-08.jpg","assets/albums/korea/seoul-add-09.jpg",
-            "assets/albums/korea/seoul-add-10.jpg","assets/albums/korea/seoul-add-11.jpg",
+          titleCn: "首尔 · 南山夜色 / 汉江 / 街头与碎片",
+          cover: (KR_DATA && KR_DATA.covers && KR_DATA.covers.seoul) || "assets/albums/korea-fav/seoul-12.jpg",
+          defaultNote: "抵韩云海、汉江日落桥梁、亮起 THE WEEKND 绿光的南山首尔塔、明洞与街巷夜色以及离境前夕的温柔日常。",
+          photos: (KR_DATA && KR_DATA.chapters && KR_DATA.chapters.seoul) || [
+            "assets/albums/korea/m-seoul-namsan-view.jpg","assets/albums/korea/m-seoul-namsan-tower.jpg",
           ],
         },
         {
           id: "busan",
           titleEn: "BUSAN",
-          titleCn: "釜山 · 广安里海滩 / 广安大桥 / 咖啡",
-          cover: "assets/albums/korea/m-busan-bridge-1.jpg",
-          defaultNote: "铁轨绿树、草棚下的广安里海滩、蔚蓝与金色余晖中的广安大桥、芒果冰沙与华夫饼。",
-          photos: [
-            "assets/albums/korea/m-busan-tracks-1.jpg","assets/albums/korea/m-busan-tracks-2.jpg","assets/albums/korea/m-busan-crosswalk.jpg",
-            "assets/albums/korea/m-busan-cafe.jpg","assets/albums/korea/m-busan-bridge-1.jpg","assets/albums/korea/m-busan-skyline.jpg",
-            "assets/albums/korea/m-busan-umbrella.jpg","assets/albums/korea/m-busan-bridge-2.jpg","assets/albums/korea/m-busan-beachshade.jpg",
-            "assets/albums/korea/m-busan-goldbridge.jpg","assets/albums/korea/m-busan-sunsetst.jpg","assets/albums/korea/m-busan-bibimbap.jpg","assets/albums/korea/m-busan-slope.jpg",
+          titleCn: "釜山 · 广安里海滩 / 广安大桥 / 街头与咖啡",
+          cover: (KR_DATA && KR_DATA.covers && KR_DATA.covers.busan) || "assets/albums/korea-fav/busan-08.jpg",
+          defaultNote: "KTX 南下釜山、绿树铁轨、草棚下的广安里海滩、蔚蓝与金色余晖中的广安大桥、芒果冰沙与华夫饼。",
+          photos: (KR_DATA && KR_DATA.chapters && KR_DATA.chapters.busan) || [
+            "assets/albums/korea/m-busan-tracks-1.jpg","assets/albums/korea/m-busan-bridge-1.jpg",
           ],
+        },
+        {
+          id: "ccd-busan",
+          titleEn: "CCD · BUSAN",
+          titleCn: "釜山 CCD · 广安里海滩 / 广安大桥 / 暮色街巷",
+          cover: (KR_DATA && KR_DATA.covers && KR_DATA.covers["ccd-busan"]) || "assets/albums/korea-fav/ccd-busan-02.jpg",
+          defaultNote: "索尼 CCD 直出的广安里蔚蓝海岸、沙滩白鸽、草棚与广安大桥剪影，以及暮色中的釜山街巷。",
+          photos: (KR_DATA && KR_DATA.chapters && KR_DATA.chapters["ccd-busan"]) || [],
         },
       ],
     },
