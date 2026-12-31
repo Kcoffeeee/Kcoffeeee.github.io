@@ -1895,11 +1895,11 @@
   if (USE_COS_MEDIA) {
     [bgmAudio, shelfAudio, albumAudio].forEach((el) => { if (el) el.crossOrigin = "anonymous"; });
     if (bgmAudio) {
-      bgmAudio.src = cosUrl("assets/bgm-timeless-lv-extended.m4a");
+      bgmAudio.src = cosUrl("assets/bgm-broken-heart-inst.mp3");
       bgmAudio.addEventListener("error", () => {
         if (bgmAudio.dataset.cosFb) return;
         bgmAudio.dataset.cosFb = "1";
-        bgmAudio.src = "assets/bgm-timeless-lv-extended.m4a";
+        bgmAudio.src = "assets/bgm-broken-heart-inst.mp3";
       });
     }
   }
@@ -7669,7 +7669,7 @@
       return { playing: true, source: "shelf", title: getActiveShelfTrackName(), isCustom: true };
     }
     if (!bgmAudio.paused) {
-      return { playing: true, source: "bgm", title: "Timeless", isCustom: false };
+      return { playing: true, source: "bgm", title: 'Mr. "Broken Heart"', isCustom: false };
     }
     if (isLiveHeroActive() && lastActiveAudioSource === "live") {
       const al = ALBUMS[activeAlbumIdx];
@@ -7682,7 +7682,7 @@
     if (lastActiveAudioSource === "shelf" && shelfAudio.currentTime > 0 && !shelfAudio.ended) {
       return { playing: false, source: "shelf", title: getActiveShelfTrackName(), isCustom: true };
     }
-    return { playing: false, source: "bgm", title: "Timeless", isCustom: false };
+    return { playing: false, source: "bgm", title: 'Mr. "Broken Heart"', isCustom: false };
   }
 
   function syncBgmUI() {
@@ -7704,13 +7704,13 @@
     audioToggleBtn.setAttribute("aria-pressed", String(st.playing));
     audioLabel.textContent = st.playing
       ? "暂停音乐"
-      : (st.isCustom ? "继续播放" : "播放 Timeless");
+      : (st.isCustom ? "继续播放" : '播放 Mr. "Broken Heart"');
 
     if (bgmBackTimelessBtn) bgmBackTimelessBtn.hidden = !st.isCustom;
 
     const topbarText = st.playing
       ? `暂停 · ${shortTitle}`
-      : (st.isCustom ? `继续 · ${shortTitle}` : "播放 Timeless");
+      : (st.isCustom ? `继续 · ${shortTitle}` : '播放 Mr. "Broken Heart"');
 
     detailAudioBtn.classList.toggle("is-playing", st.playing);
     detailAudioBtn.setAttribute("aria-pressed", String(st.playing));
@@ -7825,7 +7825,7 @@
     try {
       await bgmAudio.play();
       syncBgmUI();
-      showToast("已切回背景音乐 · Timeless");
+      showToast('已切回背景音乐 · Mr. "Broken Heart"');
     } catch {
       syncBgmUI();
     }
@@ -7850,7 +7850,7 @@
       } else {
         userMutedBgm = true;
         bgmAudio.pause();
-        showToast("已暂停背景音乐 · Timeless");
+        showToast('已暂停背景音乐 · Mr. "Broken Heart"');
       }
       syncBgmUI();
       return;
@@ -7893,7 +7893,7 @@
     try {
       await bgmAudio.play();
       syncBgmUI();
-      showToast("背景音乐已开启 · Timeless");
+      showToast('背景音乐已开启 · Mr. "Broken Heart"');
     } catch {}
   }
 
@@ -9073,7 +9073,7 @@
     if (isUrumqiHw) {
       if (backGalleryBtn) backGalleryBtn.innerHTML = makeHwInkHtml("ui-back-archive", "← BACK TO ARCHIVE", "hw-ink--back");
       detailTopCounter.innerHTML = makeHwInkHtml("ui-album-05", counterText, "hw-ink--album05");
-      if (detailBackTimelessBtn) detailBackTimelessBtn.innerHTML = makeHwInkHtml("ui-timeless", "↺ Timeless", "hw-ink--timeless");
+      if (detailBackTimelessBtn) detailBackTimelessBtn.textContent = "↺ BGM";
       if (detailPrevBtn) detailPrevBtn.innerHTML = makeHwInkHtml("ui-prev", "PREV", "hw-ink--prev");
       if (detailNextBtn) detailNextBtn.innerHTML = makeHwInkHtml("ui-next", "NEXT", "hw-ink--next");
       if (playerHeadMeta) playerHeadMeta.innerHTML = makeHwInkHtml("ui-album-soundtrack", "ALBUM SOUNDTRACK", "hw-ink--soundtrack");
@@ -9082,7 +9082,7 @@
     } else {
       if (backGalleryBtn) backGalleryBtn.textContent = "← BACK TO ARCHIVE";
       detailTopCounter.textContent = counterText;
-      if (detailBackTimelessBtn) detailBackTimelessBtn.textContent = "↺ Timeless";
+      if (detailBackTimelessBtn) detailBackTimelessBtn.textContent = "↺ BGM";
       if (detailPrevBtn) detailPrevBtn.textContent = "PREV";
       if (detailNextBtn) detailNextBtn.textContent = "NEXT";
       if (playerHeadMeta) playerHeadMeta.textContent = "ALBUM SOUNDTRACK";

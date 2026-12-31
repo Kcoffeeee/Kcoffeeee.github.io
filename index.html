@@ -17,7 +17,7 @@
 </head>
 <body>
   <!-- Global BGM, Shelf Album Player & Opened-Album Soundtrack Elements -->
-  <audio id="bgmAudio" src="assets/bgm-timeless-lv-extended.m4a" loop preload="none"></audio>
+  <audio id="bgmAudio" src="assets/bgm-broken-heart-inst.mp3" loop preload="none"></audio>
   <audio id="shelfAudio" preload="metadata"></audio>
   <audio id="albumAudio" preload="metadata"></audio>
 
@@ -74,15 +74,15 @@
             <div class="bgm-console" id="bgmConsole" aria-label="全站背景音乐与播放控制">
               <div class="bgm-status-row">
                 <span class="bgm-live-dot" aria-hidden="true"></span>
-                <span class="bgm-now-track" id="bgmNowTrack">Timeless</span>
+                <span class="bgm-now-track" id="bgmNowTrack">Mr. &ldquo;Broken Heart&rdquo;</span>
                 <span class="bgm-source-tag" id="bgmSourceTag">BGM</span>
               </div>
               <div class="bgm-btn-row">
                 <button type="button" class="minimal-pill-btn" id="audioToggleBtn" aria-pressed="false" title="播放或暂停当前音乐">
                   <span class="sound-bars" aria-hidden="true"><i></i><i></i><i></i></span>
-                  <span id="audioLabel">播放 Timeless</span>
+                  <span id="audioLabel">播放 Mr. &ldquo;Broken Heart&rdquo;</span>
                 </button>
-                <button type="button" class="bgm-return-btn" id="bgmBackTimelessBtn" title="停止当前单曲并切回背景音乐 Timeless" hidden>↺ 切回 Timeless</button>
+                <button type="button" class="bgm-return-btn" id="bgmBackTimelessBtn" title="停止当前单曲并切回背景音乐 Mr. &ldquo;Broken Heart&rdquo;" hidden>↺ 切回 BGM</button>
               </div>
               <div class="bgm-vol-row">
                 <button type="button" class="bgm-mute-btn" id="bgmMuteBtn" aria-label="静音或取消静音" title="静音 / 恢复音量">
@@ -344,9 +344,9 @@
         <div class="topbar-audio-group">
           <button type="button" class="minimal-pill-btn minimal-pill-btn--sm" id="flowerAudioBtn" aria-pressed="false" title="播放或暂停当前音乐">
             <span class="sound-bars" aria-hidden="true"><i></i><i></i><i></i></span>
-            <span id="flowerAudioLabel">▶ 播放 Timeless</span>
+            <span id="flowerAudioLabel">▶ 播放 Mr. &ldquo;Broken Heart&rdquo;</span>
           </button>
-          <button type="button" class="topbar-return-btn" id="flowerBackTimelessBtn" title="切回背景音乐 Timeless" hidden>↺ Timeless</button>
+          <button type="button" class="topbar-return-btn" id="flowerBackTimelessBtn" title="切回背景音乐 Mr. &ldquo;Broken Heart&rdquo;" hidden>↺ BGM</button>
         </div>
       </div>
     </header>
@@ -639,9 +639,9 @@
           <div class="topbar-audio-group">
             <button type="button" class="minimal-pill-btn minimal-pill-btn--sm" id="detailAudioBtn" aria-pressed="false" title="播放或暂停当前音乐">
               <span class="sound-bars" aria-hidden="true"><i></i><i></i><i></i></span>
-              <span id="detailAudioLabel">▶ 播放 Timeless</span>
+              <span id="detailAudioLabel">▶ 播放 Mr. &ldquo;Broken Heart&rdquo;</span>
             </button>
-            <button type="button" class="topbar-return-btn" id="detailBackTimelessBtn" title="切回背景音乐 Timeless" hidden>↺ Timeless</button>
+            <button type="button" class="topbar-return-btn" id="detailBackTimelessBtn" title="切回背景音乐 Mr. &ldquo;Broken Heart&rdquo;" hidden>↺ BGM</button>
           </div>
           <div class="detail-nav-switch">
             <button type="button" class="switch-btn" id="detailPrevBtn">PREV</button>
@@ -991,9 +991,9 @@
         <div class="topbar-audio-group br-audio-group">
           <button type="button" class="minimal-pill-btn minimal-pill-btn--sm br-audio-pill" id="brAudioBtn" aria-pressed="false" title="播放或暂停当前音乐">
             <span class="sound-bars" aria-hidden="true"><i></i><i></i><i></i></span>
-            <span id="brAudioLabel">▶ 播放 Timeless</span>
+            <span id="brAudioLabel">▶ 播放 Mr. &ldquo;Broken Heart&rdquo;</span>
           </button>
-          <button type="button" class="topbar-return-btn br-return-btn" id="brBackTimelessBtn" title="切回背景音乐 Timeless" hidden>↺ Timeless</button>
+          <button type="button" class="topbar-return-btn br-return-btn" id="brBackTimelessBtn" title="切回背景音乐 Mr. &ldquo;Broken Heart&rdquo;" hidden>↺ BGM</button>
         </div>
         <button type="button" class="br-pill-btn br-pill-btn--accent owner-only" id="brImportTxtBtn" title="导入本地 .txt 电子书全本">+ IMPORT .TXT</button>
         <input type="file" id="brTxtFileInput" accept=".txt,text/plain" hidden />
@@ -1153,6 +1153,6 @@
   <script src="assets/urumqi-curated-data.js?v=20261231-friends2"></script>
   <script src="assets/hero-color-timelines.js?v=20261229k"></script>
   <script src="assets/sculptures/t9-viewer.js?v=cos-speed1"></script>
-  <script src="app.js?v=cos-speed1"></script>
+  <script src="app.js?v=bgm-bh1"></script>
 </body>
 </html>
