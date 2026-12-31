@@ -2394,11 +2394,11 @@
   }
   window.addEventListener("resize", applyWheelResponsiveLayout);
 
-  // Smooth 3D Wheel Animation Loop
+  // Smooth 3D Wheel Animation Loop (Zero idle burn when offscreen or hidden)
   let lastWheelFrame=0;
   function animateWheel(ts) {
     requestAnimationFrame(animateWheel);
-    if(currentRoom!==soundRoom){lastWheelFrame=0;return;}
+    if(document.hidden||currentRoom!==soundRoom||!detailView.hidden||lilyOpenState||readerOpenState){lastWheelFrame=0;return;}
     const dt=lastWheelFrame?Math.min(.05,(ts-lastWheelFrame)*.001):1/60;
     lastWheelFrame=ts;
     if(!wheelDragging&&!wheelHovering&&!reducedMotion.matches)targetRotY-=7.8*dt;
@@ -5383,7 +5383,7 @@
     function resizeBag() {
       const rect = filmBagStage.getBoundingClientRect();
       if (rect.width < 10 || rect.height < 10) return;
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const dpr = Math.min(window.devicePixelRatio || 1, window.innerWidth <= 768 ? 1.5 : 2);
       const w = Math.max(2, Math.round(rect.width * dpr));
       const h = Math.max(2, Math.round(rect.height * dpr));
       if (filmBagCanvas.width !== w || filmBagCanvas.height !== h) {
@@ -6816,7 +6816,8 @@
   const smooth=t=>{t=clamp(t,0,1);return t*t*(3-2*t);};
   const orbit=(yaw,pitch)=>mat4Mul(mat4RotX(pitch),mat4RotY(yaw));
   const frameFit=(canvas,w,h,limit,minRatio=1)=>{
-    const d=Math.min(Math.max(devicePixelRatio||1,minRatio),2,Math.sqrt(limit/Math.max(1,w*h)));
+    const maxDpr=window.innerWidth<=768?1.5:2;
+    const d=Math.min(Math.max(devicePixelRatio||1,minRatio),maxDpr,Math.sqrt(limit/Math.max(1,w*h)));
     const width=Math.max(1,Math.round(w*d)),height=Math.max(1,Math.round(h*d));
     if(canvas.width!==width||canvas.height!==height){canvas.width=width;canvas.height=height;}
   };
@@ -7022,6 +7023,7 @@
     let prev=performance.now();
     function render(ts){
       requestAnimationFrame(render);
+      if(document.hidden||!detailView.hidden||readerOpenState){prev=ts;return;}
       const dt=clamp((ts-prev)*.001,0,.07);
       prev=ts;
       drawObjects(ts,dt);
@@ -9123,6 +9125,11 @@
             <div class="subalbum-thumb"><img src="${s.cover}" alt="${escapeHtml(s.titleCn)}" loading="lazy" /></div>
             <div class="subalbum-info"><strong>${escapeHtml(s.titleEn)}</strong><span>${escapeHtml(s.titleCn)} · ${s.photos.length}</span></div>
           `;
+        const warmFirstPhoto = () => {
+          if (s.photos && s.photos.length) prefetchAlbumPhoto(s.photos[0]);
+        };
+        card.addEventListener("pointerenter", warmFirstPhoto, { passive: true });
+        card.addEventListener("touchstart", warmFirstPhoto, { passive: true });
         card.addEventListener("click", () => {
           activeSubAlbumId = s.id;
           activeCarouselIdx = 0;
@@ -9170,6 +9177,19 @@
     activeCarouselIdx = nextIdx;
     renderZeroCropPhotobook();
     syncNextChapterCueHighlight();
+  }
+
+  const prefetchedAlbumPhotos = new Set();
+  function prefetchAlbumPhoto(src) {
+    if (!src || /\.mp4$/i.test(src) || prefetchedAlbumPhotos.has(src)) return;
+    if (prefetchedAlbumPhotos.size > 36) {
+      const first = prefetchedAlbumPhotos.values().next().value;
+      if (first) prefetchedAlbumPhotos.delete(first);
+    }
+    prefetchedAlbumPhotos.add(src);
+    const img = new Image();
+    img.decoding = "async";
+    img.src = src;
   }
 
   function renderZeroCropPhotobook() {
@@ -9226,6 +9246,9 @@
     const src = currentPhotosFlat[idx];
     const prevSrc = idx > 0 ? currentPhotosFlat[idx - 1] : null;
     const nextSrc = idx < currentPhotosFlat.length - 1 ? currentPhotosFlat[idx + 1] : null;
+    if (nextSrc) prefetchAlbumPhoto(nextSrc);
+    if (idx + 2 < currentPhotosFlat.length) prefetchAlbumPhoto(currentPhotosFlat[idx + 2]);
+    if (prevSrc) prefetchAlbumPhoto(prevSrc);
     const isVideo = /\.mp4$/i.test(src);
     const notesStore = loadStore(PHOTO_NOTES_KEY);
     const savedNote = notesStore[src] || "";
@@ -9945,7 +9968,7 @@
     if (!heroArtCanvas || !heroArtStage) return;
     const rect = heroArtStage.getBoundingClientRect();
     if (rect.width < 10 || rect.height < 10) return;
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const dpr = Math.min(window.devicePixelRatio || 1, window.innerWidth <= 768 ? 1.5 : 2);
     const w = Math.round(rect.width * dpr);
     const h = Math.round(rect.height * dpr);
     if (heroArtCanvas.width !== w || heroArtCanvas.height !== h) {
@@ -10005,13 +10028,13 @@
 
     function drawFrame(ts) {
       heroArtRaf = requestAnimationFrame(drawFrame);
-      if (detailView.hidden || heroArtCol.hidden || !heroArtFxEnabled) return;
+      if (document.hidden || detailView.hidden || heroArtCol.hidden || !heroArtFxEnabled) return;
       resizeHeroArtCanvas();
       const cw = heroArtCanvas.width;
       const ch = heroArtCanvas.height;
       if (cw < 20 || ch < 20) return;
 
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const dpr = Math.min(window.devicePixelRatio || 1, window.innerWidth <= 768 ? 1.5 : 2);
       const w = cw / dpr;
       const h = ch / dpr;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);

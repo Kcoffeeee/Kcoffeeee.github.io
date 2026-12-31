@@ -17,9 +17,9 @@
   --line-strong: rgba(10, 10, 10, 0.30);
   --blue-pen: #1E5BFF;
   --red-pen: #D9382E;
-  --font-display: "Space Grotesk", "Inter", "Noto Sans SC", sans-serif;
-  --font-sans: "Inter", "Noto Sans SC", -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-hand: "Caveat", "Long Cang", cursive;
+  --font-display: "Space Grotesk", "Inter", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --font-sans: "Inter", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-hand: "Caveat", "KaiTi", "STKaiti", cursive;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
