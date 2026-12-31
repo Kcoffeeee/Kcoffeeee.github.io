@@ -2206,7 +2206,6 @@
   const sidebarFriendsList = document.getElementById("sidebarFriendsList");
   const friendsModalList = document.getElementById("friendsModalList");
   const friendsModalEmpty = document.getElementById("friendsModalEmpty");
-  const friendsCopyEmailBtn = document.getElementById("friendsCopyEmailBtn");
   const addFriendForm = document.getElementById("addFriendForm");
 
   const photoLightbox = document.getElementById("photoLightbox");
@@ -10032,13 +10031,6 @@
     openFriendsModalBtn.addEventListener("click", () => {
       renderFriendLinks();
       friendsModal.hidden = false;
-    });
-  }
-  if (friendsCopyEmailBtn) {
-    friendsCopyEmailBtn.addEventListener("click", () => {
-      const email = copyEmailBtn ? copyEmailBtn.textContent.trim() : DEFAULT_PROFILE.email;
-      if (navigator.clipboard) navigator.clipboard.writeText(email).catch(() => {});
-      showToast(`邮箱 ${email} 已复制`);
     });
   }
   if (addFriendForm) {
