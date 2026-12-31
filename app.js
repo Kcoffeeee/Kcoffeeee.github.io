@@ -4474,11 +4474,31 @@
         btn.className = "book-cover-card";
         btn.style.setProperty("--book-color", bk.color || "#2c2420");
         btn.title = `${bk.title} — ${bk.author}${bk.hasFullBook ? "（完整可读）" : ""}`;
+        const isNear = Math.abs(idx - selectedBook) <= 6;
+        const resolvedCover = cosUrl(bk.cover);
         btn.innerHTML = `
           ${bk.hasFullBook ? `<span class="book-pd-dot">${bk.isPublicDomain ? "公版" : "全本"}</span>` : ""}
-          <img src="${cosUrl(bk.cover)}" alt="${escapeHtml(bk.title)}" loading="${Math.abs(idx-selectedBook)<=4?"eager":"lazy"}" decoding="async" draggable="false" />
+          <img src="${resolvedCover}" alt="${escapeHtml(bk.title)}" loading="eager" fetchpriority="${isNear ? "high" : "low"}" decoding="async" draggable="false" />
           <span class="book-card-caption">${escapeHtml(bk.title)}</span>
         `;
+        const coverImg = btn.querySelector("img");
+        if (coverImg) {
+          coverImg.classList.add("is-loading");
+          const markLoaded = () => coverImg.classList.remove("is-loading");
+          if (coverImg.complete && coverImg.naturalWidth > 0) {
+            markLoaded();
+          } else {
+            coverImg.addEventListener("load", markLoaded, { once: true });
+            coverImg.addEventListener("error", () => {
+              if (resolvedCover !== bk.cover && !coverImg.dataset.cosFb) {
+                coverImg.dataset.cosFb = "1";
+                coverImg.src = bk.cover;
+              } else {
+                markLoaded();
+              }
+            });
+          }
+        }
       } else {
         btn.className = "book-spine";
         btn.style.setProperty("--book-color", bk.color || "#24334A");
@@ -4496,12 +4516,52 @@
         openBook3dExperience(bk, idx, list.length);
       });
       bookRack.appendChild(btn);
-      if(Math.abs(idx-selectedBook)<=4){
+      if(Math.abs(idx-selectedBook)<=6){
         btn.querySelector("img")?.decode?.().catch(()=>{});
       }
     });
 
     positionBook(selectedBook,false);
+  }
+
+  let bookCoversWarmedCount = 0;
+  function warmBookCovers(limit = 10) {
+    const list = getShelfBooks();
+    const targetCount = Math.min(list.length, Math.max(limit, bookCoversWarmedCount));
+    if (targetCount <= bookCoversWarmedCount) return;
+    for (let i = bookCoversWarmedCount; i < targetCount; i++) {
+      const bk = list[i];
+      if (!bk || !bk.cover) continue;
+      const im = new Image();
+      im.decoding = "async";
+      im.src = cosUrl(bk.cover);
+    }
+    bookCoversWarmedCount = targetCount;
+  }
+
+  let atlasWarmed = false;
+  function warmAtlasAssets() {
+    if (atlasWarmed) return;
+    atlasWarmed = true;
+    const bj = getBeijingTimeParts();
+    const phase = resolveBeijingPhase(bj.hour);
+    const mapBg = (phase === "night" || phase === "dusk")
+      ? "assets/atlas/east-asia-night.jpg?v=20261229h"
+      : "assets/atlas/east-asia-day.jpg?v=20261229h";
+    const urls = [
+      mapBg,
+      "assets/atlas/riso-korea.jpg?v=20261229h",
+      "assets/atlas/riso-jeju.jpg?v=20261229h",
+      "assets/atlas/riso-japan.jpg?v=20261229h",
+      "assets/collages/film-bag-front.jpg?c41-v2",
+      "assets/collages/film-bag-back.jpg?c41-v2",
+      "assets/sculptures/t9-orbit.webp?v=3",
+    ];
+    urls.forEach((u) => {
+      const im = new Image();
+      im.decoding = "async";
+      im.src = cosUrl(u);
+    });
   }
 
   if (bookScrollPrevBtn) {
@@ -5678,9 +5738,9 @@
     flowerView.dataset.bjtPhase = phase;
     const rasterEl = document.getElementById("atlasRasterBg");
     if (rasterEl) {
-      const targetHref = (phase === "night" || phase === "dusk")
+      const targetHref = cosUrl((phase === "night" || phase === "dusk")
         ? "assets/atlas/east-asia-night.jpg?v=20261229h"
-        : "assets/atlas/east-asia-day.jpg?v=20261229h";
+        : "assets/atlas/east-asia-day.jpg?v=20261229h");
       if (rasterEl.getAttribute("href") !== targetHref) rasterEl.setAttribute("href", targetHref);
     }
     const labelMap = {
@@ -6706,6 +6766,14 @@
         canvas.classList.remove("use-still");
         obj.dirty=true;
       });
+      if(obj.key==="books" && entry){
+        const prewarmBooks=()=>{
+          warmBookCovers(99);
+          if(!bookRack.childElementCount){ renderBookRack(); primeLibrary(); }
+        };
+        entry.addEventListener("pointerenter",prewarmBooks,{passive:true,once:true});
+        entry.addEventListener("touchstart",prewarmBooks,{passive:true,once:true});
+      }
       obj.toYaw=obj.yaw;obj.toPitch=obj.pitch;obj.visible=true;
       new ResizeObserver(()=>fitObject(obj)).observe(canvas);
       new IntersectionObserver(([item])=>{obj.visible=item.isIntersecting;obj.dirty=true;}).observe(canvas);
@@ -6823,6 +6891,16 @@
       document.documentElement.classList.add("in-collection");
       positionBook(selectedBook,false);
       updateFloatingBooks();
+      const visibleImgs = Array.from(bookRack.querySelectorAll(".book-cover-card img")).slice(Math.max(0, selectedBook - 2), selectedBook + 5);
+      const pendingDecodes = visibleImgs
+        .filter((im) => !(im.complete && im.naturalWidth > 0))
+        .map((im) => (im.decode ? im.decode().catch(() => {}) : new Promise((r) => { im.onload = im.onerror = r; })));
+      if (pendingDecodes.length) {
+        await Promise.race([
+          Promise.allSettled(pendingDecodes),
+          new Promise((r) => setTimeout(r, 220)),
+        ]);
+      }
     }else{
       bookDrag=null;
       clearTimeout(settleTimer);
@@ -10463,4 +10541,18 @@
   syncBgmUI();
   // Immediately attempt to auto-start Timeless BGM on site load (with first-gesture fallback above)
   resumeTimelessIfAllowed();
+  const camWrapEl = document.getElementById("asciiCanvasWrap");
+  if (camWrapEl) {
+    camWrapEl.addEventListener("pointerenter", warmAtlasAssets, { passive: true, once: true });
+    camWrapEl.addEventListener("touchstart", warmAtlasAssets, { passive: true, once: true });
+  }
+  const scheduleIdleWarm = () => {
+    warmBookCovers(12);
+    warmAtlasAssets();
+  };
+  if (typeof requestIdleCallback === "function") {
+    requestIdleCallback(scheduleIdleWarm, { timeout: 1400 });
+  } else {
+    setTimeout(scheduleIdleWarm, 900);
+  }
 })();

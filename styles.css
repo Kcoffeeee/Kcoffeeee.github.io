@@ -1723,7 +1723,7 @@ button, input, textarea, select {
   padding: 0;
   border: 0;
   border-radius: 2px;
-  background: #f5f5f7;
+  background: color-mix(in srgb, var(--book-color, #d8dce4) 18%, #f4f5f8);
   cursor: pointer;
   overflow: hidden;
   transform: translateY(var(--float-y, 0px)) scale(var(--float-s, 1));
@@ -1765,6 +1765,11 @@ button, input, textarea, select {
   object-fit: cover;
   display: block;
   pointer-events: none;
+  opacity: 1;
+  transition: opacity 0.22s ease;
+}
+.book-cover-card img.is-loading {
+  opacity: 0;
 }
 
 .book-card-caption {
