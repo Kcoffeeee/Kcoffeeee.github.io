@@ -2050,6 +2050,12 @@
   const flowerAudioBtn = document.getElementById("flowerAudioBtn");
   const flowerAudioLabel = document.getElementById("flowerAudioLabel");
   const flowerBackTimelessBtn = document.getElementById("flowerBackTimelessBtn");
+  const brAudioBtn = document.getElementById("brAudioBtn");
+  const brAudioLabel = document.getElementById("brAudioLabel");
+  const brBackTimelessBtn = document.getElementById("brBackTimelessBtn");
+  const wrMusicToggleBtn = document.getElementById("wrMusicToggleBtn");
+  const wrMusicIco = document.getElementById("wrMusicIco");
+  const wrMusicLbl = document.getElementById("wrMusicLbl");
 
   // Flower Editorial Index Spread DOM
   const flowerSpotlight = document.getElementById("flowerSpotlight");
@@ -7619,6 +7625,20 @@
       flowerAudioLabel.textContent = topbarText;
     }
     if (flowerBackTimelessBtn) flowerBackTimelessBtn.hidden = !st.isCustom;
+
+    if (brAudioBtn && brAudioLabel) {
+      brAudioBtn.classList.toggle("is-playing", st.playing);
+      brAudioBtn.setAttribute("aria-pressed", String(st.playing));
+      brAudioLabel.textContent = topbarText;
+    }
+    if (brBackTimelessBtn) brBackTimelessBtn.hidden = !st.isCustom;
+    if (wrMusicToggleBtn) {
+      wrMusicToggleBtn.classList.toggle("is-active", st.playing);
+      wrMusicToggleBtn.setAttribute("aria-pressed", String(st.playing));
+      wrMusicToggleBtn.title = topbarText;
+    }
+    if (wrMusicIco) wrMusicIco.textContent = st.playing ? "❚❚" : "▶";
+    if (wrMusicLbl) wrMusicLbl.textContent = st.playing ? "暂停" : "播放";
   }
 
   function removeBgmUnlockListeners() {
@@ -7658,7 +7678,7 @@
       return;
     }
     // Skip clicks that intentionally start an album song or toggle BGM directly (keep listeners alive otherwise!)
-    if (e.target && e.target.closest("#audioToggleBtn, #detailAudioBtn, #flowerAudioBtn, #bgmBackTimelessBtn, #detailBackTimelessBtn, #flowerBackTimelessBtn, #bgmMuteBtn, #bgmVolumeSlider, .wheel-card, #spPlayBtn, #albumPlayBtn, #modalPlayAlbumBtn")) {
+    if (e.target && e.target.closest("#audioToggleBtn, #detailAudioBtn, #flowerAudioBtn, #brAudioBtn, #wrMusicToggleBtn, #bgmBackTimelessBtn, #detailBackTimelessBtn, #flowerBackTimelessBtn, #brBackTimelessBtn, #bgmMuteBtn, #bgmVolumeSlider, .wheel-card, #spPlayBtn, #albumPlayBtn, #modalPlayAlbumBtn")) {
       return;
     }
     resumeTimelessIfAllowed();
@@ -7764,9 +7784,12 @@
   audioToggleBtn.addEventListener("click", (e) => { e.stopPropagation(); toggleBgm(); });
   detailAudioBtn.addEventListener("click", (e) => { e.stopPropagation(); toggleBgm(); });
   flowerAudioBtn.addEventListener("click", (e) => { e.stopPropagation(); toggleBgm(); });
+  if (brAudioBtn) brAudioBtn.addEventListener("click", (e) => { e.stopPropagation(); toggleBgm(); });
+  if (wrMusicToggleBtn) wrMusicToggleBtn.addEventListener("click", (e) => { e.stopPropagation(); toggleBgm(); });
   if (bgmBackTimelessBtn) bgmBackTimelessBtn.addEventListener("click", (e) => { e.stopPropagation(); switchBackToTimeless(); });
   if (detailBackTimelessBtn) detailBackTimelessBtn.addEventListener("click", (e) => { e.stopPropagation(); switchBackToTimeless(); });
   if (flowerBackTimelessBtn) flowerBackTimelessBtn.addEventListener("click", (e) => { e.stopPropagation(); switchBackToTimeless(); });
+  if (brBackTimelessBtn) brBackTimelessBtn.addEventListener("click", (e) => { e.stopPropagation(); switchBackToTimeless(); });
 
   bgmAudio.addEventListener("play", syncBgmUI);
   bgmAudio.addEventListener("pause", syncBgmUI);

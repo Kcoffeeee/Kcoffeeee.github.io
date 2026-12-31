@@ -5387,6 +5387,52 @@ body.is-korea-dark-body .lightbox-cap { color: rgba(255, 255, 255, 0.68); }
   border-color: var(--steel-ink);
 }
 
+/* Literary Minimalist Music Controls Inside eBook Reader Topbar */
+.br-audio-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.br-audio-pill {
+  border-color: var(--br-border-strong, rgba(16, 18, 24, 0.16));
+  background: var(--br-surface, rgba(255, 255, 255, 0.86));
+  color: #1c1f24;
+  max-width: 190px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.br-audio-pill:hover {
+  border-color: var(--steel-ink, #19202a);
+  background: #ffffff;
+}
+.br-audio-pill.is-playing {
+  border-color: var(--br-accent, var(--steel-ink, #3b5578));
+  background: var(--br-accent-soft, rgba(59, 85, 120, 0.08));
+  color: var(--br-accent, var(--steel-ink, #19202a));
+}
+.br-audio-pill .sound-bars i {
+  background: currentColor;
+}
+.br-return-btn {
+  background: var(--br-surface, rgba(16, 18, 24, 0.06));
+  color: #1c1f24;
+  border: 1px solid var(--br-border-strong, rgba(16, 18, 24, 0.12));
+}
+.br-return-btn:hover {
+  background: #19202a;
+  color: #ffffff;
+}
+@media (max-width: 768px) {
+  .br-topbar-center { display: none; }
+  .br-audio-pill {
+    max-width: 126px;
+    padding: 4px 8px;
+    font-size: 9.5px;
+  }
+  .br-return-btn { display: none !important; }
+}
+
 .br-stage {
   position: relative;
   flex: 1;

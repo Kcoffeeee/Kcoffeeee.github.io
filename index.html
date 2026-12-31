@@ -13,7 +13,7 @@
   <link rel="stylesheet" href="assets/fonts/web/fonts.css?v=1" />
   <link rel="preload" href="assets/sculptures/objects.js" as="script" />
   <link rel="preload" href="assets/sculptures/prima-camera.js?v=1" as="script" />
-  <link rel="stylesheet" href="styles.css?v=perf-lossless1" />
+  <link rel="stylesheet" href="styles.css?v=reader-audio1" />
 </head>
 <body>
   <!-- Global BGM, Shelf Album Player & Opened-Album Soundtrack Elements -->
@@ -944,6 +944,13 @@
         <span id="brTopChapter">序言</span>
       </div>
       <div class="br-topbar-right">
+        <div class="topbar-audio-group br-audio-group">
+          <button type="button" class="minimal-pill-btn minimal-pill-btn--sm br-audio-pill" id="brAudioBtn" aria-pressed="false" title="播放或暂停当前音乐">
+            <span class="sound-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span id="brAudioLabel">▶ 播放 Timeless</span>
+          </button>
+          <button type="button" class="topbar-return-btn br-return-btn" id="brBackTimelessBtn" title="切回背景音乐 Timeless" hidden>↺ Timeless</button>
+        </div>
         <button type="button" class="br-pill-btn br-pill-btn--accent owner-only" id="brImportTxtBtn" title="导入本地 .txt 电子书全本">+ IMPORT .TXT</button>
         <input type="file" id="brTxtFileInput" accept=".txt,text/plain" hidden />
         <button type="button" class="br-close-btn" id="brCloseBtn" aria-label="关闭阅读器">CLOSE ×</button>
@@ -1031,9 +1038,9 @@
             <span class="wr-rail-ico">▯▯</span>
             <span class="wr-rail-lbl" id="wrLayoutLbl">单栏</span>
           </button>
-          <button type="button" class="wr-rail-btn" id="brNoteJumpBtn" title="读书随笔与摘录">
-            <span class="wr-rail-ico">✎</span>
-            <span class="wr-rail-lbl">随笔</span>
+          <button type="button" class="wr-rail-btn" id="wrMusicToggleBtn" title="播放或暂停音乐">
+            <span class="wr-rail-ico" id="wrMusicIco">▶</span>
+            <span class="wr-rail-lbl" id="wrMusicLbl">音乐</span>
           </button>
           <button type="button" class="wr-rail-btn" id="wrScrollTopBtn" title="回到本章顶部">
             <span class="wr-rail-ico">↑</span>
@@ -1102,6 +1109,6 @@
   <script src="assets/urumqi-curated-data.js?v=20261229-friends"></script>
   <script src="assets/hero-color-timelines.js?v=20261229k"></script>
   <script src="assets/sculptures/t9-viewer.js?v=t9-playback3"></script>
-  <script src="app.js?v=kcoffeeee1"></script>
+  <script src="app.js?v=reader-audio1"></script>
 </body>
 </html>
