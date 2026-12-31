@@ -1314,7 +1314,7 @@
           sub: "Goyang Stadium Live",
           duration: "04:03",
           src: "assets/videos/korea/korea-less-than-zero-live.mp4",
-          remoteSrc: "https://github.com/jinrongthecreator111-wq/jinrongthecreator111-wq.github.io/releases/download/korea-live-hd-v1/korea-less-than-zero-live.mp4",
+          remoteSrc: "https://github.com/Kcoffeeee/Kcoffeeee.github.io/releases/download/korea-live-hd-v1/korea-less-than-zero-live.mp4",
           mobileSrc: "assets/videos/korea/mobile-less-than-zero-live.mp4",
           poster: "assets/videos/korea/mobile-less-than-zero-poster.jpg",
           fallbackAccent: "#38B6FF",
@@ -1330,7 +1330,7 @@
           sub: "Goyang Stadium Live",
           duration: "04:19",
           src: "assets/videos/korea/korea-blinding-lights-live.mp4",
-          remoteSrc: "https://github.com/jinrongthecreator111-wq/jinrongthecreator111-wq.github.io/releases/download/korea-live-hd-v1/korea-blinding-lights-live.mp4",
+          remoteSrc: "https://github.com/Kcoffeeee/Kcoffeeee.github.io/releases/download/korea-live-hd-v1/korea-blinding-lights-live.mp4",
           mobileSrc: "assets/videos/korea/mobile-blinding-lights-live.mp4",
           poster: "assets/videos/korea/mobile-blinding-lights-poster.jpg",
           fallbackAccent: "#FFB224",
@@ -1346,7 +1346,7 @@
           sub: "Intro Transition → Exit",
           duration: "06:12",
           src: "assets/videos/korea/korea-moth-live-hero.mp4",
-          remoteSrc: "https://github.com/jinrongthecreator111-wq/jinrongthecreator111-wq.github.io/releases/download/korea-live-hd-v1/korea-moth-live-hero.mp4",
+          remoteSrc: "https://github.com/Kcoffeeee/Kcoffeeee.github.io/releases/download/korea-live-hd-v1/korea-moth-live-hero.mp4",
           mobileSrc: "assets/videos/korea/mobile-moth-live-hero.mp4",
           poster: "assets/videos/korea/mobile-moth-poster.jpg",
           fallbackAccent: "#FF3B4E",
@@ -1744,15 +1744,15 @@
     name: "苹果气泡美式",
     bio: "只是希望不要忘记这些",
     email: "jinrongthecreator111@gmail.com",
-    githubLabel: "jinrongthecreator111-wq",
-    githubUrl: "https://github.com/jinrongthecreator111-wq",
+    githubLabel: "Kcoffeeee",
+    githubUrl: "https://github.com/Kcoffeeee",
     neteaseLabel: "网易云音乐主页",
     neteaseUrl: "https://music.163.com/#/user/home?id=8044799777",
     location: "SHANGHAI · ON THE ROAD",
   };
 
   // Persistence Keys
-  const PROFILE_KEY = "jr_black_profile_v9";
+  const PROFILE_KEY = "jr_black_profile_v10";
   const SHELF_ALBUMS_KEY = "jr_shelf_albums_v20";
   const SHELF_BOOKS_KEY = "jr_shelf_books_v13";
   const BOOK_NOTES_KEY = "jr_book_notes_v1";
